@@ -1174,14 +1174,23 @@ check_composio_status() {
   section "🔗 Composio — Tool Router"
   local has_cli=false has_py=false
   if command -v composio >/dev/null 2>&1; then has_cli=true; info "composio CLI: $(composio --version 2>&1 | head -n1)"; else info "composio CLI: tidak terinstal (pakai python package)"; fi
-  # probe import sekali dengan timeout (import composio pernah hang >15s dan menggantung up-eco)
+  # PATH di script ini mendahulukan /usr/local/bin, jadi python3 sistem bisa berbeda
+  # dari venv Hermes tempat composio diinstal. Cari interpreter yang benar-benar bisa import.
+  local comp_py="python3"
+  local candidate=""
+  for candidate in "$HOME"/.hermes/installs/*/environments/*/venv/bin/python3; do
+    if [ -x "$candidate" ] && "$candidate" -c 'import composio' >/dev/null 2>&1; then
+      comp_py="$candidate"
+      break
+    fi
+  done
   local comp_ver=""
-  if run_python 25 -c "import composio" 2>/dev/null; then
+  if "$comp_py" -c "import composio" 2>/dev/null; then
     has_py=true
-    comp_ver=$(run_python 25 -c 'import composio; print(composio.__version__)' 2>/dev/null || echo "?")
+    comp_ver=$("$comp_py" -c 'import composio; print(composio.__version__)' 2>/dev/null || echo "?")
     info "composio python package: tersedia ($comp_ver)"
   else
-    info "composio python package: tidak terdeteksi/timeout (import >25s)"
+    info "composio python package: tidak terdeteksi (probe import gagal)"
   fi
   if [ "$has_cli" = false ] && [ "$has_py" = false ]; then warn "Composio tidak terdeteksi (CLI & python)"; rec "→ pip install composio atau uv add composio"; return; fi
   # cek env (coba load dari ~/.hermes/.env jika belum di env)
