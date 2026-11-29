@@ -1,6 +1,6 @@
 # Rencana Pembersihan — chain-forge-kit
 
-Dibuat: 29 Nov 2026 · Status: **Fase 0 selesai, Fase 1–4 menunggu keputusan** · Owner: Afrizal Munthe
+Dibuat: 29 Nov 2026 · Status: **Fase 0–4 selesai dan terverifikasi di host** · Owner: Afrizal Munthe
 Cakupan: **hanya jejak kerja chain-forge-kit.** Repo lain di ekosistem tidak termasuk.
 
 Yang dihitung sebagai "jejak": repo kit, salinan terpasang di `~/.config/opencode/`,
@@ -16,12 +16,12 @@ repo, dan LaunchAgent yang dipasang oleh installer lama.
 | 1 | LaunchAgent `com.chainforge.heal` menimpa plugin V2 dengan file v1 tiap jam | — | **sudah dimatikan** |
 | 2 | `stems.json` + `identity.json` dibaca engine tapi tidak ada di repo | 1,7 KB | **sudah diserap** |
 | 3 | Plugin terpasang sebenarnya file v1 (hasil restore healer) | 43 KB | **sudah dipulihkan** |
-| 4 | Dua pohon sumber lama `~/v/v` dan `~/Downloads/v` | 568 KB | menunggu keputusan |
-| 5 | 6 artefak runtime sisa installer lama di `.chain-forge/` | ~5,6 KB | aman dihapus |
-| 6 | 2 backup installer `.persona-kit-backups/` | 88 KB | aman dihapus |
-| 7 | `agents/` (9 file) dan `commands/` (1 file) terpasang tapi tidak ada di repo | ~40 KB | menunggu keputusan |
-| 8 | `opencode.json` punya key ganda `plugin`/`plugins` dan `agent`/`agents` | — | menunggu verifikasi |
-| 9 | `lib/` 19 skrip installer lama, tidak ada di repo | ~75 KB | menunggu keputusan |
+| 4 | Dua pohon sumber lama `~/v/v` dan `~/Downloads/v` | 568 KB | **dihapus** — arsip 126 KB |
+| 5 | 6 artefak runtime sisa installer lama di `.chain-forge/` | ~5,6 KB | **dihapus** |
+| 6 | 2 backup installer `.persona-kit-backups/` | 88 KB | **dihapus** |
+| 7 | `agents/` (9 file) dan `commands/` (1 file) terpasang tapi tidak ada di repo | ~40 KB | **diserap ke repo** |
+| 8 | `opencode.json` punya key ganda `plugin`/`plugins` dan `agent`/`agents` | — | **diperbaiki** |
+| 9 | `lib/` 19 skrip installer lama, tidak ada di repo | ~75 KB | **4 file diserap**, sisanya di arsip |
 
 ---
 
@@ -219,7 +219,7 @@ bisa dihapus tanpa kehilangan apa pun.
 
 Sudah dieksekusi dan diverifikasi hari ini (§1).
 
-### Fase 1 — serap materi unik (menunggu keputusan)
+### Fase 1 — serap materi unik ✅ selesai
 
 ```bash
 cd ~/Desktop/Niumination/labs/chain-forge-kit
@@ -244,7 +244,7 @@ for f in "$KIT_DIR/commands/"*.md; do [ -f "$f" ] && cp -f "$f" "$COMMANDS_DIR/"
 **Gerbang Fase 1:** `diff -rq agents ~/.config/opencode/agents` bersih;
 `bash setup-plugin.sh` idempoten (jalankan dua kali, tidak ada duplikat).
 
-### Fase 2 — bersihkan runtime dan backup (aman, tidak perlu keputusan)
+### Fase 2 — bersihkan runtime dan backup ✅ selesai
 
 ```bash
 cd ~/.config/opencode
@@ -255,7 +255,7 @@ rm -rf .persona-kit-backups
 **Gerbang Fase 2:** `.chain-forge/` hanya berisi `heartbeat.log` dan `state.json`.
 Engine tetap menulis heartbeat setelah satu pesan baru.
 
-### Fase 3 — hapus pohon lama
+### Fase 3 — hapus pohon lama ✅ selesai
 
 Hanya setelah Fase 1 lulus.
 
@@ -268,7 +268,7 @@ rm -rf ~/v ~/Downloads/v
 **Gerbang Fase 3:** `tar -tzf ~/Desktop/chain-forge-pre-repo-2026-11-29.tar.gz | wc -l`
 menunjukkan jumlah file yang diharapkan; repo kit lolos `git status` bersih.
 
-### Fase 4 — rapikan `opencode.json`
+### Fase 4 — rapikan `opencode.json` ✅ selesai
 
 Dua key menunjuk hal yang sama:
 
@@ -329,9 +329,82 @@ Harapan: tidak ada `DRIFT`, heartbeat bertambah, direktori runtime hanya dua fil
 
 ```
 Fase 0  matikan healer, pulihkan V2, serap identity/stems   ✅ selesai
-Fase 1  serap agents/ commands/ tools/                     butuh keputusan
-Fase 2  hapus 6 artefak runtime + 2 backup                 aman
-Fase 3  hapus ~/v/v dan ~/Downloads/v                      setelah Fase 1
-Fase 4  rapikan key ganda opencode.json                    butuh verifikasi
-Fase 5  verifikasi akhir
+Fase 1  serap agents/ commands/ tools/                     ✅ selesai
+Fase 2  hapus 6 artefak runtime + 2 backup                 ✅ selesai
+Fase 3  hapus ~/v/v dan ~/Downloads/v                      ✅ selesai
+Fase 4  rapikan key ganda opencode.json                    ✅ selesai
+Fase 5  verifikasi akhir                                   ✅ selesai
 ```
+
+
+---
+
+## 9. Hasil eksekusi (29 Nov 2026)
+
+### Fase 1 — diserap
+
+```
+agents/           9 file   (build, compaction, explore, general, plan,
+                            summary, title, v, v-repair)
+commands/         1 file   (chain-refresh.md)
+tools/status.sh   baru     (byte-compare, heartbeat UTC, healer, leftovers)
+tools/legacy/     4 file   (common.sh, repair.sh, revert.sh, merge-config.py)
+```
+
+`setup-plugin.sh` sekarang memasang `agents/` dan `commands/`. Kit naik ke
+**4.0.3**, commit `1fc8b4b`.
+
+### Fase 2 — dihapus
+
+`.chain-forge/` sekarang hanya berisi `heartbeat.log` dan `state.json`.
+`.persona-kit-backups/` (88 KB) hilang.
+
+### Fase 3 — diarsipkan lalu dihapus
+
+```
+arsip : ~/Desktop/chain-forge-pre-repo-2026-11-29.tar.gz   126 KB, 103 entri
+file  : 84 di arsip == 84 di pohon asli
+hapus : ~/v  ~/Downloads/v
+```
+
+Rollback: `tar -xzf ~/Desktop/chain-forge-pre-repo-2026-11-29.tar.gz -C ~`
+
+### Fase 4 — dibuktikan lewat schema, bukan tebakan
+
+`https://opencode.ai/config.json`:
+
+| key | status |
+|---|---|
+| `plugins` | kanonik — array string atau `Plugin.EntryEncoded` |
+| `plugin` | **deprecated** |
+| `agents` | kanonik — override agent + definisi kustom |
+| `agent` | legacy, properti tetap |
+
+`opencode debug config` sebelum perbaikan menunjukkan `plugins: list[2]` —
+host menggabungkan kedua key, jadi plugin terdaftar dua kali. Sesudah:
+
+```
+plugins: ['./plugins/chain-forge']
+agents: ['explorer', 'v']
+default_agent: v
+```
+
+`explorer` diselamatkan dari key `agent` yang lama sebelum key itu dibuang.
+Backup: `~/.config/opencode/opencode.json.bak-2026-11-29`.
+
+### Fase 5 — verifikasi
+
+```
+bash tools/status.sh   → healthy — no failures (exit 0)
+plugin/{index,engine,identity,stems}   OK  matches kit
+chain/ 6/6 · persona · AGENTS.md       OK
+config/plugin  keys: plugins           OK
+heartbeat      last fire 0m ago        OK
+heal agent     absent                  OK
+```
+
+### Sisa yang tidak disentuh
+
+- `plugins/chain-forge/package.json` di direktori terpasang — `type: module`,
+  memengaruhi resolusi modul; bukan milik repo.
+- `~/.local/share/opencode/log/opencode.log` — 28 MB riwayat host, bukan artefak kit.
