@@ -61,7 +61,7 @@
 | `niu-vermilion` | `niu-vermilion-archk4lis-projects.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED |
 | `niu-dash-fullstack` | `niu-dash-fullstack-archk4lis-projects.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED |
 | `virtual-assistance` | `virtual-assistance-pi.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED. ⚠️ Hostname tanpa `-pi` tidak pernah ada |
-| `niu-private` | `niu-private.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED. Site juga live via GitHub Pages (`niumination.github.io/niu-private`) |
+| `niu-private` | `niu-private.vercel.app` | ⚪ **GHOST** | 29 Nov 2026 | Probe 29 Nov: 503 DEPLOYMENT_PAUSED, tetapi hostname tidak ada di `vercel project ls`. Situs tetap live via GitHub Pages (`niumination.github.io/niu-private`) |
 | `landing` | `landing-beige-theta.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED |
 | `site` | `edu.niumination.web.id` | ⚠️ **DNS mati / 000** | 21 Nov 2026 | Probe up-eco 21 Nov = 000 tidak terjangkau. Sebelumnya live — bukan live, bukan paused |
 | `niutui` | — | ⚪ **Never deployed** | 21 Nov 2026 | Tidak ada production URL |
