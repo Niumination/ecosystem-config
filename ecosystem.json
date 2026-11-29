@@ -1,15 +1,16 @@
 {
   "ecosystem": "desktop-niumination",
-  "updated": "2026-11-27",
+  "updated": "2026-11-29",
   "labs": {
     "chain-forge-kit": {
       "repo": "Niumination/chain-forge-kit",
       "folder": "labs",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "visibility": "private",
       "protocol": "https",
       "entry": "./plugins/chain-forge/index.ts",
-      "plugin_id": "chain-forge"
+      "plugin_id": "chain-forge",
+      "docs": "labs/chain-forge-kit/docs/"
     }
   }
 }

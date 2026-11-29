@@ -116,3 +116,6 @@ wiki/
 
 # Aset biner pihak ketiga — lisensi belum terverifikasi. JANGAN di-commit ke repo publik.
 .local-assets/
+
+# Repo sendiri (Niumination/presensi-rekon) — jangan di-track di root.
+presensi_rekon/
