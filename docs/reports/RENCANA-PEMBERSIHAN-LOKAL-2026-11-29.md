@@ -334,10 +334,13 @@ bash scripts/verify-repos-pushed.sh . --fast        # tanpa jaringan, cek lokal 
 ### Hasil baseline 29 Nov 2026
 
 ```
-safe: 48   blocked: 7
-blocked: . apps/kune-ya.com apps/pabrik-aplikasi-gas brain
+safe: 49   blocked: 6
+blocked: apps/kune-ya.com apps/pabrik-aplikasi-gas brain
          tools/ponytail vault/_arsip-sensitif/cc-acehtengah-2026-09-21 wiki
 ```
+
+(48/7 sebelum root repo di-commit pada hari yang sama; root berubah SAFE setelah
+`.gitignore`, `ecosystem.json`, dan dua laporan baru masuk commit `ef227f7`.)
 
 `LOCAL-ONLY`: `archive` (campuran — 3 repo di dalamnya aman), `.local-assets`,
 `logs`, `.folder-icons`, `.hermes`, `.hermes-memory`.
