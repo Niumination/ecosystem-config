@@ -1200,7 +1200,7 @@ check_composio_status() {
   # tampilkan toolkit/skills terhubung (connected_accounts) — timeout 40s agar tak gantung up-eco
   if [ -n "${COMPOSIO_API_KEY:-}" ] && [ "$has_py" = true ]; then
     local comp_out
-    comp_out=$(run_python 40 - << 'PY' 2>&1
+    comp_out=$("$comp_py" - << 'PY' 2>&1
 import os
 from collections import Counter
 try:
