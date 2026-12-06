@@ -152,3 +152,10 @@ brew config 2>/dev/null | grep GIT_REMOTE  # harus ada
 - Awal scan: 107 GB used / 3.9 GB free (97%)
 - Sekarang: 103 GB used / 7.5 GB free (94%)
 - Bebas bersih: ~3,6 GB (+536 MB dari batch sokudo/llm-bench)
+
+### Lanjutan (perintah user: hapus, Downloads abaikan)
+- `~/llm-bench/` (498 MB) — dihapus atas instruksi user
+- `~/photorec.se2` + `~/photorec.ses` — terhapus tanpa sudo (parent dir writable)
+- `~/Downloads/kandidat-hapus/` (652 MB) — DIBIARKAN sesuai instruksi
+
+Disk akhir: 103 GB used / 8.0 GB free (93%). Total bebas dari awal scan (3.9 GB) → +4,1 GB.
