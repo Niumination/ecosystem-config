@@ -140,4 +140,26 @@ bank pusat `skills/content/`. Aturan lengkap di `apps/abstract-studio/AGENTS.md`
 
 **Catatan:** repo restore adalah **snapshot**, bukan sinkronisasi hidup — ia hanya berubah saat `bash scripts/dr-restore/sync-all.sh` dijalankan di device hidup. Mekanisme lengkap: `apps/niumination-restore/docs/UPDATE.md`.
 
+### 📦 Status Clone Lokal — Diperbarui 8 Des 2026
+
+Sweep storage 8 Des 2026 (gerbang: bersih + ter-push penuh + tak ada stash +
+nol berkas ignored non-standar, baru boleh hapus lokal). Semua proyek di
+bawah ini **tetap ada utuh di GitHub** — yang berubah hanya clone lokal.
+Detail: `docs/reports/ECOSYSTEM-STORAGE-AUDIT-2026-12-08.md`.
+
+- **Dihapus lokal (18):** remotion-studio, niuterm, niumination-restore,
+  eKinerja-AfrizalMunthe, spatial-vision, uacc, x-downloader, latticesend,
+  didong-code, maze-3d, ai-first-os, pdf-inspector, hermes-showreel-engine,
+  deepweb-ops, chain-forge-kit, strata-kaggle, landing-web-id,
+  kopi-aceh-app-android — clone ulang kapan pun dari GitHub
+- **Dipindah ke staging `~/Backups/ecosystem-evakuasi-2026-12-08/` (3,7 GB):**
+  19 repo (berisi `.env` asli / commit belum push / data lokal — daftar per
+  repo di laporan audit) + submodule niu-mission-control (gitlink dicabut
+  dari root) + 5 folder polos (archive/backup, media-lib, Belum disentuh,
+  archive/labs, sandbox/ui-sdk)
+- **Tetap lokal:** seluruh proyek aktif (sapa-ai, kelas, niu-oss-dashboard,
+  mirai, edu-content, asn-admin, dotfiles, brain, wiki, agents/profile,
+  govtechlab, watch-fit-ai, niu-cast, abstract-studio, hypr-rust,
+  mata-aihackfest) — daftar lengkap di laporan audit
+
 ---

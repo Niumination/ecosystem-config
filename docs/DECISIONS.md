@@ -72,3 +72,17 @@
 - **Alasan:** (1) OpenCode API v2 tidak kompatibel dengan rantai yang dibutuhkan; (2) saldo reviewer OpenCode habis; (3) OMB sudah berjalan di zb-vela dan terbukti stabil — perpindahan tidak menambah infrastruktur baru.
 - **Konsekuensi:** webhook `humanoid` kini dipakai bareng (shared) antara jalur web/humanoid dan jalur voice gateway; perubahan pada bridge/webhook berpotensi mempengaruhi dua konsumen sekaligus.
 - **Verifikasi:** rantai produksi terverifikasi dari Mac 24 Nov 2026 — HTTP 200, header `x-transcript-in`/`x-transcript-out` terisi, WAV 450.324 B / 14,07 dtk / 16 kHz mono, latensi 11,5 dtk (rincian di `docs/registry/deployment-status.md`). Pemberhentian endpoint OpenCode (`127.0.0.1:49374`) = **UNCHECKED** (tidak ada probe yang tercatat untuk keputusan ini).
+
+## D-2026-1208-01 — SWEEP STORAGE LOKAL: gerbang push-penuh untuk penghapusan clone lokal
+
+- **Status:** BERLAKU
+- **Keputusan:** Penghapusan clone lokal di ekosistem hanya boleh bila repo terbukti identik dengan GitHub (fetch terbaru, HEAD = upstream, nol commit belum push di semua branch, nol stash, working tree bersih, nol berkas gitignored non-standar). Yang gagal syarat apa pun **dipindah** ke staging di luar pohon ekosistem, tidak dihapus. Gerbang ini dieksekusi pertama kali 8 Des 2026: 18 repo dihapus lokal, 19 repo + submodule + 5 folder dipindah ke `~/Backups/ecosystem-evakuasi-2026-12-08/`.
+- **Alasan:** Hapus folder berbasis asumsi "sudah di GitHub" terbukti berbahaya — sweep menemukan .env asli & commit belum push yang bersembunyi di folder ignored. GitHub tetap sumber kebenaran proyek; clone lokal yang hilang selalu bisa dibangun ulang.
+- **Verifikasi:** uji clone-balik latticesend dari GitHub utuh (HEAD dc8762f); log sweep `eco-sweep-2026-12-08.log`; rincian di `docs/reports/ECOSYSTEM-STORAGE-AUDIT-2026-12-08.md`.
+
+## D-2026-1208-02 — RENCANA MAC WIN DITAHAN: arsip terenkripsi ±6,6 GB menunggu gas
+
+- **Status:** BERLAKU (ditahan)
+- **Keputusan:** Pemindahan arsip ke partisi Mac Win (exFAT) — staging evakuasi 3,7 GB, state-snapshot 441 MB, `_archive` 1,8 GB (tar + AES via passphrase vault), outputs + sisa kandidat-hapus (tar/pindah biasa) — **ditahan** atas perintah pemilik 8 Des 2026. Rencana terverifikasi 20 iterasi; eksekusi hanya setelah gas eksplisit.
+- **Alasan:** Isi staging/snapshot/_archive memuat kredensial asli satu-salinan; exFAT tanpa enkripsi/permission tidak aman untuk itu. Pipeline tar→enkripsi→dekripsi→identik sudah terbukti via rehearsal.
+- **Verifikasi:** rehearsal iterasi 14 (sha256 salinan Mac Win identik, dekripsi `cmp` identik); baseline staging 129.904 berkas + 82 symlink untuk paritas pasca-arsip. Rincian: `docs/reports/MACWIN-MOVE-PLAN-2026-12-08.md`.

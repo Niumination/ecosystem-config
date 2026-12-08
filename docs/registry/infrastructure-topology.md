@@ -1,6 +1,7 @@
 # Infrastructure Topology — Niumination
 
 > **Diverifikasi:** 2026-11-18 10:45–11:05 WIB · **Metode:** probe DNS/HTTP langsung, SSH read-only ke Cloudbaik, inspeksi `state.db` & config Mac
+> **Pembaruan SSH 2026-12-06:** akses SSH Mac → VPS zb-vela via Tailscale aktif & terverifikasi (SSH normal + Tailscale SSH, user `agentuser`); lihat §4.1 dan `docs/reports/ssh-tailscale-zb-vela-2026-12-06.md`.
 > **Aturan:** dokumen ini tidak memuat kredensial — hanya nama host, IP, dan port.
 
 ## 1. Empat Lokasi
@@ -53,6 +54,17 @@ Tailnet: `tailec8707` · peer: Mac `100.120.57.37`, lightvela `100.65.20.34`, ap
 
 Detail lengkap: `docs/ECOSYSTEM-STATUS.md`.
 
+### 4.1 SSH via Tailscale — zb-vela (2026-12-06)
+
+- **Status:** AKTIF & terverifikasi dari Mac (terminal pemilik + agent).
+- **Konfigurasi (di VPS zb-vela):** `tailscale set --ssh=true` (RunSSH terverifikasi `true`); sshd di port 22 dengan `PubkeyAuthentication` dan `PasswordAuthentication` keduanya `yes`; user `agentuser` shell bash normal.
+- **Akses dari Mac:**
+  - `ssh agentuser@zb-vela` atau `ssh agentuser@100.77.18.39`
+  - Tailscale SSH: `tailscale ssh agentuser@zb-vela` (auth via identity Tailscale; normal `ssh` juga tetap bekerja).
+- **Hasil verifikasi 2026-12-06:** SSH normal keluar `VM-11-184-ubuntu` / `agentuser` (exit 0); Tailscale SSH juga `VM-11-184-ubuntu` / `agentuser` (exit 0).
+- **Taildrop:** dari Mac `tailscale file cp ~/file.txt zb-vela:`; di VPS terima dengan `tailscale file get ~/zb` (sintaks persis bila file berada di jalur tersebut).
+- **Catatan:** policy tailnet adalah prasyarat untuk port 22; bila ACL menolak, jalur hostkey/auth tetap tercatat terverifikasi pada pengujian ini. Laporan lengkap: `docs/reports/ssh-tailscale-zb-vela-2026-12-06.md`.
+
 ## 5. Node 2 — Lightvela
 
 - **OMB: `maus.abstract.biz.id` → LIVE `200`**, judul `MausBot` (933 B) — instance berbeda dari zb-vela (`zbmaus.abstract.biz.id` → `OpenMausBot`, 859 B).
@@ -75,7 +87,7 @@ Detail lengkap: `docs/ECOSYSTEM-STATUS.md`.
 | Target | Cara |
 |---|---|
 | Cloudbaik | `ssh vps-baik` (key `~/.ssh/vps_baik.pem`) |
-| zb-vela | tailnet `100.77.18.39` (butuh tailscale up) · layanan via CF Tunnel |
+| zb-vela | `ssh agentuser@100.77.18.39` / `ssh agentuser@zb-vela` (SSH normal + Tailscale SSH, terverifikasi 2026-12-06) · layanan via CF Tunnel |
 | Lightvela | tailnet `100.65.20.34` (butuh tailscale up) · **publik mati** |
 | Mac A2A | `localhost:9900` setelah tailscale up |
 

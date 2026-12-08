@@ -35,8 +35,9 @@
 
 ## Deployment Status
 
-### 🟢 Vercel — 9 Live, 8 Paused, 1 Never Deployed, 2 Lain
+### 🟢 Vercel — 12 Live, 8 Paused, 1 Never Deployed, 1 Auth-Gated, 2×404 (24 proyek)
 
+> ✅ **Verifikasi ulang 8 Des 2026** — `vercel project ls` 2 halaman = **24 proyek** + probe HTTP tiap hostname: **12 LIVE** (200/307), 8 PAUSED (body `DEPLOYMENT_PAUSED`), 1 auth-gated (302 SSO), 2×404 (`truthtrail`, `truthtrail-mcp` — proyek baru, production 404), 1 never deployed (`niutui`, tanpa production URL). Perubahan vs 21 Nov: **baru `asn-portal`** (live di `asn.abstract.biz.id`, deploy CLI dari `sites/asn-portal/`), `site`/`edu.niumination.web.id` hidup kembali (21 Nov DNS mati → kini 200), `niu-private` kini terdaftar di `project ls` (21 Nov masih ghost), `townhall-scribe-ember` kini tercatat (sebelumnya lolos dari tabel).
 > **Verifikasi 21 Nov 2026** via `vercel project ls` (scope `archk4lis-projects`, 20 proyek) + probe HTTP ke tiap hostname (up-eco 21 Nov 21:33). Status **PAUSED** dikonfirmasi dari body respons `DEPLOYMENT_PAUSED`, bukan dari kode 503 saja.
 > Perubahan vs 20 Nov: `tedeo-web` paused→live (200), `tedo-web` proyek baru (302); total 19 → 20 proyek.
 > ⚠️ Seksi ini tadinya mengklaim "5 Live" dengan `kms-spbe` + `virtual-assistance` HTTP 200 — **keduanya salah**: `kms-spbe` tidak ada di akun Vercel (DNS mati, HTTP 000), dan `virtual-assistance` hostname sebenarnya `virtual-assistance-pi` yang ternyata **PAUSED**.
@@ -46,26 +47,30 @@
 
 | Proyek | Hostname | Status | Last Verified | Catatan |
 |--------|----------|--------|---------------|---------|
-| `niu-humanoid` | `niu-humanoid.vercel.app` | ✅ **200 LIVE** | 21 Nov 2026 | Probe up-eco 21 Nov ✅ 200 |
-| `tedo-web` | `tedo-web-archk4lis-projects.vercel.app` | ⚠️ **302 (baru)** | 21 Nov 2026 | **Proyek baru** — tidak ada di verifikasi 20 Nov; probe up-eco 21 Nov = 302 |
-| `mira-humanoid-niu` | `mira-humanoid-niu.vercel.app` | ✅ **200 LIVE** | 21 Nov 2026 | Probe up-eco 21 Nov ✅ 200 |
-| `dao-playables` | `dao-playables.vercel.app` | ✅ **200 LIVE** | 21 Nov 2026 | **Baru** — tidak ada di verifikasi 17 Nov; probe up-eco 20 Nov ✅ 200 |
-| `zbmaus-humanoid` | `zbmaus-humanoid.vercel.app` | ✅ **200 LIVE** | 21 Nov 2026 | Probe up-eco 21 Nov ✅ 200 |
-| `zb-humanoid` | `zb-humanoid.vercel.app` | ✅ **200 LIVE** | 21 Nov 2026 | Probe up-eco 21 Nov ✅ 200 |
-| `niu-oss-dashboard` | `niumination.web.id` | ✅ **200 LIVE** | 21 Nov 2026 | Probe up-eco 21 Nov ✅ 200. Proyek lama `niu-oss` dihapus dari Vercel (→404), **dibuat ulang sebagai `niu-oss-dashboard`** (linked repo `Niumination/Niu-OSS-Dashboard`, auto-deploy `main`). Secret Midtrans/Stripe/TRTC/CS belum dipasang. Custom domain `niumination.web.id` verified, apex+www 200 |
-| `kelas` | `kelas-hazel.vercel.app` | ✅ **200 LIVE** | 21 Nov 2026 | Probe up-eco 21 Nov ✅ 200. Custom domain `kelas.niumination.web.id` juga LIVE (HTTPS 200, Supabase + OAuth) |
-| `pemdi-aceh-tengah` | `pemdi-aceh-tengah.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED. Dulu 308 → 200 (live). PemdiAcehTengah — 52 OPD SSG, 67 pages, CMS admin aktif · Patch 8–22 · 59 tes |
-| `sapa-ai` | `sapa-smart-ai.vercel.app` | ✅ **307 LIVE (redirect)** | 21 Nov 2026 | Probe up-eco 21 Nov ✅ 307 redirect ke `/dashboard`. Produksi tetap 0.1.0 (`main` `ff00eb8`). Repo **PUBLIK** — jangan masukkan data tak boleh dipublikasikan |
-| `tedeo-web` | `tedeo-web.vercel.app` | ✅ **200 LIVE** | 21 Nov 2026 | Probe up-eco 21 Nov ✅ 200. **Paused→live** (20 Nov = 503 DEPLOYMENT_PAUSED). |
-| `kune-ya-com` | `kune-ya-com.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED. ⚠️ Domain kustom `kune-ya.com` **DNS NXDOMAIN** (8 Okt 2026) |
-| `cc-acehtengah` | `cc-acehtengah.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED. Sesuai hiatus 21 Sep 2026 — produksi di-pause pemilik |
-| `niu-vermilion` | `niu-vermilion-archk4lis-projects.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED |
-| `niu-dash-fullstack` | `niu-dash-fullstack-archk4lis-projects.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED |
-| `virtual-assistance` | `virtual-assistance-pi.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED. ⚠️ Hostname tanpa `-pi` tidak pernah ada |
-| `niu-private` | `niu-private.vercel.app` | ⚪ **GHOST** | 29 Nov 2026 | Probe 29 Nov: 503 DEPLOYMENT_PAUSED, tetapi hostname tidak ada di akun Vercel (`vercel project ls`). Situs tetap live via GitHub Pages (`niumination.github.io/niu-private`) |
-| `landing` | `landing-beige-theta.vercel.app` | ⏸️ **PAUSED** (503) | 21 Nov 2026 | Probe up-eco 21 Nov = 503 DEPLOYMENT_PAUSED |
-| `site` | `edu.niumination.web.id` | ⚠️ **DNS mati / 000** | 21 Nov 2026 | Probe up-eco 21 Nov = 000 tidak terjangkau. Sebelumnya live — bukan live, bukan paused |
-| `niutui` | — | ⚪ **Never deployed** | 21 Nov 2026 | Tidak ada production URL |
+| `asn-portal` | `asn.abstract.biz.id` | ✅ **200 LIVE** | 8 Des 2026 | **Proyek baru 8 Des 2026** — portal pekerjaan ASN (folder `sites/asn-portal/`, deploy CLI, bukan repo GitHub). Auto-sync dari `dinas/asn-admin` via post-commit hook (pekerjaan, agenda, skor PEMDI, bahan dokumen). DNS: A `76.76.21.21` DNS-only di Cloudflare |
+| `niu-oss-dashboard` | `niumination.web.id` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200. Dibuat ulang 28 Okt 2026 (linked repo `Niumination/Niu-OSS-Dashboard`, auto-deploy `main`). Secret produksi (GITHUB_TOKEN/Midtrans/Stripe/TRTC/CS) **belum** dikembalikan ke proyek baru |
+| `niu-humanoid` | `niu-humanoid.vercel.app` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200 |
+| `mira-humanoid-niu` | `mira-humanoid-niu.vercel.app` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200 |
+| `dao-playables` | `dao-playables.vercel.app` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200 |
+| `zbmaus-humanoid` | `zbmaus-humanoid.vercel.app` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200 |
+| `zb-humanoid` | `zb-humanoid.vercel.app` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200 |
+| `kelas` | `kelas-hazel.vercel.app` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200. Custom domain `kelas.niumination.web.id` juga LIVE (HTTPS 200, Supabase + OAuth) |
+| `sapa-ai` | `sapa-smart-ai.vercel.app` | ✅ **307 LIVE (redirect)** | 8 Des 2026 | Probe 8 Des ✅ 307 redirect ke `/dashboard`. Produksi tetap 0.1.0. Repo **PUBLIK** — jangan masukkan data tak boleh dipublikasikan |
+| `tedeo-web` | `tedeo-web.vercel.app` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200 |
+| `townhall-scribe-ember` | `townhall-scribe-ember.vercel.app` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200. Baru tercatat di tabel ini 8 Des (sebelumnya lolos) |
+| `site` | `edu.niumination.web.id` | ✅ **200 LIVE** | 8 Des 2026 | **Hidup kembali** — 21 Nov DNS mati/000, probe 8 Des ✅ 200 |
+| `tedo-web` | `tedo-web-archk4lis-projects.vercel.app` | ⚠️ **302 (auth-gated)** | 8 Des 2026 | Probe 8 Des = 302 (Vercel SSO). Tetap live di balik auth |
+| `pemdi-aceh-tengah` | `pemdi-aceh-tengah.vercel.app` | ⏸️ **PAUSED** (503) | 8 Des 2026 | Probe 8 Des = 503 DEPLOYMENT_PAUSED. PemdiAcehTengah — 52 OPD SSG, 67 pages, CMS admin aktif · Patch 8–22 · 59 tes |
+| `kune-ya-com` | `kune-ya-com.vercel.app` | ⏸️ **PAUSED** (503) | 8 Des 2026 | Probe 8 Des = 503 DEPLOYMENT_PAUSED. ⚠️ Domain kustom `kune-ya.com` **DNS NXDOMAIN** (8 Okt 2026) |
+| `cc-acehtengah` | `cc-acehtengah.vercel.app` | ⏸️ **PAUSED** (503) | 8 Des 2026 | Probe 8 Des = 503 DEPLOYMENT_PAUSED. Sesuai hiatus 21 Sep 2026 — produksi di-pause pemilik |
+| `niu-vermilion` | `niu-vermilion-archk4lis-projects.vercel.app` | ⏸️ **PAUSED** (503) | 8 Des 2026 | Probe 8 Des = 503 DEPLOYMENT_PAUSED |
+| `niu-dash-fullstack` | `niu-dash-fullstack-archk4lis-projects.vercel.app` | ⏸️ **PAUSED** (503) | 8 Des 2026 | Probe 8 Des = 503 DEPLOYMENT_PAUSED |
+| `virtual-assistance` | `virtual-assistance-pi.vercel.app` | ⏸️ **PAUSED** (503) | 8 Des 2026 | Probe 8 Des = 503 DEPLOYMENT_PAUSED. ⚠️ Hostname tanpa `-pi` tidak pernah ada |
+| `landing` | `landing-beige-theta.vercel.app` | ⏸️ **PAUSED** (503) | 8 Des 2026 | Probe 8 Des = 503 DEPLOYMENT_PAUSED |
+| `niu-private` | `niu-private.vercel.app` | ⏸️ **PAUSED** (503) | 8 Des 2026 | Probe 8 Des = 503 DEPLOYMENT_PAUSED. **Kini terdaftar** di `vercel project ls` (21 Nov masih ghost tak terdaftar). Situs tetap live via GitHub Pages (`niumination.github.io/niu-private`) |
+| `truthtrail` | `truthtrail.vercel.app` | 🔴 **404** | 8 Des 2026 | Proyek baru (updated <1 hari sebelum probe) — production 404 |
+| `truthtrail-mcp` | `truthtrail-mcp.vercel.app` | 🔴 **404** | 8 Des 2026 | Proyek baru (updated <1 hari sebelum probe) — production 404 |
+| `niutui` | — | ⚪ **Never deployed** | 8 Des 2026 | Tidak ada production URL |
 
 #### 📌 Catatan keputusan — `docs/references/akun-login.md` (26 Sep 2026)
 
@@ -78,36 +83,36 @@
 
 **Sisa risiko (diterima pemilik):** kredensial tetap terbaca di arsip git publik. Selama deployment paused, risiko praktisnya rendah. Kalau proyek di-unpause, **harus** rotasi dulu.
 
-### 🟢 GitHub Pages (10 Live, 1 Broken)
+### 🟢 GitHub Pages (8 Live, 3 Broken)
 
-> **Verifikasi 8 Okt 2026.**
+> **Verifikasi 8 Okt 2026; probe ulang 8 Des 2026** — per-status: 8 URL membalas 301 (redirect canonical ke konten live), 3 URL 404.
 
 | URL | Status | Last Verified | Catatan |
 |-----|--------|---------------|---------|
-| `niumination.github.io/Niu-LKH` | ✅ v3.2.0 (Merged PR #1 + Fix toLocalISODate) | 26 Sep 2026 | |
-| `niumination.github.io/niu-dash` | 🔴 **404 — Pages tidak published** | 8 Okt 2026 | Repo ada tapi GitHub Pages belum diaktifkan/di-publish. Perlu cek Settings → Pages di repo |
-| `niumination.github.io/niu-private` | ✅ | 26 Sep 2026 | |
-| `niumination.github.io/Niu-Startpage` | ✅ | 26 Sep 2026 | |
-| `niumination.github.io/DiskominfoAT` | ✅ | 26 Sep 2026 | |
-| `niumination.github.io/Diskominfo-Web` | ✅ | 26 Sep 2026 | |
-| `niumination.github.io/SPBE-DevOps-Academy` | ✅ | 26 Sep 2026 | |
-| `niumination.github.io/Maze-3D-Game---Web-Based` | ✅ | 26 Sep 2026 | |
-| `niumination.github.io/AuditTI-AT` | ✅ | 26 Sep 2026 | |
-| `niumination.github.io/zaryu.startpage` | ✅ (fork) | 26 Sep 2026 | |
-| `niumination.github.io/NiuHomePage` | ✅ (fork) | 26 Sep 2026 | |
+| `niumination.github.io/Niu-LKH` | ✅ v3.2.0 (Merged PR #1 + Fix toLocalISODate) | 8 Des 2026 | Probe 8 Des: 301 → live |
+| `niumination.github.io/niu-dash` | ✅ **LIVE (diperbaiki)** | 8 Des 2026 | 8 Okt 🔴 404 tidak published → probe 8 Des 301 (kini published) |
+| `niumination.github.io/niu-private` | ✅ | 8 Des 2026 | Probe 8 Des: 301 → live |
+| `niumination.github.io/Niu-Startpage` | ✅ | 8 Des 2026 | Probe 8 Des: 301 → live |
+| `niumination.github.io/DiskominfoAT` | 🔴 **404** | 8 Des 2026 | Sebelumnya ✅ (26 Sep) — probe 8 Des 404, status berubah |
+| `niumination.github.io/Diskominfo-Web` | 🔴 **404** | 8 Des 2026 | Sebelumnya ✅ (26 Sep) — probe 8 Des 404, status berubah |
+| `niumination.github.io/SPBE-DevOps-Academy` | ✅ | 8 Des 2026 | Probe 8 Des: 301 → live |
+| `niumination.github.io/Maze-3D-Game---Web-Based` | ✅ | 8 Des 2026 | Probe 8 Des: 301 → live |
+| `niumination.github.io/AuditTI-AT` | 🔴 **404** | 8 Des 2026 | Sebelumnya ✅ (26 Sep) — probe 8 Des 404, status berubah |
+| `niumination.github.io/zaryu.startpage` | ✅ (fork) | 8 Des 2026 | Probe 8 Des: 301 → live |
+| `niumination.github.io/NiuHomePage` | ✅ (fork) | 8 Des 2026 | Probe 8 Des: 301 → live |
 
 ---
 
 ## 🖥️ Local Services
 
-> **Verifikasi 8 Okt 2026.**
+> **Verifikasi 8 Okt 2026; probe ulang 8 Des 2026** (MIRAI :8800 HTTP 200, 9router :20128 HTTP 307, Camofox :9377 HTTP 200, apex-ui :3000 tidak aktif).
 
 | Service | Port | Status | Last Verified | Catatan |
 |---------|------|--------|---------------|---------|
-| Mission Control apex-ui | :3000 | 🔴 **Tidak aktif** | 8 Okt 2026 | Tidak berjalan. Perlu di-start manual |
-| **MIRAI Mission Control** | :8800 | ✅ **Running — audit 9 Nov 2026: health 20/20, mac-verify 22/0/3** | 9 Nov 2026 | PID 21985 (capture 21:34 WIB, berubah tiap restart), bind `127.0.0.1:8800` only, host asing 403. **Avatar WebP animated** (`{kode}.webp` + `{kode}-still.webp`, ~600 KB total — turun dari ~19 MB PNG). **`/api/house`**: jendela Niumination, 10 kursi Telegram + thread id, status wiki/gateway/cron, read-only. `smoke.sh` + `prove.sh` exit 0. Repo `github.com/Niumination/mirai` @ `28e8ae4` (9 Nov 2026: `.hero-inner`/`.actions`, KPI contrast+wrap, hermetic smoke/prove). Di `mirai/` (root ekosistem). **DITAHAN**: `.hermes/` paket (config gpt-5.4-mini + SOUL "Executor" = konten palsu), `_new/` (master PNG). ~~Bug pra-existent: /api/traffic 500~~ — **FIXED, 200 ok (9 Nov 2026)**. Cron wiki (dropbox/librarian/lint) di-pin ulang ke `nous/stealth/crouton-alpha` 9 Nov 2026 (sebelumnya `combo-delegasi`→openai tanpa kredensial, heartbeat mati 21 hari) |
-| 9router | :20128 | ✅ Running | 8 Okt 2026 | Model router lokal |
-| Camofox | :9377 | ✅ Running | 8 Okt 2026 | Stealth browser |
+| Mission Control apex-ui | :3000 | 🔴 **Tidak aktif** | 8 Des 2026 | Tidak berjalan (probe 8 Des tetap mati). Perlu di-start manual |
+| **MIRAI Mission Control** | :8800 | ✅ **Running — audit 9 Nov 2026: health 20/20, mac-verify 22/0/3** | 8 Des 2026 | Probe 8 Des: HTTP 200. PID 21985 (capture 21:34 WIB 9 Nov, berubah tiap restart), bind `127.0.0.1:8800` only, host asing 403. **Avatar WebP animated** (`{kode}.webp` + `{kode}-still.webp`, ~600 KB total — turun dari ~19 MB PNG). **`/api/house`**: jendela Niumination, 10 kursi Telegram + thread id, status wiki/gateway/cron, read-only. `smoke.sh` + `prove.sh` exit 0. Repo `github.com/Niumination/mirai` @ `28e8ae4` (9 Nov 2026: `.hero-inner`/`.actions`, KPI contrast+wrap, hermetic smoke/prove). Di `mirai/` (root ekosistem). **DITAHAN**: `.hermes/` paket (config gpt-5.4-mini + SOUL "Executor" = konten palsu), `_new/` (master PNG). ~~Bug pra-existent: /api/traffic 500~~ — **FIXED, 200 ok (9 Nov 2026)**. Cron wiki (dropbox/librarian/lint) di-pin ulang ke `nous/stealth/crouton-alpha` 9 Nov 2026 (sebelumnya `combo-delegasi`→openai tanpa kredensial, heartbeat mati 21 hari) |
+| 9router | :20128 | ✅ Running (instance manual) | 8 Des 2026 | Model router lokal. **8 Des 2026:** autostart launchd crash-loop dyld (`libada.4.dylib` hilang untuk node keg Cellar 26.7.0; 686 retry pasca-reboot 15:15) — plist diperbaiki ke `/usr/local/bin/node`, instance manual jalan (96 model). Loop retry definisi lama menunggu `launchctl bootout` oleh pemilik. Detail: laporan aktivitas 8 Des 2026 |
+| Camofox | :9377 | ✅ Running | 8 Des 2026 | Stealth browser (probe 8 Des: HTTP 200) |
 
 ---
 

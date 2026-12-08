@@ -1,5 +1,7 @@
 # 📋 BACKLOG — Niumination Ecosystem — MASTER DOCUMENTATION
 
+> **UPDATE: December 8, 2026** — [docs/reports/AKTIVITAS-EKOSISTEM-2026-12-08.md](docs/reports/AKTIVITAS-EKOSISTEM-2026-12-08.md). Storage sweep terverifikasi (18 repo dihapus lokal — semua identik di GitHub; 19 repo + submodule + 5 folder dipindah ke staging), portal ASN live di `asn.abstract.biz.id` (auto-sync dari asn-admin), `~/Backups` 12G→4,6G, home dibersihkan ±12,2 GB regenerabel (disk 94%→73%), insiden 9router dyld diperbaiki (plist → node standalone), token Cloudflare master diamankan ke vault. Rencana pindah Mac Win **DITAHAN** (`D-2026-1208-02`). Pending pemilik: bootout loop retry 9router, keputusan transfer staging 3,7 GB, job backup Hermes masih paused.
+
 > **UPDATE: November 28, 2026** — Ringkasan eksekusi lengkap: [docs/reports/AKTIVITAS-EKOSISTEM-2026-11-28.md](docs/reports/AKTIVITAS-EKOSISTEM-2026-11-28.md). Up-eco tuntas, `chain-forge-kit` terdaftar, root tersinkron, 8 repo Tier 1 diarsipkan dengan backup mirror terverifikasi, dan skill bank tersinkron. Detail arsip: [docs/reports/HIATUS-TIER1-GITHUB-2026-11-28.md](docs/reports/HIATUS-TIER1-GITHUB-2026-11-28.md).
 
 > **UPDATE: November 25, 2026** — SSOT segar: [docs/STATUS-EKOSISTEM-2026-11-25.md](docs/STATUS-EKOSISTEM-2026-11-25.md).
@@ -10,6 +12,18 @@
 > ⚠️ **Key `huancheng` hidup (probe 18 Nov 2026: HTTP 200, 21 model terdaftar, completion nyata OK)** — `sensenova-6.8-flash-lite` **sudah pulih** (sebelumnya 503). Check-in harian **wajib lewat mini-program WeChat**; panel tidak lagi memberi quota langsung. Thread 8853 (ASN) memakai `DeepSeek-V4.1-Flash` @ huancheng. Lihat seksi Provider & Katalog Model.
 
 ---
+
+## Perubahan — 8 Des 2026 — Sweep storage, portal ASN live, insiden 9router
+
+Ringkasan: `docs/reports/AKTIVITAS-EKOSISTEM-2026-12-08.md`. Poin eksekusi hari ini:
+
+- **Sweep ekosistem terverifikasi (D-2026-1208-01):** 18 repo dihapus lokal (semua identik di GitHub, gerbang push-penuh), 19 repo + submodule niu-mission-control + 5 folder polos dipindah ke staging `~/Backups/ecosystem-evakuasi-2026-12-08/` (3,7 GB — berisi .env asli & commit belum push, jangan dihapus). `.gitmodules` dibersihkan (tersisa `mirai`).
+- **Portal ASN live:** `https://asn.abstract.biz.id` — dashboard pekerjaan ASN (pekerjaan, agenda, skor PEMDI, bahan dokumen) dengan auto-sync dari repo ini via post-commit hook. Bahan AKD + analisis PEMDI terbit untuk sosialisasi 9 Des.
+- **~/Backups 12G→4,6G:** mirror hibernasi dihapus (paritas GitHub 8/8 identik), zip Hermes lama dipangkas (sisakan 29 Nov + 8 Des, keduanya terverifikasi), snapshot Agustus dihapus. Job backup harian **masih paused** sejak 29 Nov — hidupkan lagi dengan retensi terbatas.
+- **Home dibersihkan ±12,2 GB** (cache regenerabel terverifikasi per item; disk 94%→73%).
+- **Insiden 9router:** autostart launchd crash-loop dyld (libada hilang untuk node keg 26.7.0) pasca-reboot 15:15; plist diarahkan ke `/usr/local/bin/node`, instance manual jalan (96 model). **Pending pemilik:** `launchctl bootout gui/$(id -u)/com.9router.autostart`.
+- **Token Cloudflare master** diamankan salinannya ke vault; token mati `cf-token.md` dibuang (INVENTARIS-KUNCI item 6).
+- **Rencana pindah Mac Win DITAHAN (D-2026-1208-02)** — ±6,6 GB terverifikasi bisa dipindah, eksekusi menunggu gas terpisah.
 
 ## Perubahan — 24 Nov 2026 — watch-fit-ai: voice gateway live dengan agent OMB
 

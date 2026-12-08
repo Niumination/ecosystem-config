@@ -1,7 +1,7 @@
 {
-  "fileCount": 1373,
-  "generatedAt": "2026-12-08T11:22:20.581584+00:00",
-  "skillCount": 269,
+  "fileCount": 1378,
+  "generatedAt": "2026-12-08T11:50:31.640159+00:00",
+  "skillCount": 270,
   "skills": {
     "asn/asn-dinas-jurnal": {
       "bundleHash": "b9264429eee5be0d8c5c612a7280af5e1879c83bfaec6cfa21d11e32e21ab101",
@@ -1636,6 +1636,17 @@
       "domain": "ecosystem",
       "files": {
         "SKILL.md": "89f15ac3e587db02efe38a3a378892cefbeb1b65a6ec801687c0e8de2fb37380"
+      }
+    },
+    "ecosystem/niu-9router-maintain": {
+      "bundleHash": "0ef701efeb49ed530ebecf46aa643f3c824b96d62f7102b8679485f5d8e6e115",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "7b4a65bc5eb831120877161c2dcc0834f5cf37e0c2b2ae7e86c8912b309c7a2a",
+        "references/9router-catalog-2026-08-31.md": "48506b9e9e36830576be69dc4acb7dd394e85b17727b429e4e0a33822d8a6f43",
+        "references/9router-models-and-connectivity.md": "c4fdb0645b044c6b644df33b3f366e144708048150d0003be0e0bf868cac71fd",
+        "scripts/audit_models.py": "8ea34505f9286e4abd6439d1b0ab219e805c5d3b79f8f33cc782f67aa9a16742",
+        "scripts/inspect_provider_config.py": "9a630056a052948f58e9ecaeb5a28406b986b163d14f6f0c7d6d7e0e35bc05dd"
       }
     },
     "ecosystem/niumination-ecosystem-change-discipline": {
