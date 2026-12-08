@@ -29,6 +29,7 @@
 | `agents.abstract.biz.id` | A2A agent registry / directory | 🔴 Planned |
 | `api.abstract.biz.id` | API gateway (microservices) | 🔴 Planned |
 | `lab.abstract.biz.id` | Playground / experimental UI | 🔴 Planned |
+| `asn.abstract.biz.id` | Portal ASN (pekerjaan ASN, auto-update dari asn-admin) | ✅ LIVE (Vercel, 8 Des 2026) |
 
 ---
 
