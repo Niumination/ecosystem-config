@@ -150,3 +150,43 @@ pemilik); eksekusi menunggu perintah eksplisit per tier.
   → 188 repo, 11 archived
 - `git ls-files archive` → hanya 4 berkas ter-track; `git check-ignore -v`
   → archive/projects, archive/backup, archive/media-lib di-gitignore root
+
+## Addendum Eksekusi — 8 Desember 2026
+
+Atas perintah pemilik ("lanjutkan bersih bersih" + gerbang push-penuh),
+sweep dieksekusi dengan gerbang per repo: fetch terbaru, HEAD harus sama
+upstream, nol commit di semua branch yang belum ter-push, nol stash,
+working tree bersih, dan nol berkas gitignored non-standar (di luar
+node_modules/build/cache regenerabel). Gagal satu syarat = dipindah, bukan
+dihapus. Volume eksternal NTFS terbukti read-only di macOS, jadi staging
+sementara di `~/Backups/ecosystem-evakuasi-2026-12-08/` (3,7 GB) — di luar
+pohon ekosistem, siap dipindah ke eksternal saat bisa ditulis.
+
+- **Dihapus lokal (18 repo, ±2,7 GB):** remotion-studio, niuterm,
+  niumination-restore, eKinerja-AfrizalMunthe, spatial-vision, uacc,
+  x-downloader, latticesend, didong-code, maze-3d, ai-first-os,
+  pdf-inspector, hermes-showreel-engine, deepweb-ops, chain-forge-kit,
+  strata-kaggle, landing-web-id, kopi-aceh-app-android. Semua terverifikasi
+  identik dengan GitHub sebelum dihapus; uji clone-balik latticesend lolos
+  (HEAD dc8762f di GitHub, clone bersih).
+- **Dipindah ke staging (19 repo):** kebanyakan tertahan berkas lokal
+  berharga yang tak pernah masuk GitHub — `.env`/`.env.local` asli
+  (tedeo-kanban, audit-ti-at, niutui, arena.ai, pi-app-studio-mata),
+  backup audio MP3 (abstract-studio), profil browser (mata-aihackfest),
+  model .onnx (watch-fit-ai), output preview (govtechlab), build Swift
+  (niu-cast). Dua tangkapan nyata gerbang: `apps/pabrik-aplikasi-gas`
+  terbukti punya commit lokal belum push (tanpa upstream) dan
+  `apps/kune-ya.com` tanpa upstream — keduanya utuh di staging.
+- **Submodule `inactive-2026-10/niu-mission-control` (764 MB):** HEAD =
+  upstream, tetapi mengandung `.env.local` + database SQLite lokal —
+  dipindah ke staging; gitlink dicabut dari index root via `git rm --cached`.
+- **Folder polos dipindah (5):** archive/backup, archive/media-lib,
+  archive/Belum disentuh, archive/labs, sandbox/ui-sdk — salinan lokal
+  satu-satunya, tidak ada di GitHub. `inactive-2026-10/orchestrator`
+  dilewati: masih berisi berkas ter-track root.
+- **`.gitmodules` dibersihkan:** 6 blok basi dicabut (5× inactive-2026-09
+  yang foldernya sudah hilang + niu-mission-control); tersisa hanya `mirai`.
+- **Ruang bebas:** 7,5 GiB (94%) → 9,9 GiB (92%).
+
+Log sweep: `~/.hermes/cache/scratch/eco-sweep-2026-12-08.log`
+(script: `eco-sweep.sh`).

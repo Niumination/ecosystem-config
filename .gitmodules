@@ -1,21 +1,3 @@
-[submodule "inactive-Ultra"]
-	path = inactive-2026-09/Ultra
-	url = file:///Users/zaryu/Desktop/Niumination/inactive-2026-09/Ultra
-[submodule "inactive-niu-studio"]
-	path = inactive-2026-09/niu-studio
-	url = file:///Users/zaryu/Desktop/Niumination/inactive-2026-09/niu-studio
-[submodule "inactive-zen"]
-	path = inactive-2026-09/zen
-	url = file:///Users/zaryu/Desktop/Niumination/inactive-2026-09/zen
-[submodule "inactive-niumination-workspace"]
-	path = inactive-2026-09/niumination-workspace
-	url = file:///Users/zaryu/Desktop/Niumination/inactive-2026-09/niumination-workspace
-[submodule "inactive-niu-mission-control"]
-	path = inactive-2026-10/niu-mission-control
-	url = file:///Users/zaryu/Desktop/Niumination/inactive-2026-10/niu-mission-control
-[submodule "inactive-JHermUSB-portable"]
-	path = inactive-2026-09/JHermUSB-portable
-	url = https://github.com/Niumination/JHermUSB-portable.git
 [submodule "mirai"]
 	path = mirai
 	url = https://github.com/Niumination/mirai.git
