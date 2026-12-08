@@ -1,6 +1,6 @@
 {
-  "fileCount": 1371,
-  "generatedAt": "2026-11-26T02:50:51.596654+00:00",
+  "fileCount": 1373,
+  "generatedAt": "2026-12-08T11:22:20.581584+00:00",
   "skillCount": 269,
   "skills": {
     "asn/asn-dinas-jurnal": {
@@ -2799,10 +2799,11 @@
       }
     },
     "software-development/pre-cleanup-artifact-preservation": {
-      "bundleHash": "cc236c2d2cff5759992bd64876241559db2adf326c2558b311c3a29c576df075",
+      "bundleHash": "742db0bd7c0d463f65b01206c65ab4e8329faae0e0fbb959f82081ce8fbb16b3",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "174565f5d9d6d40e3a1f30de8a81efe75b3064c628745cf355bf5e171c132a13"
+        "SKILL.md": "174565f5d9d6d40e3a1f30de8a81efe75b3064c628745cf355bf5e171c132a13",
+        "references/whole-repo-removal-gate.md": "6fcff05263edd0c069d165f5a19d178dd2c2cad8a936c1c21df83a30ebde46a7"
       }
     },
     "software-development/premortem": {
@@ -2975,10 +2976,11 @@
       }
     },
     "software-development/web-dashboard-maintenance": {
-      "bundleHash": "5629f43612a7d04043f0d85b762c491d1f9daf4279f05d83631fcf6fed3f7663",
+      "bundleHash": "acce012964c45f0aca7ca9a2d1028690687f38fe850b71d555b22692e7987ccf",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "182a890f3b86865dc901ea9bbc279ab0302bd831142aa34b44f49472010ac3cb"
+        "SKILL.md": "182a890f3b86865dc901ea9bbc279ab0302bd831142aa34b44f49472010ac3cb",
+        "references/derived-portal-sync.md": "173f6c7475594b1656029e892491dbf42266872b35df7a34fc397856f4f4d811"
       }
     },
     "software-development/writing-plans": {
