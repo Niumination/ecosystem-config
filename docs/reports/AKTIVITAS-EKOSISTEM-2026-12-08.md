@@ -87,9 +87,9 @@ Gagasan, super_app.apk.
   proses lama tetap hidup karena library sudah termuat sampai reboot
 - **Perbaikan:** plist diarahkan ke `/usr/local/bin/node` v24.21.0
   (backup `.bak-20261208`); instance manual dijalankan (96 model terlayani)
-  karena reload launchd dari dalam gateway diblokir. **Tersisa untuk
-  pemilik:** `launchctl bootout gui/$(id -u)/com.9router.autostart`
-  untuk menghentikan loop retry (autostart berikutnya memakai plist baru)
+  karena reload launchd dari dalam gateway diblokir. **Selesai 8 Des sore:** bootout dikerjakan pemilik — loop berhenti (ukuran
+  error log beku 518.885 B), instance manual tetap melayani (PID 30046,
+  HTTP 307); autostart plist baru aktif otomatis pada reboot berikutnya.
 
 ## 7. Akses Cloudflare & vault (8 Des sore)
 
