@@ -5,9 +5,9 @@
 > **Sync:** ✅ `sync-to-agents.sh` — auto-copy ke Jcode + Hermes (local) + AGENTS.md (cron every 6h) — USB backup-only
 > **DOX Injection:** ✅ Layer 3 — 34 skill auto-loaded via trigger keyword di AGENTS.md
 > **Mission-Control Dashboard:** ✅ Layer 4 — Skill Monitor di `services/niu-mission-control/` (WebSocket, stats, stale, conflicts)
-> **Hermes Integration:** ✅ Semua 269 skill tersedia di Hermes catalog (USB: backup-only, ~/.hermes/: 198 = 144 bank + 54 bawaan Hermes)
+> **Hermes Integration:** ✅ Semua 286 skill tersedia di Hermes catalog (USB: backup-only, ~/.hermes/: 198 = 144 bank + 54 bawaan Hermes)
 > **Domain-based:** Semua skill dikategorisasi per domain, BUKAN per agent.
-> **Status:** 269 ✅ Aktif
+> **Status:** 286 ✅ Aktif
 >
 > | Skill | Status | Path | Deskripsi |
 > |-------|--------|------|-----------|
@@ -111,6 +111,29 @@
 | **web-ui-audit-measurement** | ✅ Aktif | Bank Pusat | 8.7 KB | Audit live web UI dengan bukti terukur. |
 | **pick-ui-library** | ✅ Aktif | Bank Pusat | 4.6 KB | Use when picking a frontend/UI library for a task. |
 | **generative-ui-openui** | ✅ Aktif | Bank Pusat | 5.4 KB | Use when building Generative UI (interfaces composed by a model from your own components) with OpenUI Lang. Co… |
+
+## Domain: Stitch (Google Labs)
+
+> Vendored dari [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) @ `7a82e1b`, Apache-2.0 — lihat `skills/stitch/SOURCE.md`. Sebagian besar workflow butuh Stitch MCP + API key (belum dikonfigurasi 9 Des 2026).
+
+| Skill | Status | Source | Ukuran | Deskripsi |
+|-------|:------:|--------|-------:|-----------|
+| **code-to-design** | ✅ Aktif | google-labs-code (Apache-2.0) | 8.0 KB | Konversi frontend code ke Stitch Design via ekstraksi HTML + design system + upload |
+| **extract-design-md** | ✅ Aktif | google-labs-code (Apache-2.0) | 84 KB | Ekstrak DESIGN.md komprehensif langsung dari source frontend |
+| **extract-static-html** | ✅ Aktif | google-labs-code (Apache-2.0) | 152 KB | Ekstrak snapshot HTML statis mandiri dari web app yang berjalan |
+| **generate-design** | ✅ Aktif | google-labs-code (Apache-2.0) | 28 KB | Generate layar baru dari teks/gambar, edit layar, varian desain |
+| **manage-design-system** | ✅ Aktif | google-labs-code (Apache-2.0) | 24 KB | Kelola design system di Stitch — upload DESIGN.md, terapkan tema ke layar |
+| **upload-to-stitch** | ✅ Aktif | google-labs-code (Apache-2.0) | 44 KB | Upload aset lokal (gambar/HTML/markdown) ke proyek Stitch |
+| **react-components** | ✅ Aktif | google-labs-code (Apache-2.0) | 76 KB | Konversi layar Stitch ke sistem komponen React tervalidasi token |
+| **react-native** | ✅ Aktif | google-labs-code (Apache-2.0) | 72 KB | Konversi HTML Stitch ke komponen React Native production-ready |
+| **react-vite-dashboard** | ✅ Aktif | google-labs-code (Apache-2.0) | 12 KB | Dashboard React+Vite dari layar Stitch (TanStack Query, token DESIGN.md) |
+| **remotion** | ✅ Aktif | google-labs-code (Apache-2.0) | 40 KB | Walkthrough video proyek Stitch via Remotion |
+| **shadcn-ui** | ✅ Aktif | google-labs-code (Apache-2.0) | 112 KB | Panduan integrasi & pembangunan aplikasi dengan shadcn/ui |
+| **design-md** | ✅ Aktif | google-labs-code (Apache-2.0) | 24 KB | Analisis proyek Stitch → DESIGN.md semantik |
+| **enhance-prompt** | ✅ Aktif | google-labs-code (Apache-2.0) | 16 KB | Ubah ide UI samar menjadi prompt teroptimasi Stitch |
+| **site-md** | ✅ Aktif | google-labs-code (Apache-2.0) | 4.0 KB | Sintesis SITE.md — konstitusi proyek untuk Stitch Build Loop |
+| **stitch-loop** | ✅ Aktif | google-labs-code (Apache-2.0) | 32 KB | Bangun website multi-halaman dari satu prompt dengan validasi otomatis |
+| **taste-design** | ✅ Aktif | google-labs-code (Apache-2.0) | 32 KB | DESIGN.md premium anti-generik — tipografi ketat, warna terkalibrasi |
 
 ## Domain: Ecosystem
 | **device-migration-disaster-recovery** | ✅ Aktif | Bank Pusat | 23.6 KB | Use when planning backup, restore, or device migration. |
@@ -425,8 +448,8 @@ Skill yang tidak berada dalam folder domain (langsung di `skills/`).
 
 | Status | Jumlah |
 |--------|:------:|
-| ✅ Aktif | **269** |
-| **Total** | **269** |
+| ✅ Aktif | **286** |
+| **Total** | **286** |
 
 ## Catatan Penting — Potensi Konflik
 

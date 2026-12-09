@@ -1,7 +1,7 @@
 {
-  "fileCount": 1378,
-  "generatedAt": "2026-12-08T11:50:31.640159+00:00",
-  "skillCount": 270,
+  "fileCount": 1472,
+  "generatedAt": "2026-12-09T17:27:55.759070+00:00",
+  "skillCount": 286,
   "skills": {
     "asn/asn-dinas-jurnal": {
       "bundleHash": "b9264429eee5be0d8c5c612a7280af5e1879c83bfaec6cfa21d11e32e21ab101",
@@ -2999,6 +2999,196 @@
       "domain": "software-development",
       "files": {
         "SKILL.md": "c1e3160f6ac53100444ba6abfd68ec7505ee7a9d927cca5409a4506c0b2a1777"
+      }
+    },
+    "stitch/code-to-design": {
+      "bundleHash": "4f94df5cd5bb46a6318390e5e9d53caa1aba2b1b9262f01ce2f2391d5b0a72ea",
+      "domain": "stitch",
+      "files": {
+        "SKILL.md": "afff28f857907920cfa36b009eacb1ac2038cd57e81c1bf738fe7f0c85b260fd"
+      }
+    },
+    "stitch/design-md": {
+      "bundleHash": "110ad1342d7ac74c7b6285816ce1b7b360643023210ad28b2d5a00ac6c7c4eee",
+      "domain": "stitch",
+      "files": {
+        "README.md": "d8f3d639cf202f82e4f916600be16d3bf22d6ffc55c228d15cb93662612dc4e9",
+        "SKILL.md": "2ac2090a2819ad88d448f47be2d131837b3dd2ea06a6fe5d735e95203a480335",
+        "examples/DESIGN.md": "e856ef5f910f564f3b25a20720e9c74a0691e407e5d0bd8e0abf97b2b7225a24"
+      }
+    },
+    "stitch/enhance-prompt": {
+      "bundleHash": "8f80192b090d4eb2dca553a378b6ed29bfe9435c2934910c0a969b93dc7d665f",
+      "domain": "stitch",
+      "files": {
+        "README.md": "91a27571c98c9d5a36f97e2f737ab781a76630534dcb5e33b2d970a3e6b5e6b6",
+        "SKILL.md": "5258415cc2f6f3d362052fd9a9a5326dae92592c325abeaafca3ffd34ceb6c44",
+        "references/KEYWORDS.md": "b837324b0a51bed4521f2b55c860a4dd729a45e597fe569bc576dba95dd3bbb8"
+      }
+    },
+    "stitch/extract-design-md": {
+      "bundleHash": "5c43fab90c02793481e65a6b442552304bd695509c13fa78d06dba8a1d85ff44",
+      "domain": "stitch",
+      "files": {
+        "SKILL.md": "c5d6b423af19061c4de328a5b1b06a1f181204b50105881d6565f81b574730b0",
+        "examples/DESIGN.md": "9a14478effd073d9fefc1f0e1084aab299078603d248406f1381462cd5a01c26",
+        "references/angular.md": "d43ea54ae1fb25d72f4d2ae28df73bf3c16b92d9da35a6638f5aa572ceeff8b3",
+        "references/plain-css.md": "a4e7a8efa8d8d7b33a214a4b146263bb029ba4ead478305436e7bb7ebeace80a",
+        "references/react-tailwind.md": "9b48abffd0240e7721edaa1526674699fbaaab5838efb5fac0276b7e5efc8e15",
+        "references/svelte.md": "f17530d1f2274ef5a8764355c979c992fe5c64a88a03270b69f43099fc117b9b",
+        "references/vue.md": "df8f4d1e166e4cca4d01a60f28a1ecf35ce45787669a79008ea0cad1ec709f9f",
+        "scripts/extract-live-url.mjs": "6b84892bf7799d22609d0a02e4aae4b5faac45556dd1ad2822c0536c47565576",
+        "tests/extract-live-url.test.mjs": "5965befd8b917255bd13baf6486c6a86239b9b739a6c2976d4f90f720f33a292"
+      }
+    },
+    "stitch/extract-static-html": {
+      "bundleHash": "f9db7e5a2a3d2dfc241d9232ad84c7ed78bf496945fd965e5327c87a5c2ad7bd",
+      "domain": "stitch",
+      "files": {
+        "SKILL.md": "81cfd7b1930e208766b6bd341956b4c12e7b48f0a39d90eb93a8576a2d529dcc",
+        "scripts/extract_inline_html.ts": "18d78dfb0a6de8d9e1f3ea11f96c967f3a33ef71504db843afa0183ab8bc6f00",
+        "scripts/frame_policy.ts": "428f45096f280fc1f45ba8e6fd3050877fc9720260d1c6d4615125db2d156c35",
+        "scripts/html_serialize.ts": "9a214760f94b0dbdfee62307e51ee539efd0f46d4979942743857a68d57ade9d",
+        "scripts/post_process.ts": "2a12a874164188852c69afa21898c07247acc539058d427421d13c09655191e4",
+        "scripts/snapshot.ts": "9a2bedb2aaf16d3f774d43bac85f26bbdc411fb786104de19735d5b2cd3751fe",
+        "scripts/snapshot_security.ts": "ec43e2fcc328fb527ad7a1200bce791b58d3690e9fff7d18d9034fc85ac54405",
+        "tests/frame-policy.test.mjs": "af3d9850b5d3ae58d12dde9e5e591a40832473622c148e6e415a5af735d89d3c",
+        "tests/html-serialize.test.mjs": "0f6f36b2d0f5af3e9d2daacce561095d6cde23224b9599c68f91dd8d0fc54085",
+        "tests/post-process.test.mjs": "8cfb36af72ba0c419e9c3b7816e387a68f5185e21155ef8136a86bcb9402dabf",
+        "tests/snapshot-security.test.mjs": "56244bfa29d3ca881039cb704c3d4b9f39392b4a9abee44ad679f5265a4e28b9"
+      }
+    },
+    "stitch/generate-design": {
+      "bundleHash": "4920f4c1b84bca7ce587c54ec522852f8b672058079b734b03baf4f91d9bce28",
+      "domain": "stitch",
+      "files": {
+        "SKILL.md": "21fee275114d1099903954c162f30e4c2e241f72f50a2c0f038324d8d05d63d8",
+        "examples/enhanced-prompt.md": "8ca345151e70d6067bd460fc63fcbd455d60cc87f066e7c70160e3f277f857f5",
+        "references/design-mappings.md": "add62a31b8507d7ce22f345f0104725962f0c62a484d4ff975821cefb28ad10b",
+        "references/prompt-keywords.md": "8ca5c0cf251a6801d0bdccf5cf59271be172f7c2fd83b298c54d9b3ceb498fdf"
+      }
+    },
+    "stitch/manage-design-system": {
+      "bundleHash": "94f5a352f2c5ce381012261edf8f051316f70deab25fc7e2236253e2b3a0cf71",
+      "domain": "stitch",
+      "files": {
+        "SKILL.md": "b541f73df121c3bc445da4d8396f167acb99f71b7e5c5e30f9d87837416262d5",
+        "examples/metadata.json": "4d93c7d897caa26a3b0f26e7b0312017555b2d8beb997c4edd1a3f6e478e8c90",
+        "reference/tool-schema.md": "3369d80246e57aaaeaec857c8afb8506ed51aa74dd954db2e86ed16708f53889"
+      }
+    },
+    "stitch/react-components": {
+      "bundleHash": "8fd2a535971924060f267c0b8ecc68e8d8b0ca52e990826f60c5ef0cc7064227",
+      "domain": "stitch",
+      "files": {
+        "README.md": "e2ead7cf458fd255f2af0d75fba609ce4607fc213273b24f7d35aaf5ce328fc5",
+        "SKILL.md": "3eef844282ae1a31c9c3cd5a16933a125571966821fff8528ba75bc937bb0622",
+        "examples/gold-standard-card.tsx": "c7b168b1ad6e81dbdb06a5a1cc9e4598f14c97abfbb0d15cfe36b3f4152ac4b2",
+        "package-lock.json": "db75fd36cd675a30d144138d4711b74429bffca81cb4cd75b866d6cdafd6e4c9",
+        "package.json": "2f7c64f5691b1f6ee9cc18f74203d8c13a15f9468814b6f44003cc7a91fc3af0",
+        "resources/architecture-checklist.md": "55c3407f307d557d3bd35eb3d653a18c6b2977f38efc71f6c33192ce37159c32",
+        "resources/component-template.tsx": "9d6edbca16724ebe83084ea8bb4ef0c03cace3c1773ee1b693412ac4efc30579",
+        "resources/stitch-api-reference.md": "603b15cf6b828a3dfa2b9fbbabafc59c249c12ee88762c900156386551b402ee",
+        "resources/style-guide.json": "9ac47e30d145bba43af7959e70cf1d8b96ba8b0e07a860ef98b1e05d50ced712",
+        "scripts/fetch-stitch.sh": "f94a2acdc737773b54457c243ecd1341b861e82e7d64d425459fcb0ca5963d18",
+        "scripts/validate.js": "9de965d4a504a79404ace55f4a4e6e4c8628cad41a562d879c3db55a7832d7e3",
+        "test/call-arguments.test.js": "610a6e422323c89b6320596e3c529842a9241edbc252e8fbbd761bc469ec86d5",
+        "test/classname-expressions.test.js": "b9b1e66f34571fdcaad0bf6f476d30b599c67e396b8c27a60425beb27024d0a7",
+        "test/props-type-alias.test.js": "9b90405689ae0d3c81233903d154a6c9d84911168823a955f9c5ec5e5f35235a",
+        "tests/fetch-stitch.test.mjs": "4c94ef65dd8ddde4916a9fe924470bf06f296019ab1a386ce209f8fcece06e72"
+      }
+    },
+    "stitch/react-native": {
+      "bundleHash": "49ddc574ac8048c652c23b8b9d571c53281f5e0d1c1a2fcdb8108c545e6fcf76",
+      "domain": "stitch",
+      "files": {
+        "README.md": "8401da3b7e79ce105c780a51feeff1bd9731ae92c592db27c74b2e08a552e596",
+        "SKILL.md": "a45bd04fd62c3cc23af2cda15a3104c2582c91ad18b07e802c48aaa359bae278",
+        "examples/gold-standard-card.tsx": "8db2586244125d2d7f34928c9730f83c8792f79f8b1d06f44832cd120e0f9c63",
+        "package-lock.json": "726f3d360d20d2b6fc328b9f42216abe0375b6bc17f4d1e27ac163468fa0c319",
+        "package.json": "50b1ae773e098299a2c1cb748f8c97069823fb5b291b57e4f36c88fa57f317be",
+        "resources/architecture-checklist.md": "0ee064b98ef7149ffa243e7be22a6622f709b709ad3e06af883d661847152b21",
+        "resources/component-template.tsx": "a66adef6966862da6812b04c346c4bc7814c73a5e5565319b2a0b8d32d4bfc3f",
+        "scripts/fetch-stitch.sh": "8f402e30c7691d5ac8c4b814f9bba3d630b10184cfbfb337428e1c2bd2569f51",
+        "scripts/validate.js": "bfe7dfcd044c119bf7bf077c5088c90dc19f656a604c87e8506197935858639f",
+        "test/call-arguments.test.js": "710ece1a9cc462c6ec4c68697ab566ea2b04f25a18c5979d4626f56189b17d19",
+        "test/intrinsic-elements.test.js": "abd172b17daae6c2137b6bb1480930c3d7c4d1ee89560fda9975cee1d8b5b7b2",
+        "test/props-type-alias.test.js": "0bb83667babba51caad1c8899cfc574172443becab5ed271e7d9d0faad39c74e"
+      }
+    },
+    "stitch/react-vite-dashboard": {
+      "bundleHash": "173fbd5641e9b7c55cea04fa4df66d8451bc0784f6d3306afce6ea350610b153",
+      "domain": "stitch",
+      "files": {
+        "README.md": "78ab5bdaf26ff573e2b6869c94f692f3cf13f4e5899d630b166bcaf73950f99b",
+        "SKILL.md": "00c7c25561afef7af72e53f7943738b58e7a87a64064c84e14081bd72d949db0"
+      }
+    },
+    "stitch/remotion": {
+      "bundleHash": "b9669bfd10fa797c7d6a4f8955a646eebc88b0c63f3e1416faf2720e402987db",
+      "domain": "stitch",
+      "files": {
+        "README.md": "f1dff1065dbb3450939dd4e2daea77013723f4e6e0e11cdbff69c195e4359816",
+        "SKILL.md": "4dc34248b0284e3c79a1344b95cc4e17caf104769fd16451fdd5456ae34a1a31",
+        "examples/WalkthroughComposition.tsx": "e541d0910aa0ba259b025294c5438872f82a24d7bb78ea8cded99a164cb119a9",
+        "examples/screens.json": "ab72cc535078e9d5ef1aac96b00ed4c18d2773737e454c1d345c55c6179d64e5",
+        "resources/composition-checklist.md": "91fc3b516e8a0ce05ea18f1c87365bc6588ea7efdb01a42c64b493d242d03846",
+        "resources/screen-slide-template.tsx": "ca2aee6787883aa45fdf7eeb5d97741b76df9f016bbe64d2f8555a894181c458",
+        "scripts/download-stitch-asset.sh": "7623af239127151ad5bb865375486d53c56bdc6f930f34eaa73b73c6f2bc0161"
+      }
+    },
+    "stitch/shadcn-ui": {
+      "bundleHash": "0ddf038d8322e31a283fc78a84ccd6add6b4ede419dfdd1390c9f9f8441bda6c",
+      "domain": "stitch",
+      "files": {
+        "README.md": "62cf99495c24670b4868c2f027172793a727107fe9b468914903c9ce2dc23de7",
+        "SKILL.md": "7c337e3b97dc51c95fe72c9ec64ab56ccc3c3280c224c22dda1bfa1a59560856",
+        "examples/auth-layout.tsx": "31781d165e2e5098c68eabc089bccb653400fd106712e212f4e94e343c687f46",
+        "examples/data-table.tsx": "c86cb4872c1d4261a7b21590a273247d54c2f548ceb7b5c269a9e65785c4069a",
+        "examples/form-pattern.tsx": "8b4c2271d18368069cdfb94e1234a1654dacb530a328c695878f5328516ff03f",
+        "resources/component-catalog.md": "0215b4d9b04dca45040f68e24ad24ab7862aa1bfe7c0608fa69c012ba65e9650",
+        "resources/customization-guide.md": "c626feb69599bc0ec16ec67b06a0fae8a55c953138e6dd815e7e4986802fc650",
+        "resources/migration-guide.md": "81dabd227a1d180fdf2b8ac373a4baaecf421222a8da5885cd1c1703f67ad7a4",
+        "resources/setup-guide.md": "02ab4cc9e9c2f11e004ab0c79486fa46e7e05127d97ab2c8e48c6c587648a364",
+        "scripts/verify-setup.sh": "e50d9bb6be7c73ec3b6244073bd3cececbd6e5e84d1d8d8078f209a301a0d503",
+        "tests/tailwind-v4.test.mjs": "6850abc43ecac47cbd9ee6bedca6db33c79f57583ce78e91fa4156c1acf54a1a"
+      }
+    },
+    "stitch/site-md": {
+      "bundleHash": "afc9bcfef300b442c00da92a61c2a10df5b5cf8527dab4dfc331402a7f1ff10e",
+      "domain": "stitch",
+      "files": {
+        "SKILL.md": "465ba71e97faf35e0913979590aa2a63acf65f90e97219a82b419810cc0681bd"
+      }
+    },
+    "stitch/stitch-loop": {
+      "bundleHash": "a7fafac424b760b2cc18e3acf6e8100f6709748585d2a39e38a1658b52245490",
+      "domain": "stitch",
+      "files": {
+        "README.md": "8c12fc4f42a7f867aeb64e28cf7f15b8e803fafb1c52751047eb0c1668a215ab",
+        "SKILL.md": "0231d10148ad4766abe5e410ed8f89490e37dc89fa79afef63bb2a6cb6fe94ac",
+        "examples/SITE.md": "93961111838eecae82ddc4a3db7e86381a7c430b8ea4ac495b73d03f7804808e",
+        "examples/next-prompt.md": "4a3575178d2236a7f3bc6af3bdabf65567dc9e0636f72674593e6d4ed0982cc5",
+        "resources/baton-schema.md": "14f8aa79f9236e960418b234e35e2e96458db04e348801174b50b52003564f1e",
+        "resources/site-template.md": "0891648f83e9d098960baed9ed16f1ca33568e0765fce571bf6c771c278ce678"
+      }
+    },
+    "stitch/taste-design": {
+      "bundleHash": "df7e8a0dff4891a20a68240875a7a527d672636c350fbf701b15fe2d49e97e14",
+      "domain": "stitch",
+      "files": {
+        "SKILL.md": "44a3eebdd6de407ebc5546a84e774c870f97b49ba583d92c41f33731c0fc37b6",
+        "resources/DESIGN.md": "d6bd72a44725e0d8fe40642559863c4c2eae5e4a6bd3b5f204d1cc0c7c5482fa"
+      }
+    },
+    "stitch/upload-to-stitch": {
+      "bundleHash": "0bdc1d09e5d472dafe77064495dfefb54b335d74af84cbcb3805cb7ab9c9f2cc",
+      "domain": "stitch",
+      "files": {
+        "SKILL.md": "01501908ef37ad8f3e346222afef69330e6b38e033c37ffc411dfb2a0c225d1e",
+        "scripts/upload_to_stitch.py": "12a00520eabe1712df356c115a9a3ba44e1767c1d085e112aebbe257032bf860",
+        "tests/upload-to-stitch-security.test.mjs": "7773e2461efe82d4342c13b1325a103df9b6d33f75740c31614d79a709a3dedd",
+        "tests/upload-to-stitch.test.mjs": "2dd5de7e6b6801ebf43e4fd03e80b31e170558e18b21b7bd939559a7401afae9"
       }
     }
   },
