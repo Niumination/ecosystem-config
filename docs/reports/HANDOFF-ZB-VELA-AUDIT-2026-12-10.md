@@ -39,6 +39,8 @@ Dua kit sebelumnya (sudah diverifikasi pada sesinya): lightvela restore kit 104 
 
 `/tmp` total 1,8 GB (termasuk venv lain).
 
+**Status 10 Des (gelombang 1):** 4 dari 6 target terhapus dan terverifikasi hilang; dua paket F0 (`zb-final-vault`/`zb-final-var`) **masih ada** — lihat §6.
+
 ## 4. Temuan
 
 - **A — `.sha256` berpath absolut:** file di Mac berisi path `/tmp/migration-pack-20261210.tar.gz.gpg`, jadi `sha256sum -c` akan gagal di Mac. Hash-nya sendiri benar; perbaikannya kosmetik (simpan baris checksum tanpa path).
@@ -55,9 +57,28 @@ Dua kit sebelumnya (sudah diverifikasi pada sesinya): lightvela restore kit 104 
 
 Semua langkah di atas aksi destruktif/sisi VPS → menunggu "gas" eksplisit.
 
+## 6. Gelombang 1 — eksekusi pemilik (10 Des 2026)
+
+Eksekusi oleh pemilik VPS, diverifikasi ulang dari Mac via SSH read-only.
+
+| Target (§5) | Hasil verifikasi |
+|-------------|------------------|
+| `zb-backup-20261207-005412.tar.gz` | ✅ terhapus (hilang) |
+| `migration-pack-20261210.tar.gz.gpg` | ✅ terhapus (hilang) |
+| `fase2-pack.tar.gz` | ✅ terhapus (hilang) |
+| `migration-pack-20261210.sha256` | ✅ terhapus (hilang) |
+| `zb-final-vault-20261209-233644.tar.gz` | ⚠️ **masih ada** (299.890 B) |
+| `zb-final-var-20261209-233644.tar.gz` | ⚠️ **masih ada** (846 B) |
+
+- Disk `/` VPS: **4,9 GB bebas (90%)** — cocok laporan pemilik (3,9 → 4,9 GB)
+- `/tmp` sisa relevan: `kgl-tpu-push/` (1 ipynb + kernel-metadata, TPU) dan `kgl-tpu-out/` (kosong) — keduanya **bukan** target gelombang 1; `kgl-tpu-push` dijadwalkan dihapus setelah F3 dipakai
+- `/tmp` juga memuat artefak lain yang bukan bagian handoff: `9drive-predeploy-*.sql.gz` (2,2 MB + 3,3 MB) dan file Bun/clip — di luar lingkup audit ini, dilaporkan agar sadar
+- Dua paket F0 dipertahankan kemungkinan untuk proses restore F3; keputusan final menunggu F3 (bukan dihapus oleh asisten)
+
 ## Bukti
 
 - Hash: Mac `d41abbe6…fdab` = `.sha256` = catatan HANDOFF; `fase2-pack` Mac = VPS `61abe35f…57c3ef`
 - Bundle: 72 member / 44 file + 28 dir; manifest 43 entri; `sha cocok: 43 · mismatch: 0 · hilang: 0`; passphrase 24 B; unik vs lightvela
 - VPS: `/root` tanpa paket; `/tmp` 1,8 GB dengan 7 artefak (tabel §3); `zb-backup-…tar.gz` = 19 entri, tanpa MANIFEST, berisi `state.db`/`messages.db`/`runtime.db`
-- Takedown: tidak ada file dihapus dalam sesi audit ini
+- Gelombang 1 (SSH read-only ulang): 4 target hilang terverifikasi; 2 paket F0 masih ada; disk 4,9 G/90%; `kgl-tpu-out/` kosong
+- Takedown: tidak ada file dihapus oleh asisten dalam sesi audit ini
