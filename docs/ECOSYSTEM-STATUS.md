@@ -277,3 +277,12 @@ sudo -n /opt/yt-oauth/yt-manage.py --comments > /tmp/yt.json
 composio proxy "https://api.github.com/repos/OWNER/REPO/contents/PATH?ref=main" -t github --skip-connection-check > /tmp/f.json
 composio proxy "https://api.github.com/repos/OWNER/REPO/contents/PATH" -t github --skip-connection-check -X PUT --data @/tmp/put.json
 ```
+
+
+## 11. Migrasi 2026-12-10 — zb-vela bergabung ke ekosistem
+
+**Keputusan:** [D-2026-1210-01](DECISIONS.md) — override sekali pakai freeze D-1013-05.
+**Mengapa:** VPS zb-vela berakhir 17 Des 2026; semua layanan dipindahkan ke Mac (node #3 topologi → Mac).
+**Progres:** F0 final-backup niudrive ✅ · F1 paket 190 MB GPG via Taildrop, diterima di Mac ✅ · F2 registry (keputusan ini, commit a20d33e) ✅ · F3 restore runtime ⬜ · F4 tunnel ⬜ · F5 go-live & dekomisi ⬜.
+**Rincian & checklist per fase:** [reports/MIGRATION-ZB-VELA-2026-12-10.md](reports/MIGRATION-ZB-VELA-2026-12-10.md)
+**Batas:** VPS hidup sampai 15 Des (cron backup terakhir 02:00), dimatikan 17 Des.

@@ -41,6 +41,12 @@ Tailnet: `tailec8707` · peer: Mac `100.120.57.37`, lightvela `100.65.20.34`, ap
 
 ## 4. Node 3 — zb-vela (via Cloudflare Tunnel)
 
+> **MIGRASI 2026-12-10:** node ini dalam proses dekomisi (VPS berakhir 17 Des 2026). Semua layanan §4
+> dipindahkan ke Mac — peta ingress tunnel `zb-vela` dibangun ulang sebagai tunnel Mac di Fase 4
+> (replace-style, hostname baru, jangan meminjam hostname hidup). Baris di bawah adalah kondisi
+> SEBELUM migrasi, dipertahankan sebagai referensi riwayat.
+
+
 | Domain | Endpoint | Status |
 |---|---|---|
 | `zbmaus.abstract.biz.id` | :8799 (OMB) | `200` |
@@ -93,7 +99,7 @@ Detail lengkap: `docs/ECOSYSTEM-STATUS.md`.
 
 ## 8. Repo GitHub per Node
 
-Perkembangan Lightvela & zb-vela **tidak** masuk `ecosystem-config` — masing-masing punya repo sendiri di org `Niumination` (169 repo total).
+Perkembangan Lightvela **tetap tidak** masuk `ecosystem-config` (punya repo sendiri). Untuk **zb-vela**: sejak 10 Des 2026 node ini **ikut migrasi ke dalam ekosistem Niumination di Mac** (keputusan `D-2026-1210-01`, override sekali pakai freeze `D-1013-05`) karena VPS berakhir 17 Des 2026. Peran node #3 (tunnel `*.abstract.biz.id`, OMB, DSH, 9Router, voice gateway, niudrive) dipindahkan ke Mac; repo-repo zb-vela di org `Niumination` tetap valid sebagai riwayat (zbmaus-vela, zbmaus-vela-secrets, dsb.).
 
 ### Lightvela
 | Repo | Visibilitas | Isi |

@@ -426,6 +426,13 @@ Konsekuensi untuk ekosistem:
 
 ---
 
+### 2026-12-10 — zb-vela migrasi (pra-dekomisi)
+
+- **Metode probe:** dari VPS sumber (curl localhost per port) + status `systemctl` langsung; domain eksternal belum diprobe dari Mac (tunnel Mac = Fase 4).
+- **Status layanan sumber saat snapshot (9–10 Des 2026):** ombnew :8799 OK · omb-relay-bridge :8801 OK · 9router OK (localhost-bind) · niudrive-backend :4000 / frontend :5173 OK · zb-humanoid :3001 OK (publik by design) · deepseek-harness :3080 OK · hermes-gateway OK · cloudflared OK (tunnel `zb-humanoid-quick`, 12 hostname zona `abstract.biz.id`) · mariadb OK · **ytoauth FAILED** (sudah begitu sejak inventaris; re-auth manual diperlukan di Mac karena 8 refresh token invalid_grant per 2 Des).
+- **Dekomisi:** VPS hidup sampai 17 Des 2026; cron final-backup 15 Des 02:00 tetap berjalan.
+- **Rujukan:** `docs/reports/MIGRATION-ZB-VELA-2026-12-10.md`, keputusan `D-2026-1210-01`.
+
 > **Dibuat:** 11 Juni 2026
 > **Diperbarui:** 8 Okt 2026 — v4.9 — Update deployment status: DNS issues (abstract.biz.id REFUSED, kune-ya.com NXDOMAIN), SSL expiry warning (niumination.web.id ~72 hari), Vercel 3 live/8 paused/2 never-deployed, niu-dash GH Pages 404, Mission Control :3000 down. Kolom "Last Verified" ditambahkan ke semua tabel.
 > **Oleh:** Niumination (Afrizal Munthe) — Aceh Tengah
