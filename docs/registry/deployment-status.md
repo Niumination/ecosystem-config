@@ -118,7 +118,7 @@
 
 ### Voice Gateway (watch-fit-ai) — `voice.abstract.biz.id`
 
-Layanan di VPS **zb-vela**, bukan di Mac ini.
+Layanan di VPS **zb-vela** — **ARSIP 10 Des 2026**, tidak running; bukan layanan aktif Mac.
 
 | Item | Nilai |
 |---|---|
@@ -131,6 +131,7 @@ Layanan di VPS **zb-vela**, bukan di Mac ini.
 | Device terdaftar | `and-5ddb4c9f`, `and-78ed6a33`, `and-zbvela-4277` |
 | Belum teruji (**UNCHECKED**) | pemutaran audio di speaker jam (butuh build HAP `watch-lite/` + debug certificate Huawei); `sendFileToWatch`; `@system.audio` butuh bundle masuk *control list* layanan musik Huawei (mekanismenya tidak terdokumentasi) |
 | Tidak dipakai | OpenCode VPS v2.1.4 (`127.0.0.1:49374`) |
+| Status | **ARSIP 10 Des 2026** — gateway tidak dijalankan; OMB tidak running; source di `~/Migration/voice-gateway/`; arsip `~/Migration/archive/voice-gateway-2026-12-10.tar.gz` (58,4 MB) |
 
 ---
 

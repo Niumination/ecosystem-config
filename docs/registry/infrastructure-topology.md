@@ -99,7 +99,7 @@ Detail lengkap: `docs/ECOSYSTEM-STATUS.md`.
 
 ## 8. Repo GitHub per Node
 
-Perkembangan Lightvela **tetap tidak** masuk `ecosystem-config` (punya repo sendiri). Untuk **zb-vela**: sejak 10 Des 2026 node ini **ikut migrasi ke dalam ekosistem Niumination di Mac** (keputusan `D-2026-1210-01`, override sekali pakai freeze `D-1013-05`) karena VPS berakhir 17 Des 2026. Peran node #3 (tunnel `*.abstract.biz.id`, OMB, DSH, 9Router, voice gateway, niudrive) dipindahkan ke Mac; repo-repo zb-vela di org `Niumination` tetap valid sebagai riwayat (zbmaus-vela, zbmaus-vela-secrets, dsb.).
+Perkembangan Lightvela **tetap tidak** masuk `ecosystem-config` (punya repo sendiri). Untuk **zb-vela**: sejak 10 Des 2026 node ini **ikut migrasi ke dalam ekosistem Niumination di Mac** (keputusan `D-2026-1210-01`, override sekali pakai freeze `D-1013-05`) karena VPS berakhir 17 Des 2026. Peran node #3 (tunnel `*.abstract.biz.id`, OMB, DSH, 9Router, niudrive) dipindahkan ke Mac; voice gateway diarsipkan 10 Des 2026 (app `watch-fit-ai` tetap); repo-repo zb-vela di org `Niumination` tetap valid sebagai riwayat (zbmaus-vela, zbmaus-vela-secrets, dsb.).
 
 ### Lightvela
 | Repo | Visibilitas | Isi |

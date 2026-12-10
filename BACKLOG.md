@@ -47,6 +47,10 @@ Rantai AKTIF dan terverifikasi 24 Nov 2026 (repo publik `Niumination/watch-fit-a
 
 Docs tersinkron: `docs/registry/project-catalog.md`, `docs/registry/deployment-status.md`, `docs/ECOSYSTEM-STATUS.md`, `docs/DECISIONS.md` (`D-2026-11-24-01`). Laporan riset OMB lama dibiarkan.
 
+## Arsip — 10 Des 2026 — voice gateway watch-fit-ai
+
+Gateway runtime diarsipkan; tidak dijalankan, OMB tidak running. Source: `~/Migration/voice-gateway/voice-gateway/`; arsip: `~/Migration/archive/voice-gateway-2026-12-10.tar.gz` (58,4 MB; sha256 `fa8a1e1d…8985df`); `.env` tidak ikut. App repo `watch-fit-ai` tetap active untuk build HAP/P2P. Riwayat 24 Nov dipertahankan.
+
 ---
 
 ## 📦 Registrasi 2 Proyek — 21 Nov 2026 (dari `Gagasan-ASN-repo-baru.zip`)

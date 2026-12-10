@@ -96,3 +96,11 @@
 - **Backup sumber:** final-backup 9 Des 2026 23:36–23:44 → niudrive (`zb-vela-final-backup`), checksum terverifikasi; cron cadangan 15 Des 02:00 tetap aktif; VPS dibiarkan hidup sampai 17 Des.
 - **Yang TIDAK ikut migrasi:** `dsh.niumination.id` (VPS terpisah — tidak disentuh); Kaggle GPU (akun banned 2 Des 2026, tidak dipulihkan); noVNC/Netra runtime (kompetisi selesai, sengaja dimatikan).
 - **Verifikasi:** paket sha256 cocok di sumber (`sha256sum -c` OK) dan file diterima di Mac (konfirmasi pemilik, 3 file); gate storage pra-eksekusi lolos (4,9 GB bebas vs kebutuhan <1 GB); inventaris sumber `docs/reports/MIGRATION-ZB-VELA-2026-12-10.md`; status per-fase dicatat di laporan tersebut. Restore di Mac = Fase 3, verifikasi akhir per aturan besi #7 (backup belum sah sebelum restore teruji).
+
+## D-2026-1210-02 — ARSIP VOICE GATEWAY watch-fit-ai (OMB tidak running)
+
+- **Status:** BERLAKU
+- **Keputusan:** Voice gateway `watch-fit-ai` (gateway FastAPI + `watch-lite`) diarsipkan 10 Des 2026; tidak dijalankan, tidak ada service/container. Source tetap di `~/Migration/voice-gateway/voice-gateway/`; arsip `~/Migration/archive/voice-gateway-2026-12-10.tar.gz` (58.434.475 B; sha256 `fa8a1e1ddad9565ababfebb4a7b5447c7743e3e2122238659d23ee4611bb7ec54cbe067a1c`; 64 entri/49 file; `.env` nyata tidak ikut, mode 600 tetap di sumber). Alasan: OMB/OpenMausBot tidak running, source tanpa `gateway/config/agents.json`, `.env` menunjuk OMB bridge `172.18.0.1:8801` (VPS arsip) dan OpenCode `4096` (tidak listen), adapter model hardcode `"default"` tanpa context.
+- **Batasan:** app repo `Niumination/watch-fit-ai` tetap active untuk build HAP/P2P; hanya gateway runtime yang diarsipkan. Domain/tunnel tidak diubah; setelah VPS zb-vela mati 17 Des, pastikan tidak ada trafik ke gateway mati.
+- **Restore:** extract arsip; pulihkan `.env` dari sumber (jangan commit) atau regenerasi; pastikan 9Router/OMB/Piper; patch URL/context; uji selftest lalu jalur audio. Lihat `ARCHIVED.md`.
+- **Verifikasi:** archive sha256 cocok; ekstrak ke scratch; `diff -qr` vs source (kecuali `.env`/pycache) 0 perbedaan; 49 file; tidak ada `.env` di arsip.
