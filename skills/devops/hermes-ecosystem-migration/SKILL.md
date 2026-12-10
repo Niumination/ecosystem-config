@@ -30,7 +30,7 @@ Proven 9 Des 2026 migrating zb-vela (VPS) into Niumination (Mac, SSOT repo `ecos
 3. **Phase 0 safety**: run full backup NOW (don't wait for scheduled), free disk ≥5 GB, note known-down services.
 4. **Snapshot**: tar package excluding node_modules/logs, GPG-encrypt, transfer (Taildrop if SSH closed), verify checksum at target.
 5. **Documentation phase (target repo)**: new DECISIONS entry (freeze override), revise infrastructure-topology/project-catalog/deployment-status registries, update status docs + BACKLOG header + dated report in docs/reports/.
-6. **Restore phase (target host)**: app state with stop→write→start; router DB + provider base_url + context pin adjustments for new host; Hermes config merge respecting target's skill-bank (promote via their script, never manual copy); cron jobs tagged [SILENT]; systemd→launchd adaptation; re-apply local patches (compose ports, env hosts).
+6. **Restore phase (target host)**: app state with stop→write→start; router DB + provider base_url + context pin adjustments for new host; Hermes config merge diffing first (a foreign config is not a superset — keep the working target config when model/provider sections differ and merge additively); promote skills via their script with `--dry-run`, backing up and restoring any bank skill it reports as "update diserap", never manual copy; key import/trust per `device-migration-disaster-recovery` §0a; cron jobs tagged [SILENT]; systemd→launchd adaptation; re-apply local patches (compose ports, env hosts).
 7. **Networking**: tunnel ingress updates are REPLACE-style (send full list + 404 catch-all); create fresh DNS records, never borrow a live hostname; keep Bot Fight Mode OFF.
 8. **Verify**: pre-commit gates pass, eco-guard/up-eco style checks, all endpoints 200/401 per design, vault restore-tested (backup isn't valid until restored).
 9. **Go-live report** in docs/reports/ before decommission; keep source alive until final scheduled backup runs.
@@ -44,6 +44,7 @@ Proven 9 Des 2026 migrating zb-vela (VPS) into Niumination (Mac, SSOT repo `ecos
 - Pushing a source skill to target bank: use their promotion script + regenerate manifest (pre-commit enforces).
 
 ## Verification
+
 - `git status` clean on target repo, hooks pass.
 - All probes/health checks 200/401.
 - Restore dry-run executed at target host.
