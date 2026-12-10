@@ -28,9 +28,9 @@ Proven 9 Des 2026 migrating zb-vela (VPS) into Niumination (Mac, SSOT repo `ecos
 1. **Fan out 2 sub-agents (parallel)**: (a) read-only inventory of source host — systemd units (user+system), docker, tunnel/DNS map, Hermes composition (config/plugins/skills/cron/profiles), app state (bots/routines/DB), git repos + remotes, credential file paths (names only!), disk/health; (b) deep analysis of target repo — conventions, gates (pre-commit, secret-scan), skill-bank promotion flow, where migrated content must land, hard bans.
 2. **Write MIGRATION-PLAN.md**: packages table (P1 docs, P2 service map, P3 app state, P4 Hermes composition, P5 router DB, P6 credentials=SECRET, P7 helpers, P8 full backup), phased execution with per-phase verification.
 3. **Phase 0 safety**: run full backup NOW (don't wait for scheduled), free disk ≥5 GB, note known-down services.
-4. **Snapshot**: tar package excluding node_modules/logs, GPG-encrypt, transfer (Taildrop if SSH closed), verify checksum at target.
+4. **Snapshot**: tar package excluding node_modules/logs, GPG-encrypt, transfer (Taildrop if SSH closed; for large files use `rsync --append --partial` so a timeout resumes instead of restarting), verify sha256 and archive integrity at target.
 5. **Documentation phase (target repo)**: new DECISIONS entry (freeze override), revise infrastructure-topology/project-catalog/deployment-status registries, update status docs + BACKLOG header + dated report in docs/reports/.
-6. **Restore phase (target host)**: app state with stop→write→start; router DB + provider base_url + context pin adjustments for new host; Hermes config merge diffing first (a foreign config is not a superset — keep the working target config when model/provider sections differ and merge additively); promote skills via their script with `--dry-run`, backing up and restoring any bank skill it reports as "update diserap", never manual copy; key import/trust per `device-migration-disaster-recovery` §0a; cron jobs tagged [SILENT]; systemd→launchd adaptation; re-apply local patches (compose ports, env hosts).
+6. **Restore phase (target host)**: app state with stop→write→start; before restoring any DB, compare source/target counts/schema, back up the target, and merge only missing rows by a natural key — a source DB can be older or smaller than a working local one; router DB + provider base_url + context pin adjustments for new host; Hermes config merge diffing first (a foreign config is not a superset — keep the working target config when model/provider sections differ and merge additively); promote skills via their script with `--dry-run`, backing up and restoring any bank skill it reports as "update diserap", never manual copy; key import/trust per `device-migration-disaster-recovery` §0a; cron jobs tagged [SILENT]; systemd→launchd adaptation; re-apply local patches (compose ports, env hosts).
 7. **Networking**: tunnel ingress updates are REPLACE-style (send full list + 404 catch-all); create fresh DNS records, never borrow a live hostname; keep Bot Fight Mode OFF.
 8. **Verify**: pre-commit gates pass, eco-guard/up-eco style checks, all endpoints 200/401 per design, vault restore-tested (backup isn't valid until restored).
 9. **Go-live report** in docs/reports/ before decommission; keep source alive until final scheduled backup runs.
@@ -42,6 +42,7 @@ Proven 9 Des 2026 migrating zb-vela (VPS) into Niumination (Mac, SSOT repo `ecos
 - Wildcard cert covers 1 DNS level only.
 - Hostname resolution inside Docker (host resolv.conf copied in) breaks VNC — entrypoint must self-heal /etc/hosts.
 - Pushing a source skill to target bank: use their promotion script + regenerate manifest (pre-commit enforces).
+- A consolidated tarball is not a running app: mark it ARCHIVED/CONSOLIDATED until the service is installed and health-checked; a complete backup is not a start.
 
 ## Verification
 
