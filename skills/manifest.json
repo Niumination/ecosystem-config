@@ -1,7 +1,7 @@
 {
-  "fileCount": 1472,
-  "generatedAt": "2026-12-09T17:27:55.759070+00:00",
-  "skillCount": 286,
+  "fileCount": 1540,
+  "generatedAt": "2026-12-10T04:45:38.563172+00:00",
+  "skillCount": 326,
   "skills": {
     "asn/asn-dinas-jurnal": {
       "bundleHash": "b9264429eee5be0d8c5c612a7280af5e1879c83bfaec6cfa21d11e32e21ab101",
@@ -629,12 +629,42 @@
         "SKILL.md": "54159ee8af820e1a92dd6313ed43a4d9b46eb73cec425156350d40f1ff09e387"
       }
     },
+    "devops/github-composio-ops": {
+      "bundleHash": "3a99cfe420fafd51ccc12a6ea34977e9643288f696e1fac51e5bcdb7f8ce1954",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "b6b4b0a7175e4e24f306786d4d2deb73c658a23c81c4bb918c19b24904ba8b2b"
+      }
+    },
     "devops/github-pages-deploy": {
       "bundleHash": "fce65dd7faa65c5866ae2a81eba6451887302b07c2c33957c8fdbaf811590810",
       "domain": "devops",
       "files": {
         "SKILL.md": "87adae46bd6bbcc809e619e62a278aedc98ef9d14a75deec08693d500983c011",
         "references/dns-cloudflare.md": "ef9f1f900b8b2b4b66a464199e1bfac6dbc5c61545ca8798a0b55740b10e7b76"
+      }
+    },
+    "devops/hermes-ecosystem-migration": {
+      "bundleHash": "7ebe295366c820d0b49c13c715b7a8b552612183bc90dd0808afb75bfa488bf0",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "d573bb4a935094b9202b0ece345db0c5b95cb9bf9fc5457f9de3692e46fe59d9"
+      }
+    },
+    "devops/kaggle-gpu-models": {
+      "bundleHash": "04c74bf472b390d54a20ceb8a15d8b2af808e197d5659153eab6560abe499756",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "8854036f5ee8426171263951cbd68c82c9205580dda71c37ac48efc00858e8f5"
+      }
+    },
+    "devops/kaggle-operations": {
+      "bundleHash": "4ba546189c0fdf718fea6ab629d954983bdcecce4c7be2324c53e10d038af8ad",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "2b197cb76c5af9497a734835cbab98924937e79e553e4e2217acd4a5f8280053",
+        "references/cuda-sm75-build.md": "7c74040a0a98d9f27187a227b71336b422ebaf7992894e0418453e649b5945d6",
+        "references/notebook-audit-checklist.md": "4d15ffadbd9e5012665b054414830258e88e1147b1a5c46efbce250e7fc8ed55"
       }
     },
     "devops/macos-launchd-services": {
@@ -653,11 +683,44 @@
         "templates/nosleep.plist": "c14bb97527e74220f10b3a8300cabef7ecf5ebe0d1ca071110f7273d2262f99f"
       }
     },
+    "devops/niudrive-backup": {
+      "bundleHash": "ac070d06e331a827fcb71e41550df4b083c8cc3b11e0aa6bceb3e264c05be9e2",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "b94db4795041455a57ede1e9c25c8d8babf60f1567f5a9d5062077d182ebd7e6",
+        "references/stale-ui-triage.md": "8fc0028a0591ebc6d08891bd52dddeb0e72715ab0f69a4d735f3f774ae78fa8a",
+        "scripts/delete-drive-files.mjs": "b262b4abb153b1075be7dabd0622f735b127454868d1e8c035618e477df8ab8e"
+      }
+    },
+    "devops/omb-operations": {
+      "bundleHash": "98923e459fdc11fd42352868624e5e2aff6586168e1cc70da20ece7d0f3392f6",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "2dab498bf00a4c7b6683cd502562c64b86652c0549de01865a816e73efe692cb",
+        "references/webhook-bridge-contract.md": "71f48f51dddf4a4b59cc8622484c240301b8481c46686f70ba64d0881dacc045"
+      }
+    },
     "devops/production-env-vars": {
       "bundleHash": "88d881f17b1767d951a10fcdd1d399980ac749f08ccde45f752f244ab5dfa9f4",
       "domain": "devops",
       "files": {
         "SKILL.md": "4d63515324de08f4c61960c3a7eb707a1cc5d259eeae44fe8c8907f998c1c5e5"
+      }
+    },
+    "devops/self-hosted-oauth": {
+      "bundleHash": "0a383e41c257eef6ff9e76d3a4b68378cf0c601df515ce4160f2d0da92e79d0d",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "2a218cfece8149c98a0e51d15105f0b3ffc005bbcaa6c31a72317aecee5f595f",
+        "references/google-youtube.md": "a5db1678a9b3374d5807b4bcc040535bd2b548c4f83833c31ca567f6e8be8e2f"
+      }
+    },
+    "devops/self-hosted-service-upgrades": {
+      "bundleHash": "6a5c6706a49516047e6c50194acd3169f465d1e6843ef787f17b88544bc590f9",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "d446c713a7558b8e547e3c4cb98b67553d215494d18db0921a3b92fe2a7a6280",
+        "references/compose-build-and-pipeline-debugging.md": "540917454da33f8152d261976a0a16e54add4711eff22d504020f02b9eac66dc"
       }
     },
     "devops/snapshot-verification": {
@@ -669,11 +732,122 @@
         "scripts/verify_snapshot.py": "cc10fcbe0d326da0b405d2517969e8d54896e1e80aee630ad250e258096fa5a4"
       }
     },
+    "devops/staged-bundle-deployment": {
+      "bundleHash": "38d95c277a34c5a79fb88c458295c243f5ebc251e05efede4131c03618ae5d85",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "97f525a4e077f76d4fa7fa8b519f79c6bfa26a8495513bde37777a9f6866e782",
+        "references/container-systemd-directives.md": "45ee24d6e60a4b89dfdbf2e8c39f8610b8a93b37fb52d5e2356b03fd8ca7c59c",
+        "references/upstream-repo-sync.md": "86638aa44c0a5c969907b551187dc3d8ed84fa52cad76f3b3160aef1ad0e036f"
+      }
+    },
+    "devops/vps-ai-tooling": {
+      "bundleHash": "bbd6fbe87ae9a52f7a21551f61117082ec8fa7304654806bad27710be8235af6",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "efaeb9d6c0b421eea971d4f36fc565f10515687a04e5a52dc525858f76ee03f8",
+        "references/free-model-lanes.md": "7172dff0f4b1ae4147f523051427c12e39263878dcc7e752788d1c3478d93d97"
+      }
+    },
+    "devops/vps-remote-access": {
+      "bundleHash": "ed5db38762954c3cbc6b6139889d0a78766e3a2482ce1b8aae7a19227363af45",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "d5adab505c0c49224f649bedc44c0bf73aa8b86e2b5efcbbb30a0d3bd6671047"
+      }
+    },
+    "devops/vps-storage-cleanup": {
+      "bundleHash": "8e448464955d425125c013895d267ff90ec8ae301506ae17a33aa32472f62375",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "afc073b2ea37610dbc6c37e6557fadd83d5adf9135688028db301af8361dc499"
+      }
+    },
+    "devops/watch-fit-ai-voice-gateway": {
+      "bundleHash": "c8b8296957623a18e621f0311dc295332ea0cc7d5f29a9001051ca6dac377fde",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "4d0e00c4fed3e6cb10914ff1623742b014211a4026ddc68eb43f0eada684899c"
+      }
+    },
+    "devops/zb-up": {
+      "bundleHash": "8c2e19b383f534a608afde2245f3f366f9e81a0d3d043adca1e6d646b934983d",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "39be83cab5abc8dbd42ecc3ece1c8b4a163e4d4389e4feb6dc04c5e1aa3683b3"
+      }
+    },
+    "devops/zb-vela-ecosystem": {
+      "bundleHash": "cc485e4ae6d19f7e6d5a8305e3ae7ff421420bdad39ecd9c9190cbc862bd751b",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "fa3757f3672680089ef92bb645cd402816ba902114e269e5430772308faa703c"
+      }
+    },
+    "devops/zb-vela-ui-debug": {
+      "bundleHash": "ec060bddcce5c0e0f67b474a5aba8d4a3a734494506ef83cad084c7f79615d1e",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "da12afb110f1ff385b48b94ca4ab440c07d47f51b6f0d9014349af075a124fc5"
+      }
+    },
     "ecosystem/agent-desktop": {
       "bundleHash": "276f4492b1f8a523d409fa5494432c296832795018d310ada42dfbfe51e1e5b4",
       "domain": "ecosystem",
       "files": {
         "SKILL.md": "2a1552f25802d114ec058f72b2f18dccc7f854e6cd0bbfa418c5be2217c27271"
+      }
+    },
+    "ecosystem/animate": {
+      "bundleHash": "efcffa046a998c6993b6b09c8df7cc1360e0a683a0922d6a66429c550667cfb6",
+      "domain": "ecosystem",
+      "files": {
+        "RECIPES.md": "129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9",
+        "SKILL.md": "4ce49ea635ec175b45552bae070ea07b2d6aa5367047994250c1c095b71c8585"
+      }
+    },
+    "ecosystem/animate-expo": {
+      "bundleHash": "1d296371b0f839891c34f51e898061882ec7808878ae1ff03b5543b5f7db1f7b",
+      "domain": "ecosystem",
+      "files": {
+        "RECIPES.md": "31373774c7eef1d3d9f366b638fa2b722f9c730a98e292cda1aa7df2c2b39a56",
+        "SKILL.md": "67e5d2ebe23b3edf52ce9d399532f2ead2bd7eff127919dd1c3bbe489b04dd4d"
+      }
+    },
+    "ecosystem/animation-performance": {
+      "bundleHash": "f6f89eec61683f81a64086aeaf59ad8306b631cb48dfacd3b648c62ef13d1d5c",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80"
+      }
+    },
+    "ecosystem/animation-vocabulary": {
+      "bundleHash": "410543fd0d7602454f8d56e75ee98fdc72fe2dcd1bfc9244d880fac666c26609",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "42df33f1583483cc441fcd76693b3399148602705d2e9b8a26665d6b1951cd0b"
+      }
+    },
+    "ecosystem/apple-design": {
+      "bundleHash": "4479774108060df9bcb97a3b5241d34efbb30aca243622abb359c826e4cfcf77",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "7fbacf928637e136da6d475358d0639667a3637ba772f03f8e815bb4c0b86946"
+      }
+    },
+    "ecosystem/ask-emil": {
+      "bundleHash": "a8a1e618d826c9d9e7e7260c22916b1e1e72ce096ac5736fc1474bc65d6498de",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "b14d6fec27af1ce59e48c5444520c08abc3ae90e93e1843e19ca382512ac6233"
+      }
+    },
+    "ecosystem/ask-sonner": {
+      "bundleHash": "ec89256ebb43d0957ca875bd7e2fff61af6fd4e207d5e8343f82c4b3da416760",
+      "domain": "ecosystem",
+      "files": {
+        "API.md": "0e0c44a4a28c5f2ceaefc5fb215bf75febe29166066dd502fc7a47ef390c0593",
+        "SKILL.md": "4350ebfef0437875de80cc989059900b21ad621ea09f4709cc2917e7dee82d46"
       }
     },
     "ecosystem/asn-notulensi-rapat": {
@@ -688,6 +862,14 @@
       "domain": "ecosystem",
       "files": {
         "SKILL.md": "388b60e24a7c202ce0ecb97ebb146bb78f5810b56697e15707f30b664286f1fb"
+      }
+    },
+    "ecosystem/choreograph": {
+      "bundleHash": "2f20527dad546de5262aaefb84d576f02a625ca94bf6c650cb45de141cc76e07",
+      "domain": "ecosystem",
+      "files": {
+        "RECIPES.md": "c256ff760f42d905b19f97becd2c0caaf40a95b41b49770c973281374c9600cf",
+        "SKILL.md": "0a6802bb2fd5a3993842d48332b8ab56ae5bab369ffa8700f85f6fcff56b8478"
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/arena-patch-adoption": {
@@ -1617,6 +1799,27 @@
         "SKILL.md": "31d8496dcfef333a59628e497773b40e75c9915f3013c8772a7b859a042ad3ff"
       }
     },
+    "ecosystem/emil-design-eng": {
+      "bundleHash": "6493fcf247811cdbda80f1afdba3a04e3300eebf2cad056769ae13fe3adeb924",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "cdbfe467e6c9a4940c3a19e795cecf1ba659378d7412e06c245c6ae49da47da6"
+      }
+    },
+    "ecosystem/find-animation-opportunities": {
+      "bundleHash": "9b9a45e0d4730b87d123d2b70c3f442205fd05dca9904aa44072e5bc07aba099",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "331479e0d867f90d637ef3ef1bdbbd38498d144ab493442afdfbc138abc751b4"
+      }
+    },
+    "ecosystem/gestures": {
+      "bundleHash": "d39c9e4736a17eee03524c867e45203e32c1cf9bef63cb9e7b9e09711e5be8c4",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "1928c86cce924a2a178ddd156ba5ed0f184665a1f95b549724ffb5ae703e994f"
+      }
+    },
     "ecosystem/google-colab-integration": {
       "bundleHash": "8e81161f50faf9f6e24d8bcd9526de95e6bc473c08a1b3b5f923781b12bb0082",
       "domain": "ecosystem",
@@ -1631,11 +1834,34 @@
         "SKILL.md": "b531624df0f7f2bb6d5822957b217105f1a4b2aa04f9082c4ecb231bd08ba055"
       }
     },
+    "ecosystem/improve-animations": {
+      "bundleHash": "be35f479ef6ddc34746e0eed759f2f68a43b6de0d0d0b24a6423b5bc1e5eb398",
+      "domain": "ecosystem",
+      "files": {
+        "AUDIT.md": "90312d201cd8ce7dc8add4147570cd47cdb6c901e9980951d9f7b4851b738524",
+        "PLAN-TEMPLATE.md": "e25250c49937e183cca5bc42a057d9f5407a0cacd30d0aad1a4b6d59d7b2a844",
+        "SKILL.md": "632be90e04261192112571b05abd5708fbb846808a4a7780717ee206daa6c6f6"
+      }
+    },
+    "ecosystem/learn-taste": {
+      "bundleHash": "5daa089c1d38ad19013a4e2cbc2080ceca60969312604d716c31692b4f7e718c",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "d624b8cd475eec24c5dc3f49b0380b56c8dab8399df11b92d7c9685aa8d4d33e"
+      }
+    },
     "ecosystem/mirai-dashboard-maintenance": {
       "bundleHash": "a3cbffd89327bffa0433907719786208d12e2a73159ac80dc04d1a96e6a8432c",
       "domain": "ecosystem",
       "files": {
         "SKILL.md": "89f15ac3e587db02efe38a3a378892cefbeb1b65a6ec801687c0e8de2fb37380"
+      }
+    },
+    "ecosystem/mobile-native": {
+      "bundleHash": "e60bcca11cbae47d4df0053ce20fea3442cdf855c6a54dd35e1312202e3e8256",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "705e267bc47ea61e4c6f94d121efeebdb994055f482673b8a72f4a0dd62f1968"
       }
     },
     "ecosystem/niu-9router-maintain": {
@@ -1665,6 +1891,44 @@
         "references/9router-config.md": "3067816031c16c81c7ba9187849704de54f88ee8272727432e7c842e324bb49a"
       }
     },
+    "ecosystem/prototype": {
+      "bundleHash": "03bca023dc3d55883183d644660d8ba538ed62a3e3a11dd9d90dddf7fd114391",
+      "domain": "ecosystem",
+      "files": {
+        "PICKER.md": "6c1d7a8d1f34dbc83a2e2068cd49f42107f1d02fb4e80369bb4e978d1e026b8d",
+        "SKILL.md": "30def86c5a5a0794a954b2a046d24c847c7129f316d79892abff73d54d79adc0"
+      }
+    },
+    "ecosystem/remove-animations": {
+      "bundleHash": "916160a76ef149c88ecb8780d36e8595a5f7f00100d99487c534913079ac8bd6",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "228d98a3d05637f2ff8fc2d1c2bd88c14783c8c901105cac39a7ae24a4d3e408"
+      }
+    },
+    "ecosystem/review-animations": {
+      "bundleHash": "0ebc90ab931c83ee92eca57f487aebcf37dc0ed54da5bec1cb92848e93594500",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "9ceb5072ce5d5e51b07efa60817c66d06fc6492b7900b44dff5ff0f8f7bcf188",
+        "STANDARDS.md": "2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e"
+      }
+    },
+    "ecosystem/static-frontend-deploy": {
+      "bundleHash": "fd20016ca925d11886ad21dabad9e7a9916a7e390a9e7067c07b2ffff2abda68",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "17297cbb2bcf065318ebcc8343b5aa1eeed8813f5be4643901ae9b2ccc7ef51f",
+        "references/debug-invisible-errors.md": "d65925f7fabc40054681034e7ef287fff9adb71bd902570d028672397c4beea7"
+      }
+    },
+    "ecosystem/superpowers-self-audit": {
+      "bundleHash": "a7e7cb4e4202efc169398600a4c7a1d9d44e590cc22edcc06e0c7c9a26bbf09e",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "94d6a5f7dbcec7a4c8fad2c8e420f80ad3f73de93ee053ef00872253d29bee81"
+      }
+    },
     "ecosystem/utcp-integration": {
       "bundleHash": "63f17aeb30356d439cc51fd15ae5741778898124de10b63c98effd67de1a059c",
       "domain": "ecosystem",
@@ -1672,11 +1936,47 @@
         "SKILL.md": "75e178d66bee002bbdc11aee2e005ccfc84c217fe75c391d2188e490564d9542"
       }
     },
+    "ecosystem/vps-service-exposure": {
+      "bundleHash": "5243ea89b9ae431ce3ff5daad47bb0d8659402f072d7299b237035a90d234a74",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "9de007c88588ba45aa1eb7ac28fd213d6dfe1eeffbd935fd4a59e7b55a3edb5e",
+        "references/9drive-storage-gateway.md": "ab5556db55c060853148288cb1e35ab5535d81a4eac25cbccbc65606a0ea0f7f",
+        "references/compose-service-deploy.md": "715c56d3466f26688faaeea46ed596460c9090a12050b942f10175637da1b481",
+        "references/drive-backup-rotation.md": "683d4f6c6b2e1c8a953ecd9ea89e8e51072d896f64055c0758e8d57ed806ff4d",
+        "references/google-oauth-callback.md": "8c8b21d2e09a7189e3ad0d719a72368e5037392f31ebf058e85f23f1b5d6a3bf",
+        "references/node-app-vps-deploy.md": "3ece141171d2dd7b14c21785d1a030a27abc431c1c0ec9268c3166a74fa49c2b",
+        "references/omb-webhooks.md": "14e5e73331421675a1339e922734257fba228e853eeee2c4b5d10b722c531192",
+        "references/vercel-threejs.md": "6b000d3f96396d06722625a8f5fccbbbaadf2402f8f4e60f712f1e6656a143c5"
+      }
+    },
     "ecosystem/wiki": {
       "bundleHash": "49b822879d0af4903f9c751887af8cd689ea88b26932167fcd0af84700c4c5cf",
       "domain": "ecosystem",
       "files": {
         "SKILL.md": "6f0c03b3996dc51e22ad374f81dd7d581fd6a5fc0f6a1d4e3f72860e3690bc61"
+      }
+    },
+    "ecosystem/write-swift": {
+      "bundleHash": "2b31c948c6bb9bad204715f76a87fdce215212782117a98a62fd0093f17878e5",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "ad8f3af70b627c165ecd73ecdba49449e35301dd845c397cf813f06582bbdac2"
+      }
+    },
+    "ecosystem/zb-team-orchestration": {
+      "bundleHash": "d1cb116a97372ac615cc201c692d03d40392bce15e1ea37c52ba6511a7a79cbf",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "9b44cfbb37a3a3daa247a4d914ba4974c9ea646723c83c6ba1c4d8b161f1b745",
+        "references/backtest-methodology.md": "db5e88907ffe2f240760933cd96c7ba97b97b0c1b2375126bf7744f8d1ae116b"
+      }
+    },
+    "ecosystem/zb-vela-ui": {
+      "bundleHash": "4d4e399a23042419435261709420bf424e4f98b50cb2a9d880311d9aa2094bb3",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "d7dd762b2b7c16e3036f8d4f1c53ed9f570df99c7ff5a5615debce4d3c288357"
       }
     },
     "github/github-auth": {
@@ -2234,6 +2534,14 @@
       "domain": "research",
       "files": {
         "SKILL.md": "b85be5a9b86b90287266dd142a0ae9740be926298fbcb772f56b8a4d6451bb12"
+      }
+    },
+    "research/free-model-access": {
+      "bundleHash": "81fb0b867b9221648d87fb2851becb75bb735d456261ce1272a74ce55ebace7a",
+      "domain": "research",
+      "files": {
+        "SKILL.md": "f893dde7eb6d33714bce2c66f6e537d1910c034049af904c1347f6e2212f4ad0",
+        "references/free-model-access.md": "a3d5a4c207924674867156aee9ea4caf7faf733baab7327f32a3dad639220f7d"
       }
     },
     "research/markitdown": {

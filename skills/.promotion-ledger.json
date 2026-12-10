@@ -392,6 +392,342 @@
       "bundleHash": "e7eb2fe91ba9dc044a0af606117efe651e6ce9b3899ef534afc746200050c851",
       "source": "/Users/zaryu/.hermes/skills/mirai-dashboard-maintenance",
       "promotedAt": "2026-11-07T16:30:29.777474+00:00"
+    },
+    "ecosystem/animate": {
+      "name": "animate",
+      "domain": "ecosystem",
+      "files": 2,
+      "bundleHash": "efcffa046a998c6993b6b09c8df7cc1360e0a683a0922d6a66429c550667cfb6",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/animate",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/animate-expo": {
+      "name": "animate-expo",
+      "domain": "ecosystem",
+      "files": 2,
+      "bundleHash": "1d296371b0f839891c34f51e898061882ec7808878ae1ff03b5543b5f7db1f7b",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/animate-expo",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/animation-performance": {
+      "name": "animation-performance",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "f6f89eec61683f81a64086aeaf59ad8306b631cb48dfacd3b648c62ef13d1d5c",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/animation-performance",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/animation-vocabulary": {
+      "name": "animation-vocabulary",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "410543fd0d7602454f8d56e75ee98fdc72fe2dcd1bfc9244d880fac666c26609",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/animation-vocabulary",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/apple-design": {
+      "name": "apple-design",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "4479774108060df9bcb97a3b5241d34efbb30aca243622abb359c826e4cfcf77",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/apple-design",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/ask-emil": {
+      "name": "ask-emil",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "a8a1e618d826c9d9e7e7260c22916b1e1e72ce096ac5736fc1474bc65d6498de",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/ask-emil",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/ask-sonner": {
+      "name": "ask-sonner",
+      "domain": "ecosystem",
+      "files": 2,
+      "bundleHash": "ec89256ebb43d0957ca875bd7e2fff61af6fd4e207d5e8343f82c4b3da416760",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/ask-sonner",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/break-ui": {
+      "name": "break-ui",
+      "domain": "ecosystem",
+      "files": 2,
+      "bundleHash": "6f191c6278f82977cf4328a6e3667846c51cd37b9aa44eb3c26a88ec7de5630c",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/break-ui",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/choreograph": {
+      "name": "choreograph",
+      "domain": "ecosystem",
+      "files": 2,
+      "bundleHash": "2f20527dad546de5262aaefb84d576f02a625ca94bf6c650cb45de141cc76e07",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/choreograph",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/github-composio-ops": {
+      "name": "github-composio-ops",
+      "domain": "devops",
+      "files": 1,
+      "bundleHash": "3a99cfe420fafd51ccc12a6ea34977e9643288f696e1fac51e5bcdb7f8ce1954",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/github-composio-ops",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/hermes-ecosystem-migration": {
+      "name": "hermes-ecosystem-migration",
+      "domain": "devops",
+      "files": 1,
+      "bundleHash": "7ebe295366c820d0b49c13c715b7a8b552612183bc90dd0808afb75bfa488bf0",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/hermes-ecosystem-migration",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/kaggle-gpu-models": {
+      "name": "kaggle-gpu-models",
+      "domain": "devops",
+      "files": 1,
+      "bundleHash": "04c74bf472b390d54a20ceb8a15d8b2af808e197d5659153eab6560abe499756",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/kaggle-gpu-models",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/kaggle-operations": {
+      "name": "kaggle-operations",
+      "domain": "devops",
+      "files": 3,
+      "bundleHash": "4ba546189c0fdf718fea6ab629d954983bdcecce4c7be2324c53e10d038af8ad",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/kaggle-operations",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/niudrive-backup": {
+      "name": "niudrive-backup",
+      "domain": "devops",
+      "files": 3,
+      "bundleHash": "ac070d06e331a827fcb71e41550df4b083c8cc3b11e0aa6bceb3e264c05be9e2",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/niudrive-backup",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/omb-operations": {
+      "name": "omb-operations",
+      "domain": "devops",
+      "files": 2,
+      "bundleHash": "98923e459fdc11fd42352868624e5e2aff6586168e1cc70da20ece7d0f3392f6",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/omb-operations",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/self-hosted-oauth": {
+      "name": "self-hosted-oauth",
+      "domain": "devops",
+      "files": 2,
+      "bundleHash": "0a383e41c257eef6ff9e76d3a4b68378cf0c601df515ce4160f2d0da92e79d0d",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/self-hosted-oauth",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/self-hosted-service-upgrades": {
+      "name": "self-hosted-service-upgrades",
+      "domain": "devops",
+      "files": 2,
+      "bundleHash": "6a5c6706a49516047e6c50194acd3169f465d1e6843ef787f17b88544bc590f9",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/self-hosted-service-upgrades",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/staged-bundle-deployment": {
+      "name": "staged-bundle-deployment",
+      "domain": "devops",
+      "files": 3,
+      "bundleHash": "38d95c277a34c5a79fb88c458295c243f5ebc251e05efede4131c03618ae5d85",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/staged-bundle-deployment",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/vps-ai-tooling": {
+      "name": "vps-ai-tooling",
+      "domain": "devops",
+      "files": 2,
+      "bundleHash": "bbd6fbe87ae9a52f7a21551f61117082ec8fa7304654806bad27710be8235af6",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/vps-ai-tooling",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/vps-remote-access": {
+      "name": "vps-remote-access",
+      "domain": "devops",
+      "files": 1,
+      "bundleHash": "ed5db38762954c3cbc6b6139889d0a78766e3a2482ce1b8aae7a19227363af45",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/vps-remote-access",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/vps-storage-cleanup": {
+      "name": "vps-storage-cleanup",
+      "domain": "devops",
+      "files": 1,
+      "bundleHash": "8e448464955d425125c013895d267ff90ec8ae301506ae17a33aa32472f62375",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/vps-storage-cleanup",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/watch-fit-ai-voice-gateway": {
+      "name": "watch-fit-ai-voice-gateway",
+      "domain": "devops",
+      "files": 1,
+      "bundleHash": "c8b8296957623a18e621f0311dc295332ea0cc7d5f29a9001051ca6dac377fde",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/watch-fit-ai-voice-gateway",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/zb-up": {
+      "name": "zb-up",
+      "domain": "devops",
+      "files": 1,
+      "bundleHash": "8c2e19b383f534a608afde2245f3f366f9e81a0d3d043adca1e6d646b934983d",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/zb-up",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/zb-vela-ecosystem": {
+      "name": "zb-vela-ecosystem",
+      "domain": "devops",
+      "files": 1,
+      "bundleHash": "cc485e4ae6d19f7e6d5a8305e3ae7ff421420bdad39ecd9c9190cbc862bd751b",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/zb-vela-ecosystem",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "devops/zb-vela-ui-debug": {
+      "name": "zb-vela-ui-debug",
+      "domain": "devops",
+      "files": 1,
+      "bundleHash": "ec060bddcce5c0e0f67b474a5aba8d4a3a734494506ef83cad084c7f79615d1e",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/devops/zb-vela-ui-debug",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/emil-design-eng": {
+      "name": "emil-design-eng",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "6493fcf247811cdbda80f1afdba3a04e3300eebf2cad056769ae13fe3adeb924",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/emil-design-eng",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/find-animation-opportunities": {
+      "name": "find-animation-opportunities",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "9b9a45e0d4730b87d123d2b70c3f442205fd05dca9904aa44072e5bc07aba099",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/find-animation-opportunities",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/gestures": {
+      "name": "gestures",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "d39c9e4736a17eee03524c867e45203e32c1cf9bef63cb9e7b9e09711e5be8c4",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/gestures",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/improve-animations": {
+      "name": "improve-animations",
+      "domain": "ecosystem",
+      "files": 3,
+      "bundleHash": "be35f479ef6ddc34746e0eed759f2f68a43b6de0d0d0b24a6423b5bc1e5eb398",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/improve-animations",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/learn-taste": {
+      "name": "learn-taste",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "5daa089c1d38ad19013a4e2cbc2080ceca60969312604d716c31692b4f7e718c",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/learn-taste",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/mobile-native": {
+      "name": "mobile-native",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "e60bcca11cbae47d4df0053ce20fea3442cdf855c6a54dd35e1312202e3e8256",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/mobile-native",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/prototype": {
+      "name": "prototype",
+      "domain": "ecosystem",
+      "files": 2,
+      "bundleHash": "03bca023dc3d55883183d644660d8ba538ed62a3e3a11dd9d90dddf7fd114391",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/prototype",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/remove-animations": {
+      "name": "remove-animations",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "916160a76ef149c88ecb8780d36e8595a5f7f00100d99487c534913079ac8bd6",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/remove-animations",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "research/free-model-access": {
+      "name": "free-model-access",
+      "domain": "research",
+      "files": 2,
+      "bundleHash": "81fb0b867b9221648d87fb2851becb75bb735d456261ce1272a74ce55ebace7a",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/research/free-model-access",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/review-animations": {
+      "name": "review-animations",
+      "domain": "ecosystem",
+      "files": 2,
+      "bundleHash": "0ebc90ab931c83ee92eca57f487aebcf37dc0ed54da5bec1cb92848e93594500",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/review-animations",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/static-frontend-deploy": {
+      "name": "static-frontend-deploy",
+      "domain": "ecosystem",
+      "files": 2,
+      "bundleHash": "fd20016ca925d11886ad21dabad9e7a9916a7e390a9e7067c07b2ffff2abda68",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/static-frontend-deploy",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/superpowers-self-audit": {
+      "name": "superpowers-self-audit",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "a7e7cb4e4202efc169398600a4c7a1d9d44e590cc22edcc06e0c7c9a26bbf09e",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/superpowers-self-audit",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/vps-service-exposure": {
+      "name": "vps-service-exposure",
+      "domain": "ecosystem",
+      "files": 8,
+      "bundleHash": "5243ea89b9ae431ce3ff5daad47bb0d8659402f072d7299b237035a90d234a74",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/vps-service-exposure",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/website-builder": {
+      "name": "website-builder",
+      "domain": "ecosystem",
+      "files": 3,
+      "bundleHash": "72b70ad87a94ed3bf130ca86114be05adf512fa82e81a49a5bf941879f9e96d5",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/website-builder",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/write-swift": {
+      "name": "write-swift",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "2b31c948c6bb9bad204715f76a87fdce215212782117a98a62fd0093f17878e5",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/write-swift",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/zb-team-orchestration": {
+      "name": "zb-team-orchestration",
+      "domain": "ecosystem",
+      "files": 2,
+      "bundleHash": "d1cb116a97372ac615cc201c692d03d40392bce15e1ea37c52ba6511a7a79cbf",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/zb-team-orchestration",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/zb-vela-ui": {
+      "name": "zb-vela-ui",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "4d4e399a23042419435261709420bf424e4f98b50cb2a9d880311d9aa2094bb3",
+      "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/zb-vela-ui",
+      "promotedAt": "2026-12-10T04:43:16.130302+00:00"
     }
   },
   "ignored": {
@@ -425,7 +761,7 @@
     },
     "hermes-agent": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "opencode": {
       "reason": "bundled",
@@ -433,7 +769,7 @@
     },
     "architecture-diagram": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "ascii-video": {
       "reason": "bundled",
@@ -453,7 +789,7 @@
     },
     "humanizer": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "manim-video": {
       "reason": "bundled",
@@ -477,7 +813,7 @@
     },
     "email-inbox-triage": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "himalaya": {
       "reason": "bundled",
@@ -517,11 +853,11 @@
     },
     "google-workspace": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "maps": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "meeting-action-items": {
       "reason": "bundled",
@@ -537,11 +873,11 @@
     },
     "powerpoint": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "product-price-monitor": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "teams-meeting-pipeline": {
       "reason": "bundled",
@@ -549,7 +885,7 @@
     },
     "weekly-review-planning": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "xlsx": {
       "reason": "bundled",
@@ -557,11 +893,11 @@
     },
     "arxiv": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "competitor-news-monitor": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "grounded-citations": {
       "reason": "bundled",
@@ -593,19 +929,19 @@
     },
     "node-inspect-debugger": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "python-debugpy": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "spike": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "test-driven-development": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
     },
     "blocked-page-recovery": {
       "reason": "bundled",
@@ -625,5 +961,5 @@
     }
   },
   "tombstones": [],
-  "updatedAt": "2026-11-13T17:36:59.532865+00:00"
+  "updatedAt": "2026-12-10T04:43:16.130302+00:00"
 }

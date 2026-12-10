@@ -1,0 +1,72 @@
+---
+name: github-composio-ops
+description: Use when pushing to GitHub or sending Telegram via Bot API.
+version: 1.0.0
+author: Hermes ZB
+license: MIT
+metadata:
+  hermes:
+    tags: [github, composio, telegram, vps]
+    related_skills: [hermes-agent]
+---
+
+# GitHub & Telegram operations from the VPS (Composio proxy + Bot API)
+
+## When to Use
+- Create/update a GitHub repo or push files from the VPS (git push is broken here).
+- Send a Telegram notification/message to a user chat or ZB-Group topic from the VPS.
+- Any task ending with "commit to GitHub" or "kirim ke ZB-Group/topik X".
+
+# GitHub & Telegram operations from the VPS (Composio proxy + Bot API)
+
+## GitHub: repos are API-managed, not git-pushed
+1. `git push` from the VPS exits 128 (no usable credential). NEVER retry-push; go straight to the API.
+
+**Listing all repos:** the managed tool `GITHUB_LIST_REPOSITORIES_FOR_THE_AUTHENT_*` returns only the first page (~30 repos) — it is NOT the full list. To enumerate everything, paginate `~/.local/bin/composio proxy 'https://api.github.com/user/repos?per_page=5&page=<n>&sort=updated' -t github --skip-connection-check` and dedupe by repo `id`; stop when a page returns fewer than 5. Use `per_page=5`: the proxy silently cuts any response over ~20KB, so `per_page=100` and even `per_page=15` come back as unterminated/truncated JSON (strict `json.loads` fails on control chars), while 5 stays under the cut. Don't try to repair a truncated array with `raw_decode` — re-fetch with a smaller page size. Append each batch to a file as you go so a later parse failure does not lose repos already collected.
+2. Create repo via `composio proxy https://api.github.com/user/repos -X POST -t github -d '{"name":"...","private":true,"description":"...","auto_init":false}' --skip-connection-check`. The managed tool `GITHUB_CREATE_A_REPOSITORY_FOR_THE_AUTHE_*` has an EMPTY parameter schema — it cannot set a name or visibility, so do not rely on it. GitHub defaults new repos to PUBLIC unless `private:true` is passed explicitly; when in doubt create private and offer to flip it public after the payload is verified. Check name availability first with `GET /repos/<owner>/<candidate>` (404 = free) so a rename does not collide with an existing repo.
+3. Push files via Composio proxy to the Contents API — one PUT per file, base64 content:
+   ```
+   composio proxy https://api.github.com/repos/<owner>/<repo>/contents/<path> \
+     -X PUT -t github -d '<json: owner, repo, path, branch=main, message, content=<base64>>' \
+     --skip-connection-check
+   ```
+   Drive it from a Python loop over the file list (`"sha" in stdout` = success) rather than typing per-file calls.
+4. Verify with `composio proxy https://api.github.com/repos/<owner>/<repo>/git/trees/main -t github` — confirm every expected path is in the tree before reporting done.
+5. Update a file the same way (PUT overwrites); no SHA needed.
+6. Large batch pushes (>50 files) hit GitHub rate limits: batch the PUT loop to fit inside one execute_code call (240s budget, no per-call timeout-extension loop), then re-derive the remaining list from a fresh tree listing rather than trusting a saved list — probes made while rate-limited return false 404s. For files that already exist remotely the PUT rejects with 422 `"sha" wasn't supplied` — GET the file's SHA first (`contents/<path>?ref=main`) and pass it as `sha`; a 422 on a PUT is proof the file EXISTS, so never treat it as a retry signal. The `sha` must be the FULL 40-char blob sha — a truncated one (e.g. from a short display) fails PUT with `does not match <path>`; that message means SHA mismatch, not rate limiting. Compute the expected local blob sha (`sha1(b"blob %d\0" % data)`) and require it to equal the remote GET's sha before PUTting; then verify the PUT response's `content.sha`.
+7. `git/trees/main?recursive=1` output through the proxy can be truncated/corrupted by control chars (fails strict JSON parse, undercounts blobs); parse with `strict=False` and cross-check against per-file GETs before concluding a file is missing. `contents/<dir>` listings cap around ~46 entries regardless of `per_page` — use per-file GET with `git hash-object` comparison as the ground truth for parity.
+8. **Large single-file GETs (>~20KB) get cut mid-JSON by the composio proxy**, corrupting the base64 payload (decode fails or content is silently shorter than the repo's `size` field). Two reliable workarounds: (a) redirect the proxy output to a file in the shell command itself (`composio proxy ... > /tmp/out.json`) — the truncation happens in captured stdout, not in the file; (b) for file bodies, use raw media Accept headers or fetch per-file and always compare the decoded byte length against the JSON `size` field before writing. Never trust a save whose decoded size is missing or smaller — a truncated TSX file breaks `npm run build` with phantom syntax errors. Do not round-trip a binary blob back through the proxy to verify it: high bytes (>127) come back mangled as U+FFFD and `?ref=main` can return metadata with `encoding: none` and an empty `content`. Verify blob parity by comparing a locally computed Git blob sha (`sha1(b"blob %d\0" % data)`) against the remote GET's `sha` instead of re-downloading the body — this also avoids multiplying rate-limit exposure.
+
+9. When the proxy turns slow/times out mid-session (rate limiting), stop hammering it for verification — a proxy GET can hang past a 90s subprocess timeout once limiting kicks in. Put the whole push+sha-fetch loop in a bash script with `sleep 45-60` between attempts and run it via `terminal(background=true, notify=true)` instead of an execute_code loop — execute_code's kernel dies on its own timeout and loses the collected SHA state mid-batch. If the repo is **public**, `git clone --depth 1` + `diff -r <local> <clone> --exclude=.git` is a stronger byte-per-byte parity check than per-file proxy GETs and needs no token. For **private** repos, verify per-file via Contents GET sha == local `git hash-object` when the proxy recovers; a timeout on a GET is not evidence of a failed PUT — every PUT that returned a matching blob sha already proved integrity. Prefer the 3-call Git Data API (blob → tree → commit) over Contents PUT when a single file exceeds the ~20KB cut. Verify the whole repo with ONE `git/trees/main?recursive=1` GET (retry up to 3×) and hash-compare every local blob, instead of one GET per file — per-file GETs multiply the rate-limit exposure.
+9b. For PUT bodies larger than a few KB, write the JSON to a temp file and pass `--data @/tmp/body.json` — passing base64 as an inline CLI argument hits the OS argument-size limit (`Argument list too long`) for files well below the 20KB proxy cut. Never build that JSON by capturing base64 through execute_code stdout: the captured string is truncated past a few tens of KB, producing a 422 `content is not valid Base64` even though the local file is fine. Base64-encode and `json.dump` straight to the temp file in-process, and use absolute paths in Python strings (shell `~` does not expand inside them). Compute the expected blob sha locally (`sha1(b"blob %d\0" % len(data) + data)`) and compare it against the PUT response's `content.sha` to confirm integrity. A PUT that responds with only `message/documentation_url/status` keys is an ERROR — 422 means either missing `sha` for an existing file or invalid/truncated base64 — not success; check for a `content` key before counting it as done.
+9c. Merge via `PUT /pulls/:n/merge` with `merge_method: merge`; verify by re-reading the base branch HEAD. Closing a superseded PR: `PATCH /pulls/:n` with `{"state":"closed"}`.
+10. When creating a new repo for a live system, make the pair: PUBLIC repo = setup/config (generified paths `$HOME`/`$NODE_DIR`, `*.env.example` placeholders, no real credentials) + PRIVATE `-secrets` repo = actual env files, runtime state (bots.json, souls, config with engine keys), production systemd units. Run the leak-audit on the PUBLIC payload even harder — anything generated from live config tends to carry tokens (unit files embed tokens in `Environment=` lines; scrub or route them to the secrets repo).
+11. **Before backing up credentials, check repo visibility and `gitignore` first.** A request to place credentials in a repo's `vault/` is unsafe when that repo is PUBLIC or ignores `vault/` (gitignored content is never pushed, so "centralized in GitHub" silently fails). Verify with `GET /repos/<owner>/<repo>` (`private` field) and read `.gitignore`; if unsafe, state the conflict and get an explicit decision rather than pushing plaintext. Default safe target: the existing PRIVATE `*-secrets` repo.
+12. **Encrypted credential backup recipe** (works even when no GPG key exists): generate a dedicated keypair on the VPS (`gpg --quick-generate-key`, passphrase from `openssl rand -base64 32` into a mode-600 file), tar the secret files and `gpg --encrypt --recipient <fpr>` the archive, commit only the `.gpg` blob + `--armor --export` public key + a metadata-only manifest to the PRIVATE repo. Keep private key and passphrase only in VPS `~/.gnupg/` (700/600) — never in any repo. Verify by decrypting to a list of filenames (`gpg -d ... | tar -tf -`) and by comparing the pushed blob bytes to local. Then `shred -u` the plaintext staging files. Note explicitly which credentials could NOT be included (e.g. keys held on an unreachable Mac) rather than claiming a complete backup.
+
+### Importing an existing local directory as a new repo
+Build the file list in Python by walking the tree with `.git`, `__pycache__`, `*.pyc`, `*.bak` and `*.pre-fase1` excluded, dump it to a JSON file, then PUT each file with base64 written straight to a temp payload file (never through stdout). Contents API import creates a fresh commit history — it does NOT preserve the source repo's commits; say so explicitly and only pursue full history via a real `git push` with a working token when the user asks. Verify every remote blob sha against the locally computed `sha1(b"blob %d\0" + data)`. For a renamed repo, add a one-line note at the top of the remote README stating the old name and why it changed.
+
+## Review + merge + deploy an external PR (frontend-only repos like niudrive)
+1. `GET /pulls` → check `mergeable`/`mergeable_state` (clean = no git conflict); `GET /pulls/:n/files?per_page=10` paginated (large pages get cut too).
+2. Compare the PR's changed-file list against what changed on main since the PR base — zero overlap = merge-safe even when the PR is many commits behind.
+3. Verify production-safety assumptions against the REAL env files (`.env.production`), not just the diff — e.g. an API-URL default change is harmless if prod env uses a non-loopback URL.
+4. Merge via `PUT /pulls/:n/merge -d '{...}'`; then deploy to the VPS by fetching every changed file from `contents?ref=<merge-sha>` (with workaround 8a), writing them into the local tree, running `npm run build` for frontend and/or backend, restarting the systemd user units, and health-checking both.
+5. If the PR touches the DB schema, dump the affected tables (and a full DB dump for small DBs) BEFORE running `prisma migrate deploy`; verify the migration landed via the `_prisma_migrations` table. Keep `.bak` copies of overwritten files until the health check passes, then delete them.
+6. When several PRs cover the same fix, check whether a newer PR supersedes the older one (same file, larger diff, PR body saying so) BEFORE merging both — merge only the superset and close the other with state PATCH; merging both re-introduces the bug the revert removed.
+
+## Refreshing a narrative status doc from a live audit
+When asked to update documentation to the actual ecosystem state, re-measure before writing — never edit figures from memory: audit system (`date`, `uptime -p/-s`, `df -h /`, `free -h`), services (`systemctl --user is-active` + `sudo systemctl is-active`), the domain matrix (`curl -s -o /dev/null -w '%{http_code}'` loop), installed package.json versions, timers plus `journalctl --since` for the last backup summary. Then rewrite the header/ringkasan with the new audit date, KEEP the historical decision sections intact, push via Contents API with the current SHA, and verify remote blob bytes == local. Grep the new file for stale literals (old job IDs/dates) carried across revisions before pushing, and run the leak audit on the whole payload.
+
+## MANDATORY before any push: leak audit
+Grep the whole payload tree for `eyJ` (JWT), 64-hex strings, `sk-`, `Bearer `, password/key assignment literals — treat ANY match as a blocker until explained. Do this on the local copy right before pushing, every time, even for files you believe are clean. (docker_image pins in kernel metadata contain 64-hex digests — not secrets, but remove the pin anyway: auto-pinned images have broken runs before.)
+
+## Telegram: send notifications from the VPS without exposing the token
+- Bot token lives in `/home/agentuser/.hermes/.env`; read it in-process and never print it. Send via `curl -X POST https://api.telegram.org/bot$TOKEN/sendMessage` with `chat_id`, optional `message_thread_id` (ZB-Group topics: 2=research, 3=writing, 4=development), `parse_mode=Markdown`.
+- The gateway poller consumes incoming group messages — outbound-only from here; user replies arrive in the gateway sessions, not to a script.
+
+## Pitfalls
+- **Any systemd user service that shells out to `composio` must list `~/.local/bin` in its `Environment=PATH=` line** — the service env does not inherit the interactive shell PATH, so the backup/push script boots fine but dies at the first composio call with an opaque exit 1. Fix in the unit file, `systemctl --user daemon-reload`, then re-run the service once to confirm success before trusting the timer again; a timer that has been failing silently shows up as `failed (Result: exit-code)` in `systemctl --user status` while the cron-like schedule keeps firing.
+- Passing `content: null` to a Contents PUT fails upstream; always base64-encode real bytes.
+- Verify pushes by reading the tree, not by trusting per-file `OK` lines.
+- When a fetched deployment doc shows `...` mid-body, re-fetch it via the Contents API base64 `content` field before following its instructions — web/raw fetches elide the middle of long markdown and acting on the truncated steps skips required setup.
