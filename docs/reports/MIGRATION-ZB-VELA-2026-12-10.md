@@ -13,7 +13,7 @@ Seluruh ekosistem zb-vela (OMB, 9Router, Hermes composition, niudrive, DSH lama,
 | F0 | Final-backup → niudrive (`zb-vela-final-backup`, system/MySQL/var/vault/manifests, checksum OK); cleanup repo tersinkron GitHub dihapus dari VPS | ✅ 9 Des 2026 |
 | F1 | Snapshot paket P3–P7 → tar.gz GPG (`migration-pack-20261210.tar.gz.gpg`, 190 MB, sha256 `d41abbe6…ef dab`) → Taildrop ke Mac → **3 file diterima pemilik** | ✅ 10 Des 2026 |
 | F2 | Dokumentasi & registry (DECISIONS, topology §4/§8, project-catalog, deployment-status, BACKLOG, ECOSYSTEM-STATUS) | ✅ 10 Des 2026 (commit `a20d33e`) |
-| F3 | Restore runtime di Mac: OMB (STOP→tulis→START), 9Router DB + base_url localhost + context pin, Hermes merge config (jaga skill bank Mac, promosi via `promote-skills.py`), systemd→launchd, DSH lama, yt-oauth re-auth manual | ⬜ |
+| F3 | Restore runtime di Mac: OMB (STOP→tulis→START), 9Router DB + base_url localhost + context pin, Hermes merge config (jaga skill bank Mac, promosi via `promote-skills.py`), systemd→launchd, DSH lama, yt-oauth re-auth manual | 🟡 step 0–1 selesai 10 Des: kunci+ekstraksi (6 staging), 40 skill promosi (2 ditahan: `break-ui`/`website-builder` karena kebijakan glif), plugin 4 digabung, config Mac tidak ditimpa. Step 2 tertunda: aplikasi OMB belum ada di Mac (data `p3-omb` siap; unit di `p1p2-docs/units`) |
 | F4 | Cloudflare tunnel Mac: ingress replace-style + CNAME baru per hostname (jangan pinjam hostname hidup); Bot Fight Mode OFF | ⬜ |
 | F5 | Go-live & dekomisi: dry-run restore (aturan besi #7), verifikasi endpoint 200/401, laporan GO-LIVE, VPS hidup sampai 15 Des (cron backup tetap), mati 17 Des | ⬜ |
 
