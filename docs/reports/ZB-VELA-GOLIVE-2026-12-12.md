@@ -80,3 +80,17 @@ Setelah gas, proses background niudrive/zb-humanoid dipindah ke launchd:
 - `com.zbvela.zb-humanoid` → PID 45247, `:3001`
 
 Verifikasi lokal: `:3001/api/health`, `:4000/health`, `:5173/api/health` semuanya **200**. Publik: niudrive `200/200`, upload API `201`; zb-humanoid `/api/health` **200**. Dua plist niudrive dan wrapper humanoid sudah diperbaiki (PATH absolut); `launchctl print` menunjukkan ketiganya `running`/`active`, `last exit code = (never exited)`.
+
+## Final dump verification — 2026-12-12
+
+Remote file: `/home/agentuser/mysql-prod-final-20261212.sql.gz` on zb-vela
+Size: **18.682.882 B**
+SHA-256: `4a8f77e7136645c388487393a46ae6ad5d92791c5e616ccc95f23f6f15903fe9`
+
+Imported in background into isolated DB `9drive_final_check` (streamed via SSH + `gunzip`; no partial file used, live `9drive_prod` untouched):
+
+- import exit `0`
+- **19 tables**
+- counts: `users` 29, `connected_accounts` 9, `files` 54.272, `folders` 10.481, `storage_accounts` 9, `upload_sessions` 64.224, `api_keys` 2
+
+`9drive_prod` has 54.276 files / 64.228 sessions, i.e. +4 test uploads after the final production baseline. Final dump is the clean production baseline; compatibility with local MySQL 8.4 is proven by this import and by the earlier `7b6e9dae…` import.
