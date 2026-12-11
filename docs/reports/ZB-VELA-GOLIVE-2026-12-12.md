@@ -94,3 +94,10 @@ Imported in background into isolated DB `9drive_final_check` (streamed via SSH +
 - counts: `users` 29, `connected_accounts` 9, `files` 54.272, `folders` 10.481, `storage_accounts` 9, `upload_sessions` 64.224, `api_keys` 2
 
 `9drive_prod` has 54.276 files / 64.228 sessions, i.e. +4 test uploads after the final production baseline. Final dump is the clean production baseline; compatibility with local MySQL 8.4 is proven by this import and by the earlier `7b6e9dae…` import.
+
+## UI/OAuth soak probe — 2026-12-12
+
+- Login/register pages: `200` HTML.
+- API session login: `accessToken`/`refreshToken`/`user` returned; session upload via `POST /api/uploads` with Bearer JWT → **201** (Google Drive, status active).
+- `/api/auth/google/url` → **200** with Google OAuth URL; full Google consent/bot conversation not exercised.
+- Browser automation/CDP was not reachable for an interactive click-through; UI interactive login remains **UNCHECKED** beyond API session behavior and page HTTP 200.
