@@ -104,3 +104,21 @@
 - **Batasan:** app repo `Niumination/watch-fit-ai` tetap active untuk build HAP/P2P; hanya gateway runtime yang diarsipkan. Domain/tunnel tidak diubah; setelah VPS zb-vela mati 17 Des, pastikan tidak ada trafik ke gateway mati.
 - **Restore:** extract arsip; pulihkan `.env` dari sumber (jangan commit) atau regenerasi; pastikan 9Router/OMB/Piper; patch URL/context; uji selftest lalu jalur audio. Lihat `ARCHIVED.md`.
 - **Verifikasi:** archive sha256 cocok; ekstrak ke scratch; `diff -qr` vs source (kecuali `.env`/pycache) 0 perbedaan; 49 file; tidak ada `.env` di arsip.
+
+## D-2026-1212-01 — GO-LIVE zb-vela: niudrive & zb-humanoid cutover ke Mac; domain mati diarsipkan
+
+- **Status:** BERLAKU (soak 24 jam per domain; wave-2 dan cleanup temp part menunggu gas terpisah)
+- **Keputusan:** Pemilik memberi gas 12 Des 2026. Cutover `niudrive.abstract.biz.id` dan `zb-humanoid.abstract.biz.id` dari VPS `zb-vela` ke Mac `zhalls-macbook-pro` (tunnel `zb-mac`, UUID `e4b5ab99-8e6f-4f4a-be43-b01a5608a6f7`) — sesuai final P/A/M. `opencraft` dan `api/ombrelay` final A (tidak diputus/diarsipkan; VPS tetap), `pipatung` final M (arsip setelah konfirmasi proses), `voice` tetap P/archived. Domain mati tidak di-repoint DNS ke route yang tidak ada.
+- **Data niudrive:** dump produksi MySQL VPS `mysql-prod.sql.gz` 20.728.403 B, sha256 `7b6e9dae7893a2be24a6f1424dbfe8cefdbabd3571dd7109f94cb249b7cd7590`; diimport ke DB lokal `9drive_prod` (19 tabel, 29 user, 9 connected accounts, 54.272 file, 64.224 upload session sebelum upload uji). Storage niudrive adalah Google Drive remote (54.272 file, semua `google_drive`); tidak ada file bytes di server disk, jadi tidak ada pemindahan file lokal. F5 arsip berisi repo/backup, bukan file upload pengguna.
+- **Verifikasi niudrive:** Mac backend `:4000/health` 200; frontend `:5173/` 200 dan `/api/health` 200; public `https://niudrive.abstract.biz.id/` 200, `/api/health` 200, upload nyata POST `/api/v1/uploads` **201** dengan file uji (D42) ke Google Drive. Build frontend dengan `preview.proxy` ke `:4000` agar path `/api` dan `/api/v1` berjalan di preview.
+- **Verifikasi zb-humanoid:** Mac `:3001/api/health` dan `/api/humanoid/status` 200; public API 200. Root 404 karena repo source `Niumination/zb-humanoid` tidak punya static `utils`/dist; ini status sama dengan VPS sebelum cutover, bukan regresi. VPS proses tetap hidup sampai soak.
+- **Rollback:** DNS record `niudrive`/`zb-humanoid` balik ke UUID lama `3a74a97c-f6a7-452d-b0e4-a939e4b57591`; cloudflared lama VPS tidak dimatikan sebelum soak dan semua domain terverifikasi. Wave-2 deletion + cleanup temp part tetap butuh persetujuan terpisah.
+- **Konsekuensi:** layanan Mac sekarang berjalan sebagai proses background (launchd load pending); disk Mac 108G dipakai / 3,7G bebas (97%). F5 restore proof service-level tetap berlaku; upload/OAuth/bot conversation tetap perlu uji lanjutan.
+- **Verifikasi:** `scripts/validate-ecosystem.py` → OK 5 devices, 15 services, 9 domains, 1 backups; probe publik & lokal tercatat di `docs/reports/ZB-VELA-GOLIVE-2026-12-12.md`.
+
+## D-2026-1212-02 — LAUNCHD TAKEOVER NIIDRIVE & ZB-HUMANOID
+
+- **Status:** BERLAKU
+- **Keputusan:** Setelah gas pemilik 12 Des 2026, proses background niudrive backend/frontend dan zb-humanoid dipindah ke launchd: `com.zbvela.niudrive-backend`, `com.zbvela.niudrive-frontend`, `com.zbvela.zb-humanoid`. Wrapper humanoid diberi PATH absolut karena launchd tidak memasukkan `~/.zshrc`; plist niudrive memakai wrapper dengan `/usr/local/bin/node` dan env file mode 600.
+- **Verifikasi:** `launchctl print` ketiganya `running`/`active`, `last exit code = (never exited)`; lokal `:3001/api/health`, `:4000/health`, `:5173/api/health` 200; publik niudrive 200/200, upload 201, zb-humanoid API 200.
+- **Batas:** soak 24 jam per domain tetap berjalan; wave-2/cleanup temp part menunggu gas terpisah. Rollback: `launchctl bootout` label, lalu jalankan ulang proses background lama bila diperlukan.

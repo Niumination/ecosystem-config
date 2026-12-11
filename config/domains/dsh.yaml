@@ -1,0 +1,12 @@
+id: dsh
+name: dsh.niumination.id
+service: dsh
+device: dsh
+tunnel: unknown
+target: unknown
+decision: P
+status: pending-fase3
+public_status: "502"
+evidence: "Public 502 on 2026-12-11; separate VPS"
+notes: >
+  Pending until the Fase 3 path is ready. Do not include in zb-vela deletion.

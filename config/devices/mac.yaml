@@ -1,0 +1,39 @@
+id: mac-zhalls
+hostname: zhalls-macbook-pro
+platform: macOS
+role: primary-agent-services
+address: 100.120.57.37
+status: active
+inventory:
+  date: "2026-12-12"
+  disk: "128G, 107G used, 5.1G free (96%)"
+  launchd:
+    - com.zbvela.omb
+    - com.zbvela.zb-mac
+    - com.zbvela.9router
+    - com.zbvela.yt-oauth
+    - com.zbvela.9router-scrub-proxy
+    - com.mirai.mission-control
+    - ai.hermes.gateway
+    - com.zbvela.niudrive-backend
+    - com.zbvela.niudrive-frontend
+    - com.zbvela.zb-humanoid
+  listeners:
+    - "127.0.0.1:8798"
+    - "127.0.0.1:8801"
+    - "127.0.0.1:20128"
+    - "127.0.0.1:20271"
+    - "127.0.0.1:8099"
+    - "127.0.0.1:8800"
+    - "127.0.0.1:9377"
+    - "*:3001 (zb-humanoid)"
+    - "*:4000 (niudrive)"
+    - "127.0.0.1:5173 (niudrive)"
+notes: >
+  Primary Mac for OMB, yt OAuth, 9Router, scrub proxy, Mirai, Hermes, and the
+  zb-mac tunnel. niudrive and zb-humanoid API cut over here on 2026-12-12.
+  niudrive is on :4000/:5173 (frontend proxies /api to :4000); zb-humanoid is
+  API-only on :3001. All three run under launchd and were verified running
+  2026-12-12 ~19:20Z; public niudrive 200/200 and upload 201, zb-humanoid
+  API 200. Do not treat a public 200 as proof that a Mac service is alive
+  without a direct localhost probe.

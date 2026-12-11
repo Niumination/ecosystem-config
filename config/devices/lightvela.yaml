@@ -1,0 +1,29 @@
+id: lightvela
+hostname: lightvela
+platform: linux
+role: secondary-host
+address: 100.65.20.34
+status: active
+inventory:
+  date: "2026-12-11"
+  running_services:
+    - agroclimate-api.service
+    - agroclimate.service
+    - cloudflared.service
+    - cloudflared-tunnel.service
+    - hermes-gateway.service
+    - lightvela-dash.service
+    - mata-loop.service
+    - mata-web.service
+    - nine-router.service
+  listeners:
+    - "127.0.0.1:7444"
+    - "127.0.0.1:7455"
+    - "127.0.0.1:8080"
+    - "127.0.0.1:8787"
+    - "127.0.0.1:20128"
+    - "127.0.0.1:8799"
+notes: >
+  Secondary host with 9Router, MATA, agroclimate, LightVela dashboard, and its
+  own Cloudflare tunnels. Not the zb-vela legacy target; keep separate until
+  the inventory confirms ownership.

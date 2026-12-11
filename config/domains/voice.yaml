@@ -1,0 +1,12 @@
+id: voice
+name: voice.abstract.biz.id
+service: voice
+device: zb-vela
+tunnel: unknown
+target: unknown
+decision: P
+status: archived
+public_status: "404"
+evidence: "Public 404 on 2026-12-11; archived voice gateway"
+notes: >
+  Restore only if a watch device still needs it; otherwise leave archived.

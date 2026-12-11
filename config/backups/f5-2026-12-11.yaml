@@ -1,0 +1,47 @@
+id: f5-2026-12-11
+device: zb-vela
+kind: full
+status: verified-service-restore
+date: "2026-12-11"
+archive:
+  home: /tmp/zb-final-20261211-130657.tar.gz.part-00..02
+  system: zb-final-system-20261211-130657.tar.gz
+  mysql: zb-final-mysql-20261211-130657.sql.gz
+  mysql_sha256: 6fc406a1bbca43c5598b5b275d29bf4b030e14293646f1898f404b54e3c4c55c
+  root_supplement: zb-final-root-20261211-131500.tar.gz
+  root_sha256: cb9c4183a15ae6c4cf5bceadddf0370ee1525be87c4d4975c6c5a38837337823
+upload: zb-vela-final-backup
+restore_drill:
+  status: full-extract-on-mac
+  gzip_test: ok
+  tar_entries: 125291
+  full_extraction: ok
+  extracted_size: "4.1 GB"
+  extracted_files: 107217
+  key_checksums: ok
+  archive_sha256: 99fa80bfe976ce590a1f56650f2983477d0e074c6721a73717d922662a34a2cd
+  service_level_restore:
+    status: passed
+    date: "2026-12-12"
+    isolation: mac-local-test-processes
+    mysql:
+      server: MySQL 8.4.0 official tarball, isolated datadir, port 3307
+      app_only_import_exit: 0
+      tables_in_9drive: 19
+      users_in_9drive: 29
+    omb:
+      api_health_port: 8797
+      api_health: ok
+      webhook_health_port: 8796
+      webhook_ready: true
+    niudrive:
+      backend_health_port: 4000
+      backend_health: ok
+      frontend_preview_port: 5173
+      frontend_preview: ok
+      frontend_build_exit: 0
+    live_omb_8798: ok
+notes: >
+  Final backup is safe; full extraction and service-level restore on Mac are
+  complete. GO-LIVE/cutover DNS/wave-2 deletion still require explicit
+  approval and are not performed. Do not delete temp parts before GO-LIVE.

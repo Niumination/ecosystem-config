@@ -1,0 +1,38 @@
+id: zb-vela
+hostname: zb-vela
+platform: linux
+role: legacy-vps
+address: 100.77.18.39
+status: decommission-pending
+inventory:
+  date: "2026-12-11"
+  disk: "50G, 45G used, 2.2G free (96%)"
+  uptime: "55 days"
+  running_services:
+    - ombnew.service
+    - zb-humanoid.service
+    - omb-relay-bridge.service
+    - 9router.service
+    - 9router-scrub-proxy.service
+    - niudrive-backend.service
+    - niudrive-frontend.service
+  listeners:
+    - "127.0.0.1:8799"
+    - "127.0.0.1:8801"
+    - "0.0.0.0:3001"
+    - "127.0.0.1:5173"
+    - "0.0.0.0:4000"
+    - "127.0.0.1:20128"
+    - "127.0.0.1:20271"
+  cloudflared:
+    unit: cloudflared.service
+    scope: system-root
+    active: true
+    since: "2026-11-12T01:32:42+07:00"
+    config: zb-humanoid-quick
+    old_tunnel_uuid: 3a74a97c-f6a7-452d-b0e4-a939e4b57591
+notes: >
+  Legacy VPS. Keep cloudflared.service running until GO-LIVE and explicit
+  approval. Do not wave-2 delete or remove temp parts before restore proof.
+  niudrive code lives in zv-rea-uncen, but its backend/frontend units and data
+  are here.

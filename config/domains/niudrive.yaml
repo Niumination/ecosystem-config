@@ -1,0 +1,16 @@
+id: niudrive
+name: niudrive.abstract.biz.id
+service: niudrive
+device: mac-zhalls
+tunnel: zb-mac
+target: 127.0.0.1:5173
+decision: P
+status: active
+public_status: "200 (UI); 200 /api/health; 201 upload"
+evidence: "Cutover 2026-12-12: DNS -> e4b5ab99-8e6f-4f4a-be43-b01a5608a6f7.cfargotunnel.com; Mac :5173/:4000; public UI/health 200, upload 201. Production DB 9drive_prod 19 tables, 29 users, 9 accounts, 54,272 files, 64,224 upload sessions before test uploads."
+notes: >
+  Storage is remote Google Drive (54,272 files, all google_drive); niudrive
+  streams uploads and stores no file bytes on server disk. F5 archive contains
+  the app repo, not user upload files. Cutover uses production DB dump
+  20,728,403 B, sha256 7b6e9dae7893a2be24a6f1424dbfe8cefdbabd3571dd7109f94cb249b7cd7590.
+  Old VPS origin kept until 24h soak; rollback DNS to 3a74a97c-f6a7-452d-b0e4-a939e4b57591.

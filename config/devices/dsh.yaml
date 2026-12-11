@@ -1,0 +1,11 @@
+id: dsh
+hostname: dsh-vps
+platform: linux
+role: separate-vps
+address: unknown
+status: unverified
+inventory:
+  date: "2026-12-11"
+  note: >
+    DSH is a separate VPS, not part of zb-vela. No SSH/service inventory was
+    performed in this pass. Keep it separate until the Fase 3 path is ready.

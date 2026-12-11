@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://niumination.web.id/ecosystem.schema.json",
+  "title": "Niumination ecosystem index",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "devices", "services", "domains", "backups"],
+  "properties": {
+    "apiVersion": { "const": "niumination/ecosystem/v1" },
+    "kind": { "const": "Ecosystem" },
+    "metadata": {
+      "type": "object",
+      "required": ["name", "version", "status"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["draft", "active", "deprecated"] },
+        "owner": { "type": "string" },
+        "updated": { "type": "string" }
+      }
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "file": { "type": "string" }
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "file": { "type": "string" }
+        }
+      }
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "file": { "type": "string" }
+        }
+      }
+    },
+    "backups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "file": { "type": "string" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

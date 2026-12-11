@@ -1,0 +1,13 @@
+id: pipatung
+name: pipatung.abstract.biz.id
+service: pipatung
+device: zb-vela
+tunnel: unknown
+target: zb-vela:3100
+decision: M
+status: monitor
+public_status: "502"
+evidence: "Public 502 on 2026-12-11; process/unit not confirmed"
+notes: >
+  Final decision M: archive after confirming no live process/route. No cutover;
+  no DNS repoint. VPS kept until wave-2.

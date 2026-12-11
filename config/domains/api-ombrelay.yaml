@@ -1,0 +1,13 @@
+id: api-ombrelay
+name: api.abstract.biz.id / ombrelay.abstract.biz.id
+service: omb-relay-bridge-vps
+device: zb-vela
+tunnel: unknown
+target: zb-vela:8801
+decision: A
+status: monitor
+public_status: "404"
+evidence: "Both public hostnames 404 on 2026-12-11; VPS relay bridge running on 8801"
+notes: >
+  Final decision A: no cutover, no DNS repoint. 8801 is also used by a Mac
+  webhook process, so do not conflate. Keep running until wave-2.

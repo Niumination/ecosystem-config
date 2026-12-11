@@ -1,0 +1,13 @@
+id: zbmaus
+name: zbmaus.abstract.biz.id
+service: omb-mac
+device: mac-zhalls
+tunnel: zb-mac
+target: 127.0.0.1:8798
+decision: P
+status: active
+public_status: "200"
+evidence: "Public 200 and Mac 8798 on 2026-12-11"
+notes: >
+  Cutover is already on the Mac tunnel. Keep the VPS legacy tunnel read-only
+  until the final DNS/tunnel reconciliation.

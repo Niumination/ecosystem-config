@@ -1,0 +1,14 @@
+id: zb-humanoid
+name: zb-humanoid.abstract.biz.id
+service: zb-humanoid
+device: mac-zhalls
+tunnel: zb-mac
+target: 127.0.0.1:3001
+decision: P
+status: active
+public_status: "200 /api/health and /api/humanoid/status; root 404 (static build absent)"
+evidence: "Cutover 2026-12-12: DNS -> e4b5ab99-8e6f-4f4a-be43-b01a5608a6f7.cfargotunnel.com; Mac :3001 API-only. Public /api/health 200, /api/humanoid/status 200; root 404 matches pre-cutover VPS (no static dist in source repo)."
+notes: >
+  API-only cutover. Source repo Niumination/zb-humanoid lacks static utils and
+  cannot build a dist; root was already 404 on VPS. VPS process kept until
+  24h soak; rollback DNS to 3a74a97c-f6a7-452d-b0e4-a939e4b57591.

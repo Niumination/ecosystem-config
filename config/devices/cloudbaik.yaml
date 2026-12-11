@@ -1,0 +1,20 @@
+id: cloudbaik
+hostname: arch-kali-baik2641-client-cloudbaik-id
+platform: linux
+role: client-workstation
+address: 100.107.73.10
+status: partial
+inventory:
+  date: "2026-12-11"
+  running_services:
+    - anim3d-preview.service
+    - cloudflared.service
+  listeners:
+    - "127.0.0.1:8080"
+    - "127.0.0.1:18080"
+    - "127.0.0.1:5037"
+    - "127.0.0.1:5432"
+notes: >
+  Initial inventory only. Cloudflared and anim3d preview are running; full
+  service/domain inventory is not complete. Do not treat this as a zb-vela
+  replacement target until reconciled.

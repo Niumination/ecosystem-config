@@ -1,0 +1,13 @@
+id: opencraft
+name: opencraft.abstract.biz.id
+service: opencraft
+device: zb-vela
+tunnel: unknown
+target: unknown
+decision: A
+status: monitor
+public_status: "401"
+evidence: "Public 401 on 2026-12-11; origin/process not identified"
+notes: >
+  Final decision A: no cutover, no DNS repoint; keep VPS origin untouched.
+  Reconcile origin before wave-2; archive only after no active users.

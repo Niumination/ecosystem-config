@@ -1,6 +1,6 @@
 {
   "fileCount": 1540,
-  "generatedAt": "2026-12-10T07:28:22.507805+00:00",
+  "generatedAt": "2026-12-11T19:29:10.255537+00:00",
   "skillCount": 326,
   "skills": {
     "asn/asn-dinas-jurnal": {
@@ -771,10 +771,10 @@
       }
     },
     "devops/zb-up": {
-      "bundleHash": "8c2e19b383f534a608afde2245f3f366f9e81a0d3d043adca1e6d646b934983d",
+      "bundleHash": "d33fe5a122197b1977165e8e49dcdc2155575fedbd769f2983a5bff468890287",
       "domain": "devops",
       "files": {
-        "SKILL.md": "39be83cab5abc8dbd42ecc3ece1c8b4a163e4d4389e4feb6dc04c5e1aa3683b3"
+        "SKILL.md": "81a05fbd1a2b330456945fa4344ed35528ea936a9881bdfa373e5bf0ed273b44"
       }
     },
     "devops/zb-vela-ecosystem": {

@@ -1,0 +1,76 @@
+apiVersion: niumination/ecosystem/v1
+kind: Ecosystem
+metadata:
+  name: niumination
+  version: 0.1.0-draft
+  updated: "2026-12-11"
+  owner: Afrizal Munthe
+  status: draft
+  description: >
+    Desired state for the Niumination ecosystem. This file is an index; device,
+    service, domain, and backup details live in the referenced YAML files.
+    Secrets are never stored here: use vault references only.
+devices:
+  - id: mac-zhalls
+    file: devices/mac.yaml
+  - id: zb-vela
+    file: devices/zb-vela.yaml
+  - id: lightvela
+    file: devices/lightvela.yaml
+  - id: cloudbaik
+    file: devices/cloudbaik.yaml
+  - id: dsh
+    file: devices/dsh.yaml
+services:
+  - id: omb-mac
+    file: services/omb-mac.yaml
+  - id: yt-oauth
+    file: services/yt-oauth.yaml
+  - id: 9router-mac
+    file: services/9router-mac.yaml
+  - id: 9router-scrub-proxy
+    file: services/9router-scrub-proxy.yaml
+  - id: omb-relay-bridge-vps
+    file: services/omb-relay-bridge-vps.yaml
+  - id: niudrive
+    file: services/niudrive.yaml
+  - id: zb-humanoid
+    file: services/zb-humanoid.yaml
+  - id: opencraft
+    file: services/opencraft.yaml
+  - id: mata-web
+    file: services/mata-web.yaml
+  - id: agroclimate
+    file: services/agroclimate.yaml
+  - id: lightvela-dash
+    file: services/lightvela-dash.yaml
+  - id: cloudbaik-anim3d
+    file: services/cloudbaik-anim3d.yaml
+  - id: voice
+    file: services/voice.yaml
+  - id: dsh
+    file: services/dsh.yaml
+  - id: pipatung
+    file: services/pipatung.yaml
+domains:
+  - id: zbmaus
+    file: domains/zbmaus.yaml
+  - id: yt
+    file: domains/yt.yaml
+  - id: niudrive
+    file: domains/niudrive.yaml
+  - id: zb-humanoid
+    file: domains/zb-humanoid.yaml
+  - id: opencraft
+    file: domains/opencraft.yaml
+  - id: api-ombrelay
+    file: domains/api-ombrelay.yaml
+  - id: dsh
+    file: domains/dsh.yaml
+  - id: voice
+    file: domains/voice.yaml
+  - id: pipatung
+    file: domains/pipatung.yaml
+backups:
+  - id: f5-2026-12-11
+    file: backups/f5-2026-12-11.yaml

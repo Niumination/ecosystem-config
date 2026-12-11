@@ -1,0 +1,10 @@
+id: yt
+name: yt.abstract.biz.id
+service: yt-oauth
+device: mac-zhalls
+tunnel: zb-mac
+target: 127.0.0.1:8099
+decision: P
+status: active
+public_status: "200"
+evidence: "Public health 200 and Mac 8099 on 2026-12-11"
