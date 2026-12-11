@@ -101,3 +101,11 @@ Imported in background into isolated DB `9drive_final_check` (streamed via SSH +
 - API session login: `accessToken`/`refreshToken`/`user` returned; session upload via `POST /api/uploads` with Bearer JWT → **201** (Google Drive, status active).
 - `/api/auth/google/url` → **200** with Google OAuth URL; full Google consent/bot conversation not exercised.
 - Browser automation/CDP was not reachable for an interactive click-through; UI interactive login remains **UNCHECKED** beyond API session behavior and page HTTP 200.
+
+## Soak clock / cleanup status — 2026-12-12
+
+- niudrive backend/frontend launchd start: 02:18:21 WIB; zb-humanoid: 02:20:08 WIB.
+- 24-jam soak selesai paling cepat: 13 Des 2026 02:18 WIB.
+- Saat update: soak masih berjalan (sekitar 50 menit). Cleanup F5 dan wave-2 **tidak dijalankan**.
+- F5 arsip lokal: 10G total, extract 4.1G; tetap disimpan.
+- Copy lengkap dump final ke Mac via SCP stagnan di 18.350.080 B; file partial tidak dipakai. File lengkap tetap di VPS `/home/agentuser/mysql-prod-final-20261212.sql.gz` (SHA 4a8f77e7…3fe9).
