@@ -109,3 +109,13 @@ Imported in background into isolated DB `9drive_final_check` (streamed via SSH +
 - Saat update: soak masih berjalan (sekitar 50 menit). Cleanup F5 dan wave-2 **tidak dijalankan**.
 - F5 arsip lokal: 10G total, extract 4.1G; tetap disimpan.
 - Copy lengkap dump final ke Mac via SCP stagnan di 18.350.080 B; file partial tidak dipakai. File lengkap tetap di VPS `/home/agentuser/mysql-prod-final-20261212.sql.gz` (SHA 4a8f77e7…3fe9).
+
+## Full dump copy to Mac — 2026-12-12
+
+Background SCP completed. Local copy verified:
+
+- size: **18.682.882 B**
+- SHA-256: `4a8f77e7136645c388487393a46ae6ad5d92791c5e616ccc95f23f6f15903fe9`
+- `gzip -t`: OK
+
+File now available at `/Users/zaryu/Migration/niudrive-cutover-2026-12-12/mysql-prod-final-20261212.sql.gz`.
