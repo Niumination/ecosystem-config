@@ -1,0 +1,59 @@
+apiVersion: niumination/ecosystem-node/v1
+kind: NodeManifest
+metadata:
+  id: zb-vela
+  name: zb-vela
+  version: 0.1.0
+  status: draft
+  owner: Afrizal Munthe
+  updated: "2026-12-13T00:05:00+07:00"
+device:
+  id: zb-vela
+  hostname: zb-vela
+  platform: linux
+  role: legacy-automation-node
+  status: decommission-pending
+  address: 100.77.18.39
+  resources:
+    disk_free: "2.1G"
+    uptime: "56 days"
+    last_verified: "2026-12-13T00:05:00+07:00"
+  constraints:
+    - legacy-vps-decommission-pending
+agents:
+  - id: hermes
+    runtime: hermes
+    profiles:
+      default: local
+      developer: local
+      researcher: local
+      writer: local
+    configMode: local
+    capabilities:
+      - gateway
+      - cron
+      - skills
+    stateLocal: true
+    lastVerified: "2026-12-13T00:05:00+07:00"
+  - id: dsh
+    runtime: dsh
+    configMode: local
+    capabilities:
+      - web
+      - auth-proxy
+    stateLocal: true
+    lastVerified: "2026-12-13T00:05:00+07:00"
+sync:
+  mode: pull
+  ssotRepo: Niumination/ecosystem-config
+  branch: main
+  applyPolicy: readonly
+  driftCheckMinutes: 30
+  lastAppliedCommit: null
+  lastVerified: "2026-12-13T00:05:00+07:00"
+notes: >
+  Draft from read-only pilot. Hermes v0.21.5; profiles
+  developer/researcher/writer. Listeners include 8799, 8801, 3001, 5173,
+  20271, 20128, 4000; cloudflared active. systemctl list-units showed only
+  cloudflared running, so supervision model for other processes needs
+  confirmation before apply. Disk 2.1G/96%. Not for apply.

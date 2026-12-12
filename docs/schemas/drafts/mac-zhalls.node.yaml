@@ -1,0 +1,57 @@
+apiVersion: niumination/ecosystem-node/v1
+kind: NodeManifest
+metadata:
+  id: mac-zhalls
+  name: zhalls-macbook-pro
+  version: 0.1.0
+  status: draft
+  owner: Afrizal Munthe
+  updated: "2026-12-13T00:05:00+07:00"
+device:
+  id: mac-zhalls
+  hostname: zhalls-macbook-pro
+  platform: macOS
+  role: authoring-and-mitigation-node
+  status: active
+  address: 100.120.57.37
+  resources:
+    disk_free: "7.5G"
+    last_verified: "2026-12-13T00:05:00+07:00"
+  constraints:
+    - mobile-device-not-24x7-target
+agents:
+  - id: hermes
+    runtime: hermes
+    profiles:
+      default: local
+      developer: local
+      research: local
+      writer: local
+    configMode: local
+    capabilities:
+      - gateway
+      - cron
+      - skills
+    stateLocal: true
+    lastVerified: "2026-12-13T00:05:00+07:00"
+  - id: opencode
+    runtime: opencode
+    configMode: local
+    capabilities:
+      - coding
+      - serve
+    stateLocal: true
+    lastVerified: "2026-12-13T00:05:00+07:00"
+sync:
+  mode: pull
+  ssotRepo: Niumination/ecosystem-config
+  branch: main
+  applyPolicy: readonly
+  driftCheckMinutes: 30
+  lastAppliedCommit: null
+  lastVerified: "2026-12-13T00:05:00+07:00"
+notes: >
+  Draft from read-only pilot. Hermes gateway running; jobs 1 active/27 total;
+  profiles developer/research/writer; skills 326/1540. com.zbvela.zb-mac is
+  running but last exit code was 1; monitor. Mac uptime was 45 minutes, so any
+  24h clock resets at next boot. Not for apply.
