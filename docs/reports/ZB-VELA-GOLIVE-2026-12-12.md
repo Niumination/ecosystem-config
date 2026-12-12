@@ -119,3 +119,10 @@ Background SCP completed. Local copy verified:
 - `gzip -t`: OK
 
 File now available at `/Users/zaryu/Migration/niudrive-cutover-2026-12-12/mysql-prod-final-20261212.sql.gz`.
+
+## Reboot test — 2026-12-12
+
+- Mac rebooted; auto-login configured for `zaryu` (`defaults read ... autoLoginUser` → `zaryu`).
+- After reboot: three launchd labels `running`; ports `:3001`, `:4000`, `:5173` listening; public niudrive `200/200`, zb-humanoid `/api/health` `200`; disk 10G free / 91%.
+- Post-reupload upload retest not completed due test credential extraction issue; pre-reupload session upload was `201`.
+- Soak clock reset by reboot; measurement restarts from this boot. If continuous, 24h target 13 Dec ~22:18 WIB; otherwise use 24h cumulative healthy time.
