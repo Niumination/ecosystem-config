@@ -131,3 +131,11 @@
 - **VPS lama:** tetap hidup sebagai target/fallback. Wave-2 deletion, cleanup temp part, dan penutupan VPS 17 Des ditunda sampai VPS baru hidup, DNS/data diverifikasi, dan migrasi selesai. Cleanup F5 tetap menunggu bukti/soak; jangan menghapus satu-satunya salinan.
 - **Data:** DB niudrive sekarang di Mac `9drive_prod`; kalau balik ke VPS, perlu migrasi/import/verifikasi. Storage Google Drive remote tetap. `9drive_prod` +4 upload uji; keputusan bersihkan/bawa belum diambil.
 - **Berikutnya:** target VPS baru dan tata kelola ekosistemnya harus ditetapkan. Reminder soak Mac disesuaikan menjadi laporan uji mitigasi; job final cleanup VPS ditahan sampai target baru jelas.
+
+## D-2026-1212-04 — SSOT BIOME-LITE / ECOSYSTEM-CONFIG
+
+- **Status:** Arah disetujui 2026-12-12; dokumen/ADR dan pilot read-only disiapkan, belum dieksekusi.
+- **Keputusan:** `ecosystem-config` menjadi SSOT untuk definisi, registry, manifest device/agent, routing, index skill/tool/plugin, schema, cron definition, dan script sync/verify. Kode proyek, data, state runtime, dan kredensial tetap milik project/device; `docs/` untuk catatan/ADR; `niumination-restore` untuk backup/restore. Biome dipakai sebagai konsep lapisan, bukan repo baru; usulan `biome-control`/`biome-notes`/`biome-config-backup` ditolak karena duplikat dan risiko freeze `D-1013-05`.
+- **Implementasi:** Node manifest per device/agent (`config/schema/ecosystem-node.schema.json`), contoh `docs/schemas/ecosystem-node.example.yaml`, ADR `docs/architecture/ecosystem-ssot-biome-adr.md`, pilot read-only `docs/architecture/ecosystem-ssot-pilot-readonly.md`. Distribusi pull-by-ID/version dengan checksum; apply idempotent; dry-run dan validasi wajib; disruptive butuh gas; rollback dan restore-test wajib.
+- **Batas:** belum ada apply/migrasi/DNS/wave-2/cleanup. Satu penulis per sumber daya; state/log/cache tidak disinkron; kredensial hanya di vault/Keychain per device; profile Hermes lokal; mesin Hermes opsional overlay; kepemilikan kerja logis (`zb-vela/niudrive`) bertahan saat VPS diganti VPS baru.
+- **Verifikasi:** `jsonschema` pada contoh manifest `SCHEMA_OK`; ADR/pilot belum dijalankan sebagai pilot. Pilot tetap read-only: inventaris, draf manifest, dry-run scratch, risk register, go/no-go.
