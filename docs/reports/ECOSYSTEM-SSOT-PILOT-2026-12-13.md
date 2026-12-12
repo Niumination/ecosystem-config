@@ -111,3 +111,38 @@ Both pass `config/schema/ecosystem-node.schema.json` (`SCHEMA_OK` each). They ar
 5. Only after owner gas: apply pilot on non-critical config, with backup and rollback; never combine with migration/cleanup.
 
 **Recommendation:** continue read-only expansion; do not apply yet.
+
+## 8. zb-mac follow-up — 2026-12-13 ~00:10 WIB
+
+`com.zbvela.zb-mac` remains running (PID 1895) with `last exit code = 1`; launchd `KeepAlive` restarted it. The runner is `/Users/zaryu/bin/zb-mac-tunnel-run.sh` → `cloudflared --config ~/.cloudflared/config-zb-mac.yml tunnel run`.
+
+`/tmp/zb-mac-tunnel.err` shows earlier QUIC/timeout/reconnect churn around 16:20–17:00Z on 2026-12-12, including request timeouts to `zbmaus.abstract.biz.id/api/events`, but the log ends with successful tunnel registrations at 17:05:23Z. Current public probes for niudrive/zb-humanoid were 200. This looks like transient tunnel/network instability with auto-restart/reconnect, not a confirmed current outage. Monitor the next 30–60 minutes; if repeated exits or public failures appear, stop and report before any apply.
+
+## 9. Expanded read-only inventory — Lightvela + Cloudbaik
+
+### Lightvela `100.65.20.34`
+
+- Tailscale peer visible; SSH `agentuser@lightvela` works read-only.
+- Uptime 50 days; load `1.44/1.04/0.49`; disk 13G free / 74%.
+- Hermes `v0.21.5` installed. No `~/.hermes/profiles` entries returned; active host services are `lightvela-hermes-host-...` and `lightvela-loopback-...` (Hermes host SDK), not a full local gateway/profile set in the inspected paths.
+- Public OMB `maus.abstract.biz.id/` and `/health` → `200`.
+- Internal OMB service/port details not fully inventoried; mark `PARTIAL`.
+
+### Cloudbaik `103.30.146.23`
+
+- Uptime 2 days 8h; disk **791M free / 96%** — tight; load low.
+- Running: `opencode.service` (OpenCode serve), `anim3d-preview.service`, `ascii-studio.service`, `cloudflared.service`.
+- OpenCode active since 2026-12-10; `oc.niumination.id` → `200`.
+- No Hermes install/profile set; consistent with Cloudbaik being an OpenCode/DSH node, not a Hermes node.
+- **DSH issue:** no `dsh-web.service` or DSH unit found; ports `:8000` and `:3080` not listening. Public `dsh.niumination.id` → `502`; `dsh.abstract.biz.id` → `401` (likely different/auth-protected path). This is a real gap: DSH appears not running on this node, or is intentionally absent. Confirm ownership/intent before any restart.
+- No secrets read; no services changed.
+
+### New/unknown VPS
+
+- `UNCHECKED`; no host identity/hardware/network assumptions.
+
+### Updated pilot verdict
+
+- Still **read-only expansion in progress**; no apply.
+- New findings: Cloudbaik disk pressure and DSH not running; Lightvela partial; zb-mac tunnel transient churn with current recovery.
+- Do not start/restart DSH or change Cloudbaik/Lightvela config without owner confirmation and a rollback/backup plan.
