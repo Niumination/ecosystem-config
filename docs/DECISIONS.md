@@ -107,7 +107,7 @@
 
 ## D-2026-1212-01 — GO-LIVE zb-vela: niudrive & zb-humanoid cutover ke Mac; domain mati diarsipkan
 
-- **Status:** BERLAKU (soak 24 jam per domain; wave-2 dan cleanup temp part menunggu gas terpisah)
+- **Status:** BERLAKU (batasan: Mac = uji mitigasi; target 24/7 VPS baru; soak Mac bukan production 24/7)
 - **Keputusan:** Pemilik memberi gas 12 Des 2026. Cutover `niudrive.abstract.biz.id` dan `zb-humanoid.abstract.biz.id` dari VPS `zb-vela` ke Mac `zhalls-macbook-pro` (tunnel `zb-mac`, UUID `e4b5ab99-8e6f-4f4a-be43-b01a5608a6f7`) — sesuai final P/A/M. `opencraft` dan `api/ombrelay` final A (tidak diputus/diarsipkan; VPS tetap), `pipatung` final M (arsip setelah konfirmasi proses), `voice` tetap P/archived. Domain mati tidak di-repoint DNS ke route yang tidak ada.
 - **Data niudrive:** dump produksi MySQL VPS `mysql-prod.sql.gz` 20.728.403 B, sha256 `7b6e9dae7893a2be24a6f1424dbfe8cefdbabd3571dd7109f94cb249b7cd7590`; diimport ke DB lokal `9drive_prod` (19 tabel, 29 user, 9 connected accounts, 54.272 file, 64.224 upload session sebelum upload uji). Storage niudrive adalah Google Drive remote (54.272 file, semua `google_drive`); tidak ada file bytes di server disk, jadi tidak ada pemindahan file lokal. F5 arsip berisi repo/backup, bukan file upload pengguna.
 - **Verifikasi niudrive:** Mac backend `:4000/health` 200; frontend `:5173/` 200 dan `/api/health` 200; public `https://niudrive.abstract.biz.id/` 200, `/api/health` 200, upload nyata POST `/api/v1/uploads` **201** dengan file uji (D42) ke Google Drive. Build frontend dengan `preview.proxy` ke `:4000` agar path `/api` dan `/api/v1` berjalan di preview.
@@ -121,4 +121,13 @@
 - **Status:** BERLAKU
 - **Keputusan:** Setelah gas pemilik 12 Des 2026, proses background niudrive backend/frontend dan zb-humanoid dipindah ke launchd: `com.zbvela.niudrive-backend`, `com.zbvela.niudrive-frontend`, `com.zbvela.zb-humanoid`. Wrapper humanoid diberi PATH absolut karena launchd tidak memasukkan `~/.zshrc`; plist niudrive memakai wrapper dengan `/usr/local/bin/node` dan env file mode 600.
 - **Verifikasi:** `launchctl print` ketiganya `running`/`active`, `last exit code = (never exited)`; lokal `:3001/api/health`, `:4000/health`, `:5173/api/health` 200; publik niudrive 200/200, upload 201, zb-humanoid API 200.
-- **Batas:** soak 24 jam per domain tetap berjalan; wave-2/cleanup temp part menunggu gas terpisah. Rollback: `launchctl bootout` label, lalu jalankan ulang proses background lama bila diperlukan.
+- **Batas:** soak Mac = mitigation soak, bukan production 24/7; wave-2/cleanup temp part dan penutupan VPS 17 Des ditunda sampai VPS baru hidup/migrasi/terverifikasi. Rollback: `launchctl bootout` label, lalu jalankan ulang proses background lama bila diperlukan.
+
+## D-2026-1212-03 — MAC HANYA UJI MITIGASI; TARGET 24/7 VPSA BARU
+
+- **Status:** BERLAKU (2026-12-12)
+- **Keputusan:** Mac `zhalls-macbook-pro` tidak dipakai sebagai target 24/7. Cutover `niudrive` dan `zb-humanoid` ke Mac hanya untuk uji mitigasi/staging sementara. Layanan final 24/7 akan dipindah ke VPS baru dengan tata kelola ekosistem baru. DNS tetap menunjuk Mac untuk uji ini sesuai keputusan pemilik; rollback ke VPS lama `3a74a97c-f6a7-452d-b0e4-a939e4b57591` tetap tersedia.
+- **Batas soak:** soak Mac = mitigation soak, bukan production 24/7 soak. 24 jam healthy kalau dijalankan hanya bukti tambahan; kriteria utama adalah skenario reboot, tunnel/port, DB/storage, dan upload. Hasil soak Mac tidak boleh diklaim sebagai bukti 24/7.
+- **VPS lama:** tetap hidup sebagai target/fallback. Wave-2 deletion, cleanup temp part, dan penutupan VPS 17 Des ditunda sampai VPS baru hidup, DNS/data diverifikasi, dan migrasi selesai. Cleanup F5 tetap menunggu bukti/soak; jangan menghapus satu-satunya salinan.
+- **Data:** DB niudrive sekarang di Mac `9drive_prod`; kalau balik ke VPS, perlu migrasi/import/verifikasi. Storage Google Drive remote tetap. `9drive_prod` +4 upload uji; keputusan bersihkan/bawa belum diambil.
+- **Berikutnya:** target VPS baru dan tata kelola ekosistemnya harus ditetapkan. Reminder soak Mac disesuaikan menjadi laporan uji mitigasi; job final cleanup VPS ditahan sampai target baru jelas.
