@@ -1,6 +1,6 @@
 # zb-vela rebuild backup — critical bundle (2026-12-13)
 
-- **Status:** bundle creation restarted after an interrupted session. No successful archive yet.
+- **Status:** archive created (1.074 GB, SHA-256 `e0b7bc4b20c84fde4789fcf0593875135181c59f54118067316e1ee97e0e24dd`). Verification is blocked: the GPG private key is passphrase-protected and the passphrase is not available in this session. Do not treat as verified until decrypt/list/key-path checks pass.
 - **Source:** zb-vela `100.77.18.39` / host `agentuser`.
 - **Target:** Mac `zhalls-macbook-pro`, `~/Migration/zb-vela-rebuild-2026-12-13/`.
 - **Scope:** critical config/data for zb-vela rebuild. Not a full VM image; excludes rebuildable dependencies and large install caches.
