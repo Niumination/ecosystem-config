@@ -151,3 +151,10 @@
   - Backup DSH di Mac: main 791,866 B SHA `fb554832…`, secrets 1,361 B SHA `d7320c21…`, gzip OK (207/7 entri), tanpa `node_modules`; restore butuh runtime node24/npm/pnpm/systemd dan **belum diuji restore**.
 - **Batas:** tidak ada start/stop/restart DSH, tidak ada perubahan DNS/tunnel, tidak ada cleanup, tidak ada restore. `dsh.niumination.id` dan `judol.niumination.id` tetap; `judol` sudah tidak dipakai menurut catalog tetapi belum ada bukti use.
 - **Berikutnya:** keputusan owner antara (a) halaman maintenance di `dsh.niumination.id` (perlu origin kecil + restart cloudflared + rollback), (b) biarkan 502 sampai restore, (c) restore DSH di target dengan runtime penuh, atau (d) cleanup storage aman setelah verifikasi kepemilikan. Jangan menghapus route/DNS atau memulai/hentikan layanan tanpa gas dan rollback/restore proof. Rincian: `docs/reports/DSH-STATUS-2026-12-13.md`.
+
+## D-2026-1213-06 — DSH UNIFIED KE EKOSISTEM/VPS BARU
+
+- **Status:** BERLAKU (2026-12-13)
+- **Keputusan:** Semua DSH akan disatukan di ekosistem/VPS baru. Pemetaan: `dsh.abstract.biz.id` = DSH aktif di zb-vela (`deepseek-harness.service`, PID `4149318`, `:3080`, `--trusted-host dsh.abstract.biz.id`); `dsh.niumination.id` = alamat DSH untuk Cloudbaik, tetapi saat ini route Cloudflare stale ke `:3080` mati dan tidak ada listener/unit DSH di Cloudbaik. Storage yang membatasi adalah zb-vela (3.0G/94%), bukan Cloudbaik; Cloudbaik 542M/98%.
+- **Batas:** jangan pasang halaman maintenance; jangan stop/start/restart DSH zb-vela; jangan ubah DNS/route; jangan cleanup/restore tanpa gas dan backup. DSH zb-vela tetap aktif sampai migrasi terverifikasi. Backup DSH zb-vela belum dibuat; backup Mac di `/Users/zaryu/Downloads/backup dsh.niumination.id/` hanya untuk alamat Cloudbaik, bukan data aktif zb-vela.
+- **Berikutnya:** target VPS baru belum ada identitas/akses. Siklus: intake target → inventory/backup zb-vela DSH (`.dsh` 124M, `Documents/deepseek-harness` 611M, `/opt/lightvela/dsh` 499M) → freeze setelah backup → restore target → cutover DNS/route → verifikasi 401/token/303/200 → retire lama. Rincian: `docs/reports/DSH-MIGRATION-PLAN-2026-12-13.md`.
