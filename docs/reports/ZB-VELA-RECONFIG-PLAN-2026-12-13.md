@@ -2,7 +2,7 @@
 
 - **Status:** Plan/prep only. No deletion, no service stop/start, no DNS/route change, no restore.
 - **Time:** 2026-12-13 ~13:20 WIB (`2026-12-13T06:20Z`).
-- **Owner decision:** zb-vela gets one more free month; after this work the target remains **zb-vela**. The owner will delete and recreate the existing configuration there.
+- **Owner decisions (2026-12-13):** zb-vela gets one more free month; target remains **zb-vela**. Owner will delete/recreate configuration there. Final DSH hostname: **`dsh.abstract.biz.id`**; `dsh.niumination.id` is retired/redirected after cutover. Backup bundle goes to Mac **if storage enough** (currently 7.9G free; bundle size TBD). Delete scope is **not final**; it will be adjusted on zb-vela later. “Tidak ada” window/downtime is interpreted as **zero-downtime**; confirm if it only means no scheduled window.
 - **Core rule:** rebuild **configuration**, not destroy **data**. Back up and verify before any deletion; keep old config/data until the new stack is verified.
 
 ## 1. Current inventory (read-only)
@@ -91,11 +91,11 @@ Likely data to preserve:
 - opencode/OpenCode state and project workspaces;
 - any user files/uploads.
 
-**Owner must confirm exact delete scope.** “All configuration” must not silently include `.dsh`, niudrive data, Hermes profiles/state, or app databases.
+**Delete scope is not final.** Owner will adjust the deletion list on zb-vela later. “All configuration” must not silently include `.dsh`, niudrive data, Hermes profiles/state, or app databases.
 
 ## 3. Backup/restore gate before deletion
 
-Create and verify a rebuild bundle (outside zb-vela if possible):
+Create and verify a rebuild bundle on Mac **if storage is enough** (currently 7.9G free; bundle size TBD):
 
 1. system/user unit files, timers, drop-ins, cloudflared config/token (secure), cron/timer definitions.
 2. Hermes `config.yaml`, `.env`, profile manifests, plugin lists, cron/job exports; do not copy secrets into git.
@@ -114,7 +114,7 @@ Secrets: use vault/encrypted storage; never commit or paste keys/tokens into cha
 3. **Data/DB** — restore MariaDB dumps and app data; verify counts/checksums; do not start app workers until schemas are verified.
 4. **Apps** — install/restore app directories, env, units; start non-public services first (DSH, 9router, OMB, niudrive backend/frontend, zb-humanoid, Hermes gateway/dashboard, novnc, yt-oauth).
 5. **Local health** — probe `:3080`, `:4000`, `:5173`, `:3001`, `:8799`, `:8801`, `:20128`, `:20271`, `:8099`, `:49374`; check logs/errors.
-6. **Tunnel/DNS** — create/repair Cloudflare tunnel routes; verify locally before public switch. Decide final DSH hostname(s): `dsh.abstract.biz.id`, `dsh.niumination.id`, or both during transition.
+6. **Tunnel/DNS** — create/repair Cloudflare tunnel routes; verify locally before public switch. Final DSH hostname: `dsh.abstract.biz.id`; `dsh.niumination.id` is retired/redirected after cutover. For zero-downtime, use a parallel/new origin and switch route/edge rather than stopping the old service prematurely.
 7. **Public smoke** — `401 → token → 303 → 200` for DSH; niudrive/OMB/zb-humanoid health; upload/login where safe; check Cloudflare 502/404/503.
 8. **Hermes/cron** — import profiles/jobs, verify gateway/dashboard, run a no-agent smoke; check cron last-run.
 9. **Retire old** — only after sign-off: remove old config/route, stop old services, cleanup with ownership check; no unique-data deletion without proof.
@@ -122,9 +122,9 @@ Secrets: use vault/encrypted storage; never commit or paste keys/tokens into cha
 ## 5. DSH specifics
 
 - Active zb-vela DSH: `deepseek-harness.service`, PID `4149318`, `:3080`, `--trusted-host dsh.abstract.biz.id`, `Restart=always`.
-- `dsh.niumination.id` is Cloudbaik/stale; no listener/unit there. If all DSH is unified on zb-vela, the final hostname/route must be explicitly chosen.
+- Final DSH hostname is **`dsh.abstract.biz.id`**. `dsh.niumination.id` is retired/redirected after cutover; do not keep it as an active hostname.
 - DSH data: `.dsh` 124M, `Documents/deepseek-harness` 611M, `/opt/lightvela/dsh` 499M. Code/runtime may be reinstallable; data/workspace must be preserved.
-- Mac backup is for Cloudbaik `dsh.niumination.id` (Dec 4), not active zb-vela data. Not restore-tested.
+- Mac backup is for Cloudbaik `dsh.niumination.id` (Dec 4), not active zb-vela data. Not restore-tested. A new rebuild bundle on Mac must be verified before deletion.
 - If the rebuild deletes `/etc/systemd/system/deepseek-harness.service`, back it up and recreate with the same `User/Group/WorkingDirectory/ExecStart/Environment/DSH_HOME/Restart`.
 
 ## 6. Rollback
@@ -136,16 +136,16 @@ Secrets: use vault/encrypted storage; never commit or paste keys/tokens into cha
 
 ## 7. Unknowns / needed owner inputs
 
-1. Exact delete scope: which paths will be removed? Confirm data (`.dsh`, niudrive DB/files, OMB/9router DBs, Hermes profiles/state, opencode workspaces) is preserved.
-2. Backup target and retention: local/remote/encrypted; where to store the rebuild bundle.
-3. Cloudflare access: tunnel token/route ownership; whether `dsh.niumination.id` can be repointed to zb-vela or must stay on Cloudbaik.
-4. Final DSH hostname(s) and whether `dsh.abstract.biz.id` remains.
-5. Maintenance window and whether services can be stopped; expected downtime.
+1. Delete scope: exact paths to be removed. Final list to be adjusted on zb-vela later; confirm data (`.dsh`, niudrive DB/files, OMB/9router DBs, Hermes profiles/state, opencode workspaces) is preserved.
+2. Backup target/retention: Mac **if storage enough**; current 7.9G free, bundle size TBD. Verify before deletion.
+3. Cloudflare access: tunnel token/route ownership; how `dsh.niumination.id` will be redirected/retired after cutover.
+4. Final DSH hostname is `dsh.abstract.biz.id`; confirm no other hostname must remain active.
+5. Zero-downtime interpretation: “tidak ada” = no downtime/window. If true, use parallel origin/route switch or blue-green; if it only means no scheduled window, confirm.
 6. MariaDB/app DB dumps and Google Drive storage linkage; OAuth tokens/secrets source.
 7. Whether “recreate” means fresh install or restore from backup; desired versions.
 
 ## 8. Next actions (gated)
 
-- Owner confirms delete scope/data retention/backup target/final DSH hostname/window.
-- Agent: prepare rebuild bundle manifest and dry-run plan; no deletion.
-- Only after backup verification: execute rebuild, one change per session, with rollback.
+- Owner confirms final delete scope/data retention and zero-downtime execution.
+- Agent: prepare rebuild bundle on Mac (if storage), verify, and produce dry-run plan; no deletion.
+- Only after backup verification and delete-scope approval: execute rebuild, one change per session, with rollback.

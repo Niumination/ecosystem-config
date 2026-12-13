@@ -49,7 +49,7 @@ Important: the "DSH on Cloudbaik" is the intended address/route, but there is cu
 ## 4. Target and cutover principles
 
 - Target: rebuilt **zb-vela** (one extra free month). Identity/access already exists; no new VPS.
-- All DSH should converge on the rebuilt zb-vela. Decide the final hostname(s): keep `dsh.niumination.id`, use `dsh.abstract.biz.id`, or keep both during transition.
+- All DSH should converge on the rebuilt zb-vela. Final hostname: **`dsh.abstract.biz.id`**. `dsh.niumination.id` is retired/redirected after cutover; keep it only as an old route during transition.
 - Do not delete old data/routes until the new stack is verified and old traffic is drained.
 - One change per session; backup before stop; dry-run before restore; rollback path before cutover.
 - Cloudbaik disk is critical. No cleanup/retire until migration is verified; no DSH restart on Cloudbaik (it is not installed).
@@ -57,7 +57,7 @@ Important: the "DSH on Cloudbaik" is the intended address/route, but there is cu
 ## 5. Migration sequence (proposed)
 
 1. **Freeze/backup** — backup zb-vela DSH config/data and the full rebuild bundle; verify checksums/sizes; keep old host/config for rollback.
-2. **Target intake** — confirm final hostname(s), tunnel/route ownership, and whether `dsh.niumination.id` will point to zb-vela or remain on Cloudbaik.
+2. **Target intake** — confirm final hostname (`dsh.abstract.biz.id`), tunnel/route ownership, and redirect/retirement of `dsh.niumination.id`.
 3. **Inventory/backup zb-vela DSH** — capture systemd unit metadata (redacted), `/home/agentuser/.dsh`, `/home/agentuser/Documents/deepseek-harness`, `/opt/lightvela/dsh` package/runtime metadata, token/login evidence, version.
 4. **Freeze/drain** — only after backup and maintenance window: stop `deepseek-harness`, preserve data, confirm no writes. Keep old VPS available for rollback.
 5. **Rebuild/restore** — recreate systemd/runtime, restore `.dsh` and workspace, install/pin plugins, configure unit, start on local port, verify health.
@@ -75,14 +75,14 @@ Important: the "DSH on Cloudbaik" is the intended address/route, but there is cu
 
 ## 7. Unknowns / needed inputs
 
-- Final hostname(s) on rebuilt zb-vela: keep `dsh.niumination.id`, use `dsh.abstract.biz.id`, or dual-run.
-- Whether to migrate only zb-vela active data, or also use Mac backup for Cloudbaik-side state; reconcile differences.
+- Final hostname on rebuilt zb-vela: `dsh.abstract.biz.id`; `dsh.niumination.id` is retired/redirected after cutover.
+- Backup bundle on Mac if storage enough (7.9G free; size TBD); old Mac Cloudbaik backup remains separate and untested.
 - Client traffic/dependency on each `dsh` hostname.
 - Exact plugin/profile/session/workspace inventory and size after compression.
 - Whether zb-vela decommission/free-month constraints affect the window.
 
 ## 8. Next actions (gated)
 
-- Owner: confirm final hostname(s), delete scope/data retention, and maintenance window.
-- Agent: prepare zb-vela DSH backup/manifest (no stop), dry-run restore plan, and cutover checklist.
-- Do not stop `deepseek-harness` or change DNS/route until backup + target + rollback are ready.
+- Owner: confirm final delete scope/data retention and zero-downtime execution.
+- Agent: prepare zb-vela DSH backup/manifest on Mac if storage, no stop; full rebuild bundle manifest; dry-run restore plan; cutover checklist for `dsh.abstract.biz.id`.
+- Do not stop `deepseek-harness`, delete configuration, or change DNS/route until backup + target + rollback are ready.
