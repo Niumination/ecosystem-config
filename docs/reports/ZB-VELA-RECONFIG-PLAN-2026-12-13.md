@@ -95,7 +95,7 @@ Likely data to preserve:
 
 ## 3. Backup/restore gate before deletion
 
-Create and verify a rebuild bundle on Mac **if storage is enough** (currently 7.9G free; bundle size TBD):
+Create and verify a rebuild bundle on Mac **if storage is enough** (currently 7.9G free; bundle size TBD). Working artifacts: `~/Migration/zb-vela-rebuild-2026-12-13/` with `manifest.json`, `README.md`, `backup.sh`, and encrypted output.
 
 1. system/user unit files, timers, drop-ins, cloudflared config/token (secure), cron/timer definitions.
 2. Hermes `config.yaml`, `.env`, profile manifests, plugin lists, cron/job exports; do not copy secrets into git.
@@ -147,5 +147,5 @@ Secrets: use vault/encrypted storage; never commit or paste keys/tokens into cha
 ## 8. Next actions (gated)
 
 - Owner confirms final delete scope/data retention and zero-downtime execution.
-- Agent: prepare rebuild bundle on Mac (if storage), verify, and produce dry-run plan; no deletion.
+- Agent: critical rebuild bundle on Mac if storage, verify, and produce dry-run plan; no deletion.
 - Only after backup verification and delete-scope approval: execute rebuild, one change per session, with rollback.

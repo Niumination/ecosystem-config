@@ -172,8 +172,8 @@
 - **Keputusan:**
   - Target rebuild tetap zb-vela; semua DSH disatukan di sana.
   - Hostname final DSH: **`dsh.abstract.biz.id`**. `dsh.niumination.id` dialihkan/di-retire setelah cutover, bukan disandikan sebagai hostname aktif.
-  - Backup bundle disimpan di Mac **jika storage cukup**. Saat ini Mac `/` 7.9G free; ukuran bundle masih TBD (DSH ~1.23G + DB/config lain). Bundle harus lolos verifikasi `tar`/`gzip`/SHA sebelum ada penghapusan.
+  - Backup bundle disimpan di Mac **jika storage cukup**. Saat ini Mac `/` 7.9G free; bundle kritikal sedang dibuat (`zb-vela-rebuild-critical-2026-12-13.tar.zst.gpg`, ~0.8–1.2GB target, DERP ~200KB/s). Bundle harus lolos verifikasi `zstd`/SHA/list sebelum ada penghapusan.
   - Lingkup hapus **belum final**, nanti disesuaikan di zb-vela. Tetap wajib daftar path + verifikasi data sebelum delete.
   - “Tidak ada” pada jawaban window/downtime ditafsirkan sebagai **tidak ada jendela maintenance/downtime**. Jika ini benar, rebuild harus zero-downtime/blue-green atau switch route; kalau maksudnya “tidak ada window” saja, konfirmasi.
-- **Batas:** belum ada penghapusan, stop/start, restore, atau DNS/route. `cloudflared.service` active tapi disabled; wajib di-enable saat rebuild. Backup Mac belum dibuat.
+- **Batas:** belum ada penghapusan, stop/start, restore, atau DNS/route. `cloudflared.service` active tapi disabled; wajib di-enable saat rebuild. Critical bundle di Mac sedang dibuat/verifikasi; belum final.
 - **Berikutnya:** siapkan bundle rebuild (config/data/manifest) ke Mac bila ruang cukup, verifikasi, lalu dry-run. Jangan hapus sampai lingkup hapus dan backup final disetujui. Rincian: `docs/reports/ZB-VELA-RECONFIG-PLAN-2026-12-13.md`.
