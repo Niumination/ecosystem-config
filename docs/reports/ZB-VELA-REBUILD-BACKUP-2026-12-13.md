@@ -50,3 +50,10 @@ Do not call the backup complete until:
 5. A restore/dry-run of the `9drive` dump and a small config subset succeeds.
 
 The previous full-scope attempt was stopped: DERP throughput ~200 KB/s would have made a 4.5 GB bundle take hours. Restore drill: `docs/reports/ZB-VELA-RESTORE-DRILL-PLAN-2026-12-13.md`.
+
+## Background job results / cleanup
+
+- `proc_8233` (successful bundle run): completed and produced the verified 1.075 GB archive.
+- `proc_b24d22880997` (restart attempt): failed before completion because `--exclude` was placed after non-option tar arguments; GNU tar reported the excludes had no effect. This is fixed in `backup.sh` (excludes now before paths). That failed attempt did not replace the final archive.
+- `proc_987c8d58d3e3` (first decrypt/list verification): failed because the GPG passphrase was not supplied at that moment. Later verification used `$HOME/.gnupg/vault-passphrase` and passed.
+- The final archive contains some rebuildable caches/`releases` because it was produced by the old exclude ordering; that is acceptable for the current verified bundle. A future clean rerun uses the fixed script and should be smaller.
