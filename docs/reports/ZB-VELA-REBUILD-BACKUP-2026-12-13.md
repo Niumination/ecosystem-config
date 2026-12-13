@@ -1,6 +1,6 @@
 # zb-vela rebuild backup — critical bundle (2026-12-13)
 
-- **Status:** archive created (1.074 GB, SHA-256 `e0b7bc4b20c84fde4789fcf0593875135181c59f54118067316e1ee97e0e24dd`). Verification is blocked: the GPG private key is passphrase-protected and the passphrase is not available in this session. Do not treat as verified until decrypt/list/key-path checks pass.
+- **Status:** archive verified structurally and at key-path level: 1.075 GB, decompressed 4.13 GB, 225,908 entries, SHA-256 `e0b7bc4b20c84fde4789fcf0593875135181c59f54118067316e1ee97e0e24dd`. `9drive` dump SHA matches remote (`40778dd119b75cddcec25a5c106312c4eb24660ef99d1b1d8e4b0e6bb0f3ec90`) and `gzip -t` passes. Config hashes for cloudflared/DeepSeek/Hermes/9router machine-id match live. Remaining: full restore drill into a throwaway `9drive_restore_test` DB.
 - **Source:** zb-vela `100.77.18.39` / host `agentuser`.
 - **Target:** Mac `zhalls-macbook-pro`, `~/Migration/zb-vela-rebuild-2026-12-13/`.
 - **Scope:** critical config/data for zb-vela rebuild. Not a full VM image; excludes rebuildable dependencies and large install caches.
