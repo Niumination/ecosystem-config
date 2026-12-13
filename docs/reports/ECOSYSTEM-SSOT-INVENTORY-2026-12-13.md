@@ -4,15 +4,15 @@
 - **Time:** 2026-12-13 ~12:45 WIB (`2026-12-13T05:45Z`). Mac checks 12:38–12:41 WIB; SSH checks 12:39–12:41 WIB. zb-vela/Lightvela timestamps below are local CST (UTC+8) where shown.
 - **Scope:** Mac `zhalls-macbook-pro`; zb-vela `100.77.18.39`; Lightvela `100.65.20.34`; Cloudbaik `103.30.146.23`; new/unknown VPS.
 - **Not in scope / UNCHECKED:** any node not listed. Absence is not “healthy”.
-- **Related:** `docs/architecture/ecosystem-ssot-biome-adr.md`, `docs/architecture/ecosystem-ssot-pilot-readonly.md`, `config/schema/ecosystem-node.schema.json`, `config/ecosystem.yaml`, `docs/reports/ECOSYSTEM-SSOT-PILOT-2026-12-13.md`, `ECOSYSTEM-INVENTORY-2026-12-11.md`, `ZB-VELA-GOLIVE-2026-12-12.md`, `ZB-VELA-F5-2026-12-11.md`, `MIGRATION-ZB-VELA-2026-12-10.md`, `D-2026-1210-01`, `D-2026-1212-01`–`04`.
+- **Related:** `docs/architecture/ecosystem-ssot-biome-adr.md`, `docs/architecture/ecosystem-ssot-pilot-readonly.md`, `config/schema/ecosystem-node.schema.json`, `config/ecosystem.yaml`, `docs/reports/ECOSYSTEM-SSOT-PILOT-2026-12-13.md`, `docs/reports/DSH-STATUS-2026-12-13.md`, `ECOSYSTEM-INVENTORY-2026-12-11.md`, `ZB-VELA-GOLIVE-2026-12-12.md`, `ZB-VELA-F5-2026-12-11.md`, `MIGRATION-ZB-VELA-2026-12-10.md`, `D-2026-1210-01`, `D-2026-1212-01`–`05`.
 
 ## 1. Result summary
 
 - Four of five known locations were reachable for read-only inventory; the new/unknown VPS is **UNCHECKED**.
 - **Mac:** full observed. Hermes gateway `1 active / 27 total`; profiles `developer`, `research`, `writer`; skills manifest `326` / `1,540` files (v1, generated `2026-12-11T19:29:10Z`). Disk 8.1G available / 60% capacity; uptime 15 min at check (recent reboot, so soak clock reset). Launchd services healthy except `com.zbvela.zb-mac` (running, `runs=4`, `last exit code=1`; transient QUIC churn, public 200s).
-- **zb-vela:** full observed, but **legacy / decommission-pending** (VPS ends 17 Dec 2026). Disk 3.0G free / 94% (up from 2.1G/96% at pilot). 10 app user services + 2 standard; 3 backup timers **all failing**; old cloudflared tunnel alive; rollback path to old UUID documented; DSH runs as an orphan Node process on `:3080` with no systemd unit.
+- **zb-vela:** full observed, but **legacy / decommission-pending** (VPS ends 17 Dec 2026). Disk 3.0G free / 94% (up from 2.1G/96% at pilot). 10 app user services + 2 standard; 3 backup timers **all failing**; old cloudflared tunnel alive; rollback path to old UUID documented; DSH runs under `deepseek-harness.service` (enabled/active since 21 Nov) on `:3080`. `dsh.niumination.id` is a stale Cloudflare route on Cloudbaik to a dead `:3080`, not the zb-vela service.
 - **Lightvela:** reachable via tailnet/SSH. Disk 13G free / 74%; uptime 51 days. Hermes v0.21.5, `3 active / 9 total`, no `profiles/` directory; characterized in the pilot as Hermes host SDK. Public OMB `maus.abstract.biz.id` 200. Internal service/port inventory **PARTIAL**.
-- **Cloudbaik:** reachable via SSH. Disk **475M free / 98%** (down from 791M/96%) — critical. `opencode`, `anim3d-preview`, `ascii-studio`, `cloudflared` running; no Hermes; no DSH units and no `:8000`/`:3080` listeners. `oc.niumination.id` 200; `dsh.niumination.id` 502; `dsh.abstract.biz.id` 401.
+- **Cloudbaik:** reachable via SSH. Disk **542M free / 98%** at 12:57 WIB (down from 791M/96%) — critical. `opencode`, `anim3d-preview`, `ascii-studio`, `cloudflared` running; no Hermes; no DSH units and no `:8000`/`:3080` listeners. `oc.niumination.id` 200; `dsh.niumination.id` 502 (stale Cloudflare route to dead `:3080`); `dsh.abstract.biz.id` 401.
 - **New/unknown VPS:** **UNCHECKED** — no identity, hardware, network, access, services, disk, Hermes profile/job count, or DSH data.
 
 ### Master inventory
@@ -20,12 +20,12 @@
 | Node | Access | Coverage | Uptime | Disk free/total | Hermes | Status / caveat |
 |---|---|---|---|---|---|---|
 | Mac `zhalls-macbook-pro` | local | Full observed | 15 min | 8.1G / 128G (60%) | gateway, 1/27 jobs, 3 profiles | Active; mitigation only; tunnel churn |
-| zb-vela `100.77.18.39` | SSH tailnet + CF Tunnel | Full observed | 57 days | 3.0G / 50G (94%) | v0.21.5, 3 profiles | Legacy; decommission 17 Dec; backups failing; orphan DSH |
+| zb-vela `100.77.18.39` | SSH tailnet + CF Tunnel | Full observed | 57 days | 3.0G / 50G (94%) | v0.21.5, 3 profiles | Legacy; decommission 17 Dec; backups failing; DSH under `deepseek-harness.service`; stale `dsh.niumination.id` route on Cloudbaik |
 | Lightvela `100.65.20.34` | Tailnet peer + SSH `agentuser@lightvela` | Partial (internal) | 51 days | 13G / 50G (74%) | v0.21.5, 3/9 jobs, no profiles dir | Active; internal PARTIAL |
-| Cloudbaik `103.30.146.23` | SSH `vps-baik` | Partial (DSH gap) | 2d 21h | 475M / 19G (98%) | none | Disk-critical; DSH missing |
+| Cloudbaik `103.30.146.23` | SSH `vps-baik` | Partial (DSH gap) | 2d 21h | 542M / 19G (98%) | none | Disk-critical; DSH missing here; zb-vela has active DSH |
 | New/unknown VPS | unknown | None | UNCHECKED | UNCHECKED | UNCHECKED | UNCHECKED |
 
-**Verdict:** Continue read-only expansion; no apply/decommission. Mac is mitigation-only (D-2026-1212-03), not 24/7. zb-vela’s backup pipeline is failing and its DSH is an unmanaged orphan; Cloudbaik disk is critical and DSH ownership is unresolved. Do not start/restart DSH, do not delete temp data, and do not touch DNS/tunnels without owner gas and rollback/restore proof.
+**Verdict:** Continue read-only expansion; no apply/decommission. Mac is mitigation-only (D-2026-1212-03), not 24/7. zb-vela’s backup pipeline is failing; DSH is under `deepseek-harness.service` on zb-vela, while `dsh.niumination.id` is a stale Cloudbaik route to a dead `:3080`. Cloudbaik disk is critical; do not start/stop/restart DSH, do not delete temp data, and do not touch DNS/tunnels without owner gas and rollback/restore proof. See `docs/reports/DSH-STATUS-2026-12-13.md`.
 
 ## 2. Mac `zhalls-macbook-pro`
 
@@ -95,7 +95,7 @@
   - `0.0.0.0:3001` zb-humanoid
   - `127.0.0.1:20128` 9router
   - `127.0.0.1:20271` 9router scrub
-  - `127.0.0.1:3080` DSH — Node PID 4149318, `/opt/lightvela/dsh/current/...` v0.2.0-rc.2-5318d25915f9-f546bf63, `web --host 127.0.0.1 --port 3080 --trusted-host dsh.abstract.biz.id`, parent PID 1, **no systemd unit**
+  - `127.0.0.1:3080` DSH — Node PID 4149318, `/opt/lightvela/dsh/current/...` v0.2.0-rc.2-5318d25915f9-f546bf63, `web --host 127.0.0.1 --port 3080 --trusted-host dsh.abstract.biz.id`, under `deepseek-harness.service` (enabled/active since 2026-11-21; not an orphan)
   - `127.0.0.1:49374` OpenCode legacy endpoint (voice gateway archived; endpoint still listening)
   - `127.0.0.1:5173` niudrive frontend
   - `127.0.0.1:8799` OMB
@@ -115,7 +115,7 @@
 
 - **Backup pipeline is not healthy:** all three backup services failed at their last run (`zb-backup` 7 Dec; `niudrive-backup` and `zb-backup-full` 13 Dec). `zb-backup-full` failed because staging `/tmp` ran out of space; `niudrive-backup` had 802 upload failures; `zb-backup` had a Drive upload error and a 6-day timer gap. Treat zb-vela backups as unproven until a clean run + restore check.
 - Disk 3.0G/94% is tight; `/tmp` 2.6G, prewarm 2.3G, core 902M, `.hermes` 2.0G. Cleanup needs owner approval and a safe plan; do not delete unique data or active caches.
-- DSH on zb-vela is an orphan Node process (PPID 1), no unit, no restart policy; it will die with the VPS and is not covered by a unit/rollback path. Do not start/stop it.
+- DSH on zb-vela is managed by `deepseek-harness.service` (enabled/active since 21 Nov), not an orphan; it is not the main disk consumer (~124M `.dsh` + ~499M `/opt/lightvela/dsh`). Stopping it will not solve the 3.0G free space. Do not start/stop/restart it without owner decision.
 - `49374` OpenCode legacy still listening even though the voice gateway is archived; decide whether to leave or stop as part of decommission (owner gas).
 - 17 Dec is 4 days away; wave-2 deletion/temp cleanup deferred. Confirm target new VPS before shutdown.
 
@@ -139,18 +139,18 @@
 ### 5.1 Observed
 
 - **Access:** SSH `vps-baik` → `103.30.146.23`; also a tailnet listener `100.107.73.10:18080`.
-- **Uptime/load/disk:** 2d 21h 16m; load 0.58/0.46/0.22; `/dev/vda1` 19G total, 18G used, **475M free (98%)** at 12:40 WIB (pilot: 791M/96%).
+- **Uptime/load/disk:** 2d 21h 16m; load 0.58/0.46/0.22; `/dev/vda1` 19G total, 18G used, **542M free (98%)** at 12:57 WIB (pilot: 791M/96%).
 - **Services running:** `opencode.service` (OpenCode serve), `anim3d-preview.service`, `ascii-studio.service`, `cloudflared.service`.
 - **No Hermes:** `which hermes` empty; no Hermes binary/profile set observed.
 - **Listeners:** `127.0.0.1:4173` (anim3d), `127.0.0.1:49374` (opencode), `127.0.0.1:5037`, `127.0.0.1:5432`, `100.107.73.10:18080`.
-- **DSH gap:** no `dsh-web.service`, `dsh-auth-proxy`, or DSH unit; `:8000` and `:3080` not listening. Public `dsh.niumination.id` 502; `dsh.abstract.biz.id` 401 (token-gated). `oc.niumination.id` 200.
-- **DSH footprint is split/ambiguous:** zb-vela has an orphan DSH Node process on `:3080` (v0.2.0-rc.2, `/opt/lightvela/dsh/current`, no unit); Cloudbaik has none; `config/devices/dsh.yaml` describes a separate `dsh-vps` with unknown address and status `unverified`; infrastructure-topology attributes DSH to Cloudbaik. Ownership/intent unresolved.
-- **Disk breakdown:** `/home/ubuntu/Niumination-VpsBaik` 3.8G (`rune/target` 2.3G), `/root` 3.1G, `/opt` 3.6G, `/usr` 4.8G, `/var` 654M, `/tmp` 100M. Cause not fully isolated; no cleanup actioned.
+- **DSH gap:** no `dsh-web.service`, `dsh-auth-proxy`, or DSH unit; `:8000` and `:3080` not listening. Public `dsh.niumination.id` 502 from a stale Cloudflare route to dead `:3080`; `dsh.abstract.biz.id` 401 (token-gated, served by zb-vela). `oc.niumination.id` 200.
+- **DSH footprint is split/resolved for now:** zb-vela has an active `deepseek-harness.service` on `:3080` (v0.2.0-rc.2, `/opt/lightvela/dsh/current`, enabled since 21 Nov); Cloudbaik has none; `config/devices/dsh.yaml` describes a separate `dsh-vps` with unknown address and status `unverified`; infrastructure-topology is outdated. `dsh.niumination.id` route is stale on Cloudbaik; ownership/intent still needs owner confirmation.
+- **Disk breakdown:** `/home/ubuntu/Niumination-VpsBaik` 3.8G (`rune/target` 2.3G), `/root` 2.9G (`.rustup` 1.8G), `/opt` 3.6G (`android-sdk` 3.1G), `/usr` 4.8G, `/var` 698M, `/tmp` 103M. Cause not fully isolated; no cleanup actioned.
 
 ### 5.2 Risks/notes
 
-- Disk 475M/98% is critical: any build/package/cache growth can fill the disk and take down services. Monitor immediately; no cleanup/restart without owner.
-- DSH missing is a real gap, not proof DSH should be here. Do not start/restart DSH or change Cloudflare routes without ownership confirmation, backup/rollback, and gas.
+- Disk 542M/98% is critical: any build/package/cache growth can fill the disk and take down services. Monitor immediately; no cleanup/restart without owner.
+- DSH is missing on Cloudbaik, but zb-vela has an active `deepseek-harness.service`; the `dsh.niumination.id` route is stale on Cloudbaik. Do not start/restart DSH or change Cloudflare routes without ownership confirmation, backup/rollback, and gas.
 - `oc.niumination.id` 200 is healthy for OpenCode, but OpenCode is not the 24/7 target per current decisions; keep separate from zb-vela legacy.
 
 ## 6. New / unknown VPS
@@ -165,14 +165,14 @@
 | zb-vela backup failure | `zb-backup` last 7 Dec failed (Drive upload); `niudrive-backup` 13 Dec 802/1292 failures; `zb-backup-full` 13 Dec ENOSPC staging | Treat backups unproven; check results before relying on them | Owner decision + safe fix; no service changes by agent |
 | zb-vela disk 94% / 3.0G | 50G/45G/3.0G; `/tmp` 2.6G; prewarm 2.3G; core 902M; `.hermes` 2.0G | Monitor; full backup needs staging headroom | Cleanup plan only with owner; do not delete unique data |
 | zb-vela decommission 17 Dec | 4 days; VPS still fallback; wave-2 deferred | Confirm new VPS live/verified; keep old tunnel/rollback | Owner gas + separate plan |
-| zb-vela orphan DSH | PID 4149318, PPID 1, no unit, v0.2.0-rc.2 | Will die with VPS; not covered by unit/rollback | Identify intent/owner; no start/stop |
+| zb-vela DSH service | `deepseek-harness.service` active/enabled, PID 4149318, `:3080`, v0.2.0-rc.2 | Service is alive; DSH storage ~623M; not main disk consumer | Owner decision on stop/restart; do not stop to fix Cloudbaik disk |
 | zb-vela timer gap | `zb-backup` last 7 Dec; next 14 Dec | 6-day gap; timer enabled ≠ healthy | Check journal/fix; owner |
 | Mac tunnel churn | `zb-mac` running, runs=4, last exit 1; QUIC timeouts 05:25–05:37Z; public 200 | Monitor 30–60 min; repeated exits → stop/report | None unless regression |
 | Mac disk 8.1G/60% | 128G/12G/8.1G | Workable; builds/uploads grow | Monitor |
 | Mac mitigation-only | niudrive/zb-humanoid on Mac; D-2026-1212-03 | Do not claim 24/7; soak resets at reboot | Owner decision on target |
 | Lightvela internal PARTIAL | internal services/ports not complete | Coverage gap, not health | Read-only internal inventory |
-| Cloudbaik disk 98% / 475M | 19G/18G/475M | Critical; any growth can fill disk | Immediate monitor; cleanup plan with owner |
-| Cloudbaik DSH missing | no units, no :8000/:3080; public 502/401 | DSH footprint split/ambiguous | Ownership decision; no start/restart |
+| Cloudbaik disk 98% / 542M | 19G/18G/542M | Critical; any growth can fill disk | Immediate monitor; cleanup plan with owner |
+| Cloudbaik DSH missing / stale route | No DSH unit/listener; `dsh.niumination.id` 502 from old cloudflared route to dead `:3080`; zb-vela DSH active | Route and service ownership split; clients see 502 | Owner decision; backup/rollback; gas; no route change now |
 | New VPS UNCHECKED | no data | Do not assume target/ready | Owner supplies identity/access |
 | Hermes job health not inventoried | Mac 1/27, Lightvela 3/9; sample paused jobs with OpenAI 404 | Active/total ≠ healthy | Review jobs separately; not inventory |
 
@@ -182,7 +182,7 @@
 |---|---|---|---|
 | New VPS identity/access | Owner supplies hostname/IP/access; then SSH/tailnet read-only probes | Hostname/kernel, uptime/load, df, units/listeners, Hermes version/profiles/jobs, container status, public DNS/HTTP | No apply/migration |
 | Lightvela internal inventory | SSH read-only: `systemctl --user`/`systemctl list-units`, `ss -lntp`, `df`, `hermes status`, map ports to services | Complete internal service/port map or explicit PARTIAL per subsystem | No config changes |
-| Cloudbaik DSH ownership | Read-only DNS/tunnel/config check (`dig`/`curl` CNAME, cloudflared configs on Cloudbaik/zb-vela, `ps` for PID 4149318), owner decision | Written ownership/intent: zb-vela orphan, Cloudbaik, or separate `dsh-vps` | No DSH start/stop/route change |
+| Cloudbaik DSH ownership | Read-only DNS/tunnel/config check (`dig`/`curl` CNAME, cloudflared configs on Cloudbaik/zb-vela, `ps` for PID 4149318), owner decision | Written ownership/intent: zb-vela active `deepseek-harness.service`, Cloudbaik stale route, or separate `dsh-vps` | No DSH start/stop/route change |
 | Cloudbaik disk cause | Deeper `du`/`df -i`, package/cache audit | Cause + safe cleanup plan with reclaimable estimate | No deletion/cleanup |
 | zb-vela backup health | `systemctl --user show`, journal, last-run results; then a controlled test with owner gas | Clean run + restore/check proof | No timer/service changes |
 | zb-vela rollback/UUID | Read-only confirm old UUID/config via CF dashboard or scoped token; DNS CNAME targets | UUID/name confirmed and rollback steps documented | No DNS/tunnel change |
@@ -200,7 +200,7 @@
 
 1. **New VPS:** owner supplies identity/access/hardware/network; run the read-only probe set; mark per-subsystem VERIFIED/UNCHECKED. Do not assume it is the 24/7 target.
 2. **Lightvela:** complete internal service/port inventory; then decide whether it is a target or secondary host.
-3. **Cloudbaik:** identify the disk consumer and safe reclaim; resolve DSH ownership (zb-vela orphan vs Cloudbaik vs separate `dsh-vps`); no DSH start/restart/route change without owner, backup/rollback, gas.
+3. **Cloudbaik:** identify the disk consumer and safe reclaim; resolve DSH ownership (zb-vela active service, Cloudbaik stale route, or separate `dsh-vps`); no DSH start/restart/route change without owner, backup/rollback, gas.
 4. **zb-vela:** monitor backups; require a clean backup run + restore proof before relying on them; do not wave-2 delete or shut down before the target new VPS is live/verified and rollback is confirmed; 17 Dec deadline.
 5. **Mac:** monitor `zb-mac` 30–60 min; soak resets at reboot; disk 8.1G; keep mitigation-only framing.
 6. **Any apply/decommission/cleanup:** one change per session, backup/restore proof, dry-run/schema/health/rollback, owner gas; never combine with migration/cleanup.
