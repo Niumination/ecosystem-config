@@ -3,7 +3,7 @@
 - **Status:** Read-only assessment. No DSH start/stop, no DNS/tunnel change, no disk cleanup, no backup restore.
 - **Time:** 2026-12-13 ~12:57 WIB (`2026-12-13T05:57Z`).
 - **Owner note:** `dsh.niumination.id` is still used. The DSH service is being shut down because VPS storage is insufficient.
-- **Owner decisions (2026-12-13):** no maintenance page; storage pressure is on **zb-vela** (3.0G/94%); `dsh.abstract.biz.id` = active DSH on zb-vela; `dsh.niumination.id` = DSH intended for Cloudbaik but currently stale/no listener; all DSH will be unified in the new ecosystem/VPS.
+- **Owner decisions (2026-12-13):** no maintenance page; storage pressure is on **zb-vela** (3.0G/94%); `dsh.abstract.biz.id` = active DSH on zb-vela; `dsh.niumination.id` = DSH intended for Cloudbaik but currently stale/no listener; all DSH will be unified on the rebuilt zb-vela after the owner deletes/recreates the host configuration.
 
 ## 1. Current DSH state
 
@@ -78,6 +78,6 @@
 
 ## 8. Next actions / gates
 
-- Owner: provide new VPS identity/access and final hostname.
-- Agent: prepare zb-vela DSH backup/manifest (no stop), dry-run restore plan, and cutover checklist.
-- Do not stop `deepseek-harness` or change DNS/route until backup + target + rollback are ready.
+- Owner: confirm rebuild scope/data retention, backup target, final DSH hostname(s), and maintenance window on zb-vela.
+- Agent: prepare zb-vela DSH backup/manifest (no stop), full rebuild bundle manifest, dry-run restore plan, and cutover checklist.
+- Do not stop `deepseek-harness`, delete configuration, or change DNS/route until backup + target + rollback are ready.

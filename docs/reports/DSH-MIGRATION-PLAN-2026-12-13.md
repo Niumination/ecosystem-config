@@ -1,4 +1,4 @@
-# DSH unification to new ecosystem/VPS — plan (2026-12-13)
+# DSH unification to zb-vela rebuild — plan (2026-12-13)
 
 - **Status:** Plan/prep only. No DSH stop/start, no DNS/tunnel change, no restore, no cleanup, no backup copy yet.
 - **Time:** 2026-12-13 ~13:10 WIB (`2026-12-13T06:10Z`).
@@ -7,7 +7,7 @@
   2. Storage pressure is on **zb-vela** (3.0G/94%); DSH exists on both zb-vela and Cloudbaik.
   3. `dsh.abstract.biz.id` = DSH on zb-vela; still running/active.
   4. `dsh.niumination.id` = DSH intended for Cloudbaik; currently 502 via stale Cloudflare route.
-  5. All DSH will be unified in the new ecosystem/VPS.
+  5. All DSH will be unified on the rebuilt zb-vela.
 
 ## 1. Current mapping
 
@@ -48,28 +48,23 @@ Important: the "DSH on Cloudbaik" is the intended address/route, but there is cu
 
 ## 4. Target and cutover principles
 
-- Target: new ecosystem/VPS. Identity/access/hostname is **not recorded yet** (`UNCHECKED`).
-- All DSH should converge on the new VPS. Decide the final hostname(s): keep `dsh.niumination.id`, use a new name, or keep both temporarily.
-- Do not delete old data/routes until the new instance is verified and old traffic is drained.
+- Target: rebuilt **zb-vela** (one extra free month). Identity/access already exists; no new VPS.
+- All DSH should converge on the rebuilt zb-vela. Decide the final hostname(s): keep `dsh.niumination.id`, use `dsh.abstract.biz.id`, or keep both during transition.
+- Do not delete old data/routes until the new stack is verified and old traffic is drained.
 - One change per session; backup before stop; dry-run before restore; rollback path before cutover.
 - Cloudbaik disk is critical. No cleanup/retire until migration is verified; no DSH restart on Cloudbaik (it is not installed).
 
 ## 5. Migration sequence (proposed)
 
-1. **Target intake** — record new VPS hostname/IP/access, OS, disk, runtime (node24), user, domain/tunnel ownership. Mark everything else UNCHECKED.
-2. **Inventory/backup zb-vela DSH** — capture:
-   - `/etc/systemd/system/deepseek-harness.service` (and drop-ins) with secrets redacted/securely handled;
-   - `/home/agentuser/.dsh`;
-   - `/home/agentuser/Documents/deepseek-harness`;
-   - `/opt/lightvela/dsh` package/runtime metadata, not necessarily full 499M if reinstallable;
-   - token/login evidence and `dsh` version.
-   Verify checksums/size; store outside zb-vela if possible.
-3. **Freeze/drain** — only after backup and maintenance window: stop `deepseek-harness`, preserve data, confirm no writes. Keep old VPS available for rollback.
-4. **Target restore** — install node24/runtime, restore `.dsh` and workspace, install/pin plugins, configure systemd unit, start on a local port, verify health.
-5. **Cloudflare/DNS cutover** — point the chosen `dsh` hostname to the new tunnel/origin; keep old route as rollback. Do not remove old route until new address passes 401 → token → 303 → 200 and smoke tests.
-6. **Verify** — login flow, profile/plugins, sessions/workspaces, attachments/storages, background jobs; compare key counts/spaces; check logs/errors.
-7. **Retire old** — only after owner sign-off: remove old Cloudflare route, stop old zb-vela DSH, clean temp data with ownership check. Do not delete unique data without backup/verification.
-8. **Document** — update `docs/ECOSYSTEM-STATUS.md`, registry/decisions, and DSH inventory with final target/hostname/date.
+1. **Freeze/backup** — backup zb-vela DSH config/data and the full rebuild bundle; verify checksums/sizes; keep old host/config for rollback.
+2. **Target intake** — confirm final hostname(s), tunnel/route ownership, and whether `dsh.niumination.id` will point to zb-vela or remain on Cloudbaik.
+3. **Inventory/backup zb-vela DSH** — capture systemd unit metadata (redacted), `/home/agentuser/.dsh`, `/home/agentuser/Documents/deepseek-harness`, `/opt/lightvela/dsh` package/runtime metadata, token/login evidence, version.
+4. **Freeze/drain** — only after backup and maintenance window: stop `deepseek-harness`, preserve data, confirm no writes. Keep old VPS available for rollback.
+5. **Rebuild/restore** — recreate systemd/runtime, restore `.dsh` and workspace, install/pin plugins, configure unit, start on local port, verify health.
+6. **Cloudflare/DNS cutover** — point final DSH hostname(s) to zb-vela tunnel/origin; keep old route as rollback. Verify `401 → token → 303 → 200` and smoke tests.
+7. **Verify** — login flow, profile/plugins, sessions/workspaces, attachments/storages, background jobs; compare key counts/spaces; check logs/errors.
+8. **Retire old** — only after owner sign-off: remove stale Cloudflare route, stop old zb-vela DSH, cleanup temp data with ownership check. Do not delete unique data without backup/verification.
+9. **Document** — update `docs/ECOSYSTEM-STATUS.md`, registry/decisions, and DSH inventory with final hostname/date.
 
 ## 6. Rollback
 
@@ -80,15 +75,14 @@ Important: the "DSH on Cloudbaik" is the intended address/route, but there is cu
 
 ## 7. Unknowns / needed inputs
 
-- New VPS identity, access, OS, disk, user, node24 availability, domain/tunnel ownership.
-- Final hostname: keep `dsh.niumination.id`, new name, or dual-run.
+- Final hostname(s) on rebuilt zb-vela: keep `dsh.niumination.id`, use `dsh.abstract.biz.id`, or dual-run.
 - Whether to migrate only zb-vela active data, or also use Mac backup for Cloudbaik-side state; reconcile differences.
-- Plugin/profile inventory and session/workspace counts; exact size after compression.
-- Client traffic/dependency on `dsh.abstract.biz.id` vs `dsh.niumination.id`.
-- Whether zb-vela decommission 17 Dec constrains the migration window.
+- Client traffic/dependency on each `dsh` hostname.
+- Exact plugin/profile/session/workspace inventory and size after compression.
+- Whether zb-vela decommission/free-month constraints affect the window.
 
 ## 8. Next actions (gated)
 
-- Owner: provide new VPS identity/access and final hostname.
+- Owner: confirm final hostname(s), delete scope/data retention, and maintenance window.
 - Agent: prepare zb-vela DSH backup/manifest (no stop), dry-run restore plan, and cutover checklist.
-- Agent: do not stop `deepseek-harness` or change DNS/route until backup + target + rollback are ready.
+- Do not stop `deepseek-harness` or change DNS/route until backup + target + rollback are ready.

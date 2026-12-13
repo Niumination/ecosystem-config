@@ -4,7 +4,7 @@
 - **Time:** 2026-12-13 ~12:45 WIB (`2026-12-13T05:45Z`). Mac checks 12:38–12:41 WIB; SSH checks 12:39–12:41 WIB. zb-vela/Lightvela timestamps below are local CST (UTC+8) where shown.
 - **Scope:** Mac `zhalls-macbook-pro`; zb-vela `100.77.18.39`; Lightvela `100.65.20.34`; Cloudbaik `103.30.146.23`; new/unknown VPS.
 - **Not in scope / UNCHECKED:** any node not listed. Absence is not “healthy”.
-- **Related:** `docs/architecture/ecosystem-ssot-biome-adr.md`, `docs/architecture/ecosystem-ssot-pilot-readonly.md`, `config/schema/ecosystem-node.schema.json`, `config/ecosystem.yaml`, `docs/reports/ECOSYSTEM-SSOT-PILOT-2026-12-13.md`, `docs/reports/DSH-STATUS-2026-12-13.md`, `docs/reports/DSH-MIGRATION-PLAN-2026-12-13.md`, `ECOSYSTEM-INVENTORY-2026-12-11.md`, `ZB-VELA-GOLIVE-2026-12-12.md`, `ZB-VELA-F5-2026-12-11.md`, `MIGRATION-ZB-VELA-2026-12-10.md`, `D-2026-1210-01`, `D-2026-1212-01`–`06`.
+- **Related:** `docs/architecture/ecosystem-ssot-biome-adr.md`, `docs/architecture/ecosystem-ssot-pilot-readonly.md`, `config/schema/ecosystem-node.schema.json`, `config/ecosystem.yaml`, `docs/reports/ECOSYSTEM-SSOT-PILOT-2026-12-13.md`, `docs/reports/DSH-STATUS-2026-12-13.md`, `docs/reports/DSH-MIGRATION-PLAN-2026-12-13.md`, `docs/reports/ZB-VELA-RECONFIG-PLAN-2026-12-13.md`, `ECOSYSTEM-INVENTORY-2026-12-11.md`, `ZB-VELA-GOLIVE-2026-12-12.md`, `ZB-VELA-F5-2026-12-11.md`, `MIGRATION-ZB-VELA-2026-12-10.md`, `D-2026-1210-01`, `D-2026-1212-01`–`07`.
 
 ## 1. Result summary
 
