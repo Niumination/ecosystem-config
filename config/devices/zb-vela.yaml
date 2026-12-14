@@ -5,52 +5,74 @@ role: primary-agent-services-and-ssot-hub
 address: 100.77.18.39
 status: active
 inventory:
-  date: "2026-12-14"
-  disk: "50G, 43G used, 4.5G free (91%)"
-  uptime: "56+ days"
+  date: '2026-12-14'
+  disk: 50G, 43G used, 4.5G free (91%)
+  uptime: 58 hari (per 2026-12-14)
   running_services:
-    - ombnew.service
-    - zb-humanoid.service
-    - omb-relay-bridge.service
-    - 9router.service
-    - 9router-scrub-proxy.service
-    - niudrive-backend.service
-    - niudrive-frontend.service
-    - hermes-gateway.service
-    - hermes-agent-os-dashboard.service
-    - novnc-gate.service
+  - ombnew.service
+  - zb-humanoid.service
+  - omb-relay-bridge.service
+  - 9router.service
+  - 9router-scrub-proxy.service
+  - niudrive-backend.service
+  - niudrive-frontend.service
+  - hermes-gateway.service
+  - hermes-agent-os-dashboard.service
+  - novnc-gate.service
   listeners:
-    - "127.0.0.1:8799"
-    - "127.0.0.1:8801"
-    - "0.0.0.0:3001"
-    - "127.0.0.1:5173"
-    - "0.0.0.0:4000"
-    - "127.0.0.1:20128"
-    - "127.0.0.1:20271"
+  - 127.0.0.1:8799
+  - 127.0.0.1:8801
+  - 0.0.0.0:3001
+  - 127.0.0.1:5173
+  - 0.0.0.0:4000
+  - 127.0.0.1:20128
+  - 127.0.0.1:20271
   cloudflared:
     unit: cloudflared.service
     scope: system-root
     active: true
     config: zb-humanoid-quick
     old_tunnel_uuid: 3a74a97c-f6a7-452d-b0e4-a939e4b57591
+  listeners_full:
+  - 0.0.0.0:22
+  - 0.0.0.0:3001
+  - 100.77.18.39:9900 (A2A zb-up, Tailscale)
+  - 100.77.18.39%tailscale0:33337
+  - 127.0.0.1:19120
+  - 127.0.0.1:19121
+  - 127.0.0.1:20128
+  - 127.0.0.1:20241
+  - 127.0.0.1:20271
+  - 127.0.0.1:3080
+  - 127.0.0.1:3306 (MySQL)
+  - 127.0.0.1:41151
+  - 127.0.0.1:41859
+  - 127.0.0.1:44037
+  - 127.0.0.1:45211
+  timers:
+  - launchpadlib-cache-clean.service
+  - niudrive-backup.timer
+  - zb-backup-full.timer
+  - zb-backup.timer
+  failed_units:
+  - niudrive-backup.service
+  - zb-backup-full.service
+  - zb-backup.service
+  failed_units_note: Aman — backup final VPS sudah di niudrive folder zb-vela-final-backup (run 133816,
+    gzip -t LULUS). Unit runtime usang; dinonaktifkan bila disepakati.
+  drift_report: docs/reports/ECOSYSTEM-DRIFT-2026-12-14-zb-vela.md
 hermes:
   ssot: true
   profiles:
-    - default
-    - developer
-    - researcher
-    - writer
-  note: >-
-    zb-vela adalah pusat SSOT ekosistem (D-2026-1214-09): manifest, keputusan,
-    dan registry Hermes semua device dikelola di repo ini dan di-pull oleh
-    device lain.
-notes: >-
-  KEPUTUSAN 2026-12-14: zb-vela TETAP sebagai host utama (D-2026-1213-07,
-  D-2026-1213-08, D-2026-1214-09) — bukan decommission. VPS mendapat
-  perpanjangan gratis 1 bulan; rebuild konfigurasi total direncanakan
-  (zero-downtime), data wajib dipertahankan. Final backup terverifikasi
-  2026-12-14: tarball utama 3 part (~1.75G) + system/mysql/var/vault,
-  semua terupload ke niudrive folder zb-vela-final-backup, integrity
-  gzip -t LULUS (run 133816). Repo lokal non-SSOT dihapus 2026-12-14
-  setelah verifikasi full-tree identik dengan GitHub (hermes-agent-os,
-  zbmaus, PiForge, chain-forge-kit, AgenticTrade).
+  - default
+  - developer
+  - researcher
+  - writer
+  note: 'zb-vela adalah pusat SSOT ekosistem (D-2026-1214-09): manifest, keputusan, dan registry Hermes
+    semua device dikelola di repo ini dan di-pull oleh device lain.'
+notes: 'KEPUTUSAN 2026-12-14: zb-vela TETAP sebagai host utama (D-2026-1213-07, D-2026-1213-08, D-2026-1214-09)
+  — bukan decommission. VPS mendapat perpanjangan gratis 1 bulan; rebuild konfigurasi total direncanakan
+  (zero-downtime), data wajib dipertahankan. Final backup terverifikasi 2026-12-14: tarball utama 3 part
+  (~1.75G) + system/mysql/var/vault, semua terupload ke niudrive folder zb-vela-final-backup, integrity
+  gzip -t LULUS (run 133816). Repo lokal non-SSOT dihapus 2026-12-14 setelah verifikasi full-tree identik
+  dengan GitHub (hermes-agent-os, zbmaus, PiForge, chain-forge-kit, AgenticTrade).'
