@@ -51,5 +51,7 @@ sync:
   branch: main
   applyPolicy: manual-approval
   driftCheckMinutes: 60
-notes: SSOT hub per D-2026-1214-09. Device lain pull dari repo ini; perubahan konfigurasi
+  lastAppliedCommit: 56b898b
+  lastVerified: '2026-12-14'
+notes: SSOT hub per D-2026-1214-09/11. Device lain pull dari repo ini; perubahan konfigurasi
   lewat commit + approval.

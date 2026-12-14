@@ -6,8 +6,7 @@
 
 ## Konvensi
 
-- `host utama` = device yang menjalankan gateway + layanan produksi.
-- `hub SSOT` = device tempat repo ini dikelola aktif (clone kerja).
+- host produksi = Lightvela (24/7); hub SSOT = zb-vela (D-2026-1214-11).
 - Status device mengikuti `config/devices/*.yaml` (bukti probe + timestamp wajib).
 
 ## Daftar Hermes Agent

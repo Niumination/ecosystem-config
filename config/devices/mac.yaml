@@ -1,12 +1,12 @@
 id: mac-zhalls
 hostname: zhalls-macbook-pro
 platform: macOS
-role: primary-agent-services
+role: mitigation-staging
 address: 100.120.57.37
 status: active
 inventory:
-  date: "2026-12-12"
-  disk: "128G, 107G used, 5.1G free (96%)"
+  date: "2026-12-14"
+  disk: "128G, 12G used, 16G free (43%)"
   launchd:
     - com.zbvela.omb
     - com.zbvela.zb-mac
@@ -30,7 +30,7 @@ inventory:
     - "*:4000 (niudrive)"
     - "127.0.0.1:5173 (niudrive)"
 notes: >
-  Primary Mac for OMB, yt OAuth, 9Router, scrub proxy, Mirai, Hermes, and the
+  Mitigation/staging Mac (D-2026-1212-03), not the 24/7 target. It runs OMB,
   zb-mac tunnel. niudrive and zb-humanoid API cut over here on 2026-12-12.
   niudrive is on :4000/:5173 (frontend proxies /api to :4000); zb-humanoid is
   API-only on :3001. All three run under launchd and were verified running

@@ -70,8 +70,9 @@ hermes:
   - writer
   note: 'zb-vela adalah pusat SSOT ekosistem (D-2026-1214-09): manifest, keputusan, dan registry Hermes
     semua device dikelola di repo ini dan di-pull oleh device lain.'
-notes: 'KEPUTUSAN 2026-12-14: zb-vela TETAP sebagai host utama (D-2026-1213-07, D-2026-1213-08, D-2026-1214-09)
-  — bukan decommission. VPS mendapat perpanjangan gratis 1 bulan; rebuild konfigurasi total direncanakan
+notes: 'KEPUTUSAN 2026-12-14: zb-vela = hub SSOT/config/agents, bukan host produksi
+  utama dan bukan decommission (D-2026-1214-11). Lightvela = host produksi 24/7.
+  VPS mendapat perpanjangan gratis 1 bulan; rebuild konfigurasi total direncanakan
   (zero-downtime), data wajib dipertahankan. Final backup terverifikasi 2026-12-14: tarball utama 3 part
   (~1.75G) + system/mysql/var/vault, semua terupload ke niudrive folder zb-vela-final-backup, integrity
   gzip -t LULUS (run 133816). Repo lokal non-SSOT dihapus 2026-12-14 setelah verifikasi full-tree identik

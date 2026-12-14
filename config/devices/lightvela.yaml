@@ -49,8 +49,9 @@ inventory:
     - "https://maus.abstract.biz.id/ -> 200"
     - "https://cuaca.abstract.biz.id/ -> 200"
 notes: >
-  PRIMARY HOST 24/7 (D-2026-1214-01): tidak ada VPS baru; Lightvela tetap
-  jadi host utama ekosistem setelah dekomisi zb-vela. Menjalankan agroclimate
+  PRIMARY HOST 24/7 (D-2026-1214-01 / D-2026-1214-11): tidak ada VPS baru;
+  Lightvela jadi host produksi, zb-vela = hub SSOT/config/agents. Menjalankan
+  agroclimate
   (Sprint C 2.3.4 + A4 integritas banjir live sejak 14 Des), 9Router, MATA,
   LightVela dashboard, OMB container, SatuData DB, Hermes gateway + A2A,
   dan tunnel Cloudflare abstract.biz.id sendiri. Disk paling sehat di
