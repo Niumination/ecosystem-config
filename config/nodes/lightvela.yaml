@@ -1,0 +1,111 @@
+apiVersion: niumination/ecosystem-node/v1
+kind: NodeManifest
+metadata:
+  id: lightvela
+  name: Lightvela (production host)
+  version: '2026-12-14'
+  status: active
+  owner: Afrizal Munthe
+  updated: '2026-12-14'
+device:
+  id: lightvela
+  hostname: lightvela
+  platform: linux
+  role: primary-host
+  status: active
+  address: 100.65.20.34
+  resources:
+    disk_free: 14G (73% used)
+    uptime: 51 days
+    last_verified: '2026-12-14'
+agents:
+- id: hermes-light
+  runtime: hermes
+  configMode: managed
+  capabilities:
+  - gateway
+  - a2a
+  - cron
+  - browser
+  endpoints:
+  - name: gateway
+    url: http://127.0.0.1:9119
+    local: true
+  - name: a2a
+    url: http://100.65.20.34:9900
+    local: false
+  lastVerified: '2026-12-14'
+- id: omb
+  runtime: omb
+  configMode: local
+  capabilities:
+  - omb-relay
+  endpoints:
+  - name: maus
+    url: http://127.0.0.1:8799
+    local: true
+  lastVerified: '2026-12-14'
+- id: agroclimate
+  runtime: system
+  configMode: local
+  capabilities:
+  - flood-api
+  endpoints:
+  - name: api
+    url: http://127.0.0.1:7455
+    local: true
+  - name: www
+    url: http://127.0.0.1:7444
+    local: true
+  lastVerified: '2026-12-14'
+- id: mata-web
+  runtime: system
+  configMode: local
+  capabilities:
+  - dashboard
+  endpoints:
+  - name: web
+    url: http://127.0.0.1:8787
+    local: true
+  lastVerified: '2026-12-14'
+- id: lightvela-dash
+  runtime: system
+  configMode: local
+  capabilities:
+  - dashboard
+  endpoints:
+  - name: dash
+    url: http://127.0.0.1:8080
+    local: true
+  lastVerified: '2026-12-14'
+- id: nine-router
+  runtime: system
+  configMode: local
+  capabilities:
+  - llm-router
+  endpoints:
+  - name: router
+    url: http://127.0.0.1:20128
+    local: true
+  lastVerified: '2026-12-14'
+- id: satudata-db
+  runtime: system
+  configMode: local
+  capabilities:
+  - database
+  endpoints:
+  - name: postgres
+    url: http://127.0.0.1:5433
+    local: true
+  lastVerified: '2026-12-14'
+sync:
+  mode: pull
+  ssotRepo: Niumination/ecosystem-config
+  branch: main
+  applyPolicy: manual-approval
+  driftCheckMinutes: 60
+  lastAppliedCommit: 3a12aa7
+  lastVerified: '2026-12-14'
+notes: Production host per D-2026-1214-11. Device lain pull dari repo ini; perubahan
+  konfigurasi lewat commit + approval. Platform SDK units tidak dicantumkan sebagai
+  agent.
