@@ -46,7 +46,7 @@ No tokens or secrets are recorded here. Live config was not modified by this rep
 - Matrix:
   - Lightvela → Mac, zb-vela.
   - zb-vela → Lightvela.
-  - Mac → peers: `UNCHECKED`; verify before adding.
+  - Mac → cloud (`100.65.20.34:9900`, key `cloud`).
 - No token values in this report or SSOT.
 - `hermes send` is delivery, not orchestration. Use `delegate_task` for bounded subagents; cron remains local scheduler.
 
@@ -72,4 +72,4 @@ No tokens or secrets are recorded here. Live config was not modified by this rep
 - S1: decide backup scope; SatuData raw dump must not be pushed to the public repo. Keep local mode 700, GPG-encrypt if remote, or offline only.
 - R1: cloudflared upgrade later, one change per session.
 - qwen36 queue and ombrelay A/B remain separate decisions.
-- Verify Mac A2A peer set before adding it to any matrix.
+- Mac A2A peer is `cloud` (Lightvela); zb-vela has no Mac peer; verify before adding either.

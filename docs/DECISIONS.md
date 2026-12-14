@@ -212,3 +212,13 @@
 - **Z3:** NodeManifest `mac`, `dsh`, `cloudbaik` masih pending (Mac/doc-only). `lightvela`/`zb-vela` sudah valid.
 - **Reports:** `LAPORAN-ZB-VELA-2026-12-14.md` masuk `docs/reports/`; laporan eksekusi Lightvela ada di `EKSEKUSI-LIGHTVELA-PASCA-AUDIT-2026-12-14.md`. Jangan duplikasi versi berbeda.
 - **Berikutnya:** Z3, keputusan S1, R1 upgrade cloudflared, qwen36, dan keputusan ombrelay A/B — satu per sesi.
+
+## D-2026-1214-13 — Z3 MAC DITANGGUH DI MAC + HANDOFF SISA
+
+- **Status:** BERLAKU (2026-12-14)
+- **Keputusan:** Z3 `mac` selesai di Mac sebagai doc-only: `config/nodes/mac.yaml` valid, registry Mac row + A2A matrix diperbarui, S1 opsi ditulis. Z3 `dsh`/`cloudbaik` tetap handoff untuk device yang punya akses read-only.
+- **Mac inventory:** role mitigation/staging, bukan 24/7; Hermes profiles default/developer/research/writer; A2A peer `cloud` (Lightvela); Telegram channel overrides; 27 job entries di `jobs.json` (verifikasi enabled/active).
+- **Access:** Tailscale Mac sedang mati; OpenVPN terpasang tapi belum tunnel aktif; default route `en0`. Remote probes ke zb-vela/lightvela = UNCHECKED sampai Tailscale/OpenVPN terverifikasi.
+- **S1:** keputusan pemilik tetap terbuka. Opsi A lokal saja, B lokal + GPG remote, C offline. Dump mentah tidak boleh masuk repo publik.
+- **Handoff:** `docs/reports/HANDOFF-ZB-VELA-LIGHTVELA-2026-12-14.md` memuat sisa untuk Lightvela (Z3 dsh/cloudbaik, R1, S1 implementasi) dan zb-vela (Z3 dsh/cloudbaik, qwen36, ombrelay A/B).
+- **Batas:** satu perubahan per sesi; gas untuk live; tidak ada perubahan DSH/DNS/route/ombrelay tanpa keputusan.

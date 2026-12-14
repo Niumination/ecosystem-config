@@ -1,0 +1,77 @@
+# HANDOFF-ZB-VELA-LIGHTVELA-2026-12-14
+
+Handoff ID: HH-2026-12-14
+Created: 2026-12-14 (WIB)
+Status: Mac side done for Z3 `mac` + S1 options; remaining parts for Lightvela/zb-vela
+Scope: documentation + execution handoff only; no live service changes by this note
+
+## What Mac completed here
+
+- Added `config/nodes/mac.yaml` — NodeManifest `mac-zhalls`, valid `ecosystem-node/v1`.
+  - Role: `mitigation-staging`, not 24/7.
+  - Agents: `hermes-mac`, `omb`, `niudrive`, `zb-humanoid`.
+  - Hermes profiles: default/developer/research/writer; A2A peer `cloud` (Lightvela).
+  - Sync last applied: `56b898b`; last verified: `2026-12-14`.
+- Updated `docs/registry/hermes-agents.md` Mac row and A2A matrix.
+  - Mac A2A peer is `cloud` (`100.65.20.34:9900`).
+  - zb-vela has no Mac peer entry; Mac has no zb-vela peer entry. Verify before adding either.
+  - Mac: Telegram channel overrides; 27 job entries in `jobs.json` (verify enabled/active).
+- Added `docs/reports/S1-SATUDATA-BACKUP-SCOPE-2026-12-14.md` with options A/B/C; no decision made.
+- Current repo: `2da516e`.
+
+## Access caveat
+
+Tailscale on the Mac is currently stopped. OpenVPN is installed but no active tunnel was observed; default route is still `en0`. Remote SSH/A2A probes to zb-vela/lightvela are therefore blocked until Tailscale is restored or OpenVPN is connected and verified. Do not assume remote access is available.
+
+## Remaining for Lightvela
+
+1. **Z3 dsh/cloudbaik NodeManifests** — if you have read-only access.
+   - Add `config/nodes/dsh.yaml` and `config/nodes/cloudbaik.yaml` from device YAML + live probes.
+   - Validate schema + repo validator.
+   - DSH is out of migration scope; doc-only, no DSH service/DNS/route changes.
+   - Cloudbaik has no Hermes; device-only manifest is fine.
+   - Mark anything not probed `UNCHECKED`, not active.
+
+2. **R1 cloudflared upgrade** — one separate session, with gas.
+   - Current: 2026.10.0; target 2026.12.0.
+   - Backup binary/config; stop/replace; smoke-test six routes; rollback path documented.
+   - One change per session; do not combine with S1 or Z3.
+
+3. **S1 implementation after owner decision** — implement on Lightvela.
+   - Option A local only; B local + GPG encrypted remote; C offline.
+   - Never push raw dump to public repo; encrypted artifact only if remote.
+   - Acceptance: scheduled dump, hash/integrity, retention 14, decrypt/restore test if B.
+
+## Remaining for zb-vela
+
+1. **Z3 dsh/cloudbaik NodeManifests** — if you have read-only access.
+   - Same doc-only/schema validation as Lightvela.
+   - No live service changes.
+
+2. **qwen36 cancel + re-push once** — if queue/API access is available.
+   - Only when v4 is `QUEUED` and no run is active.
+   - One cancel + one re-push; if stuck >1 hour, check quota/outside busy hours; do not loop.
+   - Report exact status before/after.
+
+3. **Ombrelay A/B** — owner decision first.
+   - A: archive + verify, then stop cloudflared VPS; fallback B.
+   - B: leave until VPS is off.
+   - After decision, execution can be done here if VPS access is restored.
+
+4. **S1 decision** — owner decides A/B/C. Implementation belongs to Lightvela.
+
+## Shared acceptance
+
+- Z3: both manifests valid; validator still OK; no unindexed service claimed managed.
+- R1: six routes 200; rollback path known; one session.
+- S1: no plaintext dump in repo; restore/integrity path documented.
+- qwen36: status recorded; no repeated cancel/repush loop.
+- Ombrelay: decision recorded; execution or explicit no-op.
+
+## Do-not
+
+- No DSH service/DNS/route changes.
+- No cloudflared upgrade combined with another change.
+- No raw SatuData dump to repo/public artifact.
+- No repeated qwen36 cancel/repush loop.
+- No ombrelay stop before owner decision.

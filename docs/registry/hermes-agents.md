@@ -14,7 +14,7 @@
 | # | Device | Address (tailscale) | Role | Profile Hermes | Cron / A2A / Bots | Status |
 |---|---|---|---|---|---|---|
 | 1 | **zb-vela** | `100.77.18.39` | hub SSOT/config/agents | default, developer, researcher, writer | 3/3 cron; A2A peer `lightvela`; bots: a2a, lightclawbot, telegram, vela_im | 🟢 active |
-| 2 | **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | mitigasi/staging (bukan target 24/7, D-2026-1212-03) | default (local) | UNCHECKED (jangan dicampur aset zb-vela/lightvela) | 🟢 active |
+| 2 | **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | mitigasi/staging (bukan target 24/7, D-2026-1212-03) | default + developer/research/writer | A2A peer `cloud` (Lightvela); Telegram channel overrides; 27 job entries in `jobs.json` (verify enabled/active); profiles developer/research/writer; Tailscale currently stopped → remote probes UNCHECKED | 🟢 active |
 | 3 | **lightvela** | `100.65.20.34` | host produksi 24/7 (D-2026-1214-01; inventaris penuh 14 Des) | default (hermes-gateway.service) | 3/3 cron; A2A peers `mac`, `zb-vela`; bots: a2a, lightclawbot, vela_im | 🟢 active |
 | 4 | **cloudbaik** | `100.107.73.10` | client-workstation — **tanpa Hermes** | — | — | ⚪ no-hermes |
 
@@ -24,7 +24,8 @@
 - Peer matrix:
   - Lightvela → Mac (`100.120.57.37:9900`), zb-vela (`100.77.18.39:9900`).
   - zb-vela → Lightvela (`100.65.20.34:9900`).
-  - Mac A2A peer set: `UNCHECKED` — verify before adding a peer entry.
+  - Mac → cloud (`100.65.20.34:9900`, key `cloud`).
+  - zb-vela has no Mac peer entry; Mac has no zb-vela peer entry. Verify before adding either.
 - Profiles/subagents:
   - Lightvela: no separate profiles; gateway uses `default`.
   - zb-vela: `default`, `developer`, `researcher`, `writer`.

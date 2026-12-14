@@ -25,6 +25,7 @@ Authors: Hermes Mac (synthesis), Lightvela audit (`e6654c2`), zb-vela audit
 - **zb-vela Z4:** `docs/reports/LAPORAN-ZB-VELA-2026-12-14.md` committed in SSOT at `04813b2`.
 - **Repo state:** `origin/main` `26096c3`; Lightvela clone `5ab59f7`; zb-vela clone `04813b2`; Mac `56b898b`.
 - **This handoff follow-up:** added `hermes-gateway-zb-vela.yaml`, indexed 20 services, refreshed device/node metadata, expanded `docs/registry/hermes-agents.md`, and appended `D-2026-1214-12`; commit `26096c3`.
+- **Mac Z3/S1 handoff follow-up:** added `config/nodes/mac.yaml`, updated Mac registry/A2A row, wrote S1 options and `HANDOFF-ZB-VELA-LIGHTVELA-2026-12-14.md`; commit `2da516e` plus follow-up. Remote probes remain UNCHECKED because Tailscale is stopped.
 
 ## Summary of findings
 

@@ -1,0 +1,93 @@
+apiVersion: niumination/ecosystem-node/v1
+kind: NodeManifest
+metadata:
+  id: mac-zhalls
+  name: zhalls-macbook-pro (mitigation/staging)
+  version: '2026-12-14'
+  status: active
+  owner: Afrizal Munthe
+  updated: '2026-12-14'
+device:
+  id: mac-zhalls
+  hostname: zhalls-macbook-pro
+  platform: macOS
+  role: mitigation-staging
+  status: active
+  address: 100.120.57.37
+  resources:
+    disk_free: "128G, 12G used, 16G free (43%)"
+    uptime: "1:13"
+    last_verified: '2026-12-14'
+  constraints:
+    - not the 24/7 production target (D-2026-1212-03)
+    - mobile laptop; mitigation/staging only
+    - Tailscale currently stopped; remote probes UNCHECKED until restored
+agents:
+  - id: hermes-mac
+    runtime: hermes
+    configMode: managed
+    profiles:
+      default: gateway
+      developer: coding
+      research: research
+      writer: writing
+    capabilities:
+      - gateway
+      - a2a
+      - cron
+      - browser
+    endpoints:
+      - name: a2a
+        url: http://100.120.57.37:9900
+        local: false
+    lastVerified: '2026-12-14'
+  - id: omb
+    runtime: omb
+    configMode: local
+    capabilities:
+      - omb-relay
+    endpoints:
+      - name: omb
+        url: http://127.0.0.1:8798
+        local: true
+    lastVerified: '2026-12-14'
+  - id: niudrive
+    runtime: system
+    configMode: local
+    capabilities:
+      - backend
+      - frontend
+      - storage
+    endpoints:
+      - name: backend
+        url: http://127.0.0.1:4000
+        local: true
+      - name: frontend
+        url: http://127.0.0.1:5173
+        local: true
+    lastVerified: '2026-12-14'
+  - id: zb-humanoid
+    runtime: system
+    configMode: local
+    capabilities:
+      - humanoid-api
+    endpoints:
+      - name: api
+        url: http://127.0.0.1:3001
+        local: true
+    lastVerified: '2026-12-14'
+sync:
+  mode: pull
+  ssotRepo: Niumination/ecosystem-config
+  branch: main
+  applyPolicy: manual-approval
+  driftCheckMinutes: 60
+  lastAppliedCommit: 56b898b
+  lastVerified: '2026-12-14'
+notes: >
+  Mitigation/staging Mac (D-2026-1212-03), not the 24/7 target. Runs OMB, zb-mac
+  tunnel, niudrive (:4000/:5173), zb-humanoid API-only (:3001), and Hermes gateway
+  + A2A. Hermes profiles: default/developer/research/writer; A2A peer is cloud
+  (Lightvela); Telegram channel overrides exist. Tailscale is currently stopped on
+  this Mac, so remote A2A/SSH probes are UNCHECKED. Public niudrive/zb-humanoid
+  200s must be backed by direct localhost probes.
