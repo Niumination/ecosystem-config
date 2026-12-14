@@ -1,6 +1,6 @@
 # zb-vela rebuild backup — critical bundle (2026-12-13)
 
-- **Status:** archive verified structurally and at key-path level: 1.075 GB, decompressed 4.13 GB, 225,908 entries, SHA-256 `e0b7bc4b20c84fde4789fcf0593875135181c59f54118067316e1ee97e0e24dd`. `9drive` dump SHA matches remote (`40778dd119b75cddcec25a5c106312c4eb24660ef99d1b1d8e4b0e6bb0f3ec90`) and `gzip -t` passes. Config hashes for cloudflared/DeepSeek/Hermes/9router machine-id match live. Remaining: full restore drill into a throwaway `9drive_restore_test` DB.
+- **Status:** restore drill lulus dengan penjelasan. `9drive_restore_test`: 19 tabel. Selisih baris terhadap `mysql-prod-final-20261212.sql.gz` semua cocok dengan baris yang dibuat setelah max timestamp DB final (`audit_logs +3308`, `files +2514`, `folder_drive_mappings +719`, `folders +794`, `upload_sessions +4468`, `user_sessions +2`); tabel lain 0. DB sementara dan file drill sudah dihapus. Arsip final tetap SHA `e0b7bc4b20c84fde4789fcf0593875135181c59f54118067316e1ee97e0e24dd`.
 - **Source:** zb-vela `100.77.18.39` / host `agentuser`.
 - **Target:** Mac `zhalls-macbook-pro`, `~/Migration/zb-vela-rebuild-2026-12-13/`.
 - **Scope:** critical config/data for zb-vela rebuild. Not a full VM image; excludes rebuildable dependencies and large install caches.
@@ -49,7 +49,26 @@ Do not call the backup complete until:
 4. Key paths are present: `etc/systemd/system/cloudflared.service`, `etc/cloudflared/config.yml`, `etc/cloudflared/token`, `home/agentuser/.hermes/config.yaml`, `home/agentuser/.hermes/.env`, `home/agentuser/.9router`, `home/agentuser/niudrive`, `home/agentuser/.dsh`, `home/agentuser/Documents/deepseek-harness`, `opt/lightvela/dsh`, `tmp/zb-vela-dumps/9drive.sql.gz`.
 5. A restore/dry-run of the `9drive` dump and a small config subset succeeds.
 
-The previous full-scope attempt was stopped: DERP throughput ~200 KB/s would have made a 4.5 GB bundle take hours. Restore drill: `docs/reports/ZB-VELA-RESTORE-DRILL-PLAN-2026-12-13.md`.
+## Restore drill result (2026-12-14)
+
+- Imported `9drive.sql.gz` from the verified archive into `9drive_restore_test` with a temporary MySQL 8.4.0 instance.
+- Table count: **19** (match).
+- Key counts: `users` 29, `connected_accounts` 9, `storage_accounts` 9, `api_keys` 2.
+- Full row-count diff vs `mysql-prod-final-20261212.sql.gz`:
+
+| table | diff | rows newer than final max |
+|---|---:|---:|
+| `audit_logs` | 3308 | 3308 |
+| `files` | 2514 | 2514 |
+| `folder_drive_mappings` | 719 | 719 |
+| `folders` | 794 | 794 |
+| `upload_sessions` | 4468 | 4468 |
+| `user_sessions` | 2 | 2 |
+| all other tables | 0 | 0 |
+
+The archive is newer than the 12 Dec final dump (max timestamps 2026-12-12 17:35 vs 2026-12-11 05:16), so every row-count difference is explained by rows added after the older dump. No unexplained difference remains.
+
+- Temporary databases `9drive_restore_test` and `9drive_1212_restore` were dropped; temporary MySQL data/dump files were removed. Only the final encrypted archive and reports remain.
 
 ## Background job results / cleanup
 
