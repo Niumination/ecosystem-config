@@ -1,11 +1,13 @@
 id: lightvela
 hostname: lightvela
 platform: linux
-role: secondary-host
+role: primary-host
 address: 100.65.20.34
 status: active
 inventory:
-  date: "2026-12-11"
+  date: "2026-12-14"
+  disk: "50G, 34G used, 14G free (73%)"
+  uptime: "51 days"
   running_services:
     - agroclimate-api.service
     - agroclimate.service
@@ -16,14 +18,41 @@ inventory:
     - mata-loop.service
     - mata-web.service
     - nine-router.service
+    - lightvela-hermes-host-09dcafd0c0d715d31ca7.service
+    - lightvela-loopback-f1f0fdcc35a709041706.service
+    - vela-novnc.service
+    - vela-x11vnc.service
+    - vela-xvfb.service
+    - vela-desktop-wm.service
   listeners:
     - "127.0.0.1:7444"
     - "127.0.0.1:7455"
     - "127.0.0.1:8080"
-    - "127.0.0.1:8787"
+    - "0.0.0.0:8787"
     - "127.0.0.1:20128"
     - "127.0.0.1:8799"
+    - "127.0.0.1:8809"
+    - "127.0.0.1:5433"
+    - "127.0.0.1:6080"
+    - "0.0.0.0:5900"
+    - "100.65.20.34:9900"
+    - "127.0.0.1:9119"
+  docker:
+    - satudata-db
+    - omb
+    - openmausbot-computer
+  hermes:
+    cron_jobs_total: 9
+    cron_jobs_enabled: 3
+    profiles: none
+  public_probes:
+    - "https://maus.abstract.biz.id/ -> 200"
+    - "https://cuaca.abstract.biz.id/ -> 200"
 notes: >
-  Secondary host with 9Router, MATA, agroclimate, LightVela dashboard, and its
-  own Cloudflare tunnels. Not the zb-vela legacy target; keep separate until
-  the inventory confirms ownership.
+  PRIMARY HOST 24/7 (D-2026-1214-01): tidak ada VPS baru; Lightvela tetap
+  jadi host utama ekosistem setelah dekomisi zb-vela. Menjalankan agroclimate
+  (Sprint C 2.3.4 + A4 integritas banjir live sejak 14 Des), 9Router, MATA,
+  LightVela dashboard, OMB container, SatuData DB, Hermes gateway + A2A,
+  dan tunnel Cloudflare abstract.biz.id sendiri. Disk paling sehat di
+  ekosistem (73%). Inventaris internal penuh sejak 2026-12-14 (sebelumnya
+  PARTIAL). Bukan target legacy zb-vela.
