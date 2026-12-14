@@ -1,0 +1,14 @@
+id: voice
+device: zb-vela
+kind: voice-gateway
+runtime: archived
+unit: none
+port: unknown
+bind: unknown
+health: unknown
+status: archived
+public_status: "404"
+evidence: "Public voice 404 on 2026-12-11; source archived in voice-gateway tarball"
+notes: >
+  Do not restart automatically. Restore only if a watch device still needs it;
+  then reinstall and verify separately.

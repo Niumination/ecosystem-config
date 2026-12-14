@@ -1,0 +1,11 @@
+id: omb-mac
+device: mac-zhalls
+kind: bot-webhook
+runtime: launchd
+unit: com.zbvela.omb
+port: 8798
+bind: 127.0.0.1
+health: http://127.0.0.1:8798/health
+status: active
+evidence: "Mac listener and public zbmaus 200 on 2026-12-11"
+notes: OMB primary instance. The VPS also runs ombnew on 8799; these are distinct.

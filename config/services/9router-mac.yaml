@@ -1,0 +1,11 @@
+id: 9router-mac
+device: mac-zhalls
+kind: llm-router
+runtime: launchd
+unit: com.zbvela.9router
+port: 20128
+bind: 127.0.0.1
+health: http://127.0.0.1:20128/health
+status: active
+evidence: "Mac listener and 20128 on 2026-12-11"
+notes: 9Router on Mac. A second 9Router runs on VPS/lightvela; separate instances.

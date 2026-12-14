@@ -1,0 +1,11 @@
+id: 9router-scrub-proxy
+device: mac-zhalls
+kind: proxy
+runtime: launchd
+unit: com.zbvela.9router-scrub-proxy
+port: 20271
+bind: 127.0.0.1
+health: http://127.0.0.1:20271/
+status: active
+evidence: "Mac listener and 20271 on 2026-12-11"
+notes: Root 404 is expected for this scrub proxy; do not treat 404 as failure.

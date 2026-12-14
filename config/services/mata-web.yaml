@@ -1,0 +1,10 @@
+id: mata-web
+device: lightvela
+kind: dashboard
+runtime: systemd-user
+unit: mata-web.service
+port: 8787
+bind: 0.0.0.0
+health: http://127.0.0.1:8787/
+status: active
+evidence: "LightVela listener and running unit on 2026-12-11"

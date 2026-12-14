@@ -1,0 +1,14 @@
+id: zb-humanoid
+device: mac-zhalls
+kind: api-static
+runtime: launchd
+unit: com.zbvela.zb-humanoid
+port: 3001
+bind: 0.0.0.0
+health: http://127.0.0.1:3001/api/health
+status: active
+public_status: "200 /api/health and /api/humanoid/status; root 404"
+evidence: "Cutover 2026-12-12: Mac :3001 running; public API 200; root 404 matches VPS."
+notes: >
+  API-only; static build absent in source repo. Running under launchd; public API 200 after takeover.
+  VPS process kept until 24h soak.

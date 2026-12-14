@@ -1,0 +1,12 @@
+id: pipatung
+device: zb-vela
+kind: monitoring
+runtime: unknown
+unit: pi-patung
+port: 3100
+bind: unknown
+health: unknown
+status: unverified
+public_status: "502"
+evidence: "Public pipatung 502 on 2026-12-11; process/unit not confirmed in this pass"
+notes: Low-priority monitoring; archive candidate if unused.

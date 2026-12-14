@@ -1,0 +1,13 @@
+id: agroclimate
+device: lightvela
+kind: static-api
+runtime: systemd-user
+units:
+  - agroclimate.service
+  - agroclimate-api.service
+ports:
+  static: 7444
+  api: 7455
+bind: 127.0.0.1
+status: active
+evidence: "LightVela listeners and running units on 2026-12-11"

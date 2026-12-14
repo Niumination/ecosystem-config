@@ -1,0 +1,11 @@
+id: omb-relay-bridge-vps
+device: zb-vela
+kind: relay
+runtime: systemd-user
+unit: omb-relay-bridge.service
+port: 8801
+bind: 127.0.0.1
+health: http://127.0.0.1:8801/health
+status: active
+evidence: "VPS listener and running unit on 2026-12-11"
+notes: VPS relay bridge for zbmaus-humanoid. Mac also has a webhook listener on 8801; separate process.

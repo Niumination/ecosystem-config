@@ -1,0 +1,13 @@
+id: dsh
+device: dsh
+kind: unknown
+runtime: unknown
+unit: unknown
+port: unknown
+bind: unknown
+health: unknown
+status: out-of-scope
+public_status: "502"
+evidence: "Public dsh 502 on 2026-12-11; separate VPS, not inventoried in this pass"
+notes: >
+  DSH remains separate until Fase 3. Do not fold into zb-vela rebuild.

@@ -1,0 +1,14 @@
+id: opencraft
+device: zb-vela
+kind: game-management
+runtime: unknown
+unit: unknown
+port: unknown
+bind: unknown
+health: unknown
+status: unverified
+public_status: "401"
+evidence: "Public opencraft 401 on 2026-12-11; no matching systemd unit found in this pass"
+notes: >
+  Auth wall but origin/process not identified. Do not assume zb-vela owns it;
+  reconcile before cutover.

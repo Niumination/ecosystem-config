@@ -1,0 +1,11 @@
+id: yt-oauth
+device: mac-zhalls
+kind: oauth-api
+runtime: launchd
+unit: com.zbvela.yt-oauth
+port: 8099
+bind: 127.0.0.1
+health: http://127.0.0.1:8099/health
+status: active
+evidence: "Mac listener and public yt health 200 on 2026-12-11"
+notes: OAuth token refresh verified on Mac and VPS; token lives in vault, not here.

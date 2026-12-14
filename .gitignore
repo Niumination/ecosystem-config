@@ -25,7 +25,7 @@ docs/reports/CLEANUP-PLAN-DOWNLOADS-DOCUMENTS-2026-09-16.md
 
 # Sub-project directories (each has its own git repo)
 apps/
-services/
+/services/
 sites/
 desktop/
 agents/profile/

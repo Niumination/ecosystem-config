@@ -1,0 +1,18 @@
+id: niudrive
+device: mac-zhalls
+kind: file-storage-api
+runtime: launchd
+backend_unit: com.zbvela.niudrive-backend
+frontend_unit: com.zbvela.niudrive-frontend
+backend_port: 4000
+frontend_port: 5173
+health:
+  backend: http://127.0.0.1:4000/health
+  frontend: http://127.0.0.1:5173/
+status: active
+repo: zv-rea-uncen/projects/niudrive
+evidence: "Cutover 2026-12-12: Mac :4000/:5173 running; public 200/200/201; DB 9drive_prod 19 tables, 29 users, 9 accounts, 54,272 files, 64,224 sessions."
+notes: >
+  Both units running under launchd; public upload 201 after takeover.
+  Old VPS origin kept until 24h soak. Storage is remote Google Drive;
+  no file bytes on Mac disk.

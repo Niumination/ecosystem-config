@@ -1,0 +1,10 @@
+id: cloudbaik-anim3d
+device: cloudbaik
+kind: preview
+runtime: systemd-system
+unit: anim3d-preview.service
+port: 4173
+bind: 127.0.0.1
+status: active
+evidence: "CloudBaik unit and 4173 listener on 2026-12-11"
+notes: Initial inventory; public route not checked in this pass.
