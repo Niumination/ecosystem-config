@@ -178,15 +178,16 @@
 - **Batas:** belum ada penghapusan, stop/start, restore, atau DNS/route. `cloudflared.service` active tapi disabled; wajib di-enable saat rebuild. Critical bundle di Mac sedang dibuat/verifikasi; belum final.
 - **Berikutnya:** siapkan bundle rebuild (config/data/manifest) ke Mac bila ruang cukup, verifikasi, lalu dry-run. Jangan hapus sampai lingkup hapus dan backup final disetujui. Rincian: `docs/reports/ZB-VELA-RECONFIG-PLAN-2026-12-13.md`.
 
-
-## D-2026-1214-01 — LIGHTVELA = HOST TETAP 24/7, TIDAK ADA VPS BARU
+## D-2026-1214-09 — ECOSYSTEM-CONFIG SATU SUMBER KEBENARAN (SSOT) SEMUA HERMES AGENT
 
 - **Status:** BERLAKU (2026-12-14)
-- **Keputusan:** Tidak ada VPS baru untuk target 24/7 (menyelesaikan ketergantungan D-2026-1212-03). Host tetap adalah **Lightvela** (`100.65.20.34`, `VM-6-34-ubuntu`). Penyatuan ekosistem = **konsolidasi konfigurasi/proyek terpusat ke repo ini** (`ecosystem-config`), bukan migrasi host. Repo ini adalah wilayah kerja Hermes Mac; perubahan dari node lain masuk via commit/push ke `main`.
-- **Bukti dasar (probe live 14 Des 2026, read-only):** uptime 51 hari; disk 14G bebas / 73% (paling sehat di ekosistem); 12+ unit user/system aktif (agroclimate API+web, 9router, mata-web/loop, lightvela-dash, hermes-gateway + host-SDK units, vela-noVNC stack, 2 cloudflared); 3 container Docker sehat (omb, satudata-db :5433, openmausbot-computer); publik `maus.abstract.biz.id` 200, `cuaca.abstract.biz.id` 200; agroclimate Sprint C 2.3.4 + paket A4 integritas banjir live sejak 14 Des; Hermes 9 cron job (3 aktif).
-- **Implikasi:**
-  - `config/devices/lightvela.yaml`: role `secondary-host` -> `primary-host`, inventaris internal penuh (menutup PARTIAL dari inventory 13 Des).
-  - Rebuild/konfigurasi-total zb-vela (D-2026-1213-07/08) tetap berjalan dengan zb-vela sebagai fallback/legacy sementara — dekomisi 17 Des tetap butuh gas terpisah dan verifikasi Lightvela menutup peran itu.
-  - Cloudbaik & Mac tetap peran sampingan (Cloudbaik disk kritis, Mac mitigation-only).
-- **Batas:** tidak ada perubahan layanan/DNS/tunnel di node mana pun oleh keputusan ini; SSOT tetap read-only terhadap infrastruktur, hanya registry yang diperbarui.
-- **Rincian:** `docs/reports/ECOSYSTEM-CENTRALIZATION-2026-12-14.md`.
+- **Keputusan:** `Niumination/ecosystem-config` adalah **satu sumber kebenaran** untuk seluruh Hermes agent di semua device (zb-vela, Mac zhalls, lightvela, cloudbaik, device baru). Setiap device **pull** dari repo ini; hanya satu penulis per resource (I1 sync contract). zb-vela menjadi **host utama + hub SSOT** (bukan decommission — mengesampingkan status lama `decommission-pending`). Manifest per device: `config/devices/*.yaml`; registry agent: `docs/registry/hermes-agents.md`; kontrak sinkron: `docs/architecture/ecosystem-sync-contract.md`.
+- **Aturan:** tanpa secret di repo (vault refs saja); setiap perubahan device/agent dicatat di repo + DECISIONS; device lain tidak boleh menulis langsung ke `config/` kecuali lewat PR/commit yang ditinjau; status device wajib ada bukti probe + timestamp.
+- **Berikutnya:** device lain (Mac) clone/pull repo ini dan mulai pelaporan drift; schema `ecosystem-node` dipromosikan dari draft saat apply pertama disetujui.
+
+## D-2026-1214-10 — REPO LOKAL NON-SSOT DIHAPUS SETELAH VERIFIKASI GITHUB
+
+- **Status:** BERLAKU (2026-12-14)
+- **Keputusan:** semua repo lokal di VPS yang sudah terverifikasi identik (full-tree blob SHA) dengan GitHub dihapus dari VPS: `hermes-agent-os` (77/77), `zbmaus` (10/10, repo dibuat private), `PiForge` (27/27, repo dibuat private), `chain-forge-kit` (identik), `AgenticTrade` (identik). Sumber kebenaran kini hanya di GitHub; `ecosystem-config` tetap ada lokal sebagai SSOT kerja.
+- **Bukti verifikasi:** perbandingan `git ls-files -s` vs `GITHUB_GET_A_TREE recursive` per repo → `IDENTICAL` tanpa mismatch/missing/extra.
+- **Dikecualikan:** `niudrive` (produksi hidup), `ecosystem-config` (SSOT).
