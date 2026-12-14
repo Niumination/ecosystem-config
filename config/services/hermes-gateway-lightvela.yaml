@@ -1,0 +1,25 @@
+id: hermes-gateway-lightvela
+device: lightvela
+kind: hermes-gateway
+status: active
+unit: hermes-gateway.service
+address: 100.65.20.34
+listeners:
+  - "127.0.0.1:9119"     # gateway internal
+  - "100.65.20.34:9900"  # A2A (tailnet)
+capabilities:
+  - gateway
+  - a2a
+  - cron
+  - browser
+profiles:
+  - default
+cron_jobs:
+  total: 9
+  enabled: 3
+last_verified: "2026-12-14"
+vault_refs:
+  - "vault:hermes/a2a-peer-tokens"
+notes: >
+  Layanan inti Lightvela (host produksi 24/7, D-2026-1214-01/D-11).
+  gateway Telegram DM Afrizal Munthe + A2A lightvela.ai (:9900).

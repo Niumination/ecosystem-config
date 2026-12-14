@@ -46,6 +46,8 @@ services:
     file: services/9router-lightvela.yaml
   - id: satudata-db
     file: services/satudata-db.yaml
+  - id: hermes-gateway-lightvela
+    file: services/hermes-gateway-lightvela.yaml
   - id: agroclimate
     file: services/agroclimate.yaml
   - id: lightvela-dash

@@ -15,9 +15,9 @@ device:
   status: active
   address: 100.65.20.34
   resources:
-    disk_free: 14G (73% used)
-    uptime: 51 days
-    last_verified: '2026-12-14'
+    disk_free: 13G (73% used)
+    uptime: 52 days
+    last_verified: '2026-12-14 (2x: pagi & sore)'
 agents:
 - id: hermes-light
   runtime: hermes
