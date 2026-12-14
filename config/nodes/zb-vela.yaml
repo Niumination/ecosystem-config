@@ -1,0 +1,55 @@
+apiVersion: niumination/ecosystem-node/v1
+kind: NodeManifest
+metadata:
+  id: zb-vela
+  name: zb-vela VPS (SSOT hub)
+  version: '2026-12-14'
+  status: active
+  owner: Afrizal Munthe
+  updated: '2026-12-14'
+device:
+  id: zb-vela
+  hostname: zb-vela
+  platform: linux
+  role: primary-agent-services-and-ssot-hub
+  status: active
+  address: 100.77.18.39
+  resources:
+    disk_free: 4.5G (91% used)
+    uptime: 56+ days
+    last_verified: '2026-12-14'
+agents:
+- id: hermes-zb
+  runtime: hermes
+  configMode: managed
+  profiles:
+    default: gateway telegram
+    developer: coding
+    researcher: research
+    writer: writing
+  capabilities:
+  - telegram-gateway
+  - skills
+  - cron
+  - browser
+  - ssot-hub
+- id: ombnew
+  runtime: omb
+  configMode: local
+  capabilities:
+  - omb-relay
+- id: niudrive
+  runtime: system
+  configMode: local
+  capabilities:
+  - backend
+  - frontend
+  - storage
+sync:
+  mode: pull
+  ssotRepo: Niumination/ecosystem-config
+  branch: main
+  applyPolicy: manual-approval
+  driftCheckMinutes: 60
+notes: SSOT hub per D-2026-1214-09. Device lain pull dari repo ini; perubahan konfigurasi
+  lewat commit + approval.
