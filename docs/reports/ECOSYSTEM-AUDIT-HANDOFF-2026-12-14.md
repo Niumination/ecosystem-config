@@ -10,9 +10,9 @@ Authors: Hermes Mac (synthesis), Lightvela audit (`e6654c2`), zb-vela audit
 
 - Lightvela audit: `docs/reports/AUDIT-PASCA-PENYATUAN-2026-12-14.md`, commit `e6654c2`.
 - Metadata reconciliation: commit `8e3bbb5` (device roles/inventory, NodeManifest `lastAppliedCommit`, registry convention, drift reports).
-- Repository state at handoff: `origin/main` `04813b2`.
-- Lightvela: `6740b2b` / `5ab59f7` / `04813b2` per execution reports; Mac `56b898b`.
-- zb-vela VPS: report says pulled to `04813b2`; independent probe still pending.
+- Repository state at handoff: `origin/main` `26096c3`.
+- Lightvela clone: `5ab59f7`; zb-vela clone: `04813b2`; Mac: `56b898b` (not re-probed for this commit).
+- This handoff commit `26096c3` is not yet pulled by Lightvela/zb-vela.
 - No live service was changed for this handoff. One change per session remains the rule.
 
 ## Execution log — 2026-12-14 (verified live)
@@ -23,8 +23,8 @@ Authors: Hermes Mac (synthesis), Lightvela audit (`e6654c2`), zb-vela audit
 - **zb-vela Z1:** disk 84% (40G used, 7.7G free) after prewarm/core cleanup + journal vacuum; Docker images in use untouched.
 - **zb-vela Z2:** `zb-backup-full`/`zb-backup` repaired and successful (70 MB tar.gz to Drive); `niudrive-backup` disabled by decision; no failed units remain.
 - **zb-vela Z4:** `docs/reports/LAPORAN-ZB-VELA-2026-12-14.md` committed in SSOT at `04813b2`.
-- **Repo state:** `origin/main` `04813b2`; Lightvela/Mac `56b898b`; zb-vela pulled to `04813b2`.
-- **This handoff follow-up:** added `hermes-gateway-zb-vela.yaml`, indexed 20 services, refreshed device/node metadata, expanded `docs/registry/hermes-agents.md`, and appended `D-2026-1214-12`.
+- **Repo state:** `origin/main` `26096c3`; Lightvela clone `5ab59f7`; zb-vela clone `04813b2`; Mac `56b898b`.
+- **This handoff follow-up:** added `hermes-gateway-zb-vela.yaml`, indexed 20 services, refreshed device/node metadata, expanded `docs/registry/hermes-agents.md`, and appended `D-2026-1214-12`; commit `26096c3`.
 
 ## Summary of findings
 
