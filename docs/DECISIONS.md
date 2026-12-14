@@ -191,3 +191,11 @@
 - **Keputusan:** semua repo lokal di VPS yang sudah terverifikasi identik (full-tree blob SHA) dengan GitHub dihapus dari VPS: `hermes-agent-os` (77/77), `zbmaus` (10/10, repo dibuat private), `PiForge` (27/27, repo dibuat private), `chain-forge-kit` (identik), `AgenticTrade` (identik). Sumber kebenaran kini hanya di GitHub; `ecosystem-config` tetap ada lokal sebagai SSOT kerja.
 - **Bukti verifikasi:** perbandingan `git ls-files -s` vs `GITHUB_GET_A_TREE recursive` per repo → `IDENTICAL` tanpa mismatch/missing/extra.
 - **Dikecualikan:** `niudrive` (produksi hidup), `ecosystem-config` (SSOT).
+
+## D-2026-1214-11 — PERAN FINAL LIGHTVELA DAN ZB-VELA
+
+- **Status:** BERLAKU (2026-12-14)
+- **Keputusan pemilik Afrizal:** Lightvela = host produksi 24/7; zb-vela = hub SSOT/config/agents. zb-vela bukan host produksi utama dan bukan decommission; repo SSOT dikelola di Mac dan di-pull oleh device lain.
+- **Klarifikasi D-2026-1214-09:** frasa “zb-vela host utama” tidak dipakai untuk peran produksi; peran zb-vela adalah hub SSOT/config/agents. D-2026-1214-01 tetap berlaku: Lightvela host tetap 24/7, tidak ada VPS baru.
+- **Dampak:** layanan produksi live berada di Lightvela; zb-vela menjadi hub/fallback. Wave-2/cleanup tetap butuh backup sehat + gas; keputusan D-2026-1213-07/08 tidak otomatis membatalkan D-11.
+- **Berikutnya:** registry diperbarui; VPS dan Lightvela pull; drift report Lightvela sah setelah pull.
