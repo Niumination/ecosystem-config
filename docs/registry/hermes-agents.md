@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | 1 | **zb-vela** | `100.77.18.39` | host utama + hub SSOT | default, developer, researcher, writer | 🟢 active |
 | 2 | **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | mitigasi/staging (bukan target 24/7, D-2026-1212-03) | default (local) | 🟢 active |
-| 3 | **lightvela** | `100.65.20.34` | secondary-host | default (hermes-gateway.service) | 🟢 active |
+| 3 | **lightvela** | `100.65.20.34` | host produksi 24/7 (D-2026-1214-01; inventaris penuh 14 Des) | default (hermes-gateway.service) | 🟢 active |
 | 4 | **cloudbaik** | `100.107.73.10` | client-workstation — **tanpa Hermes** | — | ⚪ no-hermes |
 
 ## Aturan perubahan
