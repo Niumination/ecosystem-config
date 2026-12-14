@@ -7,4 +7,8 @@ port: 8787
 bind: 0.0.0.0
 health: http://127.0.0.1:8787/
 status: active
-evidence: "LightVela listener and running unit on 2026-12-11"
+public_status: "mata.abstract.biz.id -> 8787"
+evidence: "Lightvela inventory 2026-12-14: mata-web :8787; mata-loop hourly is a supporting process"
+notes: >
+  mata-loop.service runs the hourly loop and is NOT a separate service; it is
+  recorded here as supporting process for mata-web.

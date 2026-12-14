@@ -7,4 +7,8 @@ port: 8080
 bind: 0.0.0.0
 health: http://127.0.0.1:8080/
 status: active
-evidence: "LightVela listener and running unit on 2026-12-11"
+public_status: "www.abstract.biz.id and abstract.biz.id -> 8080"
+evidence: "Lightvela inventory 2026-12-14: lightvela-dash HEAD 007b57c; www + abstract.biz.id -> :8080"
+notes: >
+  Cloudflare tunnel routes www.abstract.biz.id and abstract.biz.id to the
+  dashboard on :8080.

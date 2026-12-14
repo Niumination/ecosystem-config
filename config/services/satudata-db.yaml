@@ -1,0 +1,11 @@
+id: satudata-db
+device: lightvela
+kind: database
+runtime: docker
+container: satudata-db
+port: 5433
+bind: 127.0.0.1
+status: active
+image: postgres:16-alpine
+notes: >
+  SatuData Aceh Tengah; host 127.0.0.1:5433 maps to container 5432.

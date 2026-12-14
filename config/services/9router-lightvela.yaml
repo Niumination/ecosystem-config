@@ -1,0 +1,12 @@
+id: 9router-lightvela
+device: lightvela
+kind: llm-router
+runtime: systemd-user
+unit: nine-router.service
+port: 20128
+bind: 127.0.0.1
+health: http://127.0.0.1:20128/health
+status: active
+evidence: "Lightvela inventory 2026-12-14: nine-router.service on :20128; combo sync cron 6h, metadata sync 24h"
+notes: >
+  Source of truth is local sqlite; combo sync runs every 6 hours.

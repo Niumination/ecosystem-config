@@ -1,0 +1,13 @@
+id: omb-lightvela
+device: lightvela
+kind: bot-webhook
+runtime: docker
+container: omb
+port: 8799
+bind: 0.0.0.0
+status: active
+image: omb-local:latest
+network: host
+notes: >
+  OMB container runs with net=host, 27 instances, decider=openrouter via 9router.
+  Public maus.abstract.biz.id routes to :8799.

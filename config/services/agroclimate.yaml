@@ -10,4 +10,8 @@ ports:
   api: 7455
 bind: 127.0.0.1
 status: active
-evidence: "LightVela listeners and running units on 2026-12-11"
+public_status: "cuaca.abstract.biz.id -> 200"
+evidence: "Lightvela inventory 2026-12-14: Agroclimate Sprint C 2.3.4 + A4 flood integrity; units agroclimate/api on 7444/7455"
+notes: >
+  cuaca.abstract.biz.id and cuaca-api.abstract.biz.id point to :7455;
+  www/cuaca www entry points to :7444.
