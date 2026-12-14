@@ -15,11 +15,20 @@ capabilities:
 profiles:
   - default
 cron_jobs:
-  total: 9
+  total: 3
   enabled: 3
+platforms:
+  - a2a
+  - lightclawbot
+  - vela_im
+a2a_peers:
+  - mac
+  - zb-vela
 last_verified: "2026-12-14"
 vault_refs:
   - "vault:hermes/a2a-peer-tokens"
 notes: >
   Layanan inti Lightvela (host produksi 24/7, D-2026-1214-01/D-11).
   gateway Telegram DM Afrizal Munthe + A2A lightvela.ai (:9900).
+  Cron 3/3: backup harian, 9router health, 9router sync meta.
+  Tanpa profile terpisah; gateway memakai profile default.

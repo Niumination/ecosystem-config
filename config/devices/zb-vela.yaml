@@ -6,8 +6,8 @@ address: 100.77.18.39
 status: active
 inventory:
   date: '2026-12-14'
-  disk: 50G, 43G used, 4.5G free (91%)
-  uptime: 58 hari (per 2026-12-14)
+  disk: "50G, 40G used, 7.7G free (84%)"
+  uptime: "58 hari (per 2026-12-14)"
   running_services:
   - ombnew.service
   - zb-humanoid.service
@@ -54,20 +54,22 @@ inventory:
   - niudrive-backup.timer
   - zb-backup-full.timer
   - zb-backup.timer
-  failed_units:
+  disabled_units:
   - niudrive-backup.service
-  - zb-backup-full.service
-  - zb-backup.service
-  failed_units_note: Aman — backup final VPS sudah di niudrive folder zb-vela-final-backup (run 133816,
-    gzip -t LULUS). Unit runtime usang; dinonaktifkan bila disepakati.
+  disabled_units_note: Dinonaktifkan resmi 2026-12-14 karena final backup aman di niudrive Mac; perbaikan chunked tidak sebanding sebelum VPS mati 16 Des.
+  failed_units: []
   drift_report: docs/reports/ECOSYSTEM-DRIFT-2026-12-14-zb-vela.md
 hermes:
   ssot: true
+  cron_jobs_total: 3
+  cron_jobs_enabled: 3
   profiles:
   - default
   - developer
   - researcher
   - writer
+  a2a_peers:
+  - lightvela
   note: 'zb-vela adalah pusat SSOT ekosistem (D-2026-1214-09): manifest, keputusan, dan registry Hermes
     semua device dikelola di repo ini dan di-pull oleh device lain.'
 notes: 'KEPUTUSAN 2026-12-14: zb-vela = hub SSOT/config/agents, bukan host produksi

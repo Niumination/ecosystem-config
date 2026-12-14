@@ -3,7 +3,7 @@ kind: Ecosystem
 metadata:
   name: niumination
   version: 0.1.0-draft
-  updated: "2026-12-11"
+  updated: "2026-12-14"
   owner: Afrizal Munthe
   status: draft
   description: >
@@ -48,6 +48,8 @@ services:
     file: services/satudata-db.yaml
   - id: hermes-gateway-lightvela
     file: services/hermes-gateway-lightvela.yaml
+  - id: hermes-gateway-zb-vela
+    file: services/hermes-gateway-zb-vela.yaml
   - id: agroclimate
     file: services/agroclimate.yaml
   - id: lightvela-dash

@@ -11,12 +11,31 @@
 
 ## Daftar Hermes Agent
 
-| # | Device | Address (tailscale) | Role | Profile Hermes | Status |
-|---|---|---|---|---|---|
-| 1 | **zb-vela** | `100.77.18.39` | hub SSOT/config/agents | default, developer, researcher, writer | 🟢 active |
-| 2 | **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | mitigasi/staging (bukan target 24/7, D-2026-1212-03) | default (local) | 🟢 active |
-| 3 | **lightvela** | `100.65.20.34` | host produksi 24/7 (D-2026-1214-01; inventaris penuh 14 Des) | default (hermes-gateway.service) | 🟢 active |
-| 4 | **cloudbaik** | `100.107.73.10` | client-workstation — **tanpa Hermes** | — | ⚪ no-hermes |
+| # | Device | Address (tailscale) | Role | Profile Hermes | Cron / A2A / Bots | Status |
+|---|---|---|---|---|---|---|
+| 1 | **zb-vela** | `100.77.18.39` | hub SSOT/config/agents | default, developer, researcher, writer | 3/3 cron; A2A peer `lightvela`; bots: a2a, lightclawbot, telegram, vela_im | 🟢 active |
+| 2 | **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | mitigasi/staging (bukan target 24/7, D-2026-1212-03) | default (local) | UNCHECKED (jangan dicampur aset zb-vela/lightvela) | 🟢 active |
+| 3 | **lightvela** | `100.65.20.34` | host produksi 24/7 (D-2026-1214-01; inventaris penuh 14 Des) | default (hermes-gateway.service) | 3/3 cron; A2A peers `mac`, `zb-vela`; bots: a2a, lightclawbot, vela_im | 🟢 active |
+| 4 | **cloudbaik** | `100.107.73.10` | client-workstation — **tanpa Hermes** | — | — | ⚪ no-hermes |
+
+## A2A & Orchestration Matrix (2026-12-14, live-verified)
+
+- A2A endpoint: `:9900` on each Hermes host, Tailscale-only. Bearer tokens stay in per-device vault; no tokens in repo.
+- Peer matrix:
+  - Lightvela → Mac (`100.120.57.37:9900`), zb-vela (`100.77.18.39:9900`).
+  - zb-vela → Lightvela (`100.65.20.34:9900`).
+  - Mac A2A peer set: `UNCHECKED` — verify before adding a peer entry.
+- Profiles/subagents:
+  - Lightvela: no separate profiles; gateway uses `default`.
+  - zb-vela: `default`, `developer`, `researcher`, `writer`.
+- Cron (one owner per schedule; no duplicate timers):
+  - Lightvela: `b5b3493f703c` backup daily 06:00; `c1d8da8a6edb` 9router health every 360m; `356296eb03c2` 9router sync meta daily.
+  - zb-vela: `d4165674ae2a` yt OAuth yearly; `2155713032f4` Qwen GPU monitor every 5m; `1adc879fe5b3` final VPS backup 15 Dec 02:00.
+- Bots/platforms enabled:
+  - Lightvela: `a2a`, `lightclawbot`, `vela_im`.
+  - zb-vela: `a2a`, `lightclawbot`, `telegram`, `vela_im`.
+- Delegation: `max_iterations: 250` on both. Use `delegate_task` for bounded subagents; `hermes send` is delivery only, not orchestration.
+- Do not add a peer/cron entry from a summary; verify live `hermes cron list` and A2A reachability first.
 
 ## Aturan perubahan
 

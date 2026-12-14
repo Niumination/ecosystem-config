@@ -3,6 +3,15 @@
 Untuk: zb-vela (100.77.18.39) dan pemilik.
 Sumber: repo `Niumination/ecosystem-config`, Mac `zhalls-macbook-pro`, dan hasil pull/verifikasi zb-vela.
 
+## Update malam 2026-12-14 — pasca-eksekusi
+
+- Repo: VPS pull ke `04813b2` per laporan; independent probe masih perlu.
+- Disk: 84% (40G used, 7.7G free); tidak ada unit FAILED; `niudrive-backup` dinonaktifkan resmi.
+- Backup: `zb-backup-full`/`zb-backup` diperbaiki dan sukses (70 MB tar.gz ke Drive); timer full backup 20 Des 02:30 tetap terjadwal.
+- Services: 19 pada `6740b2b`; 20 setelah entry `hermes-gateway-zb-vela` ditambahkan di handoff ini.
+- Z4: laporan final ini sudah masuk SSOT.
+- Sisa: Z3 NodeManifest `mac/dsh/cloudbaik`, keputusan S1 cakupan backup, R1 upgrade cloudflared, qwen36, ombrelay A/B.
+
 ## Ringkasan
 
 - Peran final: **zb-vela = hub SSOT/config/agents**, bukan host produksi utama dan bukan decommission. Lightvela = host produksi 24/7.

@@ -2,18 +2,29 @@
 
 Handoff ID: EH-2026-12-14
 Created: 2026-12-14 (WIB)
-Status: OPEN — waiting explicit gas; no live changes made by this handoff
-Scope: documentation + follow-up plan only
+Status: PARTIAL — K1/K2/Z1/Z2/S3/S4 executed; S1/R1/Z3/Z4 open; no additional live changes by this handoff
+Scope: documentation + execution status + follow-up plan
 Authors: Hermes Mac (synthesis), Lightvela audit (`e6654c2`), zb-vela audit
 
 ## Source facts
 
 - Lightvela audit: `docs/reports/AUDIT-PASCA-PENYATUAN-2026-12-14.md`, commit `e6654c2`.
 - Metadata reconciliation: commit `8e3bbb5` (device roles/inventory, NodeManifest `lastAppliedCommit`, registry convention, drift reports).
-- Repository state at handoff: `origin/main` `8e3bbb5`.
-- Lightvela/Mac: `56b898b`.
-- zb-vela VPS: `5a1f15f` (needs pull of `56b898b`/`8e3bbb5`).
+- Repository state at handoff: `origin/main` `04813b2`.
+- Lightvela: `6740b2b` / `5ab59f7` / `04813b2` per execution reports; Mac `56b898b`.
+- zb-vela VPS: report says pulled to `04813b2`; independent probe still pending.
 - No live service was changed for this handoff. One change per session remains the rule.
+
+## Execution log — 2026-12-14 (verified live)
+
+- **Lightvela K1:** `agroclimate-alerts.timer` and `agroclimate-alerts-fast.timer` enabled; next triggers 22:20/22:25 CST at probe time; 30-minute cycle ran successfully; anti-noise held the alert.
+- **Lightvela K2:** `satudata-pgdump.timer` enabled; first scheduled run 15 Dec 07:30 CST; test dump `pgdump-20261214T184442Z.sql.gz` passed gzip/sha256 and 5 kernel tables.
+- **Lightvela S3/S4:** `config/services/hermes-gateway-lightvela.yaml` added; `config/nodes/lightvela.yaml` refreshed (13G, 52 days); commit `6740b2b`.
+- **zb-vela Z1:** disk 84% (40G used, 7.7G free) after prewarm/core cleanup + journal vacuum; Docker images in use untouched.
+- **zb-vela Z2:** `zb-backup-full`/`zb-backup` repaired and successful (70 MB tar.gz to Drive); `niudrive-backup` disabled by decision; no failed units remain.
+- **zb-vela Z4:** `docs/reports/LAPORAN-ZB-VELA-2026-12-14.md` committed in SSOT at `04813b2`.
+- **Repo state:** `origin/main` `04813b2`; Lightvela/Mac `56b898b`; zb-vela pulled to `04813b2`.
+- **This handoff follow-up:** added `hermes-gateway-zb-vela.yaml`, indexed 20 services, refreshed device/node metadata, expanded `docs/registry/hermes-agents.md`, and appended `D-2026-1214-12`.
 
 ## Summary of findings
 

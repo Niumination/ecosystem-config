@@ -15,8 +15,8 @@ device:
   status: active
   address: 100.77.18.39
   resources:
-    disk_free: 4.5G (91% used)
-    uptime: 56+ days
+    disk_free: 7.7G (84% used)
+    uptime: 58 days
     last_verified: '2026-12-14'
 agents:
 - id: hermes-zb
@@ -51,7 +51,7 @@ sync:
   branch: main
   applyPolicy: manual-approval
   driftCheckMinutes: 60
-  lastAppliedCommit: 56b898b
+  lastAppliedCommit: 04813b2
   lastVerified: '2026-12-14'
 notes: SSOT hub per D-2026-1214-09/11. Device lain pull dari repo ini; perubahan konfigurasi
   lewat commit + approval.

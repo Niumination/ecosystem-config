@@ -6,13 +6,12 @@ address: 100.65.20.34
 status: active
 inventory:
   date: "2026-12-14"
-  disk: "50G, 34G used, 14G free (73%)"
-  uptime: "51 days"
+  disk: "50G, 35G used, 13G free (73%)"
+  uptime: "52 days"
   running_services:
     - agroclimate-api.service
     - agroclimate.service
     - cloudflared.service
-    - cloudflared-tunnel.service
     - hermes-gateway.service
     - lightvela-dash.service
     - mata-loop.service
@@ -42,9 +41,12 @@ inventory:
     - omb
     - openmausbot-computer
   hermes:
-    cron_jobs_total: 9
+    cron_jobs_total: 3
     cron_jobs_enabled: 3
     profiles: none
+    a2a_peers:
+      - mac
+      - zb-vela
   public_probes:
     - "https://maus.abstract.biz.id/ -> 200"
     - "https://cuaca.abstract.biz.id/ -> 200"

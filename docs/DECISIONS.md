@@ -199,3 +199,16 @@
 - **Klarifikasi D-2026-1214-09:** frasa “zb-vela host utama” tidak dipakai untuk peran produksi; peran zb-vela adalah hub SSOT/config/agents. D-2026-1214-01 tetap berlaku: Lightvela host tetap 24/7, tidak ada VPS baru.
 - **Dampak:** layanan produksi live berada di Lightvela; zb-vela menjadi hub/fallback. Wave-2/cleanup tetap butuh backup sehat + gas; keputusan D-2026-1213-07/08 tidak otomatis membatalkan D-11.
 - **Berikutnya:** registry diperbarui; VPS dan Lightvela pull; drift report Lightvela sah setelah pull.
+
+## D-2026-1214-12 — PER-DEVICE HERMES / A2A / ORKESTRASI DI SSOT
+
+- **Status:** BERLAKU (2026-12-14)
+- **Keputusan:** konfigurasi Hermes, A2A peer, cron, dan bots masing-masing device dicatat di SSOT — `config/services/hermes-gateway-*.yaml`, `config/devices/*.yaml`, `config/nodes/*.yaml`, `docs/registry/hermes-agents.md`. Tanpa token/secret; pakai `vault_refs`.
+- **Bukti live 2026-12-14:**
+  - Lightvela: `hermes-gateway.service` active, `:9119` internal + `:9900` A2A; 3/3 cron; tanpa profile terpisah; A2A peers `mac`, `zb-vela`; bots aktif `a2a`, `lightclawbot`, `vela_im`; disk 13G/73%, uptime 52 hari.
+  - zb-vela: `hermes-gateway.service` active, `:9119` internal + `:9900` A2A; 3/3 cron; profiles `default/developer/researcher/writer`; A2A peer `lightvela`; bots aktif `a2a`, `lightclawbot`, `telegram`, `vela_im`; disk 7.7G/84%, uptime 58 hari; tidak ada unit FAILED; `niudrive-backup` dinonaktifkan resmi.
+- **Orkestrasi:** `delegate_task` untuk subagent terbatas; `hermes send` hanya delivery, bukan orkestrasi. Satu owner per jadwal cron; A2A hanya `:9900` Tailscale. Jangan menambah peer/cron dari ringkasan; verifikasi live dulu.
+- **S1:** dump SatuData berisi data warga; jangan push dump mentah ke repo publik. Simpan lokal `satudata-acehtengah/backups/` (mode 700), GPG-encrypt bila masuk backup remote, atau backup offline saja. Keputusan cakupan backup masih terbuka.
+- **Z3:** NodeManifest `mac`, `dsh`, `cloudbaik` masih pending (Mac/doc-only). `lightvela`/`zb-vela` sudah valid.
+- **Reports:** `LAPORAN-ZB-VELA-2026-12-14.md` masuk `docs/reports/`; laporan eksekusi Lightvela ada di `EKSEKUSI-LIGHTVELA-PASCA-AUDIT-2026-12-14.md`. Jangan duplikasi versi berbeda.
+- **Berikutnya:** Z3, keputusan S1, R1 upgrade cloudflared, qwen36, dan keputusan ombrelay A/B — satu per sesi.

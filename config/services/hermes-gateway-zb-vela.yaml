@@ -1,0 +1,36 @@
+id: hermes-gateway-zb-vela
+device: zb-vela
+kind: hermes-gateway
+status: active
+unit: hermes-gateway.service
+address: 100.77.18.39
+listeners:
+  - "127.0.0.1:9119"     # gateway internal
+  - "100.77.18.39:9900"  # A2A (tailnet)
+capabilities:
+  - gateway
+  - a2a
+  - cron
+  - browser
+profiles:
+  - default
+  - developer
+  - researcher
+  - writer
+cron_jobs:
+  total: 3
+  enabled: 3
+platforms:
+  - a2a
+  - lightclawbot
+  - telegram
+  - vela_im
+a2a_peers:
+  - lightvela
+last_verified: "2026-12-14"
+vault_refs:
+  - "vault:hermes/a2a-peer-tokens"
+notes: >
+  Hub SSOT/config/agents (D-2026-1214-11); gateway Telegram DM Afrizal Munthe + A2A zb-vela (:9900).
+  Profile resmi: default/developer/researcher/writer. Cron 3/3 aktif.
+  SatuData/ombnew/niudrive tetap layanan terpisah; gateway bukan pembawa data mereka.
