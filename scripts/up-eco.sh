@@ -1401,8 +1401,8 @@ check_devices() {
     pass "$id: SSH/tailnet terjangkau"
 
     if [ "$id" = "mac-zhalls" ]; then
-      disk=$(df -P / | awk 'NR==2 {print $4" "$5}')
-      uptime=$(uptime | awk '{print $3, $4}')
+      disk=$(df -P / | awk 'NR==2 {printf "%.1fG %s", $4/1024/1024, $5}')
+      uptime=$(uptime | awk '{print $3, $4}' | tr -d ',')
       service_status="launchd: 3 label target"
       hermes_ver=$(hermes --version 2>/dev/null | head -n1 || echo "unknown")
       cron_count=$(hermes cron list 2>/dev/null | grep -c '\[active\]' || true)
