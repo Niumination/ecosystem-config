@@ -1,0 +1,95 @@
+apiVersion: niumination/ecosystem-node/v1
+kind: NodeManifest
+metadata:
+  id: cloudbaik
+  name: arch-kali-baik2641-client-cloudbaik-id (client workstation)
+  version: '2026-12-14'
+  status: active
+  owner: Afrizal Munthe
+  updated: '2026-12-14'
+device:
+  id: cloudbaik
+  hostname: arch-kali-baik2641-client-cloudbaik-id
+  platform: linux
+  role: client-workstation
+  status: active
+  address: 100.107.73.10
+  resources:
+    disk_free: "19G, 14G used, 4.7G free (75%)"
+    uptime: "5 days"
+    last_verified: '2026-12-14'
+  constraints:
+    - client workstation; not a zb-vela replacement target
+    - no Hermes
+    - Tailscale-only services; public DNS must be verified separately
+agents:
+  - id: anim3d-preview
+    runtime: system
+    configMode: local
+    capabilities:
+      - preview
+    endpoints:
+      - name: preview
+        url: http://100.107.73.10:18080
+        local: false
+    lastVerified: '2026-12-14'
+  - id: ascii-studio
+    runtime: system
+    configMode: local
+    capabilities:
+      - static-site
+    lastVerified: '2026-12-14'
+  - id: opencode
+    runtime: opencode
+    configMode: local
+    capabilities:
+      - serve
+    endpoints:
+      - name: api
+        url: http://127.0.0.1:4173
+        local: true
+    lastVerified: '2026-12-14'
+  - id: sahabatskp-api
+    runtime: system
+    configMode: local
+    capabilities:
+      - api
+      - synthetic-local
+    endpoints:
+      - name: api
+        url: http://127.0.0.1:8100
+        local: true
+    lastVerified: '2026-12-14'
+  - id: postgresql
+    runtime: system
+    configMode: local
+    capabilities:
+      - database
+    endpoints:
+      - name: postgres
+        url: http://127.0.0.1:5432
+        local: true
+    lastVerified: '2026-12-14'
+  - id: cloudflared
+    runtime: other
+    configMode: local
+    capabilities:
+      - tunnel
+    endpoints:
+      - name: https
+        url: https://oc.niumination.id
+        local: false
+    lastVerified: '2026-12-14'
+sync:
+  mode: manual
+  ssotRepo: Niumination/ecosystem-config
+  branch: main
+  applyPolicy: readonly
+  lastAppliedCommit: null
+  lastVerified: '2026-12-14'
+notes: >
+  Client workstation; initial inventory was partial. Live probe 2026-12-14 found
+  anim3d-preview, ascii-studio, cloudflared, opencode, postgresql@16-main, and
+  sahabatskp-api (synthetic local, tailnet only, NOT production). Disk 75%,
+  uptime 5 days. No Hermes. Not a zb-vela replacement target. Public DNS/DNS
+  routes not fully audited.

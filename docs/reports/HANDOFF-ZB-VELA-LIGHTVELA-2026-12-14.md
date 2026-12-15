@@ -12,7 +12,10 @@ Scope: documentation + execution handoff only; no live service changes by this n
   - Agents: `hermes-mac`, `omb`, `niudrive`, `zb-humanoid`.
   - Hermes profiles: default/developer/research/writer; A2A peer `cloud` (Lightvela).
   - Sync last applied: `56b898b`; last verified: `2026-12-14`.
-- Updated `docs/registry/hermes-agents.md` Mac row and A2A matrix.
+- Added `config/nodes/cloudbaik.yaml` — NodeManifest `cloudbaik`, valid schema.
+  - Client workstation, no Hermes; live services include anim3d-preview, ascii-studio, opencode, postgresql16, sahabatskp-api (synthetic), cloudflared.
+  - Disk 19G/14G used/4.7G free (75%); uptime 5 days; last verified 2026-12-14.
+- Updated `docs/registry/hermes-agents.md` Mac/cloudbaik rows and A2A matrix.
   - Mac A2A peer is `cloud` (`100.65.20.34:9900`).
   - zb-vela has no Mac peer entry; Mac has no zb-vela peer entry. Verify before adding either.
   - Mac: Telegram channel overrides; 27 job entries in `jobs.json` (verify enabled/active).
@@ -25,12 +28,12 @@ Tailscale on the Mac is currently stopped. OpenVPN is installed but no active tu
 
 ## Remaining for Lightvela
 
-1. **Z3 dsh/cloudbaik NodeManifests** — if you have read-only access.
-   - Add `config/nodes/dsh.yaml` and `config/nodes/cloudbaik.yaml` from device YAML + live probes.
+1. **Z3 dsh NodeManifest** — if you have read-only access to `dsh-vps`.
+   - Add `config/nodes/dsh.yaml` from device YAML + live probes.
    - Validate schema + repo validator.
    - DSH is out of migration scope; doc-only, no DSH service/DNS/route changes.
-   - Cloudbaik has no Hermes; device-only manifest is fine.
-   - Mark anything not probed `UNCHECKED`, not active.
+   - `config/devices/dsh.yaml` is still `unverified` with unknown address; mark any unprobed field `UNCHECKED`.
+   - Cloudbaik is completed here (`config/nodes/cloudbaik.yaml`).
 
 2. **R1 cloudflared upgrade** — one separate session, with gas.
    - Current: 2026.10.0; target 2026.12.0.
@@ -44,9 +47,12 @@ Tailscale on the Mac is currently stopped. OpenVPN is installed but no active tu
 
 ## Remaining for zb-vela
 
-1. **Z3 dsh/cloudbaik NodeManifests** — if you have read-only access.
-   - Same doc-only/schema validation as Lightvela.
-   - No live service changes.
+1. **Z3 dsh NodeManifest** — if you have read-only access to `dsh-vps`.
+   - Add `config/nodes/dsh.yaml` from device YAML + live probes.
+   - Validate schema + repo validator.
+   - DSH is out of migration scope; doc-only, no DSH service/DNS/route changes.
+   - `config/devices/dsh.yaml` is still `unverified` with unknown address; mark any unprobed field `UNCHECKED`.
+   - Cloudbaik is completed here (`config/nodes/cloudbaik.yaml`).
 
 2. **qwen36 cancel + re-push once** — if queue/API access is available.
    - Only when v4 is `QUEUED` and no run is active.

@@ -222,3 +222,11 @@
 - **S1:** keputusan pemilik tetap terbuka. Opsi A lokal saja, B lokal + GPG remote, C offline. Dump mentah tidak boleh masuk repo publik.
 - **Handoff:** `docs/reports/HANDOFF-ZB-VELA-LIGHTVELA-2026-12-14.md` memuat sisa untuk Lightvela (Z3 dsh/cloudbaik, R1, S1 implementasi) dan zb-vela (Z3 dsh/cloudbaik, qwen36, ombrelay A/B).
 - **Batas:** satu perubahan per sesi; gas untuk live; tidak ada perubahan DSH/DNS/route/ombrelay tanpa keputusan.
+
+## D-2026-1214-14 — Z3 CLOUDBAIK SELESAI, DSH MUNGKIN
+
+- **Status:** BERLAKU (2026-12-14)
+- **Keputusan:** Z3 `cloudbaik` selesai di Mac dari live probe read-only: `config/nodes/cloudbaik.yaml` valid; registry Cloudbaik diperbarui. `dsh` tetap `unverified`/unknown address; tidak dibuat manifest tanpa probe.
+- **Cloudbaik live:** anim3d-preview, ascii-studio, cloudflared, opencode, postgresql16, sahabatskp-api (synthetic local, tailnet only, NOT production); disk 75%, uptime 5 hari; tanpa Hermes.
+- **Akses:** Tailscale aktif; SSH `agentuser@lightvela`, `agentuser@zb-vela`, `agentuser@100.107.73.10` berhasil. DSH belum ada alamat/akses terverifikasi.
+- **Batas:** Z3 dsh tetap handoff bila akses `dsh-vps` tersedia; satu perubahan per sesi; gas untuk live/R1.

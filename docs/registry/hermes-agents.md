@@ -14,9 +14,9 @@
 | # | Device | Address (tailscale) | Role | Profile Hermes | Cron / A2A / Bots | Status |
 |---|---|---|---|---|---|---|
 | 1 | **zb-vela** | `100.77.18.39` | hub SSOT/config/agents | default, developer, researcher, writer | 3/3 cron; A2A peer `lightvela`; bots: a2a, lightclawbot, telegram, vela_im | 🟢 active |
-| 2 | **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | mitigasi/staging (bukan target 24/7, D-2026-1212-03) | default + developer/research/writer | A2A peer `cloud` (Lightvela); Telegram channel overrides; 27 job entries in `jobs.json` (verify enabled/active); profiles developer/research/writer; Tailscale currently stopped → remote probes UNCHECKED | 🟢 active |
+| 2 | **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | mitigasi/staging (bukan target 24/7, D-2026-1212-03) | default + developer/research/writer | A2A peer `cloud` (Lightvela); Telegram channel overrides; 27 job entries in `jobs.json` (verify enabled/active); profiles developer/research/writer; Tailscale active again; remote probes re-run | 🟢 active |
 | 3 | **lightvela** | `100.65.20.34` | host produksi 24/7 (D-2026-1214-01; inventaris penuh 14 Des) | default (hermes-gateway.service) | 3/3 cron; A2A peers `mac`, `zb-vela`; bots: a2a, lightclawbot, vela_im | 🟢 active |
-| 4 | **cloudbaik** | `100.107.73.10` | client-workstation — **tanpa Hermes** | — | — | ⚪ no-hermes |
+| 4 | **cloudbaik** | `100.107.73.10` | client-workstation — **tanpa Hermes** | — | NodeManifest `2026-12-14`; live: anim3d-preview, ascii-studio, opencode, postgresql16, sahabatskp-api (synthetic), cloudflared; no A2A/cron | ⚪ no-hermes |
 
 ## A2A & Orchestration Matrix (2026-12-14, live-verified)
 
