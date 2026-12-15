@@ -1,0 +1,14 @@
+id: novnc-gate
+device: zb-vela
+kind: proxy
+runtime: systemd-user
+unit: novnc-gate.service
+port: 6081
+bind: 127.0.0.1
+target_port: 6080
+health: http://127.0.0.1:6081/
+status: active
+evidence: "2026-12-15: novnc-gate active; 6081 returns 401 key (expected); Docker openmausbot-computer on 6080 healthy"
+notes: >
+  Token gate for noVNC/OpenCraft local path. Docker openmausbot-computer is healthy but restart=no.
+  Public opencraft.abstract.biz.id is 404; route reconciliation is separate.

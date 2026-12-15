@@ -1,0 +1,13 @@
+id: hermes-agent-os-dashboard
+device: zb-vela
+kind: dashboard
+runtime: systemd-user
+unit: hermes-agent-os-dashboard.service
+port: 8765
+bind: 127.0.0.1
+health: http://127.0.0.1:8765/health
+status: degraded
+evidence: "2026-12-15: unit active but cwd /home/agentuser/hermes-agent-os deleted; root 503; /health 404"
+notes: >
+  Read-only Mission Control. Current source appears at ~/zb/hermes-agent-os-work/hermes-agent-os.
+  Fix path or disable only after owner confirmation; do not treat 503 as healthy.

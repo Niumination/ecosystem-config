@@ -1,0 +1,12 @@
+id: zb-biome-dash
+device: zb-vela
+kind: dashboard
+runtime: systemd-user
+unit: zb-biome-dash.service
+port: 8920
+bind: 127.0.0.1
+health: http://127.0.0.1:8920/
+status: active
+evidence: "2026-12-15: zb-biome-dash.service active; root 200; /health 404 (no health endpoint)"
+notes: >
+  Local biome dashboard. Live-only route grid.abstract.biz.id 200; not yet in SSOT route inventory.

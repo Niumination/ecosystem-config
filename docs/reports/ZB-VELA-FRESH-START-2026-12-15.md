@@ -38,15 +38,15 @@ It does **not** mean: OS reinstall, data migration, unit replacement, service st
 |---|---|---|---|---|
 | 1 | `hermes-gateway.service` | `127.0.0.1:9119`, `100.77.18.39:9900` | `hermes-gateway-zb-vela` | Covered |
 | 2 | `omb-relay-bridge.service` | `127.0.0.1:8801` | `omb-relay-bridge-vps` | Covered |
-| 3 | `ombnew.service` | `127.0.0.1:8799` | no manifest | Gap — add OMB canonical manifest or explicit local-owned |
+| 3 | `ombnew.service` | `127.0.0.1:8799` | `ombnew` | Covered — canonical OMB |
 | 4 | `zb-humanoid.service` | `0.0.0.0:3001` | `zb-humanoid.yaml` says `mac-zhalls` | Conflict/legacy duplicate — probe, do not stop |
 | 5 | `niudrive-backend.service` | `0.0.0.0:4000` | `niudrive.yaml` says `mac-zhalls` | Conflict/legacy duplicate — probe, do not stop |
 | 6 | `niudrive-frontend.service` | `127.0.0.1:5173` | `niudrive.yaml` says `mac-zhalls` | Conflict/legacy duplicate — probe, do not stop |
-| 7 | `9router.service` | `127.0.0.1:20128` | `9router-lightvela` / `9router-mac` | Gap/legacy — add zb-vela-specific manifest or accept local-owned |
+| 7 | `9router.service` | `127.0.0.1:20128` | `9router-zb-vela` | Covered — zb-vela local router |
 | 8 | `9router-scrub-proxy.service` | `127.0.0.1:20271` | `9router-scrub-proxy.yaml` says `mac-zhalls` | Conflict/legacy duplicate — probe, do not stop |
-| 9 | `hermes-agent-os-dashboard.service` | `127.0.0.1:8765` | no manifest | Gap — add read-only dashboard manifest |
-| 10 | `novnc-gate.service` | `127.0.0.1:6081` → `6080` | no manifest | Gap — add local gate manifest |
-| 11 | `zb-biome-dash.service` | `127.0.0.1:8920` | no manifest | Gap — add local dashboard manifest |
+| 9 | `hermes-agent-os-dashboard.service` | `127.0.0.1:8765` | `hermes-agent-os-dashboard` | Covered — read-only dashboard, degraded 503 |
+| 10 | `novnc-gate.service` | `127.0.0.1:6081` → `6080` | `novnc-gate` | Covered — local token gate |
+| 11 | `zb-biome-dash.service` | `127.0.0.1:8920` | `zb-biome-dash` | Covered — local dashboard |
 
 System-level coverage:
 
@@ -60,6 +60,8 @@ System-level coverage:
 - `config/services/dsh.yaml` → `device: zb-vela`, local active on `:3080`, public `502`, target `dsh.niumination.id`, rollback `dsh.abstract.biz.id`.
 - `config/domains/dsh.yaml` → `device: zb-vela`, target `127.0.0.1:3080`, `pending-cutover`.
 - `config/services/hermes-gateway-zb-vela.yaml` → cron `4 defined / 2 active`, last verified `2026-12-15`.
+- New service manifests: `ombnew`, `hermes-agent-os-dashboard`, `novnc-gate`, `zb-biome-dash`, `9router-zb-vela`.
+- `config/ecosystem.yaml` index updated to include the five new services.
 - `config/devices/zb-vela.yaml` → 2026-12-15 inventory, disk/uptime, 11 running units, cloudflared `enabled_at_boot: disabled`, `zb-biome-collect.timer`, failed `vela-x11vnc.service`, cron `4/2`, gap/fresh-start report reference, DSH/OMB/DSH notes.
 - `config/nodes/zb-vela.yaml` → 10 agents, 2026-12-15 resources, notes for live risks.
 - `docs/registry/hermes-agents.md` → zb-vela row + cron list.
@@ -92,13 +94,12 @@ No service was stopped/restarted. No data path was written. No DNS/tunnel/DSSH c
 
 ## 8. Remaining gaps / owner decisions
 
-1. Add explicit manifests for `ombnew`, `hermes-agent-os-dashboard`, `novnc-gate`, `zb-biome-dash`, `9router` (zb-vela), or accept them as local-owned/unmanaged.
-2. Decide one owner per function for `ombnew`, `zb-humanoid`, `niudrive`, `9router`, `9router-scrub-proxy`; current SSOT has Mac/zb-vela duplicates.
-3. DSH cutover: update `deepseek-harness --trusted-host`, add/verify tunnel route to `dsh.niumination.id`, verify, then retire `dsh.abstract.biz.id`.
-4. `cloudflared` enable at boot; remove stale `yt.maus` route; document or disable `grid` route.
-5. `hermes-agent-os-dashboard` deleted cwd / 503; `zb-humanoid` deleted cwd + literal token 664; `cf-kaggle-token.md` 644; tokens in `config.yaml`.
-6. `zb-backup-full` ENOSPC on 13 Dec; next run 20 Dec; restore proof due 2027-01-10.
-7. Docker `openmausbot-computer` restart policy; desktop units disabled at boot.
+1. Decide one owner per function for `zb-humanoid`, `niudrive`, and `9router-scrub-proxy`; current SSOT has Mac/zb-vela duplicates. Add zb-vela scrub-proxy variant or accept Mac manifest as canonical with live note.
+2. DSH cutover: update `deepseek-harness --trusted-host`, add/verify tunnel route to `dsh.niumination.id`, verify, then retire `dsh.abstract.biz.id`.
+3. `cloudflared` enable at boot; remove stale `yt.maus` route; document or disable `grid` route.
+4. `hermes-agent-os-dashboard` deleted cwd / 503; `zb-humanoid` deleted cwd + literal token 664; `cf-kaggle-token.md` 644; tokens in `config.yaml`.
+5. `zb-backup-full` ENOSPC on 13 Dec; next run 20 Dec; restore proof due 2027-01-10.
+6. Docker `openmausbot-computer` restart policy; desktop units disabled at boot.
 
 ## 9. Do not touch
 
@@ -112,7 +113,7 @@ Services: no stop/start/reload/delete of any unit; no cron edits; no DNS/tunnel 
 
 - [x] Repo pulled to latest; clean tree; validator OK; manifests valid.
 - [x] SSOT DSH/cron/cloudflared/biome entries normalized to live + new decisions.
-- [x] Coverage matrix classifies all 11 live user units; no silent `UNCHECKED`.
+- [x] Coverage matrix classifies all 11 live user units: 8 covered, 3 conflict/legacy; no silent `UNCHECKED`.
 - [x] No runtime restart/delete/data mutation.
-- [ ] Owner decisions for duplicate ownership and remaining gaps.
+- [ ] Owner decisions for duplicate ownership (`zb-humanoid`, `niudrive`, `9router-scrub-proxy`).
 - [ ] DSH cutover + resilience/security fixes in separate gas-gated phases.

@@ -1,0 +1,14 @@
+id: ombnew
+device: zb-vela
+kind: bot-webhook
+runtime: systemd-user
+unit: ombnew.service
+port: 8799
+bind: 127.0.0.1
+health: http://127.0.0.1:8799/health
+status: active
+evidence: "2026-12-15: ombnew.service active; 8799/health 200; OMB canonical per D-2026-1215-02"
+notes: >
+  OpenMausBot canonical runtime on zb-vela. OMB relay bridge is separate (`omb-relay-bridge-vps`,
+  8801). Lightvela container 8799 and Mac 8798 are documented duplicates/legacy; do not stop
+  canonical zvela OMB without owner decision.

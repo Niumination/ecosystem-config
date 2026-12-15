@@ -1,0 +1,13 @@
+id: 9router-zb-vela
+device: zb-vela
+kind: llm-router
+runtime: systemd-user
+unit: 9router.service
+port: 20128
+bind: 127.0.0.1
+health: http://127.0.0.1:20128/v1/models
+status: active
+evidence: "2026-12-15: 9router.service active; /v1/models 200; /health 404 (no such endpoint)"
+notes: >
+  Local zb-vela 9Router. Lightvela also runs 9router; ownership/decision remains open.
+  Scrub proxy is separate (`9router-scrub-proxy`, currently Mac-manifested but zb-vela live).

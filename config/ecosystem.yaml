@@ -32,6 +32,16 @@ services:
     file: services/9router-scrub-proxy.yaml
   - id: omb-relay-bridge-vps
     file: services/omb-relay-bridge-vps.yaml
+  - id: ombnew
+    file: services/ombnew.yaml
+  - id: hermes-agent-os-dashboard
+    file: services/hermes-agent-os-dashboard.yaml
+  - id: novnc-gate
+    file: services/novnc-gate.yaml
+  - id: zb-biome-dash
+    file: services/zb-biome-dash.yaml
+  - id: 9router-zb-vela
+    file: services/9router-zb-vela.yaml
   - id: niudrive
     file: services/niudrive.yaml
   - id: zb-humanoid
