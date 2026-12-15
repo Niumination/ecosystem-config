@@ -246,3 +246,16 @@
 - **Exit:** `--devices-only` 0 OK, 1 drift, 2 unreachable. `cloudbaik` tanpa repo = UNCHECKED; `dsh` tetap tidak dicek.
 - **Catatan:** `zb-vela` aktif cron 2 (bukan 3); output `hermes cron list` jadi sumber kebenaran. `lightvela` cloudflared user-active; 6/6 route 200.
 - **Batas:** satu perubahan per sesi; live/upgrade per device tetap butuh gas terpisah.
+
+## D-2026-1215-02 — KONTINUITAS TOTAL TANPA VPS BARU; MAC TARGET NON-24/7
+
+- **Status:** BERLAKU (2026-12-15); keputusan pemilik Afrizal.
+- **Keputusan:** Tidak ada perpanjangan langganan dan tidak ada VPS baru. Lightvela, zb-vela, dan Cloudbaik adalah worker free tier sementara. Mac adalah satu-satunya device yang diandalkan untuk kebutuhan non-24/7. Setelah **2027-01-17** tidak ada target 24/7; ini diterima.
+- **Tanggal:** Lightvela sampai **2027-01-03**; zb-vela sampai **2027-01-17**; Cloudbaik sampai **2027-02-10**.
+- **Peran:** Lightvela = worker produksi/stateless sementara. zb-vela = hub SSOT/config/agents + DB + OpenMausBot canonical + DSH. Cloudbaik = OpenCode sebagai pemilik **dan** pelaku/pejalan `zv-rea-uncen` sampai 2027-02-10; DSH dihapus total. Mac = kontrol/workspace/private-testing/standby manual; target `zv-rea-uncen` dan restore point non-24/7.
+- **GitHub = dapur:** sumber kode, konfigurasi, keputusan, manifest, laporan, runbook. **Vault** = rahasia. **Niudrive/cloud/akun lain** = artefak/backup terenkripsi; minimal dua salinan independen bila memungkinkan, satu off-device; wajib restore test. OpenMausBot canonical di zb-vela; backup state non-regenerable; Mac target restore.
+- **DSH:** canonical di zb-vela. Hapus total dari Cloudbaik setelah backup + cutover. Arahkan DSH zb-vela ke `dsh.niumination.id`; hentikan/hapus `dsh.abstract.biz.id`. Jangan hapus sebelum route baru terverifikasi; simpan rollback.
+- **`zv-rea-uncen`:** Cloudbaik OpenCode pemilik + pelaku sampai 2027-02-10; pindah ke Mac sebelum tanggal itu. OpenCode zb-vela tidak bagian `zv-rea-uncen` dan tidak aktif untuk kebutuhan ekosistem. Antigravity/ecosystem baru luar biome dan luar `zv-rea-uncen`.
+- **Freeze/export T-14:** Lightvela 2026-12-20; zb-vela 2027-01-03; Cloudbaik 2027-01-27. Final backup/restore proof T-7: 2026-12-27, 2027-01-10, 2027-02-03.
+- **Batas:** tidak ada live cutover, DNS/route, stop/start, restore, atau penghapusan tanpa gas + backup/restore proof. Tanpa VPS baru, klaim 24/7 setelah 2027-01-17 dilarang. Rincian: `docs/reports/ECOSYSTEM-CONTINUITY-PLAN-2026-12-15.md`.
+- **Menggantikan aspek:** `D-2026-1213-06` ("unified ke VPS baru") dan `D-2026-1213-08` ("hostname final `dsh.abstract.biz.id`") tidak lagi berlaku untuk target/hostname DSH. `D-2026-1214-11` tetap arsitektural, tapi peran 24/7-nya bersifat sementara sampai tanggal di atas. `D-2026-1212-03` tetap: Mac bukan target 24/7.
