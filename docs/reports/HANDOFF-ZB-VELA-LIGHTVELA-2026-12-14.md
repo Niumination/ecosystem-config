@@ -20,7 +20,7 @@ Scope: documentation + execution handoff only; no live service changes by this n
   - zb-vela has no Mac peer entry; Mac has no zb-vela peer entry. Verify before adding either.
   - Mac: Telegram channel overrides; 27 job entries in `jobs.json` (verify enabled/active).
 - Added `docs/reports/S1-SATUDATA-BACKUP-SCOPE-2026-12-14.md` with options A/B/C; no decision made.
-- Current repo: `9d33c62` (docs follow-up; config baseline `22aa610`).
+- Current repo: `ef93f4b` (docs follow-up; config baseline `22aa610`).
 
 ## Access status
 
