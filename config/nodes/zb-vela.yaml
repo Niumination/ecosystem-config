@@ -88,8 +88,8 @@ sync:
   branch: main
   applyPolicy: manual-approval
   driftCheckMinutes: 60
-  lastAppliedCommit: 22aa610
-  lastVerified: '2026-12-14'
+  lastAppliedCommit: 20bf217
+  lastVerified: '2026-12-15'
 notes: >
   SSOT hub per D-2026-1214-09/11 + D-2026-1215-02. Device lain pull dari repo ini; perubahan
   konfigurasi lewat commit + approval. 2026-12-15: 10 agents live; cloudflared active tapi

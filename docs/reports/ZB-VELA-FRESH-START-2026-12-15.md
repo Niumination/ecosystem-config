@@ -19,7 +19,7 @@ It does **not** mean: OS reinstall, data migration, unit replacement, service st
 - SSH: `agentuser@zb-vela` works; `zaryu@` is denied by tailnet policy.
 - Repo clone: `~/zb/ecosystem-config`, branch `main`, clean before work.
 - Before pull: bundle backup + verify + SHA.
-- After pull: expected `ce1ddb67202ac3fb1607ecae739679cd9a86805f` or later, depending on final commit.
+- After pull: expected `20bf21730fe9b24cfdd619d09cdeaaba7c669c97` or later, depending on final commit.
 
 ## 3. Repo drift before work
 
@@ -81,7 +81,7 @@ No service was stopped/restarted. No data path was written. No DNS/tunnel/DSSH c
 ## 7. Verification evidence
 
 - `git status` clean on both after pull.
-- `git rev-parse HEAD` = expected commit.
+- `git rev-parse HEAD` = `20bf21730fe9b24cfdd619d09cdeaaba7c669c97`.
 - `git diff --stat HEAD -- config/` empty after pull.
 - Index validator: `OK: 5 devices, 20 services, 9 domains, 1 backups`.
 - 4/4 NodeManifests schema-valid.
