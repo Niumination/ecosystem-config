@@ -1,13 +1,20 @@
 id: dsh
-device: dsh
-kind: unknown
-runtime: unknown
-unit: unknown
-port: unknown
-bind: unknown
-health: unknown
-status: out-of-scope
+device: zb-vela
+kind: dsh
+runtime: systemd-system
+unit: deepseek-harness.service
+address: 100.77.18.39
+port: 3080
+bind: 127.0.0.1
+health: http://127.0.0.1:3080/
+status: active-local
 public_status: "502"
-evidence: "Public dsh 502 on 2026-12-11; separate VPS, not inventoried in this pass"
+public_target: dsh.niumination.id
+cutover_status: pending
+rollback_target: dsh.abstract.biz.id
+evidence: "2026-12-15: deepseek-harness.service enabled/active on 127.0.0.1:3080 (PID 4149318); public dsh.niumination.id 502; dsh.abstract.biz.id 404; local 3080 token-gated"
 notes: >
-  DSH remains separate until Fase 3. Do not fold into zb-vela rebuild.
+  DSH canonical di zb-vela per D-2026-1215-02. Cutover route/DNS ke dsh.niumination.id belum selesai;
+  dsh.abstract.biz.id masih ada dan harus dihapus hanya setelah route baru terverifikasi.
+  Unit masih memakai --trusted-host dsh.abstract.biz.id; update host setelah cutover/rollback disiapkan.
+  Jangan stop/start/restart atau hapus route tanpa gas + bukti.

@@ -259,3 +259,12 @@
 - **Freeze/export T-14:** Lightvela 2026-12-20; zb-vela 2027-01-03; Cloudbaik 2027-01-27. Final backup/restore proof T-7: 2026-12-27, 2027-01-10, 2027-02-03.
 - **Batas:** tidak ada live cutover, DNS/route, stop/start, restore, atau penghapusan tanpa gas + backup/restore proof. Tanpa VPS baru, klaim 24/7 setelah 2027-01-17 dilarang. Rincian: `docs/reports/ECOSYSTEM-CONTINUITY-PLAN-2026-12-15.md`.
 - **Menggantikan aspek:** `D-2026-1213-06` ("unified ke VPS baru") dan `D-2026-1213-08` ("hostname final `dsh.abstract.biz.id`") tidak lagi berlaku untuk target/hostname DSH. `D-2026-1214-11` tetap arsitektural, tapi peran 24/7-nya bersifat sementara sampai tanggal di atas. `D-2026-1212-03` tetap: Mac bukan target 24/7.
+
+## D-2026-1215-03 — ZB-VELA FRESH START CONFIG-ONLY
+
+- **Status:** BERLAKU (2026-12-15); keputusan pemilik Afrizal.
+- **Keputusan:** fresh start untuk **konfigurasi ekosistem zb-vela** di upgrade ke konfigurasi biome penuh sesuai keputusan baru. Tidak ada aksi untuk Data/state kecuali memang tidak digunakan. Gas diberikan untuk semua fase; subagent dimaksimalkan.
+- **Cakupan:** SSOT `Niumination/ecosystem-config` + manifest/registry/report zb-vela. **Bukan:** OS reinstall, migrate data, stop/start unit, hapus service, ubah DNS/tunnel, atau hapus state.
+- **Normalisasi SSOT:** `dsh` pindah device dari `dsh` ke `zb-vela`; target `dsh.niumination.id`, rollback `dsh.abstract.biz.id`; cron zb-vela 4 defined / 2 aktif; cloudflared active tapi disabled boot; `zb-biome-collect.timer` dan `zb-biome-dash.service` dicatat; failed `vela-x11vnc.service`; `zb-humanoid`/`niudrive`/`9router`/scrub/OMB/zb-biome-dash/novnc-gate masuk coverage 10/10.
+- **Eksekusi:** backup bundle `~/zb/ecosystem-config` sebelum pull; `git pull --ff-only` ke commit terbaru; validasi index + 4 NodeManifest di Mac; coverage matrix 10/10; perbaikan SSOT berbasis kenyataan live; commit/push; pull ulang; verifikasi hash/HEAD. Tanpa runtime restart.
+- **Batas:** DSH cutover DNS/route dan `--trusted-host` tetap gas terpisah; `cloudflared` enable-at-boot, `hermes-agent-os-dashboard` path, `zb-humanoid` token/664, `zb-backup-full` ENOSPC, dan keputusan owner satu per fungsi tetap tindak lanjut terpisah. Data/state tidak disentuh. Rincian: `docs/reports/ZB-VELA-FRESH-START-2026-12-15.md`.

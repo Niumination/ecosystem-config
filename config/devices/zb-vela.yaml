@@ -5,9 +5,9 @@ role: primary-agent-services-and-ssot-hub
 address: 100.77.18.39
 status: active
 inventory:
-  date: '2026-12-14'
-  disk: "50G, 40G used, 7.7G free (84%)"
-  uptime: "58 hari (per 2026-12-14)"
+  date: '2026-12-15'
+  disk: "50G, 40G used, 7.9G free (84%)"
+  uptime: "59 hari (per 2026-12-15)"
   running_services:
   - ombnew.service
   - zb-humanoid.service
@@ -19,19 +19,27 @@ inventory:
   - hermes-gateway.service
   - hermes-agent-os-dashboard.service
   - novnc-gate.service
+  - zb-biome-dash.service
+  - deepseek-harness.service
+  - cloudflared.service
   listeners:
   - 127.0.0.1:8799
   - 127.0.0.1:8801
   - 0.0.0.0:3001
   - 127.0.0.1:5173
   - 0.0.0.0:4000
+  - 127.0.0.1:9119
   - 127.0.0.1:20128
   - 127.0.0.1:20271
+  - 127.0.0.1:8920
+  - 127.0.0.1:3306 (MySQL)
+  - 100.77.18.39:9900 (A2A zb-up, Tailscale)
   cloudflared:
     unit: cloudflared.service
     scope: system-root
     active: true
-    config: zb-humanoid-quick
+    enabled_at_boot: disabled
+    config: token
     old_tunnel_uuid: 3a74a97c-f6a7-452d-b0e4-a939e4b57591
   listeners_full:
   - 0.0.0.0:22
@@ -54,15 +62,23 @@ inventory:
   - niudrive-backup.timer
   - zb-backup-full.timer
   - zb-backup.timer
+  - zb-biome-collect.timer
   disabled_units:
   - niudrive-backup.service
-  disabled_units_note: Dinonaktifkan resmi 2026-12-14 karena final backup aman di niudrive Mac; perbaikan chunked tidak sebanding sebelum VPS mati 16 Des.
-  failed_units: []
+  - niudrive-backup.timer
+  - cloudflared.service
+  - cloudflared-update.timer
+  - zb-humanoid-tunnel.service
+  - zb-kaggle-tunnel.service
+  disabled_units_note: niudrive-backup resmi dinonaktifkan 2026-12-14; cloudflared dan cloudflared-update aktif tapi disabled di boot; zb-humanoid-tunnel/zb-kaggle-tunnel disabled. Cloudflared wajib di-enable saat rebuild/sesi boot.
+  failed_units:
+  - vela-x11vnc.service
   drift_report: docs/reports/ECOSYSTEM-DRIFT-2026-12-14-zb-vela.md
+  fresh_start_report: docs/reports/ZB-VELA-FRESH-START-2026-12-15.md
 hermes:
   ssot: true
-  cron_jobs_total: 3
-  cron_jobs_enabled: 3
+  cron_jobs_total: 4
+  cron_jobs_enabled: 2
   profiles:
   - default
   - developer
@@ -71,11 +87,14 @@ hermes:
   a2a_peers:
   - lightvela
   note: 'zb-vela adalah pusat SSOT ekosistem (D-2026-1214-09): manifest, keputusan, dan registry Hermes
-    semua device dikelola di repo ini dan di-pull oleh device lain.'
-notes: 'KEPUTUSAN 2026-12-14: zb-vela = hub SSOT/config/agents, bukan host produksi
-  utama dan bukan decommission (D-2026-1214-11). Lightvela = host produksi 24/7.
-  VPS mendapat perpanjangan gratis 1 bulan; rebuild konfigurasi total direncanakan
-  (zero-downtime), data wajib dipertahankan. Final backup terverifikasi 2026-12-14: tarball utama 3 part
-  (~1.75G) + system/mysql/var/vault, semua terupload ke niudrive folder zb-vela-final-backup, integrity
-  gzip -t LULUS (run 133816). Repo lokal non-SSOT dihapus 2026-12-14 setelah verifikasi full-tree identik
-  dengan GitHub (hermes-agent-os, zbmaus, PiForge, chain-forge-kit, AgenticTrade).'
+    semua device dikelola di repo ini dan di-pull oleh device lain. Cron: 4 defined / 2 aktif;
+    1adc879fe5b3 dan c6767abe03f9 completed one-off.'
+notes: 'KEPUTUSAN 2026-12-14 + 2026-12-15: zb-vela = hub SSOT/config/agents + DB + OpenMausBot canonical + DSH
+  (sementara sampai 17 Jan 2027); bukan host produksi utama dan bukan decommission (D-2026-1214-11).
+  Lightvela = host produksi 24/7. Tidak ada perpanjangan/VPS baru; setelah 17 Jan 2027 tidak ada target 24/7.
+  Final backup terverifikasi 2026-12-14: tarball utama 3 part (~1.75G) + system/mysql/var/vault, integrity
+  gzip -t LULUS. Live 2026-12-15: 4 profiles, 4 platform, 2 aktif cron, 13 user services aktif,
+  cloudflared active tapi disabled boot, zb-backup-full terakhir gagal ENOSPC 13 Des (next 20 Des),
+  hermes-agent-os-dashboard 503 karena cwd terhapus, zb-humanoid cwd terhapus + token literal 664.
+  Config-only fresh start: pull SSOT + coverage matrix; tanpa stop/start/delete data/state.
+  Repo lokal non-SSOT dihapus 2026-12-14 setelah verifikasi full-tree identik.'

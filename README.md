@@ -1,155 +1,26 @@
-# 🌐 Niumination Ecosystem Config — SSOT
+# 🏔️ Niumination Ecosystem
 
-> **Status:** SSOT aktif sejak 14 Des 2026 (D-2026-1214-09/11) | **Updated:** 15 Des 2026
-> **Validator:** `OK: 5 devices, 20 services, 9 domains, 1 backups` | NodeManifest valid: mac, zb-vela, lightvela, cloudbaik
-
-Satu sumber kebenaran untuk seluruh ekosistem **Niumination** milik Afrizal Munthe: semua
-perangkat, layanan, domain, backup, dan aturan orkestrasi Hermes agent didokumentasikan dan
-divalidasi di repo ini. Perangkat lain **pull** dari repo ini; perubahan dicatat append-only
-di `docs/DECISIONS.md`.
+> **Version:** 4.2 | **Updated:** 15 Dec 2026
+> **SSOT:** repo ini; peran final `D-2026-1214-11`; kontinuitas `D-2026-1215-02` | **Validator:** `OK: 5 devices, 20 services, 9 domains, 1 backups`
+> **Index:** tabel proyek di bawah dikembalikan dari versi sebelumnya; detail/riwayat: [Project Catalog](docs/registry/project-catalog.md) · [BACKLOG](BACKLOG.md)
 
 ---
 
-## 🖥️ Device & Peran Final (D-2026-1214-11)
+## ⚙️ SSOT Operasional (D-2026-1214-11)
 
-| Device | Address (tailscale) | Peran | Status |
+### 🖥️ Device & Peran Final
+
+| Device | Tailscale | Peran | Status |
 |---|---|---|---|
-| **Lightvela** (`lightvela`) | `100.65.20.34` | **Host produksi 24/7** — agroclimate, OMB, 9router, MATA, SatuData DB, dash, A2A | 🟢 active |
-| **zb-vela** | `100.77.18.39` | **Hub SSOT/config/agents** — bukan peran produksi | 🟢 active |
-| **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | Wilayah kerja repo + mitigasi/staging | 🟢 active |
-| **Cloudbaik** | `100.107.73.10` | Client-workstation (OpenCode, anim3d, ascii-studio, sahabatskp-api) — tanpa Hermes | 🟢 active |
-| **DSH** | unverified | Menunggu alamat/akses (D-2026-1213-08) | ⚪ unverified |
+| **Lightvela** (`lightvela`) | `100.65.20.34` | Host produksi 24/7 — agroclimate, OMB, 9router, MATA, SatuData DB, dash, A2A | 🟢 active |
+| **zb-vela** | `100.77.18.39` | Hub SSOT/config/agents + DB + OpenMausBot canonical + DSH (sementara sampai 17 Jan 2027) | 🟢 active |
+| **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | Wilayah kerja repo + mitigasi/staging; target `zv-rea-uncen` dan restore point non-24/7 | 🟢 active |
+| **Cloudbaik** | `100.107.73.10` | Client-workstation; OpenCode pemilik + operator `zv-rea-uncen` sampai 10 Feb 2027; DSH dihapus setelah cutover | 🟢 active |
+| **DSH** | zb-vela `100.77.18.39` | Canonical di zb-vela; tujuan `dsh.niumination.id`; hapus `dsh.abstract.biz.id` setelah cutover | 🟡 pending cutover |
 
----
+`D-2026-1215-02`: tidak ada perpanjangan dan tidak ada VPS baru. Lightvela sampai 2027-01-03, zb-vela sampai 2027-01-17, Cloudbaik sampai 2027-02-10; setelah 17 Jan 2027 tidak ada target 24/7. Mac adalah device yang diandalkan untuk non-24/7 dan target `zv-rea-uncen`. Freeze/export T-14: 20 Des / 3 Jan / 27 Jan; final backup/restore proof T-7: 27 Des / 10 Jan / 3 Feb.
 
-## 🗂️ Struktur
-
-```
-├── AGENTS.md                    ← Aturan besi orkestrasi agent (baca tiap sesi)
-├── BACKLOG.md                   ← Portofolio proyek master
-├── config/
-│   ├── ecosystem.yaml           ← Index desired-state (5 device, 20 service, 9 domain)
-│   ├── devices/                 ← Manifest per device (role, inventory, probe)
-│   ├── services/                ← Definisi 20 layanan (unit, port, domain)
-│   ├── domains/                 ← Domain Cloudflare + tunnel mapping
-│   ├── nodes/                   ← NodeManifest per device (schema ecosystem-node/v1)
-│   ├── backups/                 ← Bukti backup & restore (per ID)
-│   └── schema/                  ← JSON Schema validasi
-├── docs/
-│   ├── DECISIONS.md             ← Ledger keputusan (append-only; D-2026-1214-*)
-│   ├── registry/                ← hermes-agents, deployment-status, dll
-│   ├── architecture/            ← ADR + sync contract SSOT
-│   └── reports/                 ← Laporan probe/drift/audit/handoff (bukti timestamp)
-└── scripts/
-    ├── validate-ecosystem.py    ← Validator index (butuh yq gaya mikefarah)
-    └── dr-restore/              ← Disaster-recovery build & drill
-```
-
----
-
-## 🗂️ Projek (index ringkas)
-
-Ini index pembaca cepat, bukan detail lengkap. Sumber utama: `docs/registry/project-catalog.md` dan `BACKLOG.md`. Proyek halted/archived/dipindah ditandai; jangan dianggap aktif.
-
-### 🏭 Apps — Production
-
-| Projek | Path/Repo | Stack | Status |
-|---|---|---|---|
-| **PemdiAcehTengah** | `apps/PemdiAcehTengah/` | Next.js/Prisma | 🟢 Live |
-| **niu-dash** | `apps/niu-dash/` | HTML/CSS/JS | 🟢 Live |
-| **kune-ya.com** | `apps/kune-ya.com/` | Next.js/TS | 🟢 Live |
-| **niu-vermilion** | `apps/niu-vermilion/` | Next.js/Supabase | 🟢 Live |
-| **niu-lkh** | `apps/niu-lkh/` | React/Vite | ✅ Done |
-| **mac-dashboard** | `apps/mac-web-dashboard/` | Next.js | ✅ Done |
-| **arch-web-dashboard** | `apps/arch-web-dashboard/` | Next.js | ✅ Done |
-| **ai-file-manager-android** | `apps/ai-file-manager-android/` | Android/Kotlin | 🟢 Live |
-| **cc-switch** | `apps/cc-switch/` | Tauri 2/Rust | 🟢 Active |
-| **pabrik-aplikasi-gas** | remote/GAS | Google Apps Script | 🟢 Active |
-| **jhermusb** | remote | Python/Portable | 💤 Dipensiunkan |
-| **ai-first-os** | remote | Arch ISO | ⚪ Minor |
-
-### 🔧 Services — Backend & API
-
-| Projek | Path/Repo | Stack | Status |
-|---|---|---|---|
-| **cc-acehtengah** | `services/cc-acehtengah/` (dihapus lokal) | Next.js/Prisma/GIS | 💤 Hiatus — pindah ke sapa-ai |
-| **niu-cast** | `services/niu-cast/` | Python/ADB | 🟢 Active |
-| **niu-flow** | remote | Python | 🟢 Active |
-| **latticesend** | `services/latticesend/` | Rust/Flutter | 🟡 Spec/Blueprint |
-| **sapa-ai** | `services/sapa-ai/` | Next.js/TypeScript/AI | 🟢 Live + dev |
-
-### 🌐 Sites — Frontend
-
-| Projek | Path/Repo | Stack | Status |
-|---|---|---|---|
-| **niu-dash-fullstack** | `sites/niu-dash-fullstack/` | Next.js/Prisma | 🟢 Active |
-| **niu-oss-dashboard** | `sites/niu-oss-dashboard/` | Next.js/R3F | 🟢 Live — niumination.web.id |
-| **niu-kanban-dash** | `sites/niu-kanban-dash/` | React/Vite | ✅ Pushed |
-| **tedeo-kanban** | `sites/tedeo-kanban/` | Vite/React/Zustand | 🟡 Live |
-| **audit-ti-at** | `sites/audit-ti-at/` | JS | 🟢 Live |
-| **spatial-vision** | `sites/spatial-vision/` | Rust/WASM | 🟢 Active |
-
-### 🖥️ Desktop — Native Apps
-
-| Projek | Path/Repo | Stack | Status |
-|---|---|---|---|
-| **flame-ade** | `desktop/flame-ade/` | Tauri 2/Rust | ⏸️ Stale |
-| **didong-code** | `desktop/didong-code/` | Electron/React | 🟢 Active |
-| **joy-connect-for-mac** | `desktop/joy-connect-for-mac/` | Swift/ADB | 🟢 Active |
-| **x-downloader** | `desktop/x-downloader/` | Tauri 2/Rust | ✅ v2.0.0 |
-
-### 🤖 Agents — AI & Automation
-
-| Projek | Path/Repo | Stack | Status |
-|---|---|---|---|
-| **profile** | `agents/profile/` | GitHub README | 🟢 Live |
-| **orchestrator** | `inactive-2026-10/orchestrator/` | Python | 🗄️ Diarsipkan |
-| **ultra** | `agents/Ultra/` | Node/Puppeteer | ✅ Pushed |
-| **characters/** | `agents/characters/` | herdr agents | 🟢 Active |
-| **MIRAI** | `mirai/` | Python/launchd/SQLite | 🟢 Active — mission control |
-
-### 🔬 Labs — Riset & Produksi
-
-| Projek | Path/Repo | Stack | Status |
-|---|---|---|---|
-| **maze-3d** | `labs/maze-3d/` | HTML/JS | 🟢 Live |
-| **mata-aihackfest-2026** | `labs/mata-aihackfest-2026/` | Python/SQLite | 🟢 Active |
-| **edu-content** | `labs/edu-content/` | PDF→web pipeline | 🟢 Active |
-| **eKinerja-AfrizalMunthe** | `labs/eKinerja-AfrizalMunthe/` | Dokumen | 🔒 Private |
-| **hypr-rust** | `labs/hypr-rust/` | Rust | 🆕 Registered |
-| **hermes-showreel-engine** | `labs/hermes-showreel-engine/` | Python/Playwright | 🔒 Private |
-| **chain-forge-kit** | `labs/chain-forge-kit/` | TypeScript/OpenCode | 🔒 Private |
-| **strata-kaggle** | `labs/strata-kaggle/` | Python/Jupyter | 🟢 Launcher |
-
-### 📦 Archive / Halted / Pindah
-
-| Projek | Status | Catatan |
-|---|---|---|
-| **niu-gayo-agroclimate** | 📦 Dipindah/halted | ke zb-vela; repo di-halt |
-| **niu-mission-control** | 🗄️ Diarsipkan | digantikan MIRAI |
-| **zb-vela ecosystem lama** | 📦 Dimigrasikan | restore di Mac; runtime zb-vela akhir 17 Des |
-| **presensi-rekon** | 🟢 Aktif | di `~/Desktop/zv-rea-uncen` (ekosistem eksperimental), repo private |
-| **asn-admin** | 🟢 Active | `dinas/asn-admin/`, repo private, output ASN tidak ke repo publik |
-| **govtechlab-aceh-tengah** | 🆕 Aktif | `dinas/govtechlab-aceh-tengah/`, repo private |
-| **Sandbox/ (root)** | 🧪 Kosong | Arsip lama di `archive/projects/`; detail di catalog |
-
-### 🔒 Private / Remote-only
-
-| Projek | Repo | Status |
-|---|---|---|
-| **DiskominfoAT**, **Diskominfo-Web**, **SPBE-DevOps-Academy**, **Rekapitulasi-SPBE**, **Database-DiskominfoAT**, **Automata**, **Prakom-Surgawi** | GitHub | Live/Stale/Not deployed — lihat catalog |
-| **presensi-rekon** | private | Aktif |
-| **asn-admin** | private | Aktif |
-| **govtechlab-aceh-tengah** | private | Aktif |
-| **chain-forge-kit** | private | Aktif |
-| **hermes-showreel-engine** | private | Aktif |
-| **eKinerja-AfrizalMunthe** | private | Aktif |
-
-Detail per proyek, last push, dan riwayat: [Project Catalog](docs/registry/project-catalog.md) · [BACKLOG](BACKLOG.md).
-
----
-
-## 🌐 Domain Publik (Cloudflare Tunnel)
+### 🌐 Domain Publik (Cloudflare Tunnel)
 
 | Domain | Node | Arah |
 |---|---|---|
@@ -157,21 +28,17 @@ Detail per proyek, last push, dan riwayat: [Project Catalog](docs/registry/proje
 | `cuaca.abstract.biz.id` + `cuaca-api` | Lightvela | agroclimate `:7444`/`:7455` |
 | `www.abstract.biz.id` + root | Lightvela | lightvela-dash `:8080` |
 | `mata.abstract.biz.id` | Lightvela | mata-web `:8787` |
-| `lightvela.ai` (+ wildcard) | Lightvela | A2A Hermes `:9900` |
+| `lightvela.ai` (+ wildcard) | Lightvela | web/A2A `:9900` |
 | `niudrive` / `zb-humanoid` / `zbmaus` / `yt` / `opencraft` / `pipatung` | zb-vela / Mac | lihat `config/domains/` |
 
----
-
-## ⚙️ Automasi Hidup (Lightvela)
+### ⚙️ Automasi Hidup (Lightvela)
 
 - `agroclimate-alerts.timer` — peringatan multi-bahaya tiap 30 menit → Telegram topik 55
 - `agroclimate-alerts-fast.timer` — gempa/vulkanik tiap 5 menit
-- `satudata-pgdump.timer` — dump DB SatuData harian 07:30 (retensi 14; **tidak pernah** masuk repo publik)
+- `satudata-pgdump.timer` — dump DB SatuData harian 07:30 (retensi 14; tidak masuk repo publik)
 - Hermes cron: Backup Harian → GitHub (06:00), 9router Health-Check (6h), 9router Sync Meta (24h)
 
----
-
-## 🔑 Aturan Kunci (ringkas — detail di [AGENTS.md](AGENTS.md))
+### 🔑 Aturan Kunci
 
 1. **Satu penulis per resource** — device lain pull-only; laporan ≠ config push.
 2. **Tanpa secret di repo** — hanya referensi `vault:<path>`; dump DB mentah dilarang.
@@ -179,12 +46,146 @@ Detail per proyek, last push, dan riwayat: [Project Catalog](docs/registry/proje
 4. **Satu perubahan per sesi** — validate → dry-run → apply → verifikasi → catat.
 5. **Ledger append-only** — rollback = catatan baru, bukan edit riwayat.
 
+---
+
+## 🗺️ Ecosystem Map
+
+```
+Niumination/
+├── AGENTS.md          ← DOX master — AI orchestration rules
+├── BACKLOG.md         ← Master project portfolio
+├── README.md          ← This file — ecosystem index
+│
+├── apps/              🏭 13 PRODUCTION — deployed & battle-tested
+├── services/          🔧 6 BACKEND — servers & engines
+├── sites/             🌐 5 FRONTEND — web applications
+├── desktop/           🖥️ 4 NATIVE — desktop & mobile
+├── agents/            🤖 4 AI — agents & automation
+├── labs/              🔬 5 EXPERIMENTS — active research
+├── sandbox/           🧪 7 DORMANT — experiments (ex-incubator)
+│
+├── docs/              📚 DOKUMENTASI TERPADU
+│   ├── reference/     ← Panduan, migration docs
+│   ├── reports/       ← Status & audit reports
+│   ├── notebooklm/    ← NotebookLM integration
+│   └── dox/           ← Project-specific DOX
+│
+├── scripts/           ⚙️ 21 Automation — ecosystem health
+├── tools/             🛠️ Dev tools (ponytail MCP)
+├── vault/             🔐 Secrets (gitignored)
+├── brain/             🧠 Obsidian vault (gitignored, repo terpisah)
+├── dotfiles/             🐚 Terminal dotfiles (gitignored)
+├── archive/           📦 Cold storage
+│   ├── projects/      ← Archived repos (niuterm, terax-ai)
+│   ├── resources/     ← ZIP downloads, assets
+│   ├── backup/        ← Config backups
+│   └── logs/          ← Historical logs
+│
+└── .github/           CI/CD workflows
+```
+
+---
+
+## 🏭 Apps — Production (13)
+
+| Project | Stack | Deploy | Status |
+|---------|-------|--------|:------:|
+| **PemdiAcehTengah** | Next.js/Prisma | [Vercel](https://pemdi-aceh-tengah.vercel.app) | 🟢 Live |
+| **niu-dash** | Next.js | [GH Pages](https://niumination.github.io/niu-dash) | 🟢 Live |
+| **kune-ya** | Next.js/Postgres | [Vercel](https://kune-ya.com) | 🟢 Live |
+| **niu-vermilion** | Next.js | Vercel | 🟢 Live |
+| **niu-lkh** | Next.js | GH Pages | ✅ Done |
+| **mac-dashboard** | HTML/CSS | GitHub | ✅ Done |
+| **arch-dashboard** | HTML/CSS | GitHub | ✅ Done |
+| **ai-file-manager** | Android/Kotlin | GitHub | 🟢 Live |
+| **cc-switch** | Tauri 2/Rust | GitHub | 🟢 Active |
+| **pabrik-aplikasi-gas** | Google Apps Script | GAS Web App | 🟢 Active |
+| **jhermusb** | Python/Portable | GitHub | 💤 Dipensiunkan 18 Sep 2026 |
+| **ai-first-os** | Arch ISO | GitHub | ⚪ Minor |
+
+---
+
+## 🔧 Services — Backend & API (6)
+
+| Project | Stack | Priority | Status |
+|---------|-------|:--------:|:------:|
+| **cc-acehtengah** | Next.js/Prisma/GIS | **P2 ⬆** | 🟢 Active |
+| **niu-mission-control** | FastAPI/WebSocket | **P2 ⬆** | 🟢 Active |
+| **niu-cast** | PyQt5/ADB | P2 | 🟢 Active |
+| **niu-flow** | Python/Pipeline | P2 | 🟢 Remote |
+| **latticesend** | Rust/Flutter | P3 | 🟢 Active |
+
+---
+
+## 🌐 Sites — Frontend (5)
+
+| Project | Stack | Priority | Status |
+|---------|-------|:--------:|:------:|
+| **niu-dash-fullstack** | Next.js 16 | P3 | ⏸️ Stale |
+| **niu-kanban-dash** | React/Vite | P3 | ⏸️ |
+| **tedeo-kanban** | Vite/React/Zustand | P2 | 🟡 95% |
+| **audit-ti-at** | GH Pages | P3 | ✅ Live |
+| **spatial-vision** | Rust/WASM | P3 | 🟢 Active |
+
+---
+
+## 🖥️ Desktop — Native Apps (4)
+
+| Project | Stack | Status |
+|---------|-------|:------:|
+| **flame-ade** | Tauri 2/Rust | ⏸️ Stale |
+| **didong-code** | Electron | 🟢 Active |
+| **joy-connect** | Swift/ADB | 🟢 Active |
+| **x-downloader** | Tauri 2/yt-dlp | ✅ Phase 3 |
+
+---
+
+## 🤖 Agents — AI & Automation (4)
+
+| Project | Stack | Status |
+|---------|-------|:------:|
+| **profile** (`gh:Niumination/Niumination`) | GitHub README | 🟢 Live |
+| **orchestrator** | Python/Multi-agent | ⏸️ Stale |
+| **ultra** | Puppeteer/Node | ⏸️ Stale |
+| **characters/** | herdr agents (6) | 🟢 Active |
+
+---
+
+## 🔬 Labs — Experiments (5)
+
+| Project | Stack | Status |
+|---------|-------|:------:|
+| **maze-3d** | HTML/JS | 🟢 Live (GH Pages) |
+| **mata-aihackfest-2026** | Python/SQLite | 🟢 Active |
+| **edu-content** | PDF→web pipeline | 🟢 Active |
+| **eKinerja-AfrizalMunthe** | Documents | 🔒 Private |
+| **hypr-rust** | Rust (layout-core) | 🆕 Registered 17 Okt 2026 — [github.com/Niumination/hypr-rust](https://github.com/Niumination/hypr-rust) |
+
+---
+
+## 📊 Ekosistem Stats (July 29, 2026)
+
+| Kategori | Count | Size | Maturity |
+|----------|:-----:|:----:|:--------:|
+| 🏭 **apps/** | 13 | 10 GB | Production |
+| 🔧 **services/** | 6 | 2.1 GB | Active |
+| 🌐 **sites/** | 5 | 1.3 GB | Active |
+| 🖥️ **desktop/** | 4 | 949 MB | Active |
+| 🤖 **agents/** | 4 (incl profile) | 33 MB | Active |
+| 🔬 **labs/** | 2 | 1.2 GB | Research |
+| 🧪 **sandbox/** | 7 | 600 MB | Dormant |
+| 📚 **docs/** | ~24 files | 240 KB | Maintained |
+| ⚙️ **scripts/** | 21 files | 128 KB | Maintained |
+| **Total** | **~40 git repos** | **~18 GB** | |
+
+---
+
 ## 🔗 Quick Links
 
-- [BACKLOG.md](BACKLOG.md) — portofolio master
-- [Project Catalog](docs/registry/project-catalog.md) — detail/riwayat per proyek
-- [DECISIONS.md](docs/DECISIONS.md) — semua keputusan arsitektur
-- [hermes-agents.md](docs/registry/hermes-agents.md) — registry Hermes + matriks A2A
-- [handoff konsolidasi](docs/reports/HANDOFF-HERMES-MAC-KONSOLIDASI-2026-12-14.md)
-- [audit pasca-penyatuan](docs/reports/AUDIT-PASCA-PENYATUAN-2026-12-14.md)
-- [Validator](scripts/validate-ecosystem.py) — `python3 scripts/validate-ecosystem.py --config config/ecosystem.yaml`
+- [GitHub Organization](https://github.com/Niumination)
+- [Ecosystem Config](https://github.com/Niumination/ecosystem-config) — Repo ini
+- [Profile README](https://github.com/Niumination/Niumination) — `agents/profile/`
+- [BACKLOG.md](BACKLOG.md) — Portfolio detail
+- [AGENTS.md](AGENTS.md) — AI orchestration rules
+- [kune-ya.com](https://kune-ya.com) — AI Chat RAG
+- [PemdiAcehTengah](https://pemdi-acehtengah.vercel.app) — Portal Pemda

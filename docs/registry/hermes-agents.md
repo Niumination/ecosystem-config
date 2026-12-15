@@ -13,7 +13,7 @@
 
 | # | Device | Address (tailscale) | Role | Profile Hermes | Cron / A2A / Bots | Status |
 |---|---|---|---|---|---|---|
-| 1 | **zb-vela** | `100.77.18.39` | hub SSOT/config/agents | default, developer, researcher, writer | 3/3 cron; A2A peer `lightvela`; bots: a2a, lightclawbot, telegram, vela_im | 🟢 active |
+| 1 | **zb-vela** | `100.77.18.39` | hub SSOT/config/agents + DB + OMB canonical + DSH | default, developer, researcher, writer | 2 aktif / 4 defined; A2A peer `lightvela`; bots: a2a, lightclawbot, telegram, vela_im | 🟢 active |
 | 2 | **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | mitigasi/staging (bukan target 24/7, D-2026-1212-03) | default + developer/research/writer | A2A peer `cloud` (Lightvela); Telegram channel overrides; 27 job entries in `jobs.json` (verify enabled/active); profiles developer/research/writer; Tailscale active again; remote probes re-run | 🟢 active |
 | 3 | **lightvela** | `100.65.20.34` | host produksi 24/7 (D-2026-1214-01; inventaris penuh 14 Des) | default (hermes-gateway.service) | 3/3 cron; A2A peers `mac`, `zb-vela`; bots: a2a, lightclawbot, vela_im | 🟢 active |
 | 4 | **cloudbaik** | `100.107.73.10` | client-workstation — **tanpa Hermes** | — | NodeManifest `2026-12-14`; live: anim3d-preview, ascii-studio, opencode, postgresql16, sahabatskp-api (synthetic), cloudflared; no A2A/cron | ⚪ no-hermes |
@@ -31,7 +31,7 @@
   - zb-vela: `default`, `developer`, `researcher`, `writer`.
 - Cron (one owner per schedule; no duplicate timers):
   - Lightvela: `b5b3493f703c` backup daily 06:00; `c1d8da8a6edb` 9router health every 360m; `356296eb03c2` 9router sync meta daily.
-  - zb-vela: `d4165674ae2a` yt OAuth yearly; `2155713032f4` Qwen GPU monitor every 5m; `1adc879fe5b3` final VPS backup 15 Dec 02:00.
+  - zb-vela: `d4165674ae2a` yt OAuth yearly; `2155713032f4` Qwen GPU monitor every 5m; `1adc879fe5b3` final VPS backup 15 Dec 02:00 (completed); `c6767abe03f9` Kaggle TPU check (completed). Active 2 / defined 4.
 - Bots/platforms enabled:
   - Lightvela: `a2a`, `lightclawbot`, `vela_im`.
   - zb-vela: `a2a`, `lightclawbot`, `telegram`, `vela_im`.

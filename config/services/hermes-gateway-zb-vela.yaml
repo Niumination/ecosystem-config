@@ -18,8 +18,8 @@ profiles:
   - researcher
   - writer
 cron_jobs:
-  total: 3
-  enabled: 3
+  total: 4
+  enabled: 2
 platforms:
   - a2a
   - lightclawbot
@@ -27,10 +27,11 @@ platforms:
   - vela_im
 a2a_peers:
   - lightvela
-last_verified: "2026-12-14"
+last_verified: "2026-12-15"
 vault_refs:
   - "vault:hermes/a2a-peer-tokens"
 notes: >
   Hub SSOT/config/agents (D-2026-1214-11); gateway Telegram DM Afrizal Munthe + A2A zb-vela (:9900).
-  Profile resmi: default/developer/researcher/writer. Cron 3/3 aktif.
+  Profile resmi: default/developer/researcher/writer. Cron: 4 defined / 2 aktif (d4165674ae2a, 2155713032f4);
+  1adc879fe5b3 dan c6767abe03f9 completed one-off. D-2026-1215-01: zb-vela 2 active, bukan 3.
   SatuData/ombnew/niudrive tetap layanan terpisah; gateway bukan pembawa data mereka.

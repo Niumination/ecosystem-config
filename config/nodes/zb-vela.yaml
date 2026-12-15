@@ -3,10 +3,10 @@ kind: NodeManifest
 metadata:
   id: zb-vela
   name: zb-vela VPS (SSOT hub)
-  version: '2026-12-14'
+  version: '2026-12-15'
   status: active
   owner: Afrizal Munthe
-  updated: '2026-12-14'
+  updated: '2026-12-15'
 device:
   id: zb-vela
   hostname: zb-vela
@@ -15,36 +15,73 @@ device:
   status: active
   address: 100.77.18.39
   resources:
-    disk_free: 7.7G (84% used)
-    uptime: 58 days
-    last_verified: '2026-12-14'
+    disk_free: 7.9G (84% used)
+    uptime: 59 days
+    last_verified: '2026-12-15'
 agents:
-- id: hermes-zb
-  runtime: hermes
-  configMode: managed
-  profiles:
-    default: gateway telegram
-    developer: coding
-    researcher: research
-    writer: writing
-  capabilities:
-  - telegram-gateway
-  - skills
-  - cron
-  - browser
-  - ssot-hub
-- id: ombnew
-  runtime: omb
-  configMode: local
-  capabilities:
-  - omb-relay
-- id: niudrive
-  runtime: system
-  configMode: local
-  capabilities:
-  - backend
-  - frontend
-  - storage
+  - id: hermes-zb
+    runtime: hermes
+    configMode: managed
+    profiles:
+      default: gateway telegram
+      developer: coding
+      researcher: research
+      writer: writing
+    capabilities:
+    - telegram-gateway
+    - skills
+    - cron
+    - browser
+    - ssot-hub
+  - id: ombnew
+    runtime: omb
+    configMode: local
+    capabilities:
+    - omb-relay
+  - id: niudrive
+    runtime: system
+    configMode: local
+    capabilities:
+    - backend
+    - frontend
+    - storage
+  - id: zb-humanoid
+    runtime: system
+    configMode: local
+    capabilities:
+    - humanoid-api
+  - id: 9router
+    runtime: system
+    configMode: local
+    capabilities:
+    - llm-router
+  - id: 9router-scrub-proxy
+    runtime: system
+    configMode: local
+    capabilities:
+    - proxy
+  - id: hermes-agent-os-dashboard
+    runtime: hermes
+    configMode: local
+    capabilities:
+    - dashboard
+    - read-only
+  - id: novnc-gate
+    runtime: system
+    configMode: local
+    capabilities:
+    - novnc
+    - token-gate
+  - id: zb-biome-dash
+    runtime: system
+    configMode: local
+    capabilities:
+    - dashboard
+  - id: deepseek-harness
+    runtime: dsh
+    configMode: local
+    capabilities:
+    - dsh
 sync:
   mode: pull
   ssotRepo: Niumination/ecosystem-config
@@ -53,5 +90,10 @@ sync:
   driftCheckMinutes: 60
   lastAppliedCommit: 22aa610
   lastVerified: '2026-12-14'
-notes: SSOT hub per D-2026-1214-09/11. Device lain pull dari repo ini; perubahan konfigurasi
-  lewat commit + approval.
+notes: >
+  SSOT hub per D-2026-1214-09/11 + D-2026-1215-02. Device lain pull dari repo ini; perubahan
+  konfigurasi lewat commit + approval. 2026-12-15: 10 agents live; cloudflared active tapi
+  disabled boot; zb-backup-full last ENOSPC 13 Des; hermes-agent-os-dashboard 503 (cwd deleted);
+  zb-humanoid cwd deleted + literal token 664; cron 4 defined / 2 active. Config-only fresh
+  start: pull SSOT + coverage matrix; no runtime restart/delete. DSH canonical here; cutover
+  to dsh.niumination.id pending; dsh.abstract.biz.id retire only after verification.

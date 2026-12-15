@@ -1,12 +1,14 @@
 id: dsh
 name: dsh.niumination.id
 service: dsh
-device: dsh
+device: zb-vela
 tunnel: unknown
-target: unknown
-decision: P
-status: pending-fase3
+target: 127.0.0.1:3080
+decision: F
+status: pending-cutover
 public_status: "502"
-evidence: "Public 502 on 2026-12-11; separate VPS"
+evidence: "2026-12-15: DSH local active on 127.0.0.1:3080; public dsh.niumination.id 502; dsh.abstract.biz.id 404. Cutover route/DNS belum selesai."
 notes: >
-  Pending until the Fase 3 path is ready. Do not include in zb-vela deletion.
+  DSH canonical di zb-vela per D-2026-1215-02. Tujuan: route dsh.niumination.id ke 127.0.0.1:3080
+  lewat tunnel zb-vela; setelah verifikasi, hapus dsh.abstract.biz.id dan update --trusted-host
+  deepseek-harness. Rollback: balik ke dsh.abstract.biz.id. Jangan ubah DNS/route/restart DSH tanpa gas.
