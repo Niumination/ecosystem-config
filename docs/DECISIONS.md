@@ -238,3 +238,11 @@
 - **Verifikasi:** `cloudflared --version` 2026.12.0 (built 2026-12-03); unit `cloudflared.service` active; listener `:20241`; maus/cuaca/www/mata/lightvela.ai/cuaca-api/healthz 200.
 - **Sisa:** S1 keputusan A/B/C; DSH alamat+akses read-only; qwen36 akses queue; ombrelay A/B keputusan DNS.
 - **Batas:** tanpa keputusan/akses, tidak ada perubahan live; satu perubahan per sesi.
+
+## D-2026-1215-01 — UP-ECO v5.2 DEVICE CHECK READ-ONLY
+
+- **Status:** BERLAKU (2026-12-15)
+- **Keputusan:** `up-eco.sh` dapat `--devices` / `--devices-only` untuk membaca `config/nodes/*.yaml`, SSH/tailnet `agentuser@`, disk/uptime, cloudflared system/user, Hermes/cron, Docker, repo dirty/HEAD/behind, dan 6 route publik Lightvela. Tidak ada remote write, commit, pull, atau upgrade.
+- **Exit:** `--devices-only` 0 OK, 1 drift, 2 unreachable. `cloudbaik` tanpa repo = UNCHECKED; `dsh` tetap tidak dicek.
+- **Catatan:** `zb-vela` aktif cron 2 (bukan 3); output `hermes cron list` jadi sumber kebenaran. `lightvela` cloudflared user-active; 6/6 route 200.
+- **Batas:** satu perubahan per sesi; live/upgrade per device tetap butuh gas terpisah.

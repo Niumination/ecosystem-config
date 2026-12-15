@@ -14,10 +14,10 @@ di `docs/DECISIONS.md`.
 
 | Device | Address (tailscale) | Peran | Status |
 |---|---|---|---|
-| **Lightvela** (`VM-6-34-ubuntu`) | `100.65.20.34` | **Host produksi 24/7** — agroclimate, OMB, 9router, MATA, SatuData DB, dash, A2A | 🟢 active |
+| **Lightvela** (`lightvela`) | `100.65.20.34` | **Host produksi 24/7** — agroclimate, OMB, 9router, MATA, SatuData DB, dash, A2A | 🟢 active |
 | **zb-vela** | `100.77.18.39` | **Hub SSOT/config/agents** — bukan peran produksi | 🟢 active |
 | **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | Wilayah kerja repo + mitigasi/staging | 🟢 active |
-| **Cloudbaik** | `103.30.146.23` | Client-workstation (OpenCode, anim3d, sahabatskp-api) — tanpa Hermes | 🟢 active |
+| **Cloudbaik** | `100.107.73.10` | Client-workstation (OpenCode, anim3d, ascii-studio, sahabatskp-api) — tanpa Hermes | 🟢 active |
 | **DSH** | unverified | Menunggu alamat/akses (D-2026-1213-08) | ⚪ unverified |
 
 ---

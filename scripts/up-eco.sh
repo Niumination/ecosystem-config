@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # =============================================================================
-# up-eco.sh — Ecosystem Status & Sync Checker v5.1
+# up-eco.sh — Ecosystem Status & Sync Checker v5.2
 # =============================================================================
-# Usage: ./scripts/up-eco.sh
+# Usage: ./scripts/up-eco.sh [--devices] [--devices-only]
+#
+# --devices        tambahkan device check read-only (Mac, Lightvela, zb-vela, Cloudbaik)
+# --devices-only   jalankan device check saja, lalu exit 0/1/2
 #
 # Memeriksa kondisi ekosistem Niumination dan merekomendasikan:
 #   - Folder asing / tidak terdaftar di dokumentasi
@@ -30,6 +33,8 @@ MC_URL="http://localhost:3000"        # MC modern = Next.js apex-ui
 MC_API_URL="http://localhost:5200"    # legacy FastAPI skill-monitor (sudah dihapus dari repo)
 HERMES_HOME="${HOME}/.hermes"
 NOW=$(date "+%Y-%m-%d %H:%M:%S WIB")
+DEVICES=0
+DEVICE_ONLY=0
 DIVERGE_FILE=$(mktemp)
 REPORT_FILE=$(mktemp)
 
@@ -1314,12 +1319,185 @@ check_upstream_sync() {
   fi
 }
 
+probe_remote() {
+  local host="$1" script="$2"
+  ssh -o BatchMode=yes -o ConnectTimeout=5 -o ServerAliveInterval=5 "agentuser@$host" "bash -lc $(printf '%q' "$script")" 2>&1
+}
+
+run_local() {
+  bash -lc "$1" 2>&1
+}
+
+repo_probe() {
+  local path="$1" remote_host="$2"
+  if [ -n "$remote_host" ]; then
+    probe_remote "$remote_host" "cd $path 2>/dev/null && git status --porcelain | wc -l && git log -1 --format=%h && git rev-parse HEAD && git rev-parse origin/main && git rev-list --count HEAD..origin/main"
+  else
+    run_local "cd $path 2>/dev/null && git status --porcelain | wc -l && git log -1 --format=%h && git rev-parse HEAD && git rev-parse origin/main && git rev-list --count HEAD..origin/main"
+  fi
+}
+
+check_devices() {
+  header
+  section "🖥️ Device Check (read-only)"
+  info "Sumber: config/nodes/*.yaml; remote via Tailscale/agentuser; tidak ada perubahan remote."
+
+  local drift=0 unreachable=0 unchecked=0
+  local f id address role repo_path remote_host last head dirty ahead behind routes_ok route_total service_status disk uptime hermes_ver cron_count docker_count ssh_ok git_out git_dirty git_head git_upstream git_behind
+  local -a urls
+
+  for f in config/nodes/*.yaml; do
+    id=$(yq -r '.metadata.id // .device.id // "?"' "$f" 2>/dev/null || echo "?")
+    address=$(yq -r '.device.address // "unverified"' "$f" 2>/dev/null || echo "unverified")
+    role=$(yq -r '.device.role // "unknown"' "$f" 2>/dev/null || echo "unknown")
+    last=$(yq -r '.sync.lastAppliedCommit // "null"' "$f" 2>/dev/null || echo "null")
+
+    printf '\n  ◆ %s — %s (%s)\n' "$id" "$address" "$role"
+
+    case "$id" in
+      mac-zhalls)
+        repo_path="$NIUMINATION"
+        remote_host=""
+        ;;
+      lightvela)
+        repo_path="~/niumination/ecosystem-config-work"
+        remote_host="lightvela"
+        ;;
+      zb-vela)
+        repo_path="~/zb/ecosystem-config"
+        remote_host="zb-vela"
+        ;;
+      cloudbaik)
+        repo_path=""
+        remote_host="100.107.73.10"
+        ;;
+      *)
+        repo_path=""
+        remote_host=""
+        ;;
+    esac
+
+    if [ -z "$remote_host" ] && [ "$id" != "mac-zhalls" ]; then
+      warn "$id: belum ada alamat/akses terverifikasi — UNCHECKED"
+      unchecked=$((unchecked + 1))
+      continue
+    fi
+
+    if [ "$id" = "mac-zhalls" ]; then
+      ssh_ok=1
+    else
+      if probe_remote "$remote_host" 'true' >/dev/null 2>&1; then
+        ssh_ok=1
+      else
+        ssh_ok=0
+      fi
+    fi
+
+    if [ "$ssh_ok" -ne 1 ]; then
+      fail "$id: SSH/tailnet tidak terjangkau — UNREACHABLE"
+      unreachable=$((unreachable + 1))
+      continue
+    fi
+    pass "$id: SSH/tailnet terjangkau"
+
+    if [ "$id" = "mac-zhalls" ]; then
+      disk=$(df -P / | awk 'NR==2 {print $4" "$5}')
+      uptime=$(uptime | awk '{print $3, $4}')
+      service_status="launchd: 3 label target"
+      hermes_ver=$(hermes --version 2>/dev/null | head -n1 || echo "unknown")
+      cron_count=$(hermes cron list 2>/dev/null | grep -c '\[active\]' || true)
+      docker_count="n/a"
+    else
+      disk=$(probe_remote "$remote_host" "df -P / | awk 'NR==2 {printf \"%.1fG %s\", \$4/1024/1024, \$5}'" 2>/dev/null | head -n1 || echo "? ?")
+      uptime=$(probe_remote "$remote_host" 'uptime | awk "{print \$3, \$4}"' 2>/dev/null | head -n1 | tr -d ',' || echo "?")
+      service_status=$(probe_remote "$remote_host" 's=$(systemctl is-active cloudflared.service 2>/dev/null || true); u=$(systemctl --user is-active cloudflared.service 2>/dev/null || true); if [ "$s" = active ]; then echo active; elif [ "$u" = active ]; then echo user-active; else echo "${s:-unknown}/${u:-unknown}"; fi' 2>/dev/null | head -n1 || echo "unknown")
+      hermes_ver=$(probe_remote "$remote_host" 'hermes --version 2>/dev/null | head -n1 || echo unknown' 2>/dev/null | head -n1 || echo "unknown")
+      cron_count=$(probe_remote "$remote_host" 'hermes cron list 2>/dev/null | grep -c "\[active\]" || true' 2>/dev/null | head -n1 || echo "0")
+      docker_count=$(probe_remote "$remote_host" 'docker ps --format "ok" 2>/dev/null | wc -l | tr -d " " || echo 0' 2>/dev/null | head -n1 || echo "0")
+    fi
+
+    info "disk=$disk | uptime=$uptime | cloudflared=$service_status | Hermes=$hermes_ver | cron_active=$cron_count | docker=$docker_count"
+
+    if [ -n "$repo_path" ]; then
+      git_out=$(repo_probe "$repo_path" "$remote_host" 2>&1 || true)
+      git_dirty=$(printf '%s\n' "$git_out" | sed -n '1p')
+      git_head=$(printf '%s\n' "$git_out" | sed -n '2p')
+      git_upstream=$(printf '%s\n' "$git_out" | sed -n '4p')
+      git_behind=$(printf '%s\n' "$git_out" | sed -n '5p')
+      if [ -z "$git_head" ] || [ "$git_head" = "unknown" ]; then
+        warn "$id: repo tidak ditemukan/READ-ONLY tidak lengkap — UNCHECKED"
+        unchecked=$((unchecked + 1))
+      else
+        info "repo HEAD=$git_head | lastApplied=$last | behind=${git_behind:-0} | dirty=${git_dirty:-0}"
+        if [ "${git_dirty:-0}" -gt 0 ] 2>/dev/null; then
+          fail "$id: repo dirty ($git_dirty file(s)) — DRIFT"
+          rec "→ $id: commit & push ($git_dirty files)"
+          drift=$((drift + 1))
+        elif [ "${git_behind:-0}" -gt 0 ] 2>/dev/null; then
+          fail "$id: repo di belakang remote ($git_behind) — DRIFT"
+          rec "→ $id: git pull --ff-only"
+          drift=$((drift + 1))
+        elif [ "$git_head" != "$last" ] && [ "$last" != "null" ]; then
+          info "$id: HEAD lebih baru dari lastApplied — review diff (bukan otomatis drift)"
+        else
+          pass "$id: repo bersih dan sinkron ke lastApplied"
+        fi
+      fi
+    else
+      info "$id: tanpa repo lokal — UNCHECKED (bukan drift)"
+      unchecked=$((unchecked + 1))
+    fi
+
+    if [ "$id" = "lightvela" ]; then
+      routes_ok=0
+      route_total=6
+      urls=(
+        "https://maus.abstract.biz.id/"
+        "https://cuaca.abstract.biz.id/"
+        "https://www.abstract.biz.id/"
+        "https://mata.abstract.biz.id/"
+        "https://lightvela.ai/"
+        "https://cuaca-api.abstract.biz.id/healthz"
+      )
+      for u in "${urls[@]}"; do
+        code=$(curl -sS -L -o /dev/null -m 15 -w '%{http_code}' "$u" 2>/dev/null || echo ERR)
+        [ "$code" = "200" ] && routes_ok=$((routes_ok + 1))
+      done
+      if [ "$routes_ok" -eq "$route_total" ]; then
+        pass "$id: publik $routes_ok/$route_total route 200"
+      else
+        fail "$id: publik $routes_ok/$route_total route 200 — DRIFT"
+        rec "→ $id: cek cloudflared/route/DNS"
+        drift=$((drift + 1))
+      fi
+    fi
+  done
+
+  header
+  if [ "$unreachable" -gt 0 ]; then
+    warn "$unreachable device UNREACHABLE"
+  fi
+  if [ "$drift" -gt 0 ]; then
+    fail "$drift device DRIFT"
+  elif [ "$unchecked" -gt 0 ] && [ "$drift" -eq 0 ]; then
+    warn "$unchecked device UNCHECKED (belum ada akses/repo)"
+  else
+    pass "Semua device yang dapat dicek: OK"
+  fi
+
+  if [ "$unreachable" -gt 0 ]; then return 2; fi
+  if [ "$drift" -gt 0 ]; then return 1; fi
+  return 0
+}
+
 main() {
-  # ── Parse --from arg (trio awareness) ──
+  # ── Parse --from/--devices/--devices-only ──
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --from) FROM="$2"; shift 2;;
       --from=*) FROM="${1#*=}"; shift;;
+      --devices) DEVICES=1; shift;;
+      --devices-only) DEVICES=1; DEVICE_ONLY=1; shift;;
       *) break;;
     esac
   done
@@ -1327,9 +1505,16 @@ main() {
   printf "${BOLD}${CYAN}"
   echo "╔══════════════════════════════════════════════════════╗"
   echo "║              🔄 UP-ECO — Ecosystem Check             ║"
-  echo "║         Niumination v5.1  •  $NOW        ║"
+  echo "║         Niumination v5.2  •  $NOW        ║"
   echo "╚══════════════════════════════════════════════════════╝"
   printf "${NC}"
+
+  if [ "$DEVICES" = 1 ]; then
+    local dr=0
+    if check_devices; then dr=0; else dr=$?; fi
+    if [ "$DEVICE_ONLY" = 1 ]; then exit "$dr"; fi
+    if [ "$dr" -ne 0 ]; then info "Device check exit $dr — lanjutkan phase lokal"; fi
+  fi
 
   # ── Phase 1: Git Status ──
   header

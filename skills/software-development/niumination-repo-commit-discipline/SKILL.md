@@ -99,6 +99,18 @@ git status --porcelain
 
 If your commit appears in `origin/main`, the transfer succeeded and the local side is simply stale: reconcile with `git reset --hard origin/main` (or a fetch-driven rebase) and stop. If it is genuinely missing, then — and only then — retry the push. Note that concurrent commits from other threads move the remote twice during one push; the end state can still be correct even though the command reported failure. Re-pushing a commit that already landed produces a non-fast-forward rejection, and a retry that lands twice produces two commits where one was intended.
 
+### Commit hashes are mutable until the push lands
+
+A rebase or amend changes the SHA even when the content is unchanged. Do not copy a local commit
+hash into a handoff, report, manifest, or reply until it is pushed and verified. After the final
+push, compare `git rev-parse HEAD` with `git ls-remote origin refs/heads/main`; only then treat the
+hash as durable.
+
+If a pushed report already contains a hash, correct it with a follow-up commit. Do not rewrite
+pushed history or force-push. A docs-only commit should not make a node manifest look applied to
+that commit: `lastAppliedCommit` means the commit that last changed that manifest. If the device
+pulled a docs-only commit, record the manifest baseline and note the docs pull separately.
+
 ## Pitfalls
 
 - **Never `git add` in one repo expecting nested files to follow.** They will not.

@@ -1,6 +1,6 @@
 {
   "fileCount": 1540,
-  "generatedAt": "2026-12-11T19:29:10.255537+00:00",
+  "generatedAt": "2026-12-15T14:29:20.315489+00:00",
   "skillCount": 326,
   "skills": {
     "asn/asn-dinas-jurnal": {
@@ -3016,10 +3016,10 @@
       }
     },
     "software-development/niumination-repo-commit-discipline": {
-      "bundleHash": "eb527c06bdb21176f28e24d89bbb705db817b7b11beb052c13008861f6567366",
+      "bundleHash": "e1554c8d31169e1a901250eef4c8ebc62e2dd229f917e5b37fb5ad9fc50fdadd",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "a05cdc17de7b6383228943b3f9a9d96c21332cdc48afe2990dbe4b463bbe8f5c",
+        "SKILL.md": "100d98942d2cbd39365581c4d0a083f369fe758e0d72c54bbd8bf5cf4e117d21",
         "references/approval-gate-for-history-rewrites.md": "2a271454490706615e752c41821e582395a60f16bd9b86533c8171c2533b8b71"
       }
     },
