@@ -27,6 +27,7 @@ Authors: Hermes Mac (synthesis), Lightvela audit (`e6654c2`), zb-vela audit
 - **This handoff follow-up:** added `hermes-gateway-zb-vela.yaml`, indexed 20 services, refreshed device/node metadata, expanded `docs/registry/hermes-agents.md`, and appended `D-2026-1214-12`; commit `26096c3`.
 - **Mac Z3/S1 handoff follow-up:** added `config/nodes/mac.yaml`, updated Mac registry/A2A row, wrote S1 options and `HANDOFF-ZB-VELA-LIGHTVELA-2026-12-14.md`; commit `2da516e` plus follow-up. Remote probes remain UNCHECKED because Tailscale is stopped.
 - **Cloudbaik Z3 follow-up:** added `config/nodes/cloudbaik.yaml` from live probe (anim3d-preview, ascii-studio, opencode, postgresql16, sahabatskp-api synthetic, cloudflared; no Hermes; disk 75%, uptime 5 days). dsh remains `unverified`/unknown address; no manifest fabricated.
+- **R1 follow-up:** Lightvela upgraded cloudflared 2026.10.0 → 2026.12.0; commit `22aa610`; six routes 200; single unit active; duplicate still disabled. NodeManifest `lightvela`/`zb-vela` updated to `22aa610`.
 
 ## Summary of findings
 

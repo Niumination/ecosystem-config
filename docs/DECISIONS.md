@@ -230,3 +230,11 @@
 - **Cloudbaik live:** anim3d-preview, ascii-studio, cloudflared, opencode, postgresql16, sahabatskp-api (synthetic local, tailnet only, NOT production); disk 75%, uptime 5 hari; tanpa Hermes.
 - **Akses:** Tailscale aktif; SSH `agentuser@lightvela`, `agentuser@zb-vela`, `agentuser@100.107.73.10` berhasil. DSH belum ada alamat/akses terverifikasi.
 - **Batas:** Z3 dsh tetap handoff bila akses `dsh-vps` tersedia; satu perubahan per sesi; gas untuk live/R1.
+
+## D-2026-1214-15 — R1 CLOUDFLARED SELESAI DI LIGHTVELA
+
+- **Status:** BERLAKU (2026-12-15)
+- **Keputusan:** R1 cloudflared Selesai di Lightvela: 2026.10.0 → 2026.12.0, backup `.bak-20261215`, satu unit aktif, `cloudflared-tunnel.service` tetap disabled. Enam route publik 200. Commit `22aa610`; NodeManifest `lightvela`/`zb-vela` diupdate ke `lastAppliedCommit: 22aa610`.
+- **Verifikasi:** `cloudflared --version` 2026.12.0 (built 2026-12-03); unit `cloudflared.service` active; listener `:20241`; maus/cuaca/www/mata/lightvela.ai/cuaca-api/healthz 200.
+- **Sisa:** S1 keputusan A/B/C; DSH alamat+akses read-only; qwen36 akses queue; ombrelay A/B keputusan DNS.
+- **Batas:** tanpa keputusan/akses, tidak ada perubahan live; satu perubahan per sesi.

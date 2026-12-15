@@ -2,7 +2,7 @@
 
 Handoff ID: HH-2026-12-14
 Created: 2026-12-14 (WIB)
-Status: Mac side done for Z3 `mac` + S1 options; remaining parts for Lightvela/zb-vela
+Status: Mac side done for Z3 `mac` + S1 options; R1 done on Lightvela; remaining S1/DSH decisions and qwen36/ombrelay inputs
 Scope: documentation + execution handoff only; no live service changes by this note
 
 ## What Mac completed here
@@ -20,11 +20,11 @@ Scope: documentation + execution handoff only; no live service changes by this n
   - zb-vela has no Mac peer entry; Mac has no zb-vela peer entry. Verify before adding either.
   - Mac: Telegram channel overrides; 27 job entries in `jobs.json` (verify enabled/active).
 - Added `docs/reports/S1-SATUDATA-BACKUP-SCOPE-2026-12-14.md` with options A/B/C; no decision made.
-- Current repo: `2da516e`.
+- Current repo: `9d33c62` (docs follow-up; config baseline `22aa610`).
 
-## Access caveat
+## Access status
 
-Tailscale on the Mac is currently stopped. OpenVPN is installed but no active tunnel was observed; default route is still `en0`. Remote SSH/A2A probes to zb-vela/lightvela are therefore blocked until Tailscale is restored or OpenVPN is connected and verified. Do not assume remote access is available.
+Tailscale is active again. SSH works as `agentuser@lightvela`, `agentuser@zb-vela`, and `agentuser@100.107.73.10` (cloudbaik). DSH has no verified address/access; do not probe further without the owner-supplied host and read-only scope.
 
 ## Remaining for Lightvela
 
@@ -35,10 +35,9 @@ Tailscale on the Mac is currently stopped. OpenVPN is installed but no active tu
    - `config/devices/dsh.yaml` is still `unverified` with unknown address; mark any unprobed field `UNCHECKED`.
    - Cloudbaik is completed here (`config/nodes/cloudbaik.yaml`).
 
-2. **R1 cloudflared upgrade** — one separate session, with gas.
-   - Current: 2026.10.0; target 2026.12.0.
-   - Backup binary/config; stop/replace; smoke-test six routes; rollback path documented.
-   - One change per session; do not combine with S1 or Z3.
+2. **R1 cloudflared upgrade — DONE on Lightvela.**
+   - 2026.10.0 → 2026.12.0, config backup `.bak-20261215`, six routes 200, `cloudflared-tunnel.service` still disabled.
+   - No action here. Rollback documented in `docs/reports/R1-UPGRADE-CLOUDFLARED-2026-12-15.md`.
 
 3. **S1 implementation after owner decision** — implement on Lightvela.
    - Option A local only; B local + GPG encrypted remote; C offline.
