@@ -115,6 +115,24 @@ Services: no stop/start/reload/delete of any unit; no cron edits; no DNS/tunnel 
 - [x] Repo pulled to latest; clean tree; validator OK; manifests valid.
 - [x] SSOT DSH/cron/cloudflared/biome entries normalized to live + new decisions.
 - [x] Coverage matrix classifies all 11 live user units: 8 covered, 3 conflict/legacy; no silent `UNCHECKED`.
-- [x] No runtime restart/delete/data mutation.
+- [x] No runtime restart/delete/data mutation; rebuildable cache cleanup executed (root-owned leftovers untouched).
 - [ ] Owner decisions for duplicate ownership (`zb-humanoid`, `niudrive`, `9router-scrub-proxy`).
 - [ ] DSH cutover + resilience/security fixes in separate gas-gated phases.
+
+## 11. Cleanup executed
+
+Rebuildable caches only; no data/state, no unit changes, no secrets.
+
+| Path | Before | Result |
+|---|---:|---|
+| `~/.cache/uv` | 26 MB | removed |
+| `~/.cache/pip/http-v2` | 2.8 MB | removed |
+| `~/.cache/typescript/6.0` | 7.5 MB | removed |
+| `/tmp/ks-guard-doc-v1`, `-v2`, `/tmp/ks-guard` | 6.7 + 8.9 + 0.5 MB | removed |
+| `/tmp/superpowers-study` | 3.3 MB | removed |
+| `/tmp/niudbuild1` | 8.9 MB | removed |
+| `/tmp/.bun-1002-…so` | 5.1 MB | removed |
+| `/tmp/node-compile-cache` | 15 MB | top-level removed; root-owned leftovers 2.6 MB remain |
+| `/tmp/.bun-0-…`, `/tmp/.bun-0-…`, `/tmp/.bun-0-…node` | 14 + 13 + 0.5 MB | root-owned, not removed |
+
+Health after cleanup: 6 user units active, `hermes-gateway` OK, `ombnew` OK. Disk remained ~8.0 GB free (84%).
