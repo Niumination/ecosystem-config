@@ -8,11 +8,11 @@ port: 3080
 bind: 127.0.0.1
 health: http://127.0.0.1:3080/
 status: active-local
-public_status: "502"
+public_status: "404 (route cutover pending)"
 public_target: dsh.niumination.id
-cutover_status: pending
+cutover_status: "route-added-public-404"
 rollback_target: dsh.abstract.biz.id
-evidence: "2026-12-15: deepseek-harness.service enabled/active on 127.0.0.1:3080 (PID 4149318); public dsh.niumination.id 502; dsh.abstract.biz.id 404; local 3080 token-gated"
+evidence: "2026-12-16: route dsh.niumination.id -> http://127.0.0.1:3080 ditambahkan ke tunnel zb-vela (v18), dihapus dari vps-baik (v10); deepseek-harness drop-in memperluas --trusted-host. Publik masih 404; local 3080 401."
 notes: >
   DSH canonical di zb-vela per D-2026-1215-02. Cutover route/DNS ke dsh.niumination.id belum selesai;
   dsh.abstract.biz.id masih ada dan harus dihapus hanya setelah route baru terverifikasi.

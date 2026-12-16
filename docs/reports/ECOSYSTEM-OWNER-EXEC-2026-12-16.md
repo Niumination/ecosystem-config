@@ -16,7 +16,7 @@
 | B3 ombrelay | keputusan A: tidak ada cutover/stop DNS; `api/health` 200; `ombrelay/health` 404 normal | public probe |
 | B4 OpenMausBot | backup ke Mac `~/Migration/omb-new-20261216`; `sqlite3 .backup` DB; rsync data | target final di verifikasi terpisah |
 | B5 `zv-rea-uncen` | sumber Cloudbaik tidak ditemukan; target Mac 5.2G ada | `sudo find /` Cloudbaik; Mac `du` |
-| B6 DSH Cloudbaik | tidak ada unit/config/file DSH; hapus total efektif observasi | Cloudbaik read-only scan; `dsh.niumination.id` 502 |
+| B6 DSH Cloudbaik | tidak ada unit/config/file DSH; route cutover dibuat ke zb-vela, publik masih 404 | Cloudbaik read-only scan; tunnel v18/v10; local 401 |
 | B7 upgrade cloudflared | 2026.12.0 di zb-vela, Mac, Lightvela, Cloudbaik | version checks; route publik 200 |
 
 ## Detail
@@ -68,8 +68,9 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 ### B6 — DSH Cloudbaik
 
 - Cloudbaik: tidak ada unit/config/file DSH di `/etc /home /opt` + `sudo find /`.
-- Public `dsh.niumination.id` 502; `dsh.abstract.biz.id` 404.
-- Hapus total Cloudbaik sudah efektif observasi; cutover zb-vela ke `dsh.niumination.id` masih gas terpisah.
+- Cutover dijalankan: route `dsh.niumination.id -> http://127.0.0.1:3080` ditambahkan ke tunnel `zb-vela` (v18) dan dihapus dari tunnel `vps-baik` (v10).
+- `--trusted-host` deepseek-harness diperpanjang dengan `dsh.niumination.id` via drop-in `10-trusted-host.conf`; service restart active.
+- Publik `dsh.niumination.id` masih **404** (bukan 502); lokal `:3080` dengan Host `dsh.niumination.id` 401. Cutover belum terverifikasi. Backup config Cloudflare di `/tmp/cf-zb-vela.json` dan `/tmp/cf-vps-baik.json`.
 
 ### B7 — Upgrade cloudflared
 
@@ -79,6 +80,6 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 
 ## Open / blocker
 
-- DSH cutover `dsh.niumination.id` belum dieksekusi: route/tunnel tidak terverifikasi dari sini; `dsh.niumination.id` 502 dan `dsh.abstract.biz.id` 404. Perlu gas + bukti route.
+- DSH cutover `dsh.niumination.id` route sudah dipindah ke tunnel zb-vela, tetapi publik masih 404; lokal 401. Perlu penyelesaian route/zone/propagation sebelum `dsh.abstract.biz.id` dihapus.
 - B5 sumber `zv-rea-uncen` di Cloudbaik tidak ditemukan; perlu konfirmasi dari pemilik/akses.
 - B4 final verification (size/count/checksum) selesai setelah rsync selesai.

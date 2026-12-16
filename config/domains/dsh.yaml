@@ -5,10 +5,8 @@ device: zb-vela
 tunnel: unknown
 target: 127.0.0.1:3080
 decision: F
-status: pending-cutover
-public_status: "502"
-evidence: "2026-12-15: DSH local active on 127.0.0.1:3080; public dsh.niumination.id 502; dsh.abstract.biz.id 404. Cutover route/DNS belum selesai."
+status: route-added-pending
+public_status: "404"
+evidence: "2026-12-16: route dsh.niumination.id -> 127.0.0.1:3080 on zb-vela tunnel v18; removed from vps-baik v10; public 404, local 401. Cutover not verified."
 notes: >
-  DSH canonical di zb-vela per D-2026-1215-02. Tujuan: route dsh.niumination.id ke 127.0.0.1:3080
-  lewat tunnel zb-vela; setelah verifikasi, hapus dsh.abstract.biz.id dan update --trusted-host
-  deepseek-harness. Rollback: balik ke dsh.abstract.biz.id. Jangan ubah DNS/route/restart DSH tanpa gas.
+  DSH canonical di zb-vela per D-2026-1215-02. Route dsh.niumination.id sudah di tunnel zb-vela (v18) dan dihapus dari vps-baik (v10), tetapi publik masih 404; perlu penyelesaian. Rollback: balik ke dsh.abstract.biz.id. Jangan ubah lagi tanpa bukti.
