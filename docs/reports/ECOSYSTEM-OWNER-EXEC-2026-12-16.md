@@ -58,6 +58,7 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 - Final: `~/Migration/omb-new-20261216-final` 920M / 4.776 file; DB backup disalin dan dicek (sha256/integrity/rows).
 - Data app-state: rsync dry-run **0 file changed**; source 872,378,736 B / 5.452 entri. Eksklusi workspaces/task-workspaces/tools, DB live, WAL/SHM, browser profiles.
 - Full-scope 6.0G tetap tidak diambil; media/binaries 5.2G tetap di zb-vela.
+- Draft lama `omb-new-20261216-tar`/`omb-new-20261216` dihapus; disk Mac bebas ±3.0G.
 
 ### B5 — `zv-rea-uncen`
 
