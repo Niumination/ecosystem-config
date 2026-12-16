@@ -54,11 +54,10 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 
 ### B4 — OpenMausBot backup ke Mac
 
-- Source: `~/.openmausbot-ombnew` on zb-vela, ±6.0G / 28,215 files + 2,375 symlinks.
-- DB: `/tmp/messages.db.backup` (70,701,056 B) dan `/tmp/runtime.db.backup` (9,396,224 B), `PRAGMA integrity_check` = ok; sha256 dicatat.
-- Full-scope tar/zstd ke `~/Migration/omb-new-20261216-tar` diblokir ENOSPC (Mac ~2.3G free vs source ±6.0G); tar dihentikan, tidak ada partial final.
-- Rerun final ke `~/Migration/omb-new-20261216-final` dengan eksklusi `task-workspaces`/`workspaces`/`tools` (5.2G media/binaries), DB, WAL/SHM, dan `vm-home/.browser-profiles`. Sisi app-state ±0.7G.
-- Final verification: `du`, file count, DB backup checksum/integrity, rsync itemize vs source.
+- Full-scope tar/zstd ke `~/Migration/omb-new-20261216-tar` diblokir ENOSPC (Mac ~2.3G free vs source ±6.0G); tar dihentikan.
+- Final: `~/Migration/omb-new-20261216-final` 920M / 4.776 file; DB backup disalin dan dicek (sha256/integrity/rows).
+- Data app-state: rsync dry-run **0 file changed**; source 872,378,736 B / 5.452 entri. Eksklusi workspaces/task-workspaces/tools, DB live, WAL/SHM, browser profiles.
+- Full-scope 6.0G tetap tidak diambil; media/binaries 5.2G tetap di zb-vela.
 
 ### B5 — `zv-rea-uncen`
 
@@ -84,6 +83,6 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 
 ## Open / blocker
 
-- B4 rerun app-state ke `...-final` berjalan; final verification (size/count/checksum) setelah selesai.
 - DSH `dsh.niumination.id` 404 karena DNS CNAME masih ke tunnel `vps-baik` yang tidak punya route; perbaikan DNS ke zb-vela butuh Zone.DNS token/dashboard. `dsh.abstract.biz.id` juga 404 karena rule v18 dihapus.
 - B5 ditutup `UNCHECKED / source missing` di Cloudbaik; Mac target tetap.
+- B4 final selesai: `...-final` 920M / 4.776 file; DB backup integrity ok; rsync 0 file changed.
