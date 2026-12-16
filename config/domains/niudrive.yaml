@@ -14,3 +14,5 @@ notes: >
   the app repo, not user upload files. Cutover uses production DB dump
   20,728,403 B, sha256 7b6e9dae7893a2be24a6f1424dbfe8cefdbabd3571dd7109f94cb249b7cd7590.
   Old VPS origin kept until 24h soak; rollback DNS to 3a74a97c-f6a7-452d-b0e4-a939e4b57591.
+  Service ownership is canonical zb-vela (D-2026-1216-01); public target remains
+  mac-zhalls until a separate cutover is approved.

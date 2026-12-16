@@ -37,3 +37,7 @@ notes: >
   2026-12-12 ~19:20Z; public niudrive 200/200 and upload 201, zb-humanoid
   API 200. Do not treat a public 200 as proof that a Mac service is alive
   without a direct localhost probe.
+  From 2026-12-16 the canonical service owner for niudrive, zb-humanoid and
+  9router-scrub-proxy is zb-vela (D-2026-1216-01); these Mac units are legacy
+  mirrors and must not be scaled as independent owners. Public DNS/tunnel still
+  targets Mac zb-mac until a separate cutover is approved.

@@ -38,7 +38,7 @@ inventory:
     unit: cloudflared.service
     scope: system-root
     active: true
-    enabled_at_boot: disabled
+    enabled_at_boot: enabled
     config: token
     old_tunnel_uuid: 3a74a97c-f6a7-452d-b0e4-a939e4b57591
   listeners_full:
@@ -66,11 +66,19 @@ inventory:
   disabled_units:
   - niudrive-backup.service
   - niudrive-backup.timer
-  - cloudflared.service
   - cloudflared-update.timer
   - zb-humanoid-tunnel.service
   - zb-kaggle-tunnel.service
-  disabled_units_note: niudrive-backup resmi dinonaktifkan 2026-12-14; cloudflared dan cloudflared-update aktif tapi disabled di boot; zb-humanoid-tunnel/zb-kaggle-tunnel disabled. Cloudflared wajib di-enable saat rebuild/sesi boot.
+  disabled_units_note: niudrive-backup resmi dinonaktifkan 2026-12-14; cloudflared sudah enabled boot 2026-12-16; zb-humanoid-tunnel/zb-kaggle-tunnel disabled. Cloudflared update timer tetap disabled.
+  operational_fixes_2026-12-16:
+    cf_kaggle_token_mode: "600"
+    openmausbot_computer_restart_policy: "unless-stopped"
+    cloudflared_enabled_at_boot: true
+    cleanup_removed:
+      - /tmp/node-compile-cache
+      - /tmp/.bun-0-73b412e2ff3bc470.so
+      - /tmp/.bun-0-89812e6e6a68aaeb.so
+      - /tmp/.bun-0-71b650bef1b3e52c.node
   failed_units:
   - vela-x11vnc.service
   drift_report: docs/reports/ECOSYSTEM-DRIFT-2026-12-14-zb-vela.md

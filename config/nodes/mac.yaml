@@ -91,3 +91,5 @@ notes: >
   (Lightvela); Telegram channel overrides exist. Tailscale is currently stopped on
   this Mac, so remote A2A/SSH probes are UNCHECKED. Public niudrive/zb-humanoid
   200s must be backed by direct localhost probes.
+  From 2026-12-16 the canonical service owner for niudrive, zb-humanoid and
+  9router-scrub-proxy is zb-vela (D-2026-1216-01); Mac units are legacy mirrors.

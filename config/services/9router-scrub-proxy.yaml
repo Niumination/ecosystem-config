@@ -1,11 +1,14 @@
 id: 9router-scrub-proxy
-device: mac-zhalls
+device: zb-vela
 kind: proxy
-runtime: launchd
-unit: com.zbvela.9router-scrub-proxy
+runtime: systemd-user
+unit: 9router-scrub-proxy.service
 port: 20271
 bind: 127.0.0.1
 health: http://127.0.0.1:20271/
 status: active
-evidence: "Mac listener and 20271 on 2026-12-11"
-notes: Root 404 is expected for this scrub proxy; do not treat 404 as failure.
+evidence: "2026-12-16 ownership canonical zb-vela; live user unit active; Mac copy remains legacy/mirror. Public 404 is expected for this scrub proxy; do not treat 404 as failure."
+notes: >
+  Canonical owner: zb-vela (D-2026-1216-01). Mac scrub-proxy launchd unit is
+  legacy/mirror. Root 404 is expected for this scrub proxy; do not treat 404
+  as failure.

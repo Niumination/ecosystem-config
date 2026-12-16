@@ -1,9 +1,9 @@
 id: niudrive
-device: mac-zhalls
+device: zb-vela
 kind: file-storage-api
-runtime: launchd
-backend_unit: com.zbvela.niudrive-backend
-frontend_unit: com.zbvela.niudrive-frontend
+runtime: systemd-user
+backend_unit: niudrive-backend.service
+frontend_unit: niudrive-frontend.service
 backend_port: 4000
 frontend_port: 5173
 health:
@@ -11,8 +11,9 @@ health:
   frontend: http://127.0.0.1:5173/
 status: active
 repo: zv-rea-uncen/projects/niudrive
-evidence: "Cutover 2026-12-12: Mac :4000/:5173 running; public 200/200/201; DB 9drive_prod 19 tables, 29 users, 9 accounts, 54,272 files, 64,224 sessions."
+evidence: "2026-12-16 ownership canonical zb-vela; live user units niudrive-backend/niudrive-frontend active; Mac copy remains legacy/mirror. Public target still mac-zhalls until cutover."
 notes: >
-  Both units running under launchd; public upload 201 after takeover.
-  Old VPS origin kept until 24h soak. Storage is remote Google Drive;
-  no file bytes on Mac disk.
+  Canonical owner: zb-vela (D-2026-1216-01). Mac niudrive units are legacy/mirror
+  and must not be scaled as independent owners. Public DNS/tunnel still points to
+  Mac zb-mac (127.0.0.1:5173) until a separate cutover is approved. Storage is
+  remote Google Drive; no file bytes on either server disk.
