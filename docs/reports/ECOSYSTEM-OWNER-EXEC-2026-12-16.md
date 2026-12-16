@@ -14,9 +14,9 @@
 | A4 `cloudflared.service` zb-vela | enabled at boot + active | `systemctl is-enabled/is-active`; symlink multi-user.target.wants |
 | A5 cleanup zb-vela | `/tmp/node-compile-cache` + 3 file `.bun` dihapus; sisa root-owned lain tidak disentuh | `ls`/`test` sebelum-sesudah; `TMP LEFT` kosong |
 | B3 ombrelay | keputusan A: tidak ada cutover/stop DNS; `api/health` 200; `ombrelay/health` 404 normal | public probe |
-| B4 OpenMausBot | backup ke Mac `~/Migration/omb-new-20261216`; `sqlite3 .backup` DB; rsync data | target final di verifikasi terpisah |
-| B5 `zv-rea-uncen` | sumber Cloudbaik tidak ditemukan; target Mac 5.2G ada | `sudo find /` Cloudbaik; Mac `du` |
-| B6 DSH Cloudbaik | tidak ada unit/config/file DSH; route cutover dibuat ke zb-vela, publik masih 404 | Cloudbaik read-only scan; tunnel v18/v10; local 401 |
+| B4 OpenMausBot | backup app-state final ke Mac `...-final` | 920M / 4.776 file; rsync 0 changed; DB backup valid |
+| B5 `zv-rea-uncen` | Cloudbaik source missing; Mac target 5.2G tetap | ditutup UNCHECKED |
+| B6 DSH Cloudbaik | CNAME ke zb-vela; rule abstract ditambah; publik 401 | verifikasi publik 401; lokal 200/401 |
 | B7 upgrade cloudflared | 2026.12.0 di zb-vela, Mac, Lightvela, Cloudbaik | version checks; route publik 200 |
 
 ## Detail
@@ -70,11 +70,10 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 
 - Cloudbaik: tidak ada unit/config/file DSH di `/etc /home /opt` + `sudo find /`.
 - Root cause publik 404: `dsh.niumination.id` masih CNAME ke tunnel `vps-baik` (`4f016243-…cfargotunnel.com`), sedangkan route DSH hanya ada di zb-vela v18; vps-baik v10 tidak punya route dan catch-all 404. Tunnel keduanya healthy 4 koneksi.
-- Perbaikan: ganti CNAME ke zb-vela (`3a74a97c-…`). `cloudflared tunnel route dns` gagal karena tidak ada `cert.pem`/origin cert; API DNS read 404 dengan token tunnel-only. Perlu Zone.DNS token/dashboard.
-- `--trusted-host` deepseek-harness diperpanjang dengan `dsh.niumination.id` via drop-in `10-trusted-host.conf`; service restart active.
-- `cloudflared.service` di zb-vela direstart; `niudrive`/`grid`/`zbmaus` tetap 200.
-- `dsh.abstract.biz.id` juga 404 karena v18 menghapus rule-nya. Publik DSH masih 404, lokal `:3080` 401.
-- Backup config Cloudflare di `/tmp/cf-zb-vela.json` dan `/tmp/cf-vps-baik.json`.
+- Perbaikan selesai: CNAME diganti ke zb-vela (`3a74a97c-…`); rule `dsh.abstract.biz.id` ditambah di v18; tanpa restart/config v17/stale. Update via composio Cloudflare API token dashboard-level.
+- Verifikasi: publik `dsh.niumination.id` dan `dsh.abstract.biz.id` **401** dengan body `dsh web authentication required`; lokal zb-vela tanpa Host **200**, dengan Host DSH **401**; `deepseek-harness.service` active.
+- Handoff file `/home/agentuser/handoff-dsh-2026-12-16.md` di zb-vela diupdate status selesai.
+- Tidak ada data DSH dihapus/berubah.
 
 ### B7 — Upgrade cloudflared
 
@@ -84,6 +83,6 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 
 ## Open / blocker
 
-- DSH `dsh.niumination.id` 404 karena DNS CNAME masih ke tunnel `vps-baik` yang tidak punya route; perbaikan DNS ke zb-vela butuh Zone.DNS token/dashboard. `dsh.abstract.biz.id` juga 404 karena rule v18 dihapus.
+- DSH `dsh.niumination.id` dan `dsh.abstract.biz.id` publik 401 auth (bukan 404); CNAME ke zb-vela, rule abstract ditambah, tanpa restart.
 - B5 ditutup `UNCHECKED / source missing` di Cloudbaik; Mac target tetap.
 - B4 final selesai: `...-final` 920M / 4.776 file; DB backup integrity ok; rsync 0 file changed.
