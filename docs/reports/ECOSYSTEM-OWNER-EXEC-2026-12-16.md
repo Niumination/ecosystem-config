@@ -16,7 +16,7 @@
 | B3 ombrelay | keputusan A: tidak ada cutover/stop DNS; `api/health` 200; `ombrelay/health` 404 normal | public probe |
 | B4 OpenMausBot | backup app-state final ke Mac `...-final` | 920M / 4.776 file; rsync 0 changed; DB backup valid |
 | B5 `zv-rea-uncen` | Cloudbaik source missing; Mac target 5.2G tetap | ditutup UNCHECKED |
-| B6 DSH Cloudbaik | CNAME ke zb-vela; rule abstract ditambah; publik 401 | verifikasi publik 401; lokal 200/401 |
+| B6 DSH Cloudbaik | CNAME ke zb-vela; rule abstract ditambah; publik 401 (token pending) | verifikasi publik 401; lokal 200/401 |
 | B7 upgrade cloudflared | 2026.12.0 di zb-vela, Mac, Lightvela, Cloudbaik | version checks; route publik 200 |
 
 ## Detail
@@ -71,7 +71,8 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 - Cloudbaik: tidak ada unit/config/file DSH di `/etc /home /opt` + `sudo find /`.
 - Root cause publik 404: `dsh.niumination.id` masih CNAME ke tunnel `vps-baik` (`4f016243-…cfargotunnel.com`), sedangkan route DSH hanya ada di zb-vela v18; vps-baik v10 tidak punya route dan catch-all 404. Tunnel keduanya healthy 4 koneksi.
 - Perbaikan selesai: CNAME diganti ke zb-vela (`3a74a97c-…`); rule `dsh.abstract.biz.id` ditambah di v18; tanpa restart/config v17/stale. Update via composio Cloudflare API token dashboard-level.
-- Verifikasi: publik `dsh.niumination.id` dan `dsh.abstract.biz.id` **401** dengan body `dsh web authentication required`; lokal zb-vela tanpa Host **200**, dengan Host DSH **401**; `deepseek-harness.service` active.
+- Verifikasi: publik `dsh.niumination.id` dan `dsh.abstract.biz.id` **401** (bukan 404); ini tanda URL token DSH belum dipakai, bukan login. Lokal zb-vela tanpa Host **200**, dengan Host DSH **401**; `deepseek-harness.service` active.
+- Token URL DSH **pending** dari opencode vpsbaik/hermes zb-vela; tidak masuk DSH sekarang.
 - Handoff file `/home/agentuser/handoff-dsh-2026-12-16.md` di zb-vela diupdate status selesai.
 - Tidak ada data DSH dihapus/berubah.
 
@@ -83,6 +84,6 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 
 ## Open / blocker
 
-- DSH `dsh.niumination.id` dan `dsh.abstract.biz.id` publik 401 auth (bukan 404); CNAME ke zb-vela, rule abstract ditambah, tanpa restart.
+- DSH route fixed: CNAME ke zb-vela, rule abstract ditambah, publik 401 bukan 404; URL token DSH masih pending (tidak login).
 - B5 ditutup `UNCHECKED / source missing` di Cloudbaik; Mac target tetap.
 - B4 final selesai: `...-final` 920M / 4.776 file; DB backup integrity ok; rsync 0 file changed.

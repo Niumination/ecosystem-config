@@ -1,6 +1,6 @@
 {
   "fileCount": 1540,
-  "generatedAt": "2026-12-16T09:56:48.271109+00:00",
+  "generatedAt": "2026-12-16T15:14:56.995548+00:00",
   "skillCount": 326,
   "skills": {
     "asn/asn-dinas-jurnal": {
@@ -1937,10 +1937,10 @@
       }
     },
     "ecosystem/vps-service-exposure": {
-      "bundleHash": "1350263f7ce73c23c0d0c227af439d3fff32d914532c1116ab8cd093d305addf",
+      "bundleHash": "03f1dae24511753c4a5b741d95646ddc61b543e65458e4df8fea2ade1c074f15",
       "domain": "ecosystem",
       "files": {
-        "SKILL.md": "585359896b462de97b8dd3640dc9f75f681608b7c96182e6d6266186ffa7b7a1",
+        "SKILL.md": "51857f12c8072aa3380983293a8f974c13c01abd53362bc9f2e1c5d3bbdb90d8",
         "references/9drive-storage-gateway.md": "ab5556db55c060853148288cb1e35ab5535d81a4eac25cbccbc65606a0ea0f7f",
         "references/compose-service-deploy.md": "715c56d3466f26688faaeea46ed596460c9090a12050b942f10175637da1b481",
         "references/drive-backup-rotation.md": "683d4f6c6b2e1c8a953ecd9ea89e8e51072d896f64055c0758e8d57ed806ff4d",
