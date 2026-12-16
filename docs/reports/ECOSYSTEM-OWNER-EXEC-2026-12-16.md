@@ -70,7 +70,8 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 - Cloudbaik: tidak ada unit/config/file DSH di `/etc /home /opt` + `sudo find /`.
 - Cutover dijalankan: route `dsh.niumination.id -> http://127.0.0.1:3080` ditambahkan ke tunnel `zb-vela` (v18) dan dihapus dari tunnel `vps-baik` (v10).
 - `--trusted-host` deepseek-harness diperpanjang dengan `dsh.niumination.id` via drop-in `10-trusted-host.conf`; service restart active.
-- Publik `dsh.niumination.id` masih **404** (bukan 502); lokal `:3080` dengan Host `dsh.niumination.id` 401. Cutover belum terverifikasi. Backup config Cloudflare di `/tmp/cf-zb-vela.json` dan `/tmp/cf-vps-baik.json`.
+- `cloudflared.service` di zb-vela direstart untuk mendorong config tunnel v18; `niudrive`/`grid`/`zbmaus` tetap 200, tetapi `dsh.niumination.id` tetap **404**.
+- Publik `dsh.niumination.id` masih **404** (bukan 502); lokal `:3080` dengan Host `dsh.niumination.id` 401. Cutover belum terverifikasi; indikasi masalah DNS/CNAME/zone/route, bukan aplikasi DSH. Backup config Cloudflare di `/tmp/cf-zb-vela.json` dan `/tmp/cf-vps-baik.json`.
 
 ### B7 — Upgrade cloudflared
 
