@@ -54,24 +54,27 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 
 ### B4 — OpenMausBot backup ke Mac
 
-- Source: `~/.openmausbot-ombnew` on zb-vela.
-- DB: `/tmp/messages.db.backup` (70,701,056 B), `/tmp/runtime.db.backup` (9,396,224 B), `PRAGMA integrity_check` = ok.
-- Data: rsync ke `~/Migration/omb-new-20261216`, dengan eksklusi DB/WAL/SHM dan `vm-home/.browser-profiles` (112K, owner `ubuntu`).
-- Target final: verifikasi `du`, file count, DB backup checksum, dan DB integrity.
+- Source: `~/.openmausbot-ombnew` on zb-vela, ±6.0G / 28,215 files + 2,375 symlinks.
+- DB: `/tmp/messages.db.backup` (70,701,056 B) dan `/tmp/runtime.db.backup` (9,396,224 B), `PRAGMA integrity_check` = ok; sha256 dicatat.
+- Full-scope tar/zstd ke `~/Migration/omb-new-20261216-tar` diblokir ENOSPC (Mac ~2.3G free vs source ±6.0G); tar dihentikan, tidak ada partial final.
+- Rerun final ke `~/Migration/omb-new-20261216-final` dengan eksklusi `task-workspaces`/`workspaces`/`tools` (5.2G media/binaries), DB, WAL/SHM, dan `vm-home/.browser-profiles`. Sisi app-state ±0.7G.
+- Final verification: `du`, file count, DB backup checksum/integrity, rsync itemize vs source.
 
 ### B5 — `zv-rea-uncen`
 
-- Cloudbaik: `sudo find /` maxdepth 6 tidak menemukan sumber `zv-rea-uncen`.
-- Mac: `~/Desktop/zv-rea-uncen` 5.2G, git main `e776674`, ada perubahan/untracked lokal.
-- Migrasi antar-device tidak dapat dilanjutkan tanpa sumber; catat `UNCHECKED`.
+- Cloudbaik: tidak ada repo/volume/docker sumber `zv-rea-uncen`; disk 2.7G free vs target 5.2G. `/var/backups/niumination` dan log backup root-only belum bisa dibaca.
+- Mac: `~/Desktop/zv-rea-uncen` 5.2G, git main `e776674`, `origin/main` `b5b2528` (1 commit di belakang), 8 untracked root (2 modified), 88 untracked di `presensi-rekon`.
+- B5 ditutup **UNCHECKED / source missing**; Mac tetap kanonik. Tidak ada commit/push/hapus/move.
 
 ### B6 — DSH Cloudbaik
 
 - Cloudbaik: tidak ada unit/config/file DSH di `/etc /home /opt` + `sudo find /`.
-- Cutover dijalankan: route `dsh.niumination.id -> http://127.0.0.1:3080` ditambahkan ke tunnel `zb-vela` (v18) dan dihapus dari tunnel `vps-baik` (v10).
+- Root cause publik 404: `dsh.niumination.id` masih CNAME ke tunnel `vps-baik` (`4f016243-…cfargotunnel.com`), sedangkan route DSH hanya ada di zb-vela v18; vps-baik v10 tidak punya route dan catch-all 404. Tunnel keduanya healthy 4 koneksi.
+- Perbaikan: ganti CNAME ke zb-vela (`3a74a97c-…`). `cloudflared tunnel route dns` gagal karena tidak ada `cert.pem`/origin cert; API DNS read 404 dengan token tunnel-only. Perlu Zone.DNS token/dashboard.
 - `--trusted-host` deepseek-harness diperpanjang dengan `dsh.niumination.id` via drop-in `10-trusted-host.conf`; service restart active.
-- `cloudflared.service` di zb-vela direstart untuk mendorong config tunnel v18; `niudrive`/`grid`/`zbmaus` tetap 200, tetapi `dsh.niumination.id` tetap **404**.
-- Publik `dsh.niumination.id` masih **404** (bukan 502); lokal `:3080` dengan Host `dsh.niumination.id` 401. Cutover belum terverifikasi; indikasi masalah DNS/CNAME/zone/route, bukan aplikasi DSH. Backup config Cloudflare di `/tmp/cf-zb-vela.json` dan `/tmp/cf-vps-baik.json`.
+- `cloudflared.service` di zb-vela direstart; `niudrive`/`grid`/`zbmaus` tetap 200.
+- `dsh.abstract.biz.id` juga 404 karena v18 menghapus rule-nya. Publik DSH masih 404, lokal `:3080` 401.
+- Backup config Cloudflare di `/tmp/cf-zb-vela.json` dan `/tmp/cf-vps-baik.json`.
 
 ### B7 — Upgrade cloudflared
 
@@ -81,6 +84,6 @@ Keputusan A: tidak ada cutover/stop DNS. `api.abstract.biz.id/health` 200; `ombr
 
 ## Open / blocker
 
-- DSH cutover `dsh.niumination.id` route sudah dipindah ke tunnel zb-vela, tetapi publik masih 404; lokal 401. Perlu penyelesaian route/zone/propagation sebelum `dsh.abstract.biz.id` dihapus.
-- B5 sumber `zv-rea-uncen` di Cloudbaik tidak ditemukan; perlu konfirmasi dari pemilik/akses.
-- B4 final verification (size/count/checksum) selesai setelah rsync selesai.
+- B4 rerun app-state ke `...-final` berjalan; final verification (size/count/checksum) setelah selesai.
+- DSH `dsh.niumination.id` 404 karena DNS CNAME masih ke tunnel `vps-baik` yang tidak punya route; perbaikan DNS ke zb-vela butuh Zone.DNS token/dashboard. `dsh.abstract.biz.id` juga 404 karena rule v18 dihapus.
+- B5 ditutup `UNCHECKED / source missing` di Cloudbaik; Mac target tetap.
