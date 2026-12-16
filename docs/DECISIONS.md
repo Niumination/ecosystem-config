@@ -281,3 +281,11 @@
 - **B6 DSH Cloudbaik:** SELESAI (route) / akses DSH token pending. Root cause DNS: `dsh.niumination.id` masih CNAME ke tunnel `vps-baik` (`4f016243-…`) sementara route DSH hanya ada di zb-vela v18; vps-baik v10 catch-all 404. CNAME diganti ke zb-vela (`3a74a97c-…`), rule `dsh.abstract.biz.id` ditambah di v18, tanpa restart/config v17/stale. Verifikasi: publik kedua host 401 (bukan 404); 401 itu tanda URL token DSH belum dipakai, bukan login. Lokal zb-vela tanpa Host 200, dengan Host DSH 401; service active. Token URL DSH pending dari opencode vpsbaik/hermes zb-vela. Handoff file `/home/agentuser/handoff-dsh-2026-12-16.md` update status selesai.
 - **B7 upgrade cloudflared:** Lightvela/Cloudbaik 2026.12.0 (terverifikasi sebelumnya). zb-vela: `.deb` resmi 2026.12.0, `/usr/bin/cloudflared` terpasang, unit restart active; Mac: binary resmi 2026.12.0 di `/usr/local/bin/cloudflared` (backup symlink lama), tunnel `com.zbvela.zb-mac` dipanggil ulang, publik 200. Upgrade semua selesai untuk komponen ini.
 - **Berdasarkan:** keputusan pemilik A/B 2026-12-16; D-2026-1215-02/03 tetap. Batas: tanpa gas terpisah, tidak ada cutover public niudrive/zb-humanoid/DSH, tidak ada stop unit, tidak ada hapus data/state. Rincian: `docs/reports/ECOSYSTEM-OWNER-EXEC-2026-12-16.md`.
+
+## D-2026-1217-01 — KAGGLE HOLD: JANGAN HAPUS DNS/TUNNEL
+
+- **Status:** BERLAKU (2026-12-17)
+- **Keputusan:** DNS `kaggle-model`/`arbitrage-model` dan tunnel `kaggle-model`/`kaggle-arb` **tidak dihapus**. Owner menyatakan pekerjaan Kaggle masih aktif di zb-vela. Audit read-only hanya mendokumentasikan ID/status; tidak ada perubahan Cloudflare.
+- **Data:** DNS record IDs `e8f3dd7669933faaa525da14607d9f39` dan `312bcdb66c48b20a223dcddecdd36780`; tunnel IDs `372d050f-ef74-4258-9a9e-55bef46148cc` dan `7685dd9e-def5-411f-b36a-f89f30c07d46`. Status tunnel saat audit `down`/0 koneksi, tetapi tidak dipakai sebagai alasan hapus karena owner menyatakan kerja aktif.
+- **Pelindungan:** file token `~/Downloads/mac-cf.json` diubah mode ke `600`; report di `docs/reports/CF-KAGGLE-HOLD-2026-12-17.md`. Cleanup tunnel/DNS butuh gas eksplisit + konfirmasi jalur Kaggle aktif.
+- **Verifikasi:** DNS Kaggle tetap ada menuju tunnel asli; tunnel ID tetap di akun; tidak ada perubahan DNS/tunnel.
