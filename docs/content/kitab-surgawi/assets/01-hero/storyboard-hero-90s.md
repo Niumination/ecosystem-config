@@ -18,7 +18,7 @@
   minta pilot / lihat kelas.
 - **Pesan inti:** "Alat bantu untuk melihat dulu — bukan jaminan hasil."
 - **Audiens:** publik umum, admin sekolah, pengelola data/operasional, pengelola lahan, komunitas.
-- **Satu CTA utama:** "Coba demo di niumination.web.id" (`[CTA_LINK — UTM]`).
+- **Satu CTA utama:** "Coba demo di [CTA_LINK — UTM]".
 - **CTA sekunder:** "Minta pilot" dan "Lihat kelas".
 - **Batas:** MATA adalah indikasi berbasis data, bukan vonis. Cuaca adalah alat pemantauan, bukan
   janji cuaca. Kelas adalah program belajar, bukan jaminan karier.
@@ -116,7 +116,7 @@ Format baris: **Waktu | Durasi | Visual | Teks layar | VO/audio | Transisi & saf
 
 - **Visual:** tiga tombol konsep berjajar: "Coba demo", "Minta pilot", "Lihat kelas". Logo
   Niumination (wordmark teks, bukan stempel keagamaan).
-- **Teks layar:** `COBA DULU` → `niumination.web.id` → `SPONSOR: NIUMINATION` (ulang di akhir)
+- **Teks layar:** `COBA DULU` → `[CTA_LINK — UTM]` → `SPONSOR: NIUMINATION` (ulang di akhir)
 - **VO (1:22):** "Lihat dulu. Coba demo, minta pilot, atau pelajari kelasnya."
 - **Audio:** musik naik tipis, fade di 1:29.
 - **Safe zone:** URL dan tombol di antara 20% dan 75% tinggi; hindari area tombol platform
@@ -156,14 +156,14 @@ agar batas klaim terbaca.
 `MATA — PENJAGA UANG PUBLIK` · `POLA YANG PERLU DIPERIKSA` · `INDIKASI, BUKAN VONIS` ·
 `CUACA — PERINGATAN DINI TANAH GAYO` · `SUMBER & TANGGAL` · `KELAS — BANGUN AGENT DI MESINMU` ·
 `BACA. JALANKAN. PAHAMI.` · `MODUL GRATIS & PREMIUM` · `BUKAN JAMINAN KARIER` · `COBA DULU` ·
-`niumination.web.id`
+`[CTA_LINK — UTM]`
 
 **Caption platform (diaudit):**
 
 > SPONSOR: Niumination. Kitab Surgawi memuat bagian promosi ini secara terpisah dan diberi label.
 > MATA adalah alat indikasi berbasis data, bukan vonis; verifikasi di sumber resmi. Cuaca adalah
 > alat pemantauan, bukan janji cuaca. Kelas adalah program belajar; fondasi gratis, modul premium
-> berbayar (harga `[HARGA — PLACEHOLDER]`). Coba demo di niumination.web.id.
+> berbayar (harga `[HARGA — PLACEHOLDER]`). Coba demo di [CTA_LINK — UTM].
 > #Niumination #KitabSurgawi #MATA #Cuaca #Kelas
 
 **Catatan caption:** label sponsor di baris pertama, bukan di akhir. Jangan hashtag yang

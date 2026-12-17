@@ -18,7 +18,7 @@ naskah detail.
   minta pilot / lihat kelas.
 - **Pesan inti:** "Alat bantu untuk melihat dulu — bukan jaminan hasil."
 - **Audiens:** publik umum, admin sekolah, pengelola data/operasional, pengelola lahan, komunitas.
-- **Satu CTA utama:** "Coba demo di niumination.web.id" (link UTM di `07-cta-utm.md`).
+- **Satu CTA utama:** "Coba demo di [CTA_LINK — UTM]" (link UTM di `07-cta-utm.md`).
 - **CTA sekunder:** "Minta pilot" dan "Lihat kelas".
 
 **Batas:** MATA adalah indikasi berbasis data, bukan vonis. Cuaca adalah alat pemantauan, bukan
@@ -87,7 +87,7 @@ Format baris: **Waktu | Visual | Teks layar | VO/audio**.
 
 ### 1:22–1:30 — CTA & end card
 - **Visual:** tiga tombol konsep: "Coba demo", "Minta pilot", "Lihat kelas". Logo Niumination.
-- **Teks layar:** `COBA DULU` → `niumination.web.id` → `SPONSOR: NIUMINATION` (ulang)
+- **Teks layar:** `COBA DULU` → `[CTA_LINK — UTM]` → `SPONSOR: NIUMINATION` (ulang)
 - **VO:** "Lihat dulu. Coba demo, minta pilot, atau pelajari kelasnya."
 - **Audio:** musik naik tipis, fade di 1:29.
 
@@ -123,7 +123,7 @@ dipakai jeda, b-roll, dan teks layar. Jangan memasukkannya ke 90 detik kalau ada
 > SPONSOR: Niumination. Kitab Surgawi memuat bagian promosi ini secara terpisah dan diberi label.
 > MATA adalah alat indikasi berbasis data, bukan vonis; verifikasi di sumber resmi. Cuaca adalah
 > alat pemantauan, bukan janji cuaca. Kelas adalah program belajar; fondasi gratis, modul premium
-> berbayar (harga `[HARGA — PLACEHOLDER]`). Coba demo di niumination.web.id.
+> berbayar (harga `[HARGA — PLACEHOLDER]`). Coba demo di [CTA_LINK — UTM].
 > #Niumination #KitabSurgawi #MATA #Cuaca #Kelas
 
 **Catatan caption:** label sponsor harus ada di baris pertama, bukan di akhir. Jangan gunakan

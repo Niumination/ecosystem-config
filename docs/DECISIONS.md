@@ -334,16 +334,19 @@
 - **Keputusan:** Spike `layoutctl` selesai di scratch clone `hypr-rust` (`d7a5051`), tanpa commit/push ke repo produk. **Gate 30 hari: CONDITIONAL GO** dengan syarat link Windows, eksekusi arm64, dan harness startup terukur.
 - **Bukti:** `cargo fmt --check` bersih; `cargo clippy --workspace --all-targets -- -D warnings` bersih; `cargo test --workspace` **52/52 lulus** (29 layout-core + 23 CLI black-box); 7 fixture (5 valid, 2 negative); clean `cargo clean` + `cargo build --release` sukses (43 s).
 - **Metrik:** binary release host **1,191,944 B** (baseline 1,186,544 B, +0.45%); `--version` → `layoutctl 0.1.0`; startup median **0.0089 s** (30 run, direct exec); output 1,024 B; exit 0. Angka 0.0365 s sebelumnya tidak reproducible (`cargo run` 0.146–0.164 s) — gap harness, bukan regresi.
-- **Cross-platform:** `aarch64-apple-darwin` check/build OK (1,183,232 B) tetapi eksekusi exit 126 `Bad CPU type` (host Intel). `x86_64-pc-windows-gnu` check OK; release blocked exit 101 karena `x86_64-w64-mingw32-dlltool` belum ada. MSVC/CI belum diuji.
+- **Cross-platform:** arm64 build OK (1,248,552 B, unstripped setelah `rust-objcopy` SIGABRT) tapi eksekusi exit 126 `Bad CPU type`; Windows `check` + `build --release` PASS (2,490,282 B PE32+ exe, sha `8d0ada89…`), tapi stock bottle `crt2.o` corrupt dan link butuh scratch repair; Windows runtime belum dieksekusi. MSVC/CI belum diuji.
+- **Harness:** `scripts/startup-harness.py` 30 measured + 3 warmup per case, direct exec dan `cargo run`; all cases pass. Direct median 10.428–10.834 ms (termasuk Python subprocess overhead); cargo-run median 122.635–131.213 ms.
 - **Perbaikan:** `fixture.rs` pre-check header schema sebelum deserialize v1; v2 multi-display → exit 3 `fixture_schema`, bukan `unknown field`. README diperbarui 7 fixture/23 test.
 - **Rujukan:** `docs/reports/RUST-PILOT-0-30-2026-12-17.md`; `docs/reports/RUST-LAYOUTCTL-GATE-2026-12-17.md`; repo scratch: `crates/layoutctl/`.
-- **Berikutnya:** link Windows via MinGW, eksekusi arm64, harness startup; baru pertimbangkan WASM bila nilai berbagi core terbukti. `latticesend` spike terpisah.
+- **Berikutnya:** jalankan smoke Windows/Wine jika gate butuh runtime; eksekusi arm64 pada hardware/CI arm64; dokumentasikan repair Windows. Gate tetap CONDITIONAL GO. `latticesend` spike terpisah.
 
 ## D-2026-1217-08 — REVIEW AD KITAB SURGAWI: NO-GO PUBLIKASI, REVIEW INTERNAL
 
 - **Status:** BERLAKU (2026-12-17)
 - **Keputusan:** Review internal dan perbaikan asset boleh dilanjutkan; **publikasi masih NO-GO**. 1/14 gate tertutup; 17/18 keputusan owner terbuka.
 - **Bukti:** `docs/reports/AD-REVIEW-2026-12-17.md` (337 baris) dan `docs/reports/OWNER-DECISIONS-2026-12-17.md` (215 baris, OD-1…7/TC-1…6/RD-1…5). Inventaris asset 40 file (18 MD/21 SVG/1 YAML).
-- **Temuan:** 0/21 SVG punya `<title>`/`<desc>`; footer DRAFT di luar safe area pada 21/21; 4 thumbnail teks di luar safe/card (hero-b, mata-30s, 15s-01-mata, 15s-04-kelas-gratis); 1 carousel 1 px di dalam edge; inkonsistensi CTA carousel 4/5; 5 slide CTA hard-code domain yang belum terverifikasi; manifest/05 gap 12 asset vs 9 token.
+- **Remediasi teknis (2026-12-17):** 37 file diperbaiki. 21/21 SVG punya `<title>`+`<desc>`; footer DRAFT dalam crop; 4 thumbnail dan 1 px edge diperbaiki; CTA carousel 4/5 konsisten; hardcode domain di CTA diganti placeholder; disclaimer carousel 5 slide 7 ditambah; manifest/05 diselaraskan 14 token/40 file. Verifikasi: 21/21 XML valid, 0 overflow, manifest parse OK, 14/14 token match, 0 `Rp`, 0 URL hardcode di CTA.
+- **Masih terbuka:** 17 keputusan owner/placeholder; label fiktif `1.240` (RD-3/F-11); CTA slide 5 set 4 belum ada SVG-draf; gate G2–G14 tetap open.
+- **Temuan awal:** 0/21 SVG punya `<title>`/`<desc>`; footer DRAFT di luar safe area pada 21/21; 4 thumbnail teks di luar safe/card; 1 carousel 1 px di dalam edge; inkonsistensi CTA carousel 4/5; 5 slide CTA hard-code domain yang belum terverifikasi; manifest/05 gap 12 asset vs 9 token.
 - **Rujukan:** `docs/content/kitab-surgawi/assets/`; `docs/reports/AD-REVIEW-2026-12-17.md`; `docs/reports/OWNER-DECISIONS-2026-12-17.md`.
-- **Berikutnya:** perbaikan aksesibilitas/safe area/konsistensi, lalu isi keputusan owner; jangan publikasi sebelum 14/14 gate.
+- **Berikutnya:** isi keputusan owner/placeholder, lalu final QC 14/14 gate; jangan publikasi sebelum GO tertulis.

@@ -57,7 +57,7 @@ atas/bawah untuk crop 1:1). Nomor slide kiri bawah, di luar area crop kritis.
 ## Slide 6 — CTA
 
 - **Judul:** `Lihat peta cuacanya`
-- **Isi:** `niumination.web.id` → Cuaca. CTA: `Buka demo`.
+- **Isi:** `[CTA_LINK — UTM]` → Cuaca. CTA: `Buka demo`.
 - **Visual:** tombol konsep + wordmark.
 - **Label:** `SPONSOR: NIUMINATION` (ulang)
 - **Catatan:** URL sebagai teks; link di caption/bio.

@@ -11,22 +11,34 @@ belum disetujui memakai placeholder.
 
 ## 1. Inventaris placeholder
 
-| Placeholder | Arti | Muncul di (asset) | Isi oleh | Wajib sebelum publish? |
-|---|---|---|---|---|
-| `[HARGA — PLACEHOLDER]` | harga/paket | hero caption, 30s Kelas, 15s #3/#4 caption, carousel 3/5 | owner | Ya, bila harga ditampilkan; jika tidak, hapus barisnya |
-| `[OFFER — PLACEHOLDER]` | kondisi promo, masa berlaku, syarat | 15s #4 caption, carousel 5 | owner | Ya, bila ada offer; jika tidak, jangan gunakan kata "offer" |
-| `[SYARAT — PLACEHOLDER]` | syarat pakai/refund/pembayaran | 30s Kelas, 15s #4, carousel 3/5, FAQ | owner | Ya, bila syarat disebut |
-| `[CTA_LINK — UTM]` | URL final + parameter | semua aset (CTA) | pemasaran/teknis | Ya, wajib — materi final tidak boleh berupa placeholder |
-| `[NAMA_PENGUCARA]` | nama pembawa acara yang berhak | hero, beberapa 30s/15s catatan | owner | Ya, bila VO/end card memakai nama |
-| `[TANGGAL]` | tanggal publikasi/evaluasi/keterangan data | hero, Cuaca 30s/15s, carousel 2 | operasional | Ya, untuk keterangan data |
-| `[BUKTI: SUMBER & TANGGAL]` | data/statistik yang perlu sumber | hero, MATA/Cuaca 30s/15s, carousel 1/2 | owner/teknis | Ya, bila angka/pola ditampilkan; jika tidak, hapus angka |
-| `[STATUS_DEMO]` | status produk: demo/produk/eksperimen | hero, Cuaca/Kelas 30s, 15s #3, carousel 2/3/4/5 | owner | Ya, untuk label status |
-| `[STATUS SERTIFIKAT — VERIFIKASI]` | status sertifikat program | 30s Kelas, 15s #3, carousel 3 | owner/teknis | Ya, bila sertifikat disebut; jika tidak, jangan sebut |
+Total: **14 token** — 13 spesifik + 1 generik — plus 1 varian gabungan (`HARGA/OFFER`).
+Spesifik: HARGA, OFFER, SYARAT, CTA_LINK, NAMA_PENGUCARA, TANGGAL, BUKTI, STATUS_DEMO,
+STATUS SERTIFIKAT, BIAYA, HALAMAN_PRIVASI, TARGET, AMBANG. Generik: PLACEHOLDER.
+Varian gabungan: HARGA/OFFER (harga dan offer disebut sekaligus).
 
-Tambahan yang dipakai di dokumen ini dan tidak ada di `00-baca-dulu-kerangka.md`:
-`[OFFER — PLACEHOLDER]` dan `[SYARAT — PLACEHOLDER]` sudah dipakai di `05-landing-faq-offer.md`;
-keduanya konsisten dengan kit. `[STATUS SERTIFIKAT — VERIFIKASI]` berasal dari FAQ dan
-`02-video-30-detik.md`.
+| Placeholder | Arti | Muncul di (konten) | Isi oleh | Wajib sebelum publish? |
+|---|---|---|---|---|
+| `[HARGA — PLACEHOLDER]` | harga/paket | 00, hero, 30s (ketiga), 15s #3, carousel 3/5, landing | owner | Ya, bila harga ditampilkan; jika tidak, hapus barisnya |
+| `[OFFER — PLACEHOLDER]` | kondisi promo, masa berlaku, syarat | 00, landing, 15s #4 & carousel 5 (via HARGA/OFFER) | owner | Ya, bila ada offer; jika tidak, jangan gunakan kata "offer" |
+| `[SYARAT — PLACEHOLDER]` | syarat pakai/refund/pembayaran | landing, 30s Kelas, carousel 3/4/5, FAQ | owner | Ya, bila syarat disebut |
+| `[CTA_LINK — UTM]` | URL final + parameter | semua aset CTA (63 lokasi di 26 file md) | pemasaran/teknis | Ya, wajib — materi final tidak boleh berupa placeholder |
+| `[NAMA_PENGUCARA]` | nama pembawa acara yang berhak | 00, storyboard hero, storyboard MATA 30s, SPEC-15s | owner | Ya, bila VO/end card memakai nama |
+| `[TANGGAL]` | tanggal publikasi/evaluasi/keterangan data | 00, storyboard hero, storyboard Cuaca 30s, SPEC-15s | operasional | Ya, untuk keterangan data |
+| `[BUKTI: SUMBER & TANGGAL]` | data/statistik yang perlu sumber | 00, storyboard hero, MATA/Cuaca 30s, SPEC-15s, carousel Cuaca | owner/teknis | Ya, bila angka/pola ditampilkan; jika tidak, hapus angka |
+| `[STATUS_DEMO]` | status produk: demo/produk/eksperimen | 00, storyboard hero, Cuaca/Kelas 30s, carousel Cuaca/FAQ/Kelas/steps | owner | Ya, untuk label status |
+| `[STATUS SERTIFIKAT — VERIFIKASI]` | status sertifikat program | landing, storyboard Kelas 30s, SPEC-15s, hook #3, carousel Kelas | owner/teknis | Ya, bila sertifikat disebut; jika tidak, jangan sebut |
+| `[BIAYA — PLACEHOLDER]` | biaya pilot/konsultasi | landing | owner | Ya, bila pilot berbiaya; jika gratis, nyatakan gratis |
+| `[HALAMAN_PRIVASI]` | URL halaman privasi | landing | owner/teknis | Ya, bila FAQ menyebut kebijakan data |
+| `[TARGET — SET BY OWNER]` | target metrik setelah baseline | 09 | owner | Bukan untuk publikasi; untuk perencanaan ukur |
+| `[AMBANG — SET BY OWNER]` | ambang lanjutan/stop | 09 | owner | Bukan untuk publikasi; untuk keputusan fase |
+| `[PLACEHOLDER]` (generik) | tempatkan token spesifik | 04-carousel-5-set (caption Set 5), carousel FAQ | pemasaran/teknis | Ya, ganti dengan token spesifik atau hapus |
+| `[HARGA/OFFER — PLACEHOLDER]` (varian) | gabungan harga + offer | 03-video-15, SPEC-15s, hook #4, carousel FAQ | owner | Ya, bila kedua hal disebut; jika tidak, pilih satu token |
+
+Catatan: tabel ini mencantumkan pemakaian di file konten (`00`–`10` dan `assets/`). Dokumen
+`05-placeholders-and-decisions.md` sendiri, `README.md`, `design-tokens.md`, dan `manifest.yaml`
+menyebut token sebagai dokumentasi/inventaris, bukan sebagai teks konten.
+`[HARGA/OFFER — PLACEHOLDER]` adalah varian gabungan, bukan token ke-15; daftar resmi tetap 14
+(13 spesifik + 1 generik). Token tidak boleh diisi tanpa keputusan owner (`00` §4, `05` aturan).
 
 ---
 

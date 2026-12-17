@@ -1,7 +1,7 @@
 {
-  "fileCount": 1540,
-  "generatedAt": "2026-12-16T15:14:56.995548+00:00",
-  "skillCount": 326,
+  "fileCount": 1541,
+  "generatedAt": "2026-12-17T15:50:14.373785+00:00",
+  "skillCount": 327,
   "skills": {
     "asn/asn-dinas-jurnal": {
       "bundleHash": "b9264429eee5be0d8c5c612a7280af5e1879c83bfaec6cfa21d11e32e21ab101",
@@ -684,10 +684,10 @@
       }
     },
     "devops/niudrive-backup": {
-      "bundleHash": "ac070d06e331a827fcb71e41550df4b083c8cc3b11e0aa6bceb3e264c05be9e2",
+      "bundleHash": "66e4d16e77ed978e70a35859c50b2b1dbc7df3a3ca97354411d9913b8774d55c",
       "domain": "devops",
       "files": {
-        "SKILL.md": "b94db4795041455a57ede1e9c25c8d8babf60f1567f5a9d5062077d182ebd7e6",
+        "SKILL.md": "bf3043750932804fe4fdbd4c57b20001a7975b0fb6b22b3f04c54ddf1ec36eb5",
         "references/stale-ui-triage.md": "8fc0028a0591ebc6d08891bd52dddeb0e72715ab0f69a4d735f3f774ae78fa8a",
         "scripts/delete-drive-files.mjs": "b262b4abb153b1075be7dabd0622f735b127454868d1e8c035618e477df8ab8e"
       }
@@ -3218,6 +3218,13 @@
       "domain": "software-development",
       "files": {
         "SKILL.md": "940f6e6b61e3a7f997cb61b53805ee13c077aa5ac3bfddea9bc71c7bfc440abc"
+      }
+    },
+    "software-development/superagent": {
+      "bundleHash": "f33691feb619b8995af06f6b5f044be7d31b319a76d9e1146ac2063ea3d3d1a3",
+      "domain": "software-development",
+      "files": {
+        "SKILL.md": "75fe0a167523e4710ecf96e2a3703d22b96c0456dd615d59300cb64e0d3465f4"
       }
     },
     "software-development/surgical-refactor": {

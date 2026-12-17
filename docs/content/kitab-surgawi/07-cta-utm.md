@@ -61,9 +61,9 @@ Jangan mengubah campagne di tengah jalan; buat kampanye baru bila perlu.
 
 **Contoh (struktur):**
 ```
-https://niumination.web.id/demo?utm_source=youtube&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=hero-90s
-https://niumination.web.id/kelas?utm_source=instagram&utm_medium=reels&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=kelas-30s
-https://niumination.web.id/kontak?utm_source=tiktok&utm_medium=video&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=video-15-cuaca
+[Landing URL]/demo?utm_source=youtube&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=hero-90s
+[Landing URL]/kelas?utm_source=instagram&utm_medium=reels&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=kelas-30s
+[Landing URL]/kontak?utm_source=tiktok&utm_medium=video&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=video-15-cuaca
 ```
 
 **Link akhir:** `[CTA_LINK — UTM]` di naskah diganti dengan URL final + parameter. Uji di HP dan desktop.

@@ -28,7 +28,7 @@ akhir, plus di caption. Harga selalu `[HARGA — PLACEHOLDER]` sampai owner appr
 | 0:04–0:14 | 10s | Halaman kelas; scroll kurikulum; terminal sederhana; alur input→reasoning→action | `INPUT · REASONING · ACTION` | VO: "Kelas mengajak membaca, menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model lokal sampai agent yang memanggil tool." |
 | 0:14–0:22 | 8s | Kartu modul: fondasi gratis, lanjutan premium; no price | `FONDASI GRATIS · LANJUTAN PREMIUM` | VO: "Fondasi gratis, modul lanjutan berbayar. Belajar aktif, bukan menonton tab menumpuk." |
 | 0:22–0:26 | 4s | Teks batas: bukan jaminan karier; isi premium tidak di spoiler | `BUKAN JAMINAN KARIER` | VO: "Ini program belajar, bukan jaminan karier." |
-| 0:26–0:30 | 4s | End card + CTA | `LIHAT KELAS` | VO: "Lihat kelasnya di niumination.web.id." |
+| 0:26–0:30 | 4s | End card + CTA | `LIHAT KELAS` | VO: "Lihat kelasnya di [CTA_LINK — UTM]." |
 
 **Total:** 30s. Tidak ada tambahan adegan di luar tabel.
 
@@ -50,7 +50,7 @@ terminal, gunakan data fiktif/anonim dan matikan notifikasi.
 > Chatbot menjawab. Agent memanggil alat dan melanjutkan tugas. Kelas mengajak membaca,
 > menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model lokal sampai agent
 > yang memanggil tool. Fondasi gratis, modul lanjutan berbayar. Ini program belajar, bukan
-> jaminan karier. Lihat kelasnya di niumination.web.id.
+> jaminan karier. Lihat kelasnya di [CTA_LINK — UTM].
 
 **Tempo:** ±62 kata → ±24–27 detik pada 140–160 wpm; sisa waktu untuk visual dan jeda.
 

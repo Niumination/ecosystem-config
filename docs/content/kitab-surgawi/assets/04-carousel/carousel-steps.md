@@ -31,7 +31,7 @@ hanya pada ikon/kartu produk.
 ## Slide 2 — Langkah 1
 
 - **Judul:** `Buka pusat produk`
-- **Isi:** `niumination.web.id` → bagian Produk Unggulan.
+- **Isi:** `[CTA_LINK — UTM]` → bagian Produk Unggulan.
 - **Visual:** ilustrasi halaman (mock, bukan tangkapan live jika belum stabil).
 - **Catatan:** jangan tampilkan URL yang 404; gunakan struktur yang sudah disetujui.
 

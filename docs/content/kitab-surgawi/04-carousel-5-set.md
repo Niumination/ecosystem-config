@@ -43,7 +43,7 @@ minimal 4.5:1. Jangan teks di atas foto ramai tanpa lapisan gelap.
 
 **Slide 6 — CTA**
 - Judul: `Coba baca sendiri`
-- Isi: `niumination.web.id` → MATA. CTA: `Lihat demo`.
+- Isi: `[CTA_LINK — UTM]` → MATA. CTA: `Lihat demo`.
 - Visual: tombol konsep + logo.
 
 **Caption:**
@@ -88,7 +88,7 @@ label sponsor."
 
 **Slide 6 — CTA**
 - Judul: `Lihat peta cuacanya`
-- Isi: `niumination.web.id` → Cuaca. CTA: `Buka demo`.
+- Isi: `[CTA_LINK — UTM]` → Cuaca. CTA: `Buka demo`.
 - Visual: tombol konsep + logo.
 
 **Caption:**
@@ -131,7 +131,7 @@ label sponsor."
 
 **Slide 6 — CTA**
 - Judul: `Lihat detail kelas`
-- Isi: `niumination.web.id` → Kelas. CTA: `Lihat kurikulum`.
+- Isi: `[CTA_LINK — UTM]` → Kelas. CTA: `Lihat kurikulum`.
 - Visual: tombol konsep + logo.
 
 **Caption:**
@@ -153,7 +153,7 @@ label sponsor."
 
 **Slide 2 — Langkah 1**
 - Judul: `Buka pusat produk`
-- Isi: `niumination.web.id` → bagian Produk Unggulan.
+- Isi: `[CTA_LINK — UTM]` → bagian Produk Unggulan.
 - Visual: ilustrasi halaman (mock, bukan tangkapan live jika belum stabil).
 
 **Slide 3 — Langkah 2–3**
@@ -221,7 +221,7 @@ label sponsor."
 
 **Slide 7 — CTA & disclaimer**
 - Judul: `Mulai pelan`
-- Isi: `niumination.web.id` · batas: alat bantu, bukan pengganti tenaga profesional.
+- Isi: `[CTA_LINK — UTM]` · batas: alat bantu, bukan pengganti tenaga profesional.
 - Visual: logo + tombol.
 
 **Caption:**

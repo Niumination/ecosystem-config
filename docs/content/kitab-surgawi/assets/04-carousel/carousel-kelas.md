@@ -57,7 +57,7 @@ untuk crop 1:1). Nomor slide kiri bawah.
 ## Slide 6 — CTA
 
 - **Judul:** `Lihat detail kelas`
-- **Isi:** `niumination.web.id` → Kelas. CTA: `Lihat kurikulum`.
+- **Isi:** `[CTA_LINK — UTM]` → Kelas. CTA: `Lihat kurikulum`.
 - **Visual:** tombol konsep + wordmark.
 - **Label:** `SPONSOR: NIUMINATION` (ulang)
 - **Catatan:** URL sebagai teks; link di caption/bio.

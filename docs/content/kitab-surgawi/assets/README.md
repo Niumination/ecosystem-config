@@ -76,7 +76,9 @@ assets/
 Semua angka komersial dan klaim belum disetujui memakai placeholder yang jelas:
 `[HARGA — PLACEHOLDER]`, `[OFFER — PLACEHOLDER]`, `[SYARAT — PLACEHOLDER]`, `[CTA_LINK — UTM]`,
 `[NAMA_PENGUCARA]`, `[TANGGAL]`, `[BUKTI: SUMBER & TANGGAL]`, `[STATUS_DEMO]`,
-`[STATUS SERTIFIKAT — VERIFIKASI]`.
+`[STATUS SERTIFIKAT — VERIFIKASI]`, `[BIAYA — PLACEHOLDER]`, `[HALAMAN_PRIVASI]`,
+`[TARGET — SET BY OWNER]`, `[AMBANG — SET BY OWNER]`, dan `[PLACEHOLDER]` generik.
+Varian gabungan: `[HARGA/OFFER — PLACEHOLDER]`.
 
 Aturan: placeholder tidak boleh muncul di materi final. Jika masih ada, materi belum lolos QC.
 Tidak ada harga/offer yang diinisiasi dalam paket ini.
@@ -91,8 +93,9 @@ tenaga profesional.
 
 - **Belum ada:** file video/audio, thumbnail raster final, SRT, template Figma/Canva, dan URL final.
 - **Belum terbit:** semuanya DRAFT. Tidak ada publish, tidak ada iklan berbayar, tidak ada edit situs.
-- **Belum divalidasi:** URL `niumination.web.id` dan sub-halaman (`/demo`, `/kelas`, `/kontak`)
-  adalah usulan struktur, bukan halaman live yang sudah diuji.
+- **Belum divalidasi:** URL final dan sub-halaman (`/demo`, `/kelas`, `/kontak`) masih
+  placeholder `[CTA_LINK — UTM]` / `[Landing URL — PLACEHOLDER]`; struktur usulan, bukan
+  halaman live yang sudah diuji.
 - **Keputusan owner:** soal lane sponsor (DISETUJUI dengan syarat, D-2026-1217-03), nama pemasok,
   status produk, harga/offer, izin layar/penampilan, akun lead, dan iklan berbayar masih sebagian
   terbuka. Lihat `05-placeholders-and-decisions.md`.
@@ -103,9 +106,22 @@ tenaga profesional.
 ## 6. Verifikasi yang sudah dilakukan
 
 - 21 SVG di-parse sebagai XML well-formed; dimensi sesuai spesifikasi (1280×720 / 1080×1350).
-- Ukuran teks diukur dengan metric font asli (Verdana) dan dicek terhadap batas lebar; judul
-  seragam per blok; tidak ada overflow ke area grafik.
-- Semua SVG di-render ke PNG (1280×720 / 1080×1350) dan tidak kosong.
+- 21/21 SVG punya tepat satu `<title>` dan satu `<desc>` deskriptif (alt text resmi vektor).
+- Footer DRAFT pindah ke baseline 646 (thumbnail) dan 1196 (carousel); keduanya di dalam
+  area aman, dan baseline 1196 masih di dalam batas crop 1:1 1215.
+- Empat thumbnail dan satu slide carousel diperbaiki: teks tidak meluber dari batas aman/kartu
+  (hero-b, MATA 30s, 15s #1, 15s #4; slide 1 carousel 4 dari 1 px ke jarak aman).
+- CTA carousel 4 slide 6 kini catatan penutup (CTA ada di slide 5); carousel 5 slide 7 memuat
+  disclaimer "alat bantu, bukan pengganti tenaga profesional"; kelima slide CTA memakai
+  `[CTA_LINK — UTM]`, bukan URL hardcode.
+- Manifest dan `05-placeholders-and-decisions.md` diselaraskan: 14 token (13 spesifik + 1
+  generik) + 1 varian HARGA/OFFER; daftar placeholder per aset sama dengan token di file
+  asetnya.
+- Ukuran teks diukur dengan metric font asli (Verdana) dan dicek terhadap batas lebar/area aman;
+  judul seragam per blok; tidak ada overflow ke area grafik.
+- SVG awal sudah di-render ke PNG (1280×720 / 1080×1350) dan tidak kosong (catatan paket);
+  revisi ini memverifikasi ulang struktur, dimensi, metadata, dan metrik teks — bukan render
+  PNG baru.
 - Kontras warna dihitung, bukan diestimasi (lihat `design-tokens.md`).
 
 **Belum diverifikasi:** tampilan di browser/Quick Look per platform, ketersediaan font di mesin

@@ -7,8 +7,9 @@ meta:
 
 conventions:
   campaign: "kitab-surgawi-demo-2026q1"  # per 07-cta-utm.md; confirm quarter label before publish
-  base_url: "https://niumination.web.id"  # proposed structure; NOT verified live
+  base_url: "[Landing URL — PLACEHOLDER]"  # proposed structure; NOT verified live
   utm_rules: "lowercase, hyphens, no spaces/PII/tokens; one destination per campaign"
+  placeholder_rule: "placeholders per aset = token yang benar-benar muncul di file aset; script_source bersama tidak menambah token untuk aset yang tidak memakainya."
   claim_limits:
     MATA: "indikasi berbasis data, bukan vonis; verifikasi SPSE/e-kontrak"
     Cuaca: "alat pemantauan/peringatan dini, bukan janji cuaca atau jaminan panen"
@@ -23,6 +24,13 @@ conventions:
     - "[BUKTI: SUMBER & TANGGAL]"
     - "[STATUS_DEMO]"
     - "[STATUS SERTIFIKAT — VERIFIKASI]"
+    - "[BIAYA — PLACEHOLDER]"
+    - "[HALAMAN_PRIVASI]"
+    - "[TARGET — SET BY OWNER]"
+    - "[AMBANG — SET BY OWNER]"
+    - "[PLACEHOLDER]"
+  placeholder_variants:
+    - "[HARGA/OFFER — PLACEHOLDER]"  # gabungan HARGA + OFFER, dipakai di beberapa naskah
 
 assets:
   - id: ks26_hero_90s_niumination
@@ -43,7 +51,13 @@ assets:
       - "01-hero/thumb-hero-a.svg"
       - "01-hero/thumb-hero-b.svg"
       - "01-hero/thumb-hero-c.svg"
-    placeholders: [CTA_LINK, HARGA, NAMA_PENGUCARA, TANGGAL, BUKTI, STATUS_DEMO]
+    placeholders:
+      - "[HARGA — PLACEHOLDER]"
+      - "[CTA_LINK — UTM]"
+      - "[TANGGAL]"
+      - "[STATUS_DEMO]"
+      - "[NAMA_PENGUCARA]"
+      - "[BUKTI: SUMBER & TANGGAL]"
     status: draft-internal-review
 
   - id: ks26_mata_30s_niumination
@@ -62,7 +76,11 @@ assets:
       - {platform: tiktok, format: video, utm_source: tiktok, utm_medium: video}
     thumbnails:
       - "02-video-30s/thumb-mata-30s.svg"
-    placeholders: [CTA_LINK, BUKTI, NAMA_PENGUCARA]
+    placeholders:
+      - "[CTA_LINK — UTM]"
+      - "[BUKTI: SUMBER & TANGGAL]"
+      - "[NAMA_PENGUCARA]"
+      - "[HARGA — PLACEHOLDER]"
     status: draft-internal-review
 
   - id: ks26_cuaca_30s_niumination
@@ -81,7 +99,12 @@ assets:
       - {platform: tiktok, format: video, utm_source: tiktok, utm_medium: video}
     thumbnails:
       - "02-video-30s/thumb-cuaca-30s.svg"
-    placeholders: [CTA_LINK, BUKTI, TANGGAL, STATUS_DEMO]
+    placeholders:
+      - "[CTA_LINK — UTM]"
+      - "[BUKTI: SUMBER & TANGGAL]"
+      - "[TANGGAL]"
+      - "[STATUS_DEMO]"
+      - "[HARGA — PLACEHOLDER]"
     status: draft-internal-review
 
   - id: ks26_kelas_30s_niumination
@@ -100,7 +123,12 @@ assets:
       - {platform: tiktok, format: video, utm_source: tiktok, utm_medium: video}
     thumbnails:
       - "02-video-30s/thumb-kelas-30s.svg"
-    placeholders: [CTA_LINK, HARGA, SYARAT, STATUS_SERTIFIKAT, STATUS_DEMO]
+    placeholders:
+      - "[CTA_LINK — UTM]"
+      - "[HARGA — PLACEHOLDER]"
+      - "[SYARAT — PLACEHOLDER]"
+      - "[STATUS SERTIFIKAT — VERIFIKASI]"
+      - "[STATUS_DEMO]"
     status: draft-internal-review
 
   - id: ks26_15s_mata_niumination
@@ -117,7 +145,8 @@ assets:
       - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
     thumbnails:
       - "03-video-15s/thumb-15s-01-mata.svg"
-    placeholders: [CTA_LINK, BUKTI]
+    placeholders:
+      - "[CTA_LINK — UTM]"
     status: draft-internal-review
 
   - id: ks26_15s_cuaca_niumination
@@ -134,7 +163,8 @@ assets:
       - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
     thumbnails:
       - "03-video-15s/thumb-15s-02-cuaca.svg"
-    placeholders: [CTA_LINK, BUKTI, TANGGAL]
+    placeholders:
+      - "[CTA_LINK — UTM]"
     status: draft-internal-review
 
   - id: ks26_15s_kelas_agent_niumination
@@ -151,7 +181,10 @@ assets:
       - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
     thumbnails:
       - "03-video-15s/thumb-15s-03-kelas-agent.svg"
-    placeholders: [CTA_LINK, HARGA, STATUS_SERTIFIKAT]
+    placeholders:
+      - "[CTA_LINK — UTM]"
+      - "[HARGA — PLACEHOLDER]"
+      - "[STATUS SERTIFIKAT — VERIFIKASI]"
     status: draft-internal-review
 
   - id: ks26_15s_kelas_gratis_niumination
@@ -168,7 +201,9 @@ assets:
       - {platform: facebook, format: reels, utm_source: facebook, utm_medium: reels}
     thumbnails:
       - "03-video-15s/thumb-15s-04-kelas-gratis.svg"
-    placeholders: [CTA_LINK, HARGA, OFFER, SYARAT]
+    placeholders:
+      - "[CTA_LINK — UTM]"
+      - "[HARGA/OFFER — PLACEHOLDER]"
     status: draft-internal-review
 
   - id: ks26_15s_cross_niumination
@@ -187,7 +222,8 @@ assets:
       - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
     thumbnails:
       - "03-video-15s/thumb-15s-05-cross.svg"
-    placeholders: [CTA_LINK, BUKTI]
+    placeholders:
+      - "[CTA_LINK — UTM]"
     status: draft-internal-review
 
   - id: ks26_carousel1_mata_ig
@@ -204,7 +240,9 @@ assets:
     thumbnails:
       - "04-carousel/carousel-1-slide1.svg"
       - "04-carousel/carousel-1-slide6.svg"
-    placeholders: [CTA_LINK]
+    placeholders:
+      - "[CTA_LINK — UTM]"
+      - "[HARGA — PLACEHOLDER]"
     status: draft-internal-review
 
   - id: ks26_carousel2_cuaca_ig
@@ -221,7 +259,10 @@ assets:
     thumbnails:
       - "04-carousel/carousel-2-slide1.svg"
       - "04-carousel/carousel-2-slide6.svg"
-    placeholders: [CTA_LINK, BUKTI, STATUS_DEMO]
+    placeholders:
+      - "[CTA_LINK — UTM]"
+      - "[BUKTI: SUMBER & TANGGAL]"
+      - "[STATUS_DEMO]"
     status: draft-internal-review
 
   - id: ks26_carousel3_kelas_ig
@@ -238,7 +279,12 @@ assets:
     thumbnails:
       - "04-carousel/carousel-3-slide1.svg"
       - "04-carousel/carousel-3-slide6.svg"
-    placeholders: [CTA_LINK, HARGA, SYARAT, STATUS_SERTIFIKAT, STATUS_DEMO]
+    placeholders:
+      - "[CTA_LINK — UTM]"
+      - "[HARGA — PLACEHOLDER]"
+      - "[SYARAT — PLACEHOLDER]"
+      - "[STATUS SERTIFIKAT — VERIFIKASI]"
+      - "[STATUS_DEMO]"
     status: draft-internal-review
 
   - id: ks26_carousel4_steps_ig
@@ -255,7 +301,10 @@ assets:
     thumbnails:
       - "04-carousel/carousel-4-slide1.svg"
       - "04-carousel/carousel-4-slide6.svg"
-    placeholders: [CTA_LINK, SYARAT, STATUS_DEMO]
+    placeholders:
+      - "[CTA_LINK — UTM]"
+      - "[SYARAT — PLACEHOLDER]"
+      - "[STATUS_DEMO]"
     status: draft-internal-review
 
   - id: ks26_carousel5_faq_ig
@@ -274,7 +323,13 @@ assets:
     thumbnails:
       - "04-carousel/carousel-5-slide1.svg"
       - "04-carousel/carousel-5-slide7.svg"
-    placeholders: [CTA_LINK, HARGA, OFFER, SYARAT, STATUS_DEMO]
+    placeholders:
+      - "[CTA_LINK — UTM]"
+      - "[SYARAT — PLACEHOLDER]"
+      - "[STATUS_DEMO]"
+      - "[PLACEHOLDER]"
+      - "[HARGA/OFFER — PLACEHOLDER]"
+      - "[HARGA — PLACEHOLDER]"
     status: draft-internal-review
 
 svg_inventory:
@@ -302,7 +357,7 @@ svg_inventory:
     - {path: "04-carousel/carousel-5-slide1.svg", canvas: "1080x1350", purpose: "Carousel 5, slide 1"}
     - {path: "04-carousel/carousel-5-slide7.svg", canvas: "1080x1350", purpose: "Carousel 5, slide 7 (CTA & disclaimer)"}
 
-  note: "All SVGs are DRAFT v01, text-based, no external assets, no animation. Convert text to outlines and export only after owner review."
+  note: "Seluruh 21 SVG adalah DRAFT v01, teks-based, tanpa aset eksternal, tanpa animasi, dan memakai satu <title> serta satu <desc>. Footer DRAFT berada di dalam area aman (baseline thumbnail 646; carousel 1196, masih di dalam batas crop 1:1 1215). Konversi teks ke outline dan ekspor hanya setelah review owner."
 
 link_map:
   status: "NOT live/verified"
@@ -312,7 +367,7 @@ link_map:
     /kelas: "Class"
     /faq: "FAQ and limits"
     /kontak: "Pilot/lead form"
-  example: "https://niumination.web.id/demo?utm_source=youtube&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=hero-90s"
+  example: "[Landing URL — PLACEHOLDER]/demo?utm_source=youtube&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=hero-90s"
 
 open_decisions:
   - "Sponsor/supplier name and authorized spokesperson"

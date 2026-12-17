@@ -60,7 +60,7 @@ area crop kritis.
 ## Slide 6 — CTA
 
 - **Judul:** `Coba baca sendiri`
-- **Isi:** `niumination.web.id` → MATA. CTA: `Lihat demo`.
+- **Isi:** `[CTA_LINK — UTM]` → MATA. CTA: `Lihat demo`.
 - **Visual:** tombol konsep + logo/wordmark.
 - **Label:** `SPONSOR: NIUMINATION` (ulang di slide ini)
 - **Catatan:** URL ditampilkan sebagai teks; link aktif di caption/bio, bukan di gambar.

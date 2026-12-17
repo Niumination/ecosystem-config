@@ -62,6 +62,10 @@ Semua kontras di bawah dihitung dengan formula WCAG 2.x (sRGB), bukan perkiraan.
 
 **Spasi:** basis 8px. Jarak antar blok 32/48/64px. Jangan menempelkan teks ke tepi.
 
+**Footer DRAFT:** baseline teks `DRAFT v01` harus di dalam area aman — thumbnail ≤ y 656,
+carousel ≤ y 1270, dan untuk varian 1:1 carousel ≤ y 1215 (garis crop). Jangan menaruh
+teks penting di zona crop/bleed. Draf v01 memakai baseline 646 (thumbnail) dan 1196 (carousel).
+
 ---
 
 ## 4. Aturan teks
@@ -81,6 +85,8 @@ Semua kontras di bawah dihitung dengan formula WCAG 2.x (sRGB), bukan perkiraan.
 - Kontras teks ≥ 4.5:1 (normal), ≥ 3:1 (teks besar ≥ 24px / 18.66px bold).
 - Subtitle burned-in untuk Reels/TikTok; SRT terpisah untuk YouTube/Facebook bila tersedia.
 - Alt text untuk setiap gambar/carousel; deskripsi selengkap mungkin, tanpa "image of".
+- Setiap SVG wajib punya tepat satu `<title>` dan satu `<desc>` yang deskriptif; metadata
+  itu adalah alt text resmi untuk aset vektor. Jangan menyimpan alt text hanya di dokumen.
 - Tanpa kedipan/flash > 3 Hz; transisi maksimum 8-frame crossfade atau hard cut on beat.
 - Informasi tidak hanya melalui audio; teks menyampaikan label sponsor dan batas klaim.
 - Uji di HP 360px wide dan jaringan lambat; cek subtitel tidak menutupi CTA/aksi.

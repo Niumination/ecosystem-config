@@ -63,7 +63,7 @@ Jangan teks di atas foto ramai tanpa lapisan gelap.
 ## Slide 7 — CTA & disclaimer
 
 - **Judul:** `Mulai pelan`
-- **Isi:** `niumination.web.id` · batas: alat bantu, bukan pengganti tenaga profesional.
+- **Isi:** `[CTA_LINK — UTM]` · batas: alat bantu, bukan pengganti tenaga profesional.
 - **Visual:** logo/wordmark + tombol.
 - **Label:** `SPONSOR: NIUMINATION` (ulang)
 - **Catatan:** disclaimer wajib terlihat; jangan sembunyikan di slide terakhir saja tanpa caption.

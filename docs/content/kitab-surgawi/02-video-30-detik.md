@@ -35,13 +35,13 @@ selalu `[HARGA — PLACEHOLDER]` sampai owner approve.
 | 0:04–0:12 | Layar MATA: kartu indikasi D2 konsentrasi; zoom ke angka dan porsi | `D2 · KONSENTRASI PENYEDIA` | "MATA membaca pengumuman pengadaan dan menandai pola konsentrasi penyedia, plus riwayat vendor." |
 | 0:12–0:18 | Klik kartu → detail paket → tautan sumber | `BISA DIBUKA KE SUMBER` | "Setiap angka bisa dibuka lagi ke sumbernya, jadi Anda bisa memeriksa sendiri." |
 | 0:18–0:24 | Teks batas: indikasi, bukan vonis; ikon SPSE/e-kontrak | `INDIKASI, BUKAN VONIS` | "Tapi ini indikasi, bukan vonis. Verifikasi di SPSE atau e-kontrak." |
-| 0:24–0:30 | End card: logo + CTA | `COBA MATA` | "Coba MATA di niumination.web.id." |
+| 0:24–0:30 | End card: logo + CTA | `COBA MATA` | "Coba MATA di [CTA_LINK — UTM]." |
 
 **VO penuh:**
 > Satu vendor menang banyak paket. Apakah itu wajar? MATA membaca pengumuman pengadaan dan
 > menandai pola konsentrasi penyedia, plus riwayat vendor. Setiap angka bisa dibuka lagi ke
 > sumbernya, jadi Anda bisa memeriksa sendiri. Tapi ini indikasi, bukan vonis. Verifikasi di
-> SPSE atau e-kontrak. Coba MATA di niumination.web.id.
+> SPSE atau e-kontrak. Coba MATA di [CTA_LINK — UTM].
 
 **Caption:**
 > SPONSOR: Niumination. MATA membantu menandai pola dalam pengumuman pengadaan publik; ini
@@ -94,13 +94,13 @@ catat tanggal. Ketersediaan sumber data (mis. IMERG/Earthdata) perlu dicek sebel
 | 0:04–0:14 | Halaman kelas; scroll kurikulum; terminal sederhana; alur input→reasoning→action | `INPUT · REASONING · ACTION` | "Kelas mengajak membaca, menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model lokal sampai agent yang memanggil tool." |
 | 0:14–0:22 | Kartu modul: fondasi gratis, lanjutan premium; no price | `FONDASI GRATIS · LANJUTAN PREMIUM` | "Fondasi gratis, modul lanjutan berbayar. Belajar aktif, bukan menonton tab menumpuk." |
 | 0:22–0:26 | Teks batas: bukan jaminan karier; isi premium tidak di spoiler | `BUKAN JAMINAN KARIER` | "Ini program belajar, bukan jaminan karier." |
-| 0:26–0:30 | End card + CTA | `LIHAT KELAS` | "Lihat kelasnya di niumination.web.id." |
+| 0:26–0:30 | End card + CTA | `LIHAT KELAS` | "Lihat kelasnya di [CTA_LINK — UTM]." |
 
 **VO penuh:**
 > Chatbot menjawab. Agent memanggil alat dan melanjutkan tugas. Kelas mengajak membaca,
 > menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model lokal sampai agent
 > yang memanggil tool. Fondasi gratis, modul lanjutan berbayar. Ini program belajar, bukan
-> jaminan karier. Lihat kelasnya di niumination.web.id.
+> jaminan karier. Lihat kelasnya di [CTA_LINK — UTM].
 
 **Caption:**
 > SPONSOR: Niumination. Kelas "AI Agent Self-Host" adalah program belajar docs-driven; fondasi

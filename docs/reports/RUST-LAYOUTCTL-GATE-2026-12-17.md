@@ -1,60 +1,100 @@
-# layoutctl 0–30 gate — 2026-12-17
+# layoutctl 0–30 gate — 2026-12-17 (updated)
 
 Spike: `layoutctl` (deterministic JSON-fixture → layout-plan over `hypr-rust-layout-core`).
 Workspace: `/Users/zaryu/.hermes/cache/scratch/rust-pilot-20261217` (scratch clone, not production).
-No commit, no push, no production repo change, no web/UI migration.
+No commit, no push, no production source change, no web/UI migration.
 
 Host: macOS 26.7.1, **x86_64** (Intel), rustc/cargo 1.98.1 (Homebrew).
-Isolation: an extra rustup 1.29.4 + toolchain 1.98.1 was installed only under
-`/Users/zaryu/.hermes/cache/scratch/rustup-env` (`RUSTUP_HOME`/`CARGO_HOME`), so
-`~/.cargo` and `~/.rustup` were not touched. The isolated toolchain was for this
-run only and is not currently present under `scratch/rustup-env`; the host
-toolchain remains 1.98.1-x86_64-apple-darwin.
+Isolation: cross builds use a separate rustup 1.98.1 + toolchain under
+`/Users/zaryu/.hermes/cache/scratch/rustup-env2` (`RUSTUP_HOME`) and
+`/Users/zaryu/.hermes/cache/scratch/cargo-env2`; `~/.cargo` and `~/.rustup` were not
+modified. The isolated toolchain is for this run only. Host builds must run with the
+isolated vars unset (`env -u RUSTUP_HOME -u CARGO_HOME -u DYLD_LIBRARY_PATH
+PATH=/usr/local/bin:/usr/bin:/bin`); otherwise the shell leaks the cross toolchain
+into host builds (this caused one aborted test run, re-run clean).
+
+Updated after: Windows GNU link success, repaired MinGW toolchain, and a recorded
+30-run startup harness. All numbers below were produced in this session unless marked
+"prior".
 
 ## 1. Current results
 
-| Check | Command | Result |
+| Check | Command / artifact | Result |
 | --- | --- | --- |
-| Unit + CLI tests | `cargo test --workspace` | **52 passed / 0 failed** (29 `layout-core` unit + 23 `layoutctl` black-box) |
+| Unit + CLI tests | `cargo test --workspace` (clean env) | **52 passed / 0 failed** (29 `layout-core` + 23 `layoutctl`) |
 | Format | `cargo fmt --all -- --check` | exit 0, clean |
 | Lints | `cargo clippy --workspace --all-targets -- -D warnings` | exit 0, no warnings |
-| Clean release build | `cargo clean && cargo build --release --workspace` | exit 0, 43 s |
-| Host binary | `target/release/layoutctl` | x86_64 Mach-O, **1,191,944 B** |
-| arm64 release | `cargo build --release --target aarch64-apple-darwin` | exit 0, **1,183,232 B** |
-| Windows check | `cargo check --target x86_64-pc-windows-gnu` | exit 0 |
-| Windows release | `cargo build --release --target x86_64-pc-windows-gnu` | **exit 101** — missing `x86_64-w64-mingw32-dlltool` (see §2) |
+| Host release | `target/release/layoutctl` | x86_64 Mach-O, **1,191,944 B**, sha256 `e336e8764e8e26ddd9a8e2bbf1b86e38c07902e7220cd157ec9071bdc511ee5d`; incremental build 0.17 s (prior clean build 43 s) |
+| arm64 release (clean, isolated toolchain) | `target/.../aarch64-apple-darwin/release/layoutctl` | arm64 Mach-O, **1,248,552 B**, sha256 `22c76790945fbaf92b9a5e3f0f433bb2a8a94343b9b847338bf8d3c5e3df8449`; build warning: `stripping debug info with rust-objcopy failed: SIGABRT` (unstripped; prior stripped build was 1,183,232 B / `273605aa…`) |
+| Windows GNU release (repaired toolchain) | `target/x86_64-pc-windows-gnu/release/layoutctl.exe` | **exit 0**, PE32+ console x86-64, **2,490,282 B**, sha256 `8d0ada898395984082440e1f0800f5577f70ddcab0cb009391f90a22df855061`; **not executed** (no Windows runtime/wine) |
+| Startup harness, direct exec | 30 measured + 3 warmup per case | all cases exit-code-correct and byte-deterministic; medians 10.428–10.834 ms (see §4) |
+| Startup harness, `cargo run` | 30 measured + 3 warmup per case | all cases pass; medians 122.635–131.213 ms (see §4) |
 
 Test count delta vs the 49/49 baseline: **+3 black-box tests** (fixture coverage),
-same 29 core unit tests.
+same 29 core unit tests. No `layoutctl` source change was needed for this session's
+gates; the 52/52 result is re-verified.
 
-## 2. Cross-platform status
+## 2. Cross-platform status and toolchain repair
 
-Initial state: Homebrew rustc ships **only** `x86_64-apple-darwin` std; `rustup`
-is not installed, so cross targets were unavailable. First attempts for
-`x86_64-pc-windows-msvc`, `x86_64-pc-windows-gnu`, `aarch64-apple-darwin` and
-`aarch64-pc-windows-msvc` failed with `E0463: can't find crate for 'std'/'core'`
-("target may not be installed"). After installing the isolated toolchain and
-targets `aarch64-apple-darwin` + `x86_64-pc-windows-gnu`:
+Initial state: Homebrew rustc ships only `x86_64-apple-darwin` std; the isolated
+toolchain supplied `aarch64-apple-darwin` + `x86_64-pc-windows-gnu` std.
 
 | Target | `cargo check` | `cargo build --release` | Executed? |
 | --- | --- | --- | --- |
-| `x86_64-apple-darwin` (host) | OK | OK, 1,191,944 B | Yes (all tests) |
-| `aarch64-apple-darwin` | OK | OK, 1,183,232 B | **No** — exit 126 `Bad CPU type in executable` (Intel host; no arm64 runtime/Rosetta) |
-| `x86_64-pc-windows-gnu` | OK | **FAIL at link**: `error calling dlltool 'x86_64-w64-mingw32-dlltool': No such file or directory` (fails while building `windows-sys` import libs) | No (no exe produced) |
-| `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc` | not attempted | not attempted | No MSVC/linker toolchain |
+| `x86_64-apple-darwin` (host) | OK | OK, 1,191,944 B | Yes (all tests/harness) |
+| `aarch64-apple-darwin` | OK | OK, 1,248,552 B (unstripped, see §1) | **No** — exit 126 `Bad CPU type in executable` (Intel host; no arm64 runtime/Rosetta) |
+| `x86_64-pc-windows-gnu` | OK | **OK after toolchain repair**, 2,490,282 B PE32+ | No — no Windows runtime/wine; link/PE headers verified |
+| `x86_64-pc-windows-msvc`, `aarch64-pc-windows-msvc` | not attempted | not attempted | No MSVC/linker toolchain; CI untested |
 
-Interpretation: the code **compiles** for both non-host targets; the arm64
-**link** succeeds, Windows **link** does not, and no non-host binary has been
-**executed**. `x86_64-pc-windows-gnu` is the feasible Windows target here
-(`x86_64-pc-windows-msvc` would need an MSVC toolchain). Installing
-`brew install mingw-w64` would unblock the Windows link; it was not installed
-to avoid changing the host environment, and a Windows exe still could not be
-run without wine.
+### 2.1 Windows: what was needed
+
+1. Obtained the Homebrew `mingw-w64` 14.0.0_3 sonoma (x86_64) bottle
+   (sha256 `623551323695d700a811c0243cba59cfff7d31a9e42f66ae02cf7d84b9cbcb00`,
+   361,002,544 B) and extracted it to
+   `scratch/mingw-root2/14.0.0_3` (verified against the bottle manifest). No
+   `brew install` of the formula was required; the bottle stays in scratch.
+2. The bottle's `toolchain-x86_64/x86_64-w64-mingw32/lib/crt2.o` is **corrupt**:
+   its symbol string-table length field is `0x20000` (131,072) while the file ends
+   after the following section-name table (~2.8 KB), so the symbol string data is
+   missing. Both BFD and LLD reject it
+   (`bad string table size 131072`, `string table empty`), so every final link fails
+   on `crt2.o`.
+3. Rebuilt the startup object from the matching mingw-w64-crt v14.0.0 source:
+   `crt/crtexe.c` with `-D_SYSCRT=1` and the mingw/source include paths
+   (10,000 B object, defines `mainCRTStartup`), and replaced the scratch copy of
+   `crt2.o`. A trivial C program then linked to a PE32+ exe, and `layoutctl` linked.
+4. The bottle's tools carried unrelocated `@@HOMEBREW_PREFIX@@` dylib paths
+   (zstd, isl, libmpc, mpfr, gmp). The scratch copy was patched to `/usr/local/opt/...`
+   (21 toolchain binaries + 12 sysroot binaries); `isl`/`libmpc`/`mpfr` were installed
+   via Homebrew (gmp/zstd already present). `windows-sys` import libs were generated
+   with an `llvm-dlltool` shim; the final link used the patched GCC 16.2.0/ld.
+5. Build invocation (isolated cargo + mingw PATH):
+   `cargo build --release --target x86_64-pc-windows-gnu --workspace` → exit 0.
+   Imports observed: KERNEL32, USERENV, WS2_32, api-ms-win-crt-*, bcryptprimitives,
+   ntdll.
+
+**Reproducibility caveat:** a stock, untouched mingw-w64 bottle still fails at the
+corrupt `crt2.o`; the Windows link result depends on the documented scratch repair
+(rebuild `crt2.o` + patch dylib paths). It is not a clean `brew install` + `cargo`
+result. Windows **runtime** execution remains unverified (no Windows/wine here);
+the gate condition was build/link, which is satisfied.
+
+### 2.2 arm64 execution: UNCHECKED
+
+The arm64 binary is a valid arm64 Mach-O, but this Intel host cannot execute it:
+`./target/aarch64-apple-darwin/release/layoutctl --version` → exit 126
+`Bad CPU type in executable`. No `qemu-aarch64`/`qemu-aarch64-static`/
+`qemu-system-aarch64` is installed; qemu user-mode emulates Linux ELF, not macOS
+Mach-O, and a `qemu-system-aarch64` macOS guest is not a valid smoke test here.
+There is no arm64 hardware/VM on this host. Therefore arm64 execution is
+**UNCHECKED with exact reason**, not a pass.
 
 CI note: `.github/workflows/ci.yml` is macOS-only (fmt/clippy/test + macOS
 packaging); there is no cross-target job, so cross builds are not protected in CI.
 
 ## 3. Fixture coverage (7 files: 5 valid, 2 negative)
+
+Unchanged from the prior report; re-verified by the 52/52 suite.
 
 | Fixture | Covers | Expected / observed |
 | --- | --- | --- |
@@ -62,114 +102,173 @@ packaging); there is no cross-target job, so cross builds are not protected in C
 | `dialogs-and-exclusions.json` | roles, dialog policy, own/system/desktop exclusions, `can_move`/`can_focus` false, `--include-dialogs` | exit 0; 2 placed / 5 excluded by default; 3 placed with `--include-dialogs` |
 | `min-size-exceeds-bounds.json` | minimum larger than work area, cap + `available_width/height` diagnostic | exit 0, monocle rect `(12,12,1896,1056)`, diagnostic `min_size_exceeds_bounds` |
 | `rows-clamped.json` | `min_size_clamped` diagnostic, row layout with clamping | exit 0, 1 diagnostic, exact rects |
-| `three-windows.json` (**new**) | 3-window BSP determinism (3 runs byte-identical), focused master, containment in work area, pairwise non-overlap, zero exclusions/diagnostics | exit 0, order `[2,1,3]`, counts `3/0/0`; rects `(12,36,1258.667,500)`, `(12,544,1258.667,500)`, `(1278.667,36,629.333,1008)` |
-| `multi-display-unsupported.json` (**new, negative**) | schema `layout-fixture/v2` with two displays is **rejected**, not silently reduced to one display | exit 3, `fixture_schema`, message names v2 vs v1 |
-| `error-duplicate-window-ids.json` (**new, negative**) | duplicate window id end-to-end without temp files | exit 4, `duplicate_window_id`, window 7 |
+| `three-windows.json` | 3-window BSP determinism (3 runs byte-identical), focused master, containment in work area, pairwise non-overlap, zero exclusions/diagnostics | exit 0, order `[2,1,3]`, counts `3/0/0`; rects `(12,36,1258.667,500)`, `(12,544,1258.667,500)`, `(1278.667,36,629.333,1008)` |
+| `multi-display-unsupported.json` (negative) | schema `layout-fixture/v2` with two displays is **rejected**, not silently reduced | exit 3, `fixture_schema`, message names v2 vs v1 |
+| `error-duplicate-window-ids.json` (negative) | duplicate window id end-to-end without temp files | exit 4, `duplicate_window_id`, window 7 |
 
-Tooling change required to make the v2 case honest: `fixture.rs` now parses a
-header (`schema`) before the strict v1 deserialize, so a v2 file yields
-`fixture_schema` instead of the misleading `fixture_parse: unknown field
-'displays'`. `validate` keeps a defense-in-depth schema check. Cost: host binary
-+5,400 B (+0.45%). The earlier `serde_json::Value` pre-check was rejected because
-it added ~49 KB; the header-only two-pass parse avoids that.
+Tooling change from the prior run: `fixture.rs` parses a header (`schema`) before the
+strict v1 deserialize, so v2 yields `fixture_schema` instead of a misleading unknown
+field; `validate` keeps defense-in-depth. Cost: host binary +5,400 B (+0.45%).
 
-## 4. Baseline comparison method
+## 4. Startup harness (recorded)
 
-- Clean build: `cargo clean`, then `cargo build --release --workspace`; wall time
-  with `date +%s` before/after; size with `ls -l`; arch with `file`.
-- Startup: 30 sequential executions per case with `python3 subprocess` +
-  `time.perf_counter`, report **median/min/max**; cases: `--version`,
-  `basic-two-windows`, `three-windows`, `dialogs-and-exclusions`.
-- Cross targets: isolated rustup cargo (`$CARGO_HOME/bin/cargo`) with
-  `--target`, `check` first and `build --release` where a linker exists.
-- Baseline figures from the handoff: 49/49 tests, 1,186,544 B, 0.0365 s median.
+New harness: `scripts/startup-harness.py` (scratch). It executes the **absolute
+binary directly** (no shell, no cargo), discards 3 warmup runs, then measures 30
+sequential runs per case with `time.perf_counter` around `subprocess.run`. It records
+per-case median/min/max/mean/p95, every exit code, stdout/stderr SHA-256, one
+representative output, host `uname`/loadavg, binary size/SHA, and the full sample
+list. JSON: `docs/reports/startup-harness-direct-2026-12-17.json` and
+`...-cargo-run-2026-12-17.json`.
 
-Comparison:
+Cases: `--version`, `basic-two-windows`, `three-windows`,
+`dialogs-and-exclusions` (exit 0), `multi-display-unsupported` (exit 3),
+`error-duplicate-window-ids` (exit 4).
 
-| Metric | Baseline | Current | Delta |
-| --- | --- | --- | --- |
-| Tests | 49 passed | 52 passed | +3 |
-| Release binary (x86_64) | 1,186,544 B | 1,191,944 B | +5,400 B (+0.45%) |
-| Startup, `--version` (median of 30) | 0.0365 s (prior figure) | 0.0089 s (min 0.0084 / max 0.0193) | not comparable — see below |
-| Startup, fixture run (median of 30) | not recorded | 0.0082–0.0089 s | — |
+Direct exec (host loadavg 2.98/2.38/3.28; binary 1,191,944 B, sha `e336e876…`):
 
-Startup caveat: the prior 0.0365 s was **not reproducible** with direct execution
-(0.0082–0.0089 s). `cargo run --release` measures 0.146–0.164 s (cargo overhead),
-which is a different harness. The prior measurement conditions (direct vs
-`cargo run`, host load, warm/cold cache) were not recorded, so this is **not**
-evidence of a regression; the harness must be fixed before startup is gated.
-Clean build time also varied (137 s in an earlier clean, 43 s in the final clean),
-so build time is not a stable gate metric.
+| Case | Median | Min | Max | Exit | Deterministic |
+| --- | ---: | ---: | ---: | --- | --- |
+| `--version` | 10.428 ms | 10.183 | 11.651 | 0 | yes |
+| `basic-two-windows` | 10.679 ms | 10.344 | 27.684 | 0 | yes |
+| `three-windows` | 10.834 ms | 10.330 | 12.836 | 0 | yes |
+| `dialogs-and-exclusions` | 10.537 ms | 10.246 | 11.702 | 0 | yes |
+| `multi-display-unsupported` | 10.487 ms | 10.216 | 11.125 | 3 | yes |
+| `error-duplicate-window-ids` | 10.512 ms | 10.332 | 11.483 | 4 | yes |
+
+`cargo run --release --quiet` (host loadavg 5.17/3.63/3.64; same binary):
+
+| Case | Median | Min | Max | Exit | Deterministic |
+| --- | ---: | ---: | ---: | --- | --- |
+| `--version` | 130.339 ms | 122.995 | 161.478 | 0 | yes |
+| `basic-two-windows` | 122.635 ms | 115.496 | 152.725 | 0 | yes |
+| `three-windows` | 124.034 ms | 117.906 | 178.213 | 0 | yes |
+| `dialogs-and-exclusions` | 131.213 ms | 120.293 | 156.293 | 0 | yes |
+| `multi-display-unsupported` | 123.733 ms | 118.392 | 155.000 | 3 | yes |
+| `error-duplicate-window-ids` | 123.955 ms | 116.090 | 133.936 | 4 | yes |
+
+Interpretation / caveats:
+
+- The ~10.2–10.4 ms floor is mostly **harness + fork/exec** (Python
+  `subprocess.run`), not pure binary startup; it cannot resolve sub-millisecond
+  differences. Use it for regression trends, not as an absolute startup SLA.
+- The one 27.684 ms basic-two-windows sample is an outlier; median/min are stable.
+- `cargo run` medians (~123–131 ms) are cargo wrapper overhead, consistent in
+  magnitude with the prior 146–164 ms figure.
+- The prior 0.0365 s was not reproducible with direct exec; the prior 0.0089 s was
+  measured under different conditions (different harness/host load). These new
+  numbers are the recorded baseline with the harness fixed; they are **not**
+  comparable to either prior figure without the harness/load metadata.
+- Clean build time is not a stable gate metric (prior clean 43 s; this session's
+  incremental host rebuild 0.17 s).
 
 ## 5. Go/no-go for the 30-day gate
 
-**CONDITIONAL GO** for continued 0–30 day work on the spike, with three gates:
+| Gate | Status | Evidence / blocker |
+| --- | --- | --- |
+| 1. Windows link (linked exe, not just `check`) | **PASS** | exit 0, 2,490,282 B PE32+ exe; caveat: stock bottle `crt2.o` corrupt, scratch repair required; not executed on Windows |
+| 2. arm64 execution (run the arm64 binary) | **UNCHECKED / BLOCKED** | exit 126 `Bad CPU type`; Intel host, no arm64 runtime/VM, no applicable qemu |
+| 3. Measurement harness (direct vs cargo run, host, warmup, samples) | **PASS** | 30+3 per case, direct and cargo-run, exit codes/determinism/medians in JSON |
 
-1. **Windows link**: install/use a MinGW toolchain (`brew install mingw-w64` or
-   equivalent) and produce a linked Windows exe; a `cargo check` pass is not
-   enough for a platform claim.
-2. **arm64 execution**: run the arm64 macOS binary on an arm64 host (or an
-   explicit emulator/CI runner) and record a smoke test; this Intel host cannot
-   execute it (exit 126).
-3. **Measurement harness**: record direct-binary vs `cargo run`, host, warmup and
-   sample count before comparing startup numbers.
+**CONDITIONAL GO** for continued 0–30 day spike work, with two caveats:
 
-Do not start native OS integration (AX/Win32 adapters) until 1–2 produce executed
-evidence. The fixture/CLI/core logic itself is green: determinism, exit codes
-2/3/4/70, exclusion policy, clamp diagnostics, and negative inputs are covered.
+1. Do **not** start native OS integration (AX/Win32 adapters) until arm64 executes on
+   arm64 hardware/CI or an explicit macOS arm64 runtime/VM is provided. Windows
+   build/link is available, but Windows runtime execution is also unverified; add a
+   Windows smoke test (wine or a Windows runner) if the gate requires runtime evidence.
+2. Treat the Windows link result as **repair-dependent**: document the `crt2.o`
+   rebuild/dylib-path patches in any reproducible build recipe, or the stock bottle
+   will fail again.
 
-No-go triggers: any silent acceptance of multi-display input; presenting clamp
-overlap as guaranteed non-overlap; changing the fixture schema without a v2
-migration path; or shipping a cross-platform claim based on `cargo check` only.
+No-go triggers unchanged: silent acceptance of multi-display input; presenting clamp
+overlap as guaranteed non-overlap; changing the fixture schema without a v2 migration
+path; shipping a cross-platform claim based on `cargo check` only.
 
 ## 6. Risks
 
-- **Single-display design**: `layout-core` and the fixture schema are single-display.
-  Multi-monitor needs a v2 schema plus per-display planning; the new negative
-  fixture makes the current refusal explicit instead of invisible.
-- **Unlinked/unexecuted targets**: Windows link blocked by missing `dlltool`;
-  arm64 built but not runnable on this Intel host. Neither is a runtime claim.
-- **Clamp overlap**: `min_size_clamped` can overlap neighbours by design; the
-  spike reports it, it does not resolve it (executor responsibility, documented).
-- **Negative fixtures in `fixtures/`**: a glob like `fixtures/*.json` now includes
-  exit-3/exit-4 inputs. The README example was changed to an explicit valid list;
-  future tooling must not glob the directory blindly.
-- **Baseline harness gap**: prior 0.0365 s is unreproduced; startup comparisons
-  are not yet trustworthy.
-- **Dirty tree**: `Cargo.toml`/`Cargo.lock` were already modified before this
-  task (workspace member + lock) and `crates/layoutctl/` is untracked; nothing
-  was committed. Review before any commit.
+- **Stock bottle `crt2.o` corruption** (x86_64 and i686): the Windows build depends
+  on rebuilding that object in the scratch toolchain. A clean user environment will
+  reproduce the old exit 101 unless the repair is applied. This is the main
+  reproducibility blocker.
+- **Unlinked/unexecuted targets**: arm64 is built but not runnable here (exit 126);
+  Windows is linked but not executed. Neither is a runtime claim.
+- **Harness floor/overhead**: direct ~10.4 ms includes Python subprocess overhead;
+  absolute startup is not isolated. Load varied 2.4–5.2 between runs; JSON records
+  loadavg. One outlier (27.684 ms) does not affect medians.
+- **Single-display design**: `layout-core`/fixture schema are single-display; the
+  negative fixture makes refusal explicit.
+- **Clamp overlap**: `min_size_clamped` can overlap neighbours by design; reported,
+  not resolved (executor responsibility).
+- **Negative fixtures in `fixtures/`**: a blind glob now includes exit-3/exit-4 inputs;
+  README uses an explicit valid list.
+- **Dirty tree**: `Cargo.toml`/`Cargo.lock` were already modified before this task
+  (workspace member + lock) and `crates/layoutctl/` is untracked; nothing committed.
+  Review before any commit.
 
-## 7. Files changed (scratch clone only)
+## 7. Files changed
 
-- `crates/layoutctl/src/fixture.rs` — schema header pre-check, defense-in-depth
-  `validate`, comment explaining the v2 classification fix.
-- `crates/layoutctl/tests/cli.rs` — 3 new tests + rect overlap/containment
-  helpers.
-- `crates/layoutctl/README.md` — fixture list (7), test count 23, structure,
-  explicit valid-fixture example, multi-display rejection noted.
-- New: `crates/layoutctl/fixtures/three-windows.json`
-- New: `crates/layoutctl/fixtures/multi-display-unsupported.json`
-- New: `crates/layoutctl/fixtures/error-duplicate-window-ids.json`
-- New: `docs/reports/RUST-LAYOUTCTL-GATE-2026-12-17.md` (this report)
+Scratch clone (not production source):
+- `scripts/startup-harness.py` — new 30+3 direct-exec / cargo-run harness with JSON
+  records, exit-code and determinism checks.
+- `docs/reports/startup-harness-direct-2026-12-17.json`,
+  `docs/reports/startup-harness-cargo-run-2026-12-17.json` — raw samples/metadata.
+- `docs/reports/RUST-LAYOUTCTL-GATE-2026-12-17.md` — this report (scratch copy
+  synced from the production report).
+- Scratch toolchain artifacts (not repo, not committed): `mingw-root2` (bottle
+  extraction), `mingw-bin/x86_64-w64-mingw32-dlltool` (llvm-dlltool shim),
+  `rustup-env2`/`cargo-env2` (isolated 1.98.1 + targets), `mingw-src`
+  (mingw-w64-crt v14.0.0 source), rebuilt `crt2.o` inside the scratch toolchain,
+  verified bottle tarball. `~/.cargo`/`~/.rustup` untouched; Homebrew
+  `isl`/`libmpc`/`mpfr` installed and `brew install lld` attempted/failed (no change).
+
+Production repo: this report file (tracked doc) updated; **no commit/push**, no
+`layoutctl` source change, no web/UI change.
 
 ## 8. Verification commands (verbatim, final)
 
 ```sh
 cd /Users/zaryu/.hermes/cache/scratch/rust-pilot-20261217
-cargo fmt --all -- --check                       # exit 0
-cargo clippy --workspace --all-targets -- -D warnings   # exit 0
-cargo test --workspace                           # 29 + 23 passed, 0 failed
-cargo clean && cargo build --release --workspace # exit 0, 43 s
-ls -l target/release/layoutctl                   # 1,191,944 B, x86_64
-./target/release/layoutctl crates/layoutctl/fixtures/three-windows.json   # exit 0
-./target/release/layoutctl crates/layoutctl/fixtures/multi-display-unsupported.json # exit 3
-./target/release/layoutctl crates/layoutctl/fixtures/error-duplicate-window-ids.json # exit 4
 
-# cross (isolated rustup in scratch/rustup-env)
-cargo check --target aarch64-apple-darwin --workspace                    # exit 0
-cargo build --release --target aarch64-apple-darwin --workspace          # exit 0, 1,183,232 B
-./target/aarch64-apple-darwin/release/layoutctl --version                # exit 126 Bad CPU type
-cargo check --target x86_64-pc-windows-gnu --workspace                   # exit 0
-cargo build --release --target x86_64-pc-windows-gnu --workspace         # exit 101, dlltool missing
+# Host tests/build (clean env; do not leak the isolated cross toolchain)
+E="env -u RUSTUP_HOME -u CARGO_HOME -u DYLD_LIBRARY_PATH PATH=/usr/local/bin:/usr/bin:/bin"
+$E /usr/local/bin/cargo test --workspace                 # 29 + 23 passed, 0 failed
+$E /usr/local/bin/cargo build --release --workspace      # 1,191,944 B, sha e336e876…
+
+# fmt/clippy (isolated 1.98.1 cargo + its rustup home; same compiler version)
+export RUSTUP_HOME=/Users/zaryu/.hermes/cache/scratch/rustup-env2
+TCB=/Users/zaryu/.hermes/cache/scratch/rustup-env2/toolchains/1.98.1-x86_64-apple-darwin
+export PATH="$TCB/bin:/usr/local/bin:/usr/bin:/bin"
+env -u CARGO_HOME -u DYLD_LIBRARY_PATH cargo fmt --all -- --check        # exit 0
+env -u CARGO_HOME -u DYLD_LIBRARY_PATH cargo clippy --workspace --all-targets -- -D warnings  # exit 0
+
+# Startup harness (direct and cargo-run; 30 measured + 3 warmup per case)
+python3 scripts/startup-harness.py --iterations 30 --warmup 3 \
+  --out docs/reports/startup-harness-direct-2026-12-17.json
+python3 scripts/startup-harness.py --cargo-run --iterations 30 --warmup 3 \
+  --out docs/reports/startup-harness-cargo-run-2026-12-17.json
+
+# arm64 (build OK, execute blocked on Intel)
+TCB=/Users/zaryu/.hermes/cache/scratch/rustup-env2/toolchains/1.98.1-x86_64-apple-darwin
+env -u CARGO_HOME -u DYLD_LIBRARY_PATH PATH="$TCB/bin:/usr/local/bin:/usr/bin:/bin" \
+  RUSTUP_HOME=/Users/zaryu/.hermes/cache/scratch/rustup-env2 \
+  CARGO_TARGET_DIR=/tmp/arm64-clean2 "$TCB/bin/cargo" build --release \
+  --target aarch64-apple-darwin --workspace
+# 1,248,552 B, sha 22c76790…; strip warning: rust-objcopy SIGABRT
+./target/aarch64-apple-darwin/release/layoutctl --version   # exit 126 Bad CPU type
+
+# Windows GNU (repaired scratch toolchain; isolated cargo 1.98.1)
+export PATH="/Users/zaryu/.hermes/cache/scratch/mingw-root2/14.0.0_3/toolchain-x86_64/bin:/Users/zaryu/.hermes/cache/scratch/rustup-env2/toolchains/1.98.1-x86_64-apple-darwin/bin:$PATH"
+cargo build --release --target x86_64-pc-windows-gnu --workspace   # exit 0
+# target/x86_64-pc-windows-gnu/release/layoutctl.exe
+# 2,490,282 B, sha 8d0ada89…, PE32+ console x86-64; not executed (no wine)
+```
+
+Toolchain repair notes for reproduction:
+
+```sh
+# bottle (verified sha256) extracted to scratch/mingw-root2/14.0.0_3
+# 1) replace corrupt crt2.o with a fresh build of crt/crtexe.c (mingw-w64-crt v14.0.0):
+#    x86_64-w64-mingw32-gcc -D_SYSCRT=1 -I<mingw include> -I<src>/include -I<src>/crt \
+#      -c crt/crtexe.c -o crt2.o
+# 2) patch @@HOMEBREW_PREFIX@@ dylib paths in the scratch copy to /usr/local/opt/...
+# 3) windows-sys import libs via llvm-dlltool shim; final link via patched gcc/ld
 ```

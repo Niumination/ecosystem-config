@@ -27,7 +27,7 @@ akhir, plus di caption. Harga selalu `[HARGA — PLACEHOLDER]` sampai owner appr
 | 0:04–0:12 | 8s | Layar MATA: kartu indikasi D2 konsentrasi; zoom ke angka dan porsi | `D2 · KONSENTRASI PENYEDIA` | VO: "MATA membaca pengumuman pengadaan dan menandai pola konsentrasi penyedia, plus riwayat vendor." |
 | 0:12–0:18 | 6s | Klik kartu → detail paket → tautan sumber | `BISA DIBUKA KE SUMBER` | VO: "Setiap angka bisa dibuka lagi ke sumbernya, jadi Anda bisa memeriksa sendiri." |
 | 0:18–0:24 | 6s | Teks batas: indikasi, bukan vonis; ikon SPSE/e-kontrak | `INDIKASI, BUKAN VONIS` | VO: "Tapi ini indikasi, bukan vonis. Verifikasi di SPSE atau e-kontrak." |
-| 0:24–0:30 | 6s | End card: logo + CTA | `COBA MATA` | VO: "Coba MATA di niumination.web.id." |
+| 0:24–0:30 | 6s | End card: logo + CTA | `COBA MATA` | VO: "Coba MATA di [CTA_LINK — UTM]." |
 
 **Total:** 30s. Tidak ada tambahan adegan di luar tabel.
 
@@ -47,7 +47,7 @@ atau tombol akhir.
 > Satu vendor menang banyak paket. Apakah itu wajar? MATA membaca pengumuman pengadaan dan
 > menandai pola konsentrasi penyedia, plus riwayat vendor. Setiap angka bisa dibuka lagi ke
 > sumbernya, jadi Anda bisa memeriksa sendiri. Tapi ini indikasi, bukan vonis. Verifikasi di
-> SPSE atau e-kontrak. Coba MATA di niumination.web.id.
+> SPSE atau e-kontrak. Coba MATA di [CTA_LINK — UTM].
 
 **Tempo:** ±65 kata → ±25–28 detik pada 140–160 wpm; sisa waktu untuk jeda dan demo visual.
 
