@@ -17,8 +17,7 @@ hak dilindungi.
 - **Playlist/kompilasi:** jangan campur playlist keagamaan dengan playlist promosi. Jika satu
   unggahan memuat keduanya, pisahkan secara visual dan narration.
 
-**Jika owner melarang sponsor di Kitab Surgawi:** Lane B pindah ke channel/komunitas terpisah
-Niumination. Jangan memaksa promosi ke konten keagamaan.
+**Status keputusan:** sponsorship/promosi dipersilakan untuk Kitab Surgawi dengan syarat label jelas, pemisahan dari materi religius/edukatif, tanpa klaim palsu, dan tanpa harga/offer tanpa keputusan (D-2026-1217-03). Jika suatu saat owner melarang, Lane B pindah ke channel/komunitas terpisah Niumination; jangan memaksa promosi ke konten keagamaan.
 
 ---
 

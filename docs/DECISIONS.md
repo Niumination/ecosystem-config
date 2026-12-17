@@ -289,3 +289,33 @@
 - **Data:** DNS record IDs `e8f3dd7669933faaa525da14607d9f39` dan `312bcdb66c48b20a223dcddecdd36780`; tunnel IDs `372d050f-ef74-4258-9a9e-55bef46148cc` dan `7685dd9e-def5-411f-b36a-f89f30c07d46`. Status tunnel saat audit `down`/0 koneksi, tetapi tidak dipakai sebagai alasan hapus karena owner menyatakan kerja aktif.
 - **Pelindungan:** file token `~/Downloads/mac-cf.json` diubah mode ke `600`; report di `docs/reports/CF-KAGGLE-HOLD-2026-12-17.md`. Cleanup tunnel/DNS butuh gas eksplisit + konfirmasi jalur Kaggle aktif.
 - **Verifikasi:** DNS Kaggle tetap ada menuju tunnel asli; tunnel ID tetap di akun; tidak ada perubahan DNS/tunnel.
+
+## D-2026-1217-02 — DASHBOARD /produk LIVE
+
+- **Status:** BERLAKU (2026-12-17)
+- **Keputusan:** Owner memberi gas push auto-deploy untuk `/produk` + section landing. Commit `dc9810f` (setelah rebase ke `origin/main` `58fd3d1`) ter-push ke `Niu-OSS-Dashboard`.
+- **Alasan:** Meminta produk unggulan tampil di `niumination.web.id` sesuai arah kampanye, tanpa mengubah API/auth/data/DB.
+- **Verifikasi:** `git push` → `58fd3d1..dc9810f main -> main`; `curl https://niumination.web.id/produk` → HTTP 200; `MATA Watchdog`, `Niu Gayo Agro-Climate`, `Kelas`, dan `Belum ada demo publik` ada di HTML; build 233 halaman dan 95 tests sebelum push.
+- **Batas:** Hanya `/produk` + nav/i18n/sitemap/a11y. Tidak ada perubahan API/auth/data/payment. File lain yang dirty tidak saya commit/push.
+
+## D-2026-1217-03 — KITAB SURGAI: SPONSORHIP DIPERBOLEHKAN
+
+- **Status:** BERLAKU (2026-12-17)
+- **Keputusan:** Owner membolehkan sponsorship/promosi komersil di kitab-surgawi/ZBMaus, dengan syarat: label sponsor/promosi jelas, pemisahan dari materi religius/edukatif, tanpa klaim palsu, tanpa harga/offer tanpa keputusan, dan hak asset/data dihormati.
+- **Alasan:** Owner meminta seluruh kebutuhan iklan komersil untuk konten channel tersebut.
+- **Verifikasi:** `docs/content/kitab-surgawi/` memuat disclosure/kompliance, CTA/UTM, dan 30/60/90; tidak ada harga/claim yang dibuat.
+- **Batas:** Tetap butuh review setiap materi sebelum publish; jangan campur sponsor ke bagian materi religius tanpa label.
+
+## D-2026-1217-04 — DAO: JALUR PERMISSION
+
+- **Status:** BERLAKU (2026-12-17)
+- **Keputusan:** Owner memilih Option A permission: ajukan permintaan izin tertulis kepada `be-of-dao`/DAO untuk public hosting lima karya, attribution, dan tanpa penjualan. Promosi ditahan sampai izin tertulis. Bila tidak segera, fallback Option B pivot original.
+- **Rujukan:** `docs/reports/DAO-PLAYABLES-DIRECTION-AUDIT-2026-12-17.md`; draft request di `docs/reports/DAO-PERMISSION-REQUEST-2026-12-17.md`.
+- **Batas:** Draft belum terkirim; tidak ada kontak resmi yang terverifikasi. Jangan promosikan sebelum izin; jangan mengklaim official/endorsement.
+
+## D-2026-1217-05 — RUST 0–30 DIMULAI: BASELINE ONLY
+
+- **Status:** BERLAKU (2026-12-17)
+- **Keputusan:** Owner memulai evaluasi Rust dengan baseline-only. Repo `hypr-rust` di-clone ke scratch, `cargo fmt --check` bersih, `cargo test --workspace` 29/29 lulus, `cargo build --release` sukses. `layoutctl` belum diimplementasi; tidak ada migrasi produk.
+- **Rujukan:** `docs/reports/RUST-PILOT-0-30-2026-12-17.md`; roadmap `docs/reports/RUST-ROADMAP-2026-12-17.md`.
+- **Berikutnya:** fixture JSON + spike `layoutctl`, ukur start/binary/determinisme, gate; baru pertimbangkan WASM. `latticesend` spike terpisah.

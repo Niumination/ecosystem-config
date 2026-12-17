@@ -1,6 +1,6 @@
 # Campaign Integration — Produk Demo, Iklan, DAO, Rust
 
-Status: **DRAFT/READY — bukan deploy live, bukan publikasi iklan.**
+Status: **/produk LIVE; iklan/DAO/Rust masih draft/pilot. Tidak ada publikasi iklan.**
 Tanggal: 2026-12-17
 
 ## 1. Rangkuman
@@ -24,7 +24,7 @@ Perintah/hasil:
 - `SITE_URL= npm run build` — exit 0; **233 halaman**, `/produk` ter-prerender static.
 - `npm start -p 3110` + `curl /produk` — **HTTP 200**, 140,885 bytes; `MATA Watchdog`, `Niu Gayo Agro-Climate`, `Kelas`, dan `Belum ada demo publik` ada; `sitemap.xml` memuat `/produk`.
 
-Status: **draft working tree**. Belum `git push` ke `Niu-OSS-Dashboard` dan tidak ada deploy Vercel. Push ke `main` akan memicu auto-deploy, jadi sengaja ditahan sampai keputusan deploy.
+Status: **LIVE** (`niumination.web.id/produk` HTTP 200). Push `dc9810f` dan auto-deploy Vercel; test/build sudah lulus.
 
 ## 3. File utama
 
@@ -59,16 +59,14 @@ Status: **draft working tree**. Belum `git push` ke `Niu-OSS-Dashboard` dan tida
 
 ## 4. Batas & keputusan owner
 
-1. **Iklan Kitab Surgawi**: owner harus memutuskan channel boleh sponsorship atau tidak. Jika tidak, lane promo pindah ke channel Niumination/community terpisah.
+1. **Iklan Kitab Surgawi**: sponsorship **disetujui** dengan syarat label/pemisahan/tidak ada klaim palsu (D-2026-1217-03). Sponsor name/account dan harga/offer masih placeholder.
 2. **Produk**: belum ada harga/offer/kontrak. `Kelas` punya demo publik; `Cuaca` punya demo; `MATA` demo di-pause dan hanya repo.
-3. **DAO**: butuh keputusan permission vs original pivot sebelum promosi. Risiko legal/derivative lebih besar dari UI.
-4. **Rust**: belum ada code implementasi; 3 kandidat evaluasi. Jangan force-migrate `dao-playables` karena blocker-nya arah produk, bukan performa.
-5. **Deploy**: dashboard siap, belum di-push/deploy. Iklan belum dipublikasikan.
+3. **DAO**: owner memilih jalur permission (D-2026-1217-04); draft request disiapkan, belum terkirim karena kontak resmi belum terverifikasi. Promosi tetap ditahan sampai izin tertulis.
+4. **Rust**: dimulai baseline-only (D-2026-1217-05); `layoutctl` spike berikutnya. `latticesend` spike terpisah.
+5. **Deploy**: `/produk` sudah live dan ter-push. Iklan belum dipublikasikan.
 
 ## 5. Langkah berikutnya
 
-- Pilih deploy dashboard (`git push` → Vercel) setelah owner setuju.
-- Pilih 1–2 produk untuk kampanye pertama (rekomendasi: Mata + Cuaca + Kelas dengan peran berbeda).
-- Putuskan sponsorship Kitab Surgawi.
-- Untuk DAO: ajukan permission atau pilih pivot original; jangan terbitkan dulu.
-- Untuk Rust: mulai `layoutctl`/WASM evaluation dengan metrik, bukan migrasi besar.
+- Lengkapi sponsor name/account dan harga/offer placeholder setelah keputusan owner.
+- Kirim DAO permission request saat kanal resmi terverifikasi; catat respons; jangan promosikan sebelum izin.
+- Jalankan spike `layoutctl` (fixture JSON + CLI + metrik), lalu gate 30 hari.

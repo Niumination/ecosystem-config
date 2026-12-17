@@ -116,8 +116,7 @@ Aturan: placeholder tidak boleh muncul di materi final. Jika masih ada, materi b
 
 ## 6. Keputusan owner yang harus ditutup sebelum produksi
 
-1. **Apakah Kitab Surgawi boleh memuat sponsor/promosi?** Jika tidak, Lane B pindah ke channel/
-   komunitas terpisah Niumination (jangan dipaksakan ke channel agama).
+1. **Apakah Kitab Surgawi boleh memuat sponsor/promosi?** **DISETUJUI: boleh**, dengan syarat label sponsor/promosi jelas, pemisahan dari materi religius/edukatif, tanpa klaim palsu, dan tanpa harga/offer tanpa keputusan. (D-2026-1217-03)
 2. **Siapa nama pemasok/sponsor** yang tercantum dan siapa yang berhak bicara.
 3. **Produk mana yang resmi "unggulan"** dan statusnya: demo atau produk.
 4. **Harga/offer** (semua placeholder sampai ada keputusan, term, pembayaran, refund, dukungan).
@@ -125,7 +124,7 @@ Aturan: placeholder tidak boleh muncul di materi final. Jika masih ada, materi b
 6. **Akun/penanggung jawab** untuk lead, dan kebijakan data.
 7. **Keputusan iklan berbayar**: organic dulu atau iklan berbayar; jika berbayar, label platform.
 
-Tanpa keputusan 1 dan 2, kit ini boleh dipakai untuk internal review, bukan publikasi.
+Keputusan 1 sudah ada (sponsorship boleh dengan syarat). Keputusan 2 masih terbuka; tanpa itu dan item lain di bawah, kit ini boleh dipakai untuk internal review, bukan publikasi.
 
 ---
 

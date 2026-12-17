@@ -209,7 +209,7 @@ Prinsip: evaluasi dulu, prototipe kecil, satu perubahan per sesi, backup bila me
 | Aksi | Output | Verifikasi | Exit/kill |
 |---|---|---|---|
 | Tetapkan ruang kerja scratch/work area; re-clone repo remote-only hanya untuk baca/CI; catat HEAD dan kebersihan tree (gate D-2026-1208) | Inventaris commit+status | `git fetch`, HEAD = upstream, nol commit belum push/stash/ignored non-standar | Jangan hapus clone tanpa gate penuh |
-| Baseline `hypr-rust`: catat commit, toolchain 1.98.1, hasil fmt/clippy/test (29+2), platform check | Dokumen baseline | Ulangi perintah di scratch; bandingkan dengan CI config | Jika regresif, selidiki sebelum lanjut |
+| Baseline `hypr-rust`: **selesai** — HEAD `d7a5051`, toolchain 1.98.1, `cargo fmt --check` bersih, `cargo test --workspace` 29/29 lulus, release build sukses | Dokumen baseline + scratch clone | Ulangi perintah di scratch; bandingkan dengan CI config | Jika regresif, selidiki sebelum lanjut |
 | Spike `layoutctl`: CLI baca JSON fixture → plan + diagnostic; ukur start/ukuran; tanpa OS | Skeleton spike + metrik | Fixture + determinisme + exit code | Jika hanya memindahkan logika, hentikan |
 | Review `latticesend`: baca `SPECIFICATION.md`, protokol, ancaman; definisikan baseline & metrik; cek nama/TM | Ringkasan keputusan + baseline | Dokumen + checklist keamanan; tidak ada kode | Jika protokol/kripto tidak layak, hentikan |
 | Prototipe WASM `layout-core` di scratch: build wasm32, ukur ukuran/init | Data ukuran/init | Build target + test dibagi | Jika toolchain lebih mahal dari nilai, tunda |

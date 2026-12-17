@@ -136,7 +136,7 @@ Batas: “seluruh brain” bukan berarti semua file adalah bukti status. Hanya r
 
 ## 7. Deliverables terpasang (2026-12-17)
 
-- Website draft `niumination.web.id`: `/produk` + section landing + 3 kandidat. Lokal: `sites/niu-oss-dashboard`; `npm run typecheck`, `npm test` (95), `npm run build` (233 halaman), dan smoke `curl /produk` 200 lulus. Belum push/deploy.
+- Website draft `niumination.web.id`: `/produk` + section landing + 3 kandidat. Lokal: `sites/niu-oss-dashboard`; `npm run typecheck`, `npm test` (95), `npm run build` (233 halaman), smoke `curl /produk` 200 lulus. Push `dc9810f` dan auto-deploy; domain HTTP 200.
 - Kit iklan Kitab Surgawi: `docs/content/kitab-surgawi/` (11 file: hero 90s, 3x 30s, 5x 15s, 5 carousel, landing/FAQ/offer, placement, CTA/UTM, compliance, 30/60/90, checklist).
 - DAO Playables: `docs/reports/DAO-PLAYABLES-DIRECTION-AUDIT-2026-12-17.md` (audit, gate legal, rencana 2 minggu).
 - Rust: `docs/reports/RUST-ROADMAP-2026-12-17.md` (3 kandidat evaluasi, criteria, jadwal, batas web/JS/TS).

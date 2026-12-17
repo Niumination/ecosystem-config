@@ -173,6 +173,8 @@ This audit made no deploy and no live edit. Any deployment requires owner sign-o
 
 **Did not:** deploy or change the live site/repo; commit/push; edit code; contact be-of-dao; run audio/WebGL on real devices; run a screen-reader audit; analyze traffic; provide a legal opinion.
 
+**Status after owner decision (D-2026-1217-04):** owner chose Option A permission. A request draft is prepared at `docs/reports/DAO-PERMISSION-REQUEST-2026-12-17.md`; it has **not been sent** because no verified official contact channel was found. Promotion remains blocked until written permission is on file; otherwise pivot to original content.
+
 **UNCHECKED:**
 
 - Real-device/browser runtime: audio output, WebGL performance, iOS/Android touch, low-end memory.
