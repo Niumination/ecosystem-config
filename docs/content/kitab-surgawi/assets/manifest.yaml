@@ -1,0 +1,326 @@
+meta:
+  project: "Kitab Surgawi / Niumination commercial creative pack"
+  version: "v01"
+  generated: "2026-12-17"
+  status: "DRAFT — not published, not encoded, no live-site edits, no git commit/push"
+  owner_of_record: "pending — see 05-placeholders-and-decisions.md"
+
+conventions:
+  campaign: "kitab-surgawi-demo-2026q1"  # per 07-cta-utm.md; confirm quarter label before publish
+  base_url: "https://niumination.web.id"  # proposed structure; NOT verified live
+  utm_rules: "lowercase, hyphens, no spaces/PII/tokens; one destination per campaign"
+  claim_limits:
+    MATA: "indikasi berbasis data, bukan vonis; verifikasi SPSE/e-kontrak"
+    Cuaca: "alat pemantauan/peringatan dini, bukan janji cuaca atau jaminan panen"
+    Kelas: "program belajar docs-driven, bukan jaminan karier"
+  placeholders:
+    - "[HARGA — PLACEHOLDER]"
+    - "[OFFER — PLACEHOLDER]"
+    - "[SYARAT — PLACEHOLDER]"
+    - "[CTA_LINK — UTM]"
+    - "[NAMA_PENGUCARA]"
+    - "[TANGGAL]"
+    - "[BUKTI: SUMBER & TANGGAL]"
+    - "[STATUS_DEMO]"
+    - "[STATUS SERTIFIKAT — VERIFIKASI]"
+
+assets:
+  - id: ks26_hero_90s_niumination
+    title: "Hero 90s — Tiga Alat, Satu Prinsip: Lihat Dulu"
+    kind: storyboard
+    file: "01-hero/storyboard-hero-90s.md"
+    script_source: "01-hero-90-detik.md"
+    format: "9:16 1080x1920 30fps 90s; variants 1:1 and optional 16:9"
+    cta_primary: "Coba demo"
+    cta_secondary: ["Lihat kelas", "Minta pilot"]
+    utm_content: hero-90s
+    placements:
+      - {platform: youtube, format: short, utm_source: youtube, utm_medium: shorts}
+      - {platform: facebook, format: reels, utm_source: facebook, utm_medium: reels}
+      - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
+      - {platform: tiktok, format: video, utm_source: tiktok, utm_medium: video}
+    thumbnails:
+      - "01-hero/thumb-hero-a.svg"
+      - "01-hero/thumb-hero-b.svg"
+      - "01-hero/thumb-hero-c.svg"
+    placeholders: [CTA_LINK, HARGA, NAMA_PENGUCARA, TANGGAL, BUKTI, STATUS_DEMO]
+    status: draft-internal-review
+
+  - id: ks26_mata_30s_niumination
+    title: "MATA 30s — Apakah ini wajar?"
+    kind: storyboard
+    file: "02-video-30s/storyboard-mata-30s.md"
+    script_source: "02-video-30-detik.md"
+    format: "9:16 1080x1920 30fps 30s; 1:1 variant"
+    cta_primary: "Coba MATA"
+    cta_secondary: ["Lihat batas/FAQ"]
+    utm_content: mata-30s
+    placements:
+      - {platform: youtube, format: short, utm_source: youtube, utm_medium: shorts}
+      - {platform: facebook, format: reels, utm_source: facebook, utm_medium: reels}
+      - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
+      - {platform: tiktok, format: video, utm_source: tiktok, utm_medium: video}
+    thumbnails:
+      - "02-video-30s/thumb-mata-30s.svg"
+    placeholders: [CTA_LINK, BUKTI, NAMA_PENGUCARA]
+    status: draft-internal-review
+
+  - id: ks26_cuaca_30s_niumination
+    title: "Cuaca 30s — Cek sebelum hari H"
+    kind: storyboard
+    file: "02-video-30s/storyboard-cuaca-30s.md"
+    script_source: "02-video-30-detik.md"
+    format: "9:16 1080x1920 30fps 30s; 1:1 variant"
+    cta_primary: "Lihat peta cuaca"
+    cta_secondary: ["Minta pilot"]
+    utm_content: cuaca-30s
+    placements:
+      - {platform: youtube, format: short, utm_source: youtube, utm_medium: shorts}
+      - {platform: facebook, format: reels, utm_source: facebook, utm_medium: reels}
+      - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
+      - {platform: tiktok, format: video, utm_source: tiktok, utm_medium: video}
+    thumbnails:
+      - "02-video-30s/thumb-cuaca-30s.svg"
+    placeholders: [CTA_LINK, BUKTI, TANGGAL, STATUS_DEMO]
+    status: draft-internal-review
+
+  - id: ks26_kelas_30s_niumination
+    title: "Kelas 30s — Chatbot menjawab. Agent bertindak."
+    kind: storyboard
+    file: "02-video-30s/storyboard-kelas-30s.md"
+    script_source: "02-video-30-detik.md"
+    format: "9:16 1080x1920 30fps 30s; 1:1 variant"
+    cta_primary: "Lihat kelas"
+    cta_secondary: ["Mulai gratis"]
+    utm_content: kelas-30s
+    placements:
+      - {platform: youtube, format: short, utm_source: youtube, utm_medium: shorts}
+      - {platform: facebook, format: reels, utm_source: facebook, utm_medium: reels}
+      - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
+      - {platform: tiktok, format: video, utm_source: tiktok, utm_medium: video}
+    thumbnails:
+      - "02-video-30s/thumb-kelas-30s.svg"
+    placeholders: [CTA_LINK, HARGA, SYARAT, STATUS_SERTIFIKAT, STATUS_DEMO]
+    status: draft-internal-review
+
+  - id: ks26_15s_mata_niumination
+    title: "15s #1 — MATA: Angka apa itu?"
+    kind: video-script
+    file: "03-video-15s/hook-01-mata.md"
+    script_source: "03-video-15-detik.md"
+    spec_file: "03-video-15s/SPEC-15s.md"
+    format: "9:16 1080x1920 30fps 15s; 1:1 variant"
+    cta_primary: "Coba MATA"
+    utm_content: video-15-mata
+    placements:
+      - {platform: tiktok, format: video, utm_source: tiktok, utm_medium: video}
+      - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
+    thumbnails:
+      - "03-video-15s/thumb-15s-01-mata.svg"
+    placeholders: [CTA_LINK, BUKTI]
+    status: draft-internal-review
+
+  - id: ks26_15s_cuaca_niumination
+    title: "15s #2 — Cuaca: Hujan nanti?"
+    kind: video-script
+    file: "03-video-15s/hook-02-cuaca.md"
+    script_source: "03-video-15-detik.md"
+    spec_file: "03-video-15s/SPEC-15s.md"
+    format: "9:16 1080x1920 30fps 15s; 1:1 variant"
+    cta_primary: "Lihat peta"
+    utm_content: video-15-cuaca
+    placements:
+      - {platform: tiktok, format: video, utm_source: tiktok, utm_medium: video}
+      - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
+    thumbnails:
+      - "03-video-15s/thumb-15s-02-cuaca.svg"
+    placeholders: [CTA_LINK, BUKTI, TANGGAL]
+    status: draft-internal-review
+
+  - id: ks26_15s_kelas_agent_niumination
+    title: "15s #3 — Kelas: Agent itu yang bertindak"
+    kind: video-script
+    file: "03-video-15s/hook-03-kelas-agent.md"
+    script_source: "03-video-15-detik.md"
+    spec_file: "03-video-15s/SPEC-15s.md"
+    format: "9:16 1080x1920 30fps 15s; 1:1 variant"
+    cta_primary: "Lihat kelas"
+    utm_content: video-15-kelas-agent
+    placements:
+      - {platform: tiktok, format: video, utm_source: tiktok, utm_medium: video}
+      - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
+    thumbnails:
+      - "03-video-15s/thumb-15s-03-kelas-agent.svg"
+    placeholders: [CTA_LINK, HARGA, STATUS_SERTIFIKAT]
+    status: draft-internal-review
+
+  - id: ks26_15s_kelas_gratis_niumination
+    title: "15s #4 — Kelas: Ada versi gratis"
+    kind: video-script
+    file: "03-video-15s/hook-04-kelas-gratis.md"
+    script_source: "03-video-15-detik.md"
+    spec_file: "03-video-15s/SPEC-15s.md"
+    format: "9:16 1080x1920 30fps 15s; 1:1 variant"
+    cta_primary: "Lihat detail kelas"
+    utm_content: video-15-kelas-gratis
+    placements:
+      - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
+      - {platform: facebook, format: reels, utm_source: facebook, utm_medium: reels}
+    thumbnails:
+      - "03-video-15s/thumb-15s-04-kelas-gratis.svg"
+    placeholders: [CTA_LINK, HARGA, OFFER, SYARAT]
+    status: draft-internal-review
+
+  - id: ks26_15s_cross_niumination
+    title: "15s #5 — Tiga demo, satu prinsip"
+    kind: video-script
+    file: "03-video-15s/hook-05-cross.md"
+    script_source: "03-video-15-detik.md"
+    spec_file: "03-video-15s/SPEC-15s.md"
+    format: "9:16 1080x1920 30fps 15s; 1:1 variant"
+    cta_primary: "Coba demo"
+    cta_secondary: ["Lihat kelas"]
+    utm_content: video-15-cross
+    placements:
+      - {platform: youtube, format: short, utm_source: youtube, utm_medium: shorts}
+      - {platform: tiktok, format: video, utm_source: tiktok, utm_medium: video}
+      - {platform: instagram, format: reels, utm_source: instagram, utm_medium: reels}
+    thumbnails:
+      - "03-video-15s/thumb-15s-05-cross.svg"
+    placeholders: [CTA_LINK, BUKTI]
+    status: draft-internal-review
+
+  - id: ks26_carousel1_mata_ig
+    title: "Carousel Set 1 — MATA: Angka publik, mudah dibaca"
+    kind: carousel-design
+    file: "04-carousel/carousel-mata.md"
+    script_source: "04-carousel-5-set.md"
+    format: "1080x1350 4:5, 6 slides; 1080x1080 1:1 variant"
+    cta_primary: "Lihat demo"
+    utm_content: carousel-1-mata
+    placements:
+      - {platform: instagram, format: carousel, utm_source: instagram, utm_medium: carousel}
+      - {platform: facebook, format: carousel, utm_source: facebook, utm_medium: feed}
+    thumbnails:
+      - "04-carousel/carousel-1-slide1.svg"
+      - "04-carousel/carousel-1-slide6.svg"
+    placeholders: [CTA_LINK]
+    status: draft-internal-review
+
+  - id: ks26_carousel2_cuaca_ig
+    title: "Carousel Set 2 — Cuaca: Tanah Gayo, dipantau"
+    kind: carousel-design
+    file: "04-carousel/carousel-cuaca.md"
+    script_source: "04-carousel-5-set.md"
+    format: "1080x1350 4:5, 6 slides; 1080x1080 1:1 variant"
+    cta_primary: "Buka demo"
+    utm_content: carousel-2-cuaca
+    placements:
+      - {platform: instagram, format: carousel, utm_source: instagram, utm_medium: carousel}
+      - {platform: facebook, format: carousel, utm_source: facebook, utm_medium: feed}
+    thumbnails:
+      - "04-carousel/carousel-2-slide1.svg"
+      - "04-carousel/carousel-2-slide6.svg"
+    placeholders: [CTA_LINK, BUKTI, STATUS_DEMO]
+    status: draft-internal-review
+
+  - id: ks26_carousel3_kelas_ig
+    title: "Carousel Set 3 — Kelas: Bangun agent di mesin sendiri"
+    kind: carousel-design
+    file: "04-carousel/carousel-kelas.md"
+    script_source: "04-carousel-5-set.md"
+    format: "1080x1350 4:5, 6 slides; 1080x1080 1:1 variant"
+    cta_primary: "Lihat kurikulum"
+    utm_content: carousel-3-kelas
+    placements:
+      - {platform: instagram, format: carousel, utm_source: instagram, utm_medium: carousel}
+      - {platform: facebook, format: carousel, utm_source: facebook, utm_medium: feed}
+    thumbnails:
+      - "04-carousel/carousel-3-slide1.svg"
+      - "04-carousel/carousel-3-slide6.svg"
+    placeholders: [CTA_LINK, HARGA, SYARAT, STATUS_SERTIFIKAT, STATUS_DEMO]
+    status: draft-internal-review
+
+  - id: ks26_carousel4_steps_ig
+    title: "Carousel Set 4 — Coba 3 demo dalam 5 langkah"
+    kind: carousel-design
+    file: "04-carousel/carousel-steps.md"
+    script_source: "04-carousel-5-set.md"
+    format: "1080x1350 4:5, 6 slides; 1080x1080 1:1 variant"
+    cta_primary: "Lihat demo / Minta pilot"
+    utm_content: carousel-4-steps
+    placements:
+      - {platform: instagram, format: carousel, utm_source: instagram, utm_medium: carousel}
+      - {platform: facebook, format: carousel, utm_source: facebook, utm_medium: feed}
+    thumbnails:
+      - "04-carousel/carousel-4-slide1.svg"
+      - "04-carousel/carousel-4-slide6.svg"
+    placeholders: [CTA_LINK, SYARAT, STATUS_DEMO]
+    status: draft-internal-review
+
+  - id: ks26_carousel5_faq_ig
+    title: "Carousel Set 5 — FAQ & batas"
+    kind: carousel-design
+    file: "04-carousel/carousel-faq.md"
+    script_source: "04-carousel-5-set.md"
+    format: "1080x1350 4:5, 7 slides; 1080x1080 1:1 variant"
+    cta_primary: "Baca FAQ"
+    cta_secondary: ["Lihat demo"]
+    utm_content: carousel-5-faq
+    placements:
+      - {platform: instagram, format: carousel, utm_source: instagram, utm_medium: carousel}
+      - {platform: facebook, format: carousel, utm_source: facebook, utm_medium: feed}
+      - {platform: youtube, format: community-post, utm_source: youtube, utm_medium: video}
+    thumbnails:
+      - "04-carousel/carousel-5-slide1.svg"
+      - "04-carousel/carousel-5-slide7.svg"
+    placeholders: [CTA_LINK, HARGA, OFFER, SYARAT, STATUS_DEMO]
+    status: draft-internal-review
+
+svg_inventory:
+  count: 21
+  files:
+    - {path: "01-hero/thumb-hero-a.svg", canvas: "1280x720", purpose: "Hero thumbnail A — three panels"}
+    - {path: "01-hero/thumb-hero-b.svg", canvas: "1280x720", purpose: "Hero thumbnail B — indicator, not verdict"}
+    - {path: "01-hero/thumb-hero-c.svg", canvas: "1280x720", purpose: "Hero thumbnail C — class/terminal"}
+    - {path: "02-video-30s/thumb-mata-30s.svg", canvas: "1280x720", purpose: "MATA 30s thumbnail"}
+    - {path: "02-video-30s/thumb-cuaca-30s.svg", canvas: "1280x720", purpose: "Cuaca 30s thumbnail"}
+    - {path: "02-video-30s/thumb-kelas-30s.svg", canvas: "1280x720", purpose: "Kelas 30s thumbnail"}
+    - {path: "03-video-15s/thumb-15s-01-mata.svg", canvas: "1280x720", purpose: "15s #1 thumbnail"}
+    - {path: "03-video-15s/thumb-15s-02-cuaca.svg", canvas: "1280x720", purpose: "15s #2 thumbnail"}
+    - {path: "03-video-15s/thumb-15s-03-kelas-agent.svg", canvas: "1280x720", purpose: "15s #3 thumbnail"}
+    - {path: "03-video-15s/thumb-15s-04-kelas-gratis.svg", canvas: "1280x720", purpose: "15s #4 thumbnail"}
+    - {path: "03-video-15s/thumb-15s-05-cross.svg", canvas: "1280x720", purpose: "15s #5 thumbnail"}
+    - {path: "04-carousel/carousel-1-slide1.svg", canvas: "1080x1350", purpose: "Carousel 1, slide 1"}
+    - {path: "04-carousel/carousel-1-slide6.svg", canvas: "1080x1350", purpose: "Carousel 1, slide 6 (CTA)"}
+    - {path: "04-carousel/carousel-2-slide1.svg", canvas: "1080x1350", purpose: "Carousel 2, slide 1"}
+    - {path: "04-carousel/carousel-2-slide6.svg", canvas: "1080x1350", purpose: "Carousel 2, slide 6 (CTA)"}
+    - {path: "04-carousel/carousel-3-slide1.svg", canvas: "1080x1350", purpose: "Carousel 3, slide 1"}
+    - {path: "04-carousel/carousel-3-slide6.svg", canvas: "1080x1350", purpose: "Carousel 3, slide 6 (CTA)"}
+    - {path: "04-carousel/carousel-4-slide1.svg", canvas: "1080x1350", purpose: "Carousel 4, slide 1 (hook)"}
+    - {path: "04-carousel/carousel-4-slide6.svg", canvas: "1080x1350", purpose: "Carousel 4, slide 6 (closing note; CTA on slide 5)"}
+    - {path: "04-carousel/carousel-5-slide1.svg", canvas: "1080x1350", purpose: "Carousel 5, slide 1"}
+    - {path: "04-carousel/carousel-5-slide7.svg", canvas: "1080x1350", purpose: "Carousel 5, slide 7 (CTA & disclaimer)"}
+
+  note: "All SVGs are DRAFT v01, text-based, no external assets, no animation. Convert text to outlines and export only after owner review."
+
+link_map:
+  status: "NOT live/verified"
+  pages:
+    /produk: "Three products"
+    /demo: "Try demos"
+    /kelas: "Class"
+    /faq: "FAQ and limits"
+    /kontak: "Pilot/lead form"
+  example: "https://niumination.web.id/demo?utm_source=youtube&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=hero-90s"
+
+open_decisions:
+  - "Sponsor/supplier name and authorized spokesperson"
+  - "Product status (demo/product/experiment) and functional evidence"
+  - "Prices/offers/terms — all placeholders"
+  - "Screenshot and likeness consent"
+  - "Lead owner and data policy"
+  - "Organic first vs paid; platform label if paid"
+  - "UTM campaign quarter label (2026q1 vs new label)"
+
+publication_gate: "GO only when lane sponsor decision is recorded, labels are in video/caption/description, claims are sourced or removed, placeholders are resolved, there is no PII/credentials, asset and music licenses are documented, UTM is tested, and QC is signed. Otherwise NO-GO and internal review only."
