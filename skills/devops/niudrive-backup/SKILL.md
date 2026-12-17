@@ -114,6 +114,8 @@ repo as the single source of truth, no per-device verbal instructions.
 
 ## Current state (zb-vela)
 
+- Production `niudrive.abstract.biz.id` HTTP 200 dari mana saja (fix 17 Des 2026: DNS CNAME salah tunnel — record `40abb07e...` di-PUT ke tunnel aktif `3a74a97c-...cfargotunnel.com`; ingress remote config version 19, cloudflared token-only mode PID via `--token-file /etc/cloudflared/token`). `api.abstract.biz.id` → :4000 backend.
+- **MCP niudrive server** (17 Des 2026): `/home/agentuser/niudrive/mcp-server/server.py` — stdio MCP, tools `get_accounts`, `get_storage_stats`, `list_files`, `read_file`, `download_file`, `search_files`; auth otomatis baca password dari `~/niudrive/backup/.env` (jangan print); akses penuh semua akun via backend :4000. Terdaftar di Hermes VPS (`mcp_servers.niudrive` di config.yaml, prefix `mcp_niudrive_*`) — verified end-to-end via `hermes chat`. README + setup perangkat baru (termasuk `NIUDRIVE_BACKEND_URL=https://api.abstract.biz.id`) di folder yang sama.
 - Single backup login `backup-agent@abstract.biz.id` owns 8 Drive accounts (128 GB pool) + all backup files; the old personal login user and test users were deleted — keep it that way (one user, no split-brain).
 - Credentials live in `~/niudrive/backup/.env` (VPS) and `~/zb/niudrive-backup-agent.env` (API key), chmod 600.
 - `niudrive-backup.timer` runs the `~/zb` backup daily 01:30 (before the 02:30 full-DR backup).
