@@ -323,16 +323,27 @@
 ## D-2026-1217-06 — KIT CREATIVE KITAB SURGAI LOKAL SIAP-REVIEW
 
 - **Status:** BERLAKU (2026-12-17)
-- **Keputusan:** Owner lanjut produksi creative lokal. Kit 39 file dibuat: 15 naskah/spesifikasi + 21 SVG draft + README/design tokens/manifest/placeholder decisions. Tidak ada encoding video/audio, publikasi, atau commit ke repo produksi.
+- **Keputusan:** Owner lanjut produksi creative lokal. Kit **40 file** dibuat: 18 markdown (15 naskah/spesifikasi + README/placeholder decisions) + 21 SVG draft + 1 manifest YAML. Tidak ada encoding video/audio, publikasi, atau commit ke repo produksi.
 - **Rujukan:** `docs/content/kitab-surgawi/assets/` (`README.md`, `manifest.yaml`, `design-tokens.md`, `05-placeholders-and-decisions.md`).
-- **Verifikasi:** `manifest.yaml` 14 assets/21 SVG; check SVG 21/21 pass; scan claim/price clean; commit `9b24a94`.
+- **Verifikasi:** `manifest.yaml` 14 assets/21 SVG; check SVG 21/21 pass; scan claim/price clean; commit `9b24a94`. Review terbaru (`AD-REVIEW-2026-12-17.md`) menetapkan **NO-GO publikasi**: 1/14 gate tertutup, 17/18 keputusan owner terbuka.
 - **Batas:** Masih `DRAFT`; placeholder harga/offer/sponsor/CTA harus diisi owner sebelum publikasi.
 
 ## D-2026-1217-07 — RUST SPIKE `layoutctl` SELESAI (SCRATCH)
 
 - **Status:** BERLAKU (2026-12-17)
-- **Keputusan:** Spike `layoutctl` selesai di scratch clone `hypr-rust` (`d7a5051`), tanpa commit/push ke repo produk.
-- **Bukti:** `cargo fmt --check` bersih; `cargo clippy --workspace --all-targets -- -D warnings` bersih; `cargo test --workspace` **49/49 lulus** (29 layout-core + 20 CLI black-box); clean `cargo clean` + `cargo build --release` sukses (2m23s).
-- **Metrik:** binary release `layoutctl` **1,186,544 B**; `--version` → `layoutctl 0.1.0`; startup median **0.0365 s** (5 run); output 1,024 B; exit 0.
-- **Rujukan:** `docs/reports/RUST-PILOT-0-30-2026-12-17.md`; repo scratch: `crates/layoutctl/`.
-- **Berikutnya:** gate 30 hari; uji Windows/Apple, fixture lebih banyak, dan pertimbangkan WASM bila nilai berbagi core terbukti.
+- **Keputusan:** Spike `layoutctl` selesai di scratch clone `hypr-rust` (`d7a5051`), tanpa commit/push ke repo produk. **Gate 30 hari: CONDITIONAL GO** dengan syarat link Windows, eksekusi arm64, dan harness startup terukur.
+- **Bukti:** `cargo fmt --check` bersih; `cargo clippy --workspace --all-targets -- -D warnings` bersih; `cargo test --workspace` **52/52 lulus** (29 layout-core + 23 CLI black-box); 7 fixture (5 valid, 2 negative); clean `cargo clean` + `cargo build --release` sukses (43 s).
+- **Metrik:** binary release host **1,191,944 B** (baseline 1,186,544 B, +0.45%); `--version` → `layoutctl 0.1.0`; startup median **0.0089 s** (30 run, direct exec); output 1,024 B; exit 0. Angka 0.0365 s sebelumnya tidak reproducible (`cargo run` 0.146–0.164 s) — gap harness, bukan regresi.
+- **Cross-platform:** `aarch64-apple-darwin` check/build OK (1,183,232 B) tetapi eksekusi exit 126 `Bad CPU type` (host Intel). `x86_64-pc-windows-gnu` check OK; release blocked exit 101 karena `x86_64-w64-mingw32-dlltool` belum ada. MSVC/CI belum diuji.
+- **Perbaikan:** `fixture.rs` pre-check header schema sebelum deserialize v1; v2 multi-display → exit 3 `fixture_schema`, bukan `unknown field`. README diperbarui 7 fixture/23 test.
+- **Rujukan:** `docs/reports/RUST-PILOT-0-30-2026-12-17.md`; `docs/reports/RUST-LAYOUTCTL-GATE-2026-12-17.md`; repo scratch: `crates/layoutctl/`.
+- **Berikutnya:** link Windows via MinGW, eksekusi arm64, harness startup; baru pertimbangkan WASM bila nilai berbagi core terbukti. `latticesend` spike terpisah.
+
+## D-2026-1217-08 — REVIEW AD KITAB SURGAWI: NO-GO PUBLIKASI, REVIEW INTERNAL
+
+- **Status:** BERLAKU (2026-12-17)
+- **Keputusan:** Review internal dan perbaikan asset boleh dilanjutkan; **publikasi masih NO-GO**. 1/14 gate tertutup; 17/18 keputusan owner terbuka.
+- **Bukti:** `docs/reports/AD-REVIEW-2026-12-17.md` (337 baris) dan `docs/reports/OWNER-DECISIONS-2026-12-17.md` (215 baris, OD-1…7/TC-1…6/RD-1…5). Inventaris asset 40 file (18 MD/21 SVG/1 YAML).
+- **Temuan:** 0/21 SVG punya `<title>`/`<desc>`; footer DRAFT di luar safe area pada 21/21; 4 thumbnail teks di luar safe/card (hero-b, mata-30s, 15s-01-mata, 15s-04-kelas-gratis); 1 carousel 1 px di dalam edge; inkonsistensi CTA carousel 4/5; 5 slide CTA hard-code domain yang belum terverifikasi; manifest/05 gap 12 asset vs 9 token.
+- **Rujukan:** `docs/content/kitab-surgawi/assets/`; `docs/reports/AD-REVIEW-2026-12-17.md`; `docs/reports/OWNER-DECISIONS-2026-12-17.md`.
+- **Berikutnya:** perbaikan aksesibilitas/safe area/konsistensi, lalu isi keputusan owner; jangan publikasi sebelum 14/14 gate.
