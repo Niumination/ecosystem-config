@@ -1,6 +1,6 @@
 # Campaign Integration — Produk Demo, Iklan, DAO, Rust
 
-Status: **/produk LIVE; kit creative local siap-review; DAO draft siap kirim; Rust masih berjalan.** Tidak ada iklan terbit.
+Status: **/produk LIVE; kit creative local siap-review; DAO draft siap kirim; Rust spike `layoutctl` selesai di scratch.** Tidak ada iklan terbit dan DAO belum dikirim.
 Tanggal: 2026-12-17
 
 ## 1. Rangkuman
@@ -61,9 +61,9 @@ Status: **LIVE** (`niumination.web.id/produk` HTTP 200). Push `dc9810f` dan auto
 
 1. **Iklan Kitab Surgawi**: sponsorship **disetujui** dengan syarat label/pemisahan/tidak ada klaim palsu (D-2026-1217-03). Sponsor name/account dan harga/offer masih placeholder.
 2. **Produk**: belum ada harga/offer/kontrak. `Kelas` punya demo publik; `Cuaca` punya demo; `MATA` demo di-pause dan hanya repo.
-3. **DAO**: owner memilih jalur permission (D-2026-1217-04); draft request disiapkan, belum terkirim karena kontak resmi belum terverifikasi. Promosi tetap ditahan sampai izin tertulis.
-4. **Rust**: dimulai baseline-only (D-2026-1217-05); `layoutctl` spike berikutnya. `latticesend` spike terpisah.
-5. **Deploy**: `/produk` sudah live dan ter-push. Iklan belum dipublikasikan.
+3. **DAO**: owner memilih jalur permission (D-2026-1217-04); kanal resmi `be.of.dao@gmail.com` terverifikasi, draft siap kirim, belum terkirim. Promosi tetap ditahan sampai izin tertulis.
+4. **Rust**: spike `layoutctl` selesai di scratch (D-2026-1217-07); 49/49 test, clean release build, binary 1,186,544 B, startup median 0.0365 s. `latticesend` spike terpisah.
+5. **Deploy**: `/produk` live dan ter-push. Creative kit lokal siap review; iklan belum dipublikasikan.
 
 ## 5. Langkah berikutnya
 

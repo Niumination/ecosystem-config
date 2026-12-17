@@ -327,3 +327,12 @@
 - **Rujukan:** `docs/content/kitab-surgawi/assets/` (`README.md`, `manifest.yaml`, `design-tokens.md`, `05-placeholders-and-decisions.md`).
 - **Verifikasi:** `manifest.yaml` 14 assets/21 SVG; check SVG 21/21 pass; scan claim/price clean; commit `9b24a94`.
 - **Batas:** Masih `DRAFT`; placeholder harga/offer/sponsor/CTA harus diisi owner sebelum publikasi.
+
+## D-2026-1217-07 — RUST SPIKE `layoutctl` SELESAI (SCRATCH)
+
+- **Status:** BERLAKU (2026-12-17)
+- **Keputusan:** Spike `layoutctl` selesai di scratch clone `hypr-rust` (`d7a5051`), tanpa commit/push ke repo produk.
+- **Bukti:** `cargo fmt --check` bersih; `cargo clippy --workspace --all-targets -- -D warnings` bersih; `cargo test --workspace` **49/49 lulus** (29 layout-core + 20 CLI black-box); clean `cargo clean` + `cargo build --release` sukses (2m23s).
+- **Metrik:** binary release `layoutctl` **1,186,544 B**; `--version` → `layoutctl 0.1.0`; startup median **0.0365 s** (5 run); output 1,024 B; exit 0.
+- **Rujukan:** `docs/reports/RUST-PILOT-0-30-2026-12-17.md`; repo scratch: `crates/layoutctl/`.
+- **Berikutnya:** gate 30 hari; uji Windows/Apple, fixture lebih banyak, dan pertimbangkan WASM bila nilai berbagi core terbukti.
