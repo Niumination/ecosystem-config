@@ -2,15 +2,15 @@
 
 **Status:** PROPOSAL copy untuk `niumination.web.id`. Belum di-edit, belum di-deploy.
 **Catatan:** URL dan halaman yang disebut adalah usulan struktur; jangan dianggap live.
-**Harga/offer:** semua angka/kondisi komersial memakai placeholder `[HARGA — PLACEHOLDER]`,
-`OFFER — PLACEHOLDER`, `[SYARAT — PLACEHOLDER]`. Jangan diisi tanpa keputusan owner.
+**Keputusan OD-4 (2026-12-17):** harga/offer/syarat/pembayaran/refund/dukungan dihapus dari materi;
+tidak ada penawaran berharga. "Gratis" hanya bila benar; tidak ada klaim gratis tanpa bukti.
 
 ---
 
 ## 1. Struktur halaman (usulan)
 
 1. Hero
-2. Tiga kartu unggulan
+2. Tiga kartu demo
 3. Cara pakai / alur
 4. Bukti & batas
 5. FAQ
@@ -37,7 +37,7 @@
 
 ---
 
-## 3. Tiga kartu unggulan
+## 3. Tiga kartu demo
 
 ### MATA
 - **Nama:** MATA — watchdog akuntabilitas pengadaan
@@ -63,10 +63,10 @@
 - **Nama:** Kelas — bangun AI agent di mesin sendiri
 - **Untuk siapa:** pengembang, pengelola sistem, pembelajar AI yang ingin praktik
 - **Masalah:** belajar AI sering berhenti di "hello world" atau video tanpa tugas
-- **Yang bisa dicoba:** fondasi gratis; modul lanjutan berbayar
+- **Yang bisa dicoba:** alur belajar, tugas, dan progres; detail dan syarat di halaman resmi.
 - **Bukti/verifikasi:** kurikulum docs-driven, tugas dan progres
-- **Status:** program belajar (fondasi gratis + premium)
-- **Catatan:** bukan jaminan karier; isi premium tidak di spoiler
+- **Status:** program belajar
+- **Catatan:** bukan jaminan karier; isi lanjutan tidak di spoiler
 - **CTA:** `Lihat kurikulum`
 
 **Kartu standar (copy pendek):**
@@ -93,7 +93,7 @@
 **Bukti:**
 - MATA: data publik; indikasi berbasis data; verifikasi di SPSE/e-kontrak.
 - Cuaca: peta/peringatan dini; sumber dan waktu data; cuaca bisa berubah.
-- Kelas: kurikulum dan tugas; fondasi gratis; modul premium sesuai ketentuan.
+- Kelas: kurikulum dan tugas; program belajar docs-driven; detail dan syarat di halaman resmi.
 
 **Batas:**
 - Produk adalah alat bantu, bukan pengganti penilaian profesional, tenaga medis/keuangan/pertanian, atau nilai keagamaan.
@@ -106,9 +106,9 @@
 
 ## 6. FAQ (copy)
 
-**1. Apakah semua gratis?**
-Tidak semua. Kelas punya fondasi gratis dan modul premium berbayar. Produk demo lain menawarkan
-coba dulu; syarat dan batasnya ada di halaman masing-masing. Harga: `[HARGA — PLACEHOLDER]`.
+**1. Apakah ada penawaran berharga?**
+Tidak ada penawaran berharga dalam materi ini. Kelas adalah program belajar; demo MATA dan Cuaca
+menawarkan cara coba. Detail dan syarat ada di halaman resmi.
 
 **2. Apakah data saya dijual atau dibagikan?**
 Kebijakan data berlaku sesuai layanan dan akun yang digunakan. Kumpulkan data secukupnya
@@ -129,45 +129,37 @@ Kelas docs-driven; video tidak wajib. Materi ditulis dengan contoh dan tugas yan
 Sertifikat disediakan sesuai ketentuan program setelah syarat terpenuhi; detail di halaman kelas.
 `[STATUS SERTIFIKAT — VERIFIKASI]`
 
-**7. Bagaimana cara bayar dan refund?**
-Ketentuan pembayaran/refund: `[SYARAT — PLACEHOLDER]`. Jangan berkomitmen sebelum syarat tertulis.
+**7. Apakah ada biaya atau refund?**
+Tidak ada penawaran berharga dalam materi ini, jadi tidak ada cara bayar/refund yang diumumkan.
+Detail dan syarat ada di halaman resmi; jangan berkomitmen sebelum tertulis.
 
 **8. Apakah bisa dipakai tim/sekolah?**
-Bisa ditanyakan melalui form minat; ketentuan lisensi/akun tim: `[SYARAT — PLACEHOLDER]`.
+Bisa ditanyakan melalui form minat; ketentuan lisensi/akun tim ada di halaman resmi.
 
 **9. Apakah ada dukungan?**
-Dukungan dan respons time: `[SYARAT — PLACEHOLDER]`. Untuk kendala teknis, gunakan kanal resmi.
+Dukungan dan respons diatur di kanal resmi; untuk kendala teknis, gunakan kanal resmi. Materi ini
+tidak memuat klaim waktu respons.
 
 **10. Apakah ini pengganti pendidikan/profesi?**
 Tidak. Ini alat bantu/program belajar; keputusan profesional tetap di tangan tenaga berwenang.
 
 ---
 
-## 7. Offer (struktur, bukan harga)
+## 7. Penawaran & syarat (OD-4)
 
-**Prinsip:** offer harus jelas, waktu terbatas hanya bila benar, dan tidak memakai ketakutan palsu.
+**Prinsip:** materi ini tidak memuat penawaran berharga, syarat pembayaran, refund, atau klaim
+dukungan. Detail dan syarat, bila ada, di halaman resmi. Jangan membuat opsi harga/offer tanpa
+keputusan owner.
 
-**Opsi A — Fondasi gratis**
-- Isi: fondasi gratis Kelas (modul/pelajaran sesuai halaman publik).
-- Syarat: `[SYARAT — PLACEHOLDER]`; tanpa kartu pembayaran bila benar.
-- CTA: `Mulai gratis`
+**Yang bisa ditawarkan dalam materi ini (bukan harga):**
+- `Coba demo` — coba MATA/Cuaca/Kelas.
+- `Lihat kelas` — lihat kurikulum dan batas program belajar.
+- `Minta pilot` — ajukan kebutuhan organisasi; keputusan pilot oleh pihak berwenang.
 
-**Opsi B — Akses premium**
-- Isi: modul lanjutan + akses/pembaruan sesuai ketentuan.
-- Harga: `[HARGA — PLACEHOLDER]`
-- Syarat: `[SYARAT — PLACEHOLDER]`; termasuk hak pakai, batas, dan refund bila ada.
-- CTA: `Lihat premium`
-
-**Opsi C — Pilot/konsultasi**
-- Isi: sesi/pilot sesuai kebutuhan organisasi.
-- Biaya: `[BIAYA — PLACEHOLDER]` (boleh gratis bila keputusan owner)
-- Syarat: `[SYARAT — PLACEHOLDER]`; lingkup, durasi, data, dan keluar.
-- CTA: `Minta pilot`
-
-**Catatan offer:**
+**Catatan:**
 - Jangan gunakan "hanya hari ini" bila tidak benar.
 - Jangan gabungkan harga/offer tanpa mencantumkan syarat.
-- Simpan versi final dan timestamp; jangan mengubah offer tanpa catatan.
+- Simpan versi final dan timestamp; jangan mengubah penawaran tanpa catatan.
 
 ---
 
@@ -195,14 +187,14 @@ melalui form; jangan otomatis mengirim pesan komersial tanpa consent.
 **Description (usulan):** `Coba demo MATA, Cuaca, dan Kelas Niumination. Alat bantu dengan batas
 jelas; MATA indikasi bukan vonis, Cuaca alat pemantauan, Kelas program belajar.`
 
-**Footer:** hak cipta · kebijakan privasi · syarat · kontak · label sponsor bila ada konten berbayar.
+**Footer:** hak cipta · kebijakan privasi · kontak · label sponsor bila ada konten promosi.
 **Peringatan:** `Material ini untuk informasi/demo; bukan pengganti nasihat profesional.`
 
 ---
 
 ## 10. Daftar keputusan sebelum copy final
 
-- [ ] Harga/offer dan syarat (owner).
+- [x] Harga/offer/syarat/pembayaran/refund/dukungan: dihapus sesuai OD-4 (2026-12-17).
 - [ ] Status sertifikat dan akses/pembaruan (owner/teknis).
 - [ ] Kebijakan data dan kanal kontak (owner).
 - [ ] URL final dan UTM (teknis).

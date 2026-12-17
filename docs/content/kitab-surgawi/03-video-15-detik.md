@@ -3,7 +3,7 @@
 **Status:** DRAFT untuk brief produksi. Bukan file video.
 **Format:** 9:16, 1080×1920, 30 fps, 15 detik. Kompatibel 1:1 untuk feed.
 **Aturan:** 15 detik hanya untuk satu ide. Tidak ada dua produk dalam satu video. Label sponsor
-di awal (atau di frame pertama) dan di caption. Harga selalu placeholder.
+di awal (atau di frame pertama) dan di caption. Harga/offer/syarat tidak dipakai (OD-4).
 
 **Audio:** VO singkat atau teks + musik berlisensi. Bila tanpa VO, pastikan teks menyampaikan
 label sponsor dan batas klaim.
@@ -67,36 +67,35 @@ label sponsor dan batas klaim.
 
 **VO:** "Chatbot menjawab. Agent bertindak. Kelas mengajak membaca, menjalankan, dan memahami alur agent dari model lokal sampai tool. Ini program belajar, bukan jaminan karier. Lihat kelasnya."
 
-**Caption:** SPONSOR: Niumination. Program belajar docs-driven; fondasi gratis, premium berbayar (harga `[HARGA — PLACEHOLDER]`). Bukan jaminan karier. [CTA_LINK — UTM]. #Niumination #Kelas #AIAgent
+**Caption:** SPONSOR: Niumination. Program belajar docs-driven; detail dan syarat di kanal resmi,
+dan tidak ada penawaran berharga dalam materi ini. Bukan jaminan karier. [CTA_LINK — UTM]. #Niumination #Kelas #AIAgent
 
 **Thumbnail:** dua panel obrolan/terminal; teks `BUKAN CUMA CHATBOT`.
 
 ---
 
-## 4. Kelas — "Ada versi gratis"
+## 4. Kelas — "Kenali dulu sebelum memilih"
 
-**Hook:** Mau mulai, tapi takut bayar dulu?
-**Isi:** fondasi gratis; lanjutan premium; isi tidak di spoiler.
-**CTA:** lihat detail.
+**Hook:** Mau mulai? Cek isi dan batasnya dulu.
+**Isi:** program belajar docs-driven; detail dan syarat di kanal resmi; tidak ada penawaran berharga dalam materi ini. **CTA:** lihat detail.
 
 | Waktu | Visual | Teks layar | VO |
 |---|---|---|---|
-| 0:00–0:03 | Kartu "gratis" dengan centang, tanpa harga | `ADA VERSI GRATIS` | "Mau mulai, tapi takut bayar dulu?" |
-| 0:03–0:10 | Halaman program; modul gratis dan premium disorot | `FONDASI GRATIS` | "Kelas punya fondasi gratis, lalu modul lanjutan berbayar." |
-| 0:10–0:13 | Teks batas/syarat | `SYARAT & ISI TERLIHAT` | "Baca syarat dan isinya sebelum memilih." |
+| 0:00–0:03 | Kartu netral "kenali dulu", tanpa harga | `KENALI DULU` | "Mau mulai? Cek isi dan batasnya dulu." |
+| 0:03–0:10 | Halaman program; alur belajar dan tugas disorot | `ISI & BATAS` | "Kelas adalah program belajar docs-driven; lihat isi, tugas, dan batasnya." |
+| 0:10–0:13 | Teks batas | `DETAIL & SYARAT` | "Detail dan syarat ada di kanal resmi." |
 | 0:13–0:15 | End card | `LIHAT KELAS` | "Lihat detailnya." |
 
-**VO:** "Mau mulai, tapi takut bayar dulu? Kelas punya fondasi gratis, lalu modul lanjutan berbayar. Baca syarat dan isinya sebelum memilih. Lihat detailnya."
+**VO:** "Mau mulai? Cek isi dan batasnya dulu. Kelas adalah program belajar docs-driven; lihat isi, tugas, dan batasnya. Detail dan syarat ada di kanal resmi. Lihat detailnya."
 
-**Caption:** SPONSOR: Niumination. Fondasi gratis; modul premium berbayar dengan harga dan syarat `[HARGA/OFFER — PLACEHOLDER]` yang diisi owner. [CTA_LINK — UTM]. #Niumination #Kelas
+**Caption:** SPONSOR: Niumination. Kelas adalah program belajar docs-driven; detail dan syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini. [CTA_LINK — UTM]. #Niumination #Kelas
 
-**Thumbnail:** kartu "GRATIS" + panah ke detail; jangan tampilkan angka harga.
-**Catatan:** klaim "tanpa kartu pembayaran" hanya boleh dipakai jika tetap benar saat produksi;
-verifikasi di halaman harga/checkout.
+**Thumbnail:** kartu netral "KENALI DULU" + panah ke detail; jangan menampilkan harga atau tanda gratis/premium.
+**Catatan:** klaim "tanpa kartu pembayaran" tidak dipakai di materi ini (OD-4). Isi lanjutan tidak di spoiler.
 
 ---
 
-## 5. Tiga produk — "Tiga demo, satu prinsip"
+## 5. Tiga demo — "Tiga demo, satu prinsip"
 
 **Hook:** Tiga demo. Satu prinsip: coba dulu.
 **Isi:** MATA, Cuaca, Kelas dalam tiga gerakan cepat.
@@ -111,7 +110,7 @@ verifikasi di halaman harga/checkout.
 
 **VO:** "Tiga demo, satu prinsip: coba dulu. MATA untuk pengadaan, Cuaca untuk tanah, Kelas untuk agent. Semua alat bantu; verifikasi dan sesuaikan kebutuhan Anda. Coba demo atau lihat kelasnya."
 
-**Caption:** SPONSOR: Niumination. Ketiga produk adalah alat bantu dengan batas masing-masing; MATA indikasi bukan vonis, Cuaca bukan janji cuaca, Kelas bukan jaminan karier. [CTA_LINK — UTM]. #Niumination #KitabSurgawi
+**Caption:** SPONSOR: Niumination. Ketiga demo adalah alat bantu dengan batas masing-masing; MATA indikasi bukan vonis, Cuaca bukan janji cuaca, Kelas bukan jaminan karier. [CTA_LINK — UTM]. #Niumination #KitabSurgawi
 
 **Thumbnail:** triptych tiga panel; teks `3 DEMO, 1 PRINSIP`.
 
@@ -132,7 +131,7 @@ hook setelah produksi tanpa re-cut.
 
 ## 7. Sequenced mix (saran)
 
-- **Pejutan organic:** 2× Kelas (modul gratis + agent), 2× Cuaca/MATA (topik publik), 1× cross.
+- **Pejutan organic:** 2× Kelas (kelas dasar + agent), 2× Cuaca/MATA (topik publik), 1× cross.
 - **Iklan berbayar:** mulai dari 1 hero potongan + 1 per produk; ukur 3 detik dan klik, bukan hanya reach.
 - **Pengulangan:** jangan tayang identik di semua platform dalam jam yang sama; geser jam dan format
   sesuai kapasitas tim.

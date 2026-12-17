@@ -25,12 +25,12 @@ Jangan teks di atas foto ramai tanpa lapisan gelap.
 - **Label:** `SPONSOR: NIUMINATION` (atas)
 - **Catatan:** jangan gunakan pertanyaan clickbait yang menjanjikan jawaban tanpa dasar.
 
-## Slide 2 — Apakah gratis?
+## Slide 2 — Sebelum memilih
 
-- **Judul:** `Ada yang gratis, ada yang berbayar`
-- **Isi:** Kelas punya fondasi gratis dan modul premium; produk demo lainnya punya cara coba.
-- **Visual:** dua kolom; harga `[HARGA — PLACEHOLDER]`.
-- **Catatan:** jangan tampilkan angka harga sebelum owner approve; jangan campur dengan offer tanpa syarat.
+- **Judul:** `Sebelum memilih`
+- **Isi:** Kelas adalah program belajar; detail dan syarat di kanal resmi. Produk demo lain punya cara coba.
+- **Visual:** satu kartu netral; tanpa angka atau label harga.
+- **Catatan:** jangan menampilkan angka/penawaran harga; jangan campur dengan offer tanpa syarat.
 
 ## Slide 3 — Data & privasi
 
@@ -72,16 +72,16 @@ Jangan teks di atas foto ramai tanpa lapisan gelap.
 
 ## Caption
 
-> SPONSOR: Niumination. Informasi ini umum; harga/offer `[PLACEHOLDER]` dan syarat ditetapkan
-> owner. MATA indikasi, bukan vonis; Cuaca alat pemantauan; Kelas program belajar. Untuk
-> keputusan hukum/keuangan/pertanian, konsultasikan dengan tenaga berwenang. [CTA_LINK — UTM].
+> SPONSOR: Niumination. Informasi ini umum; tidak ada penawaran berharga dalam materi ini. MATA
+> indikasi, bukan vonis; Cuaca alat pemantauan; Kelas program belajar. Untuk keputusan
+> hukum/keuangan/pertanian, konsultasikan dengan tenaga berwenang. [CTA_LINK — UTM].
 > #Niumination #FAQ
 
-**Alt text:** "Tiga slide FAQ tentang harga, data privasi, dan batas klaim produk Niumination."
+**Alt text:** "Tiga slide FAQ tentang data privasi, batas klaim, dan pilihan pilot Niumination."
 
 **Produksi:** 5–7 slide (ini 7); satu sesi desain; uji di HP; tanpa animasi berkedip. Slide 7
 menjadi CTA & disclaimer; pastikan teks batas tidak terpotong saat crop 1:1.
 
-**Placeholder:** `[CTA_LINK — UTM]`. `[HARGA/OFFER — PLACEHOLDER]`, `[SYARAT — PLACEHOLDER]`, `[STATUS_DEMO]`.
+**Placeholder:** `[CTA_LINK — UTM]`. Status program: demo (OD-3); jangan ubah menjadi "produk".
 
 **Draf SVG:** `carousel-5-slide1.svg` (hook) dan `carousel-5-slide7.svg` (CTA & disclaimer). Slide 2–6 tetap perlu layout di Figma/Canva.

@@ -6,8 +6,8 @@
 dan di akhir, plus di caption.
 
 **Audio:** VO + musik bed berlisensi. Tidak ada file audio di dokumen ini.
-**Disclaimer global:** semua video berlabel promosi. Klaim wajib punya sumber/tanggal. Harga
-selalu `[HARGA — PLACEHOLDER]` sampai owner approve.
+**Disclaimer global:** semua video berlabel promosi. Klaim wajib punya sumber/tanggal. Harga/offer/syarat
+tidak dipakai di materi (OD-4).
 
 ---
 
@@ -92,24 +92,25 @@ catat tanggal. Ketersediaan sumber data (mis. IMERG/Earthdata) perlu dicek sebel
 |---|---|---|---|
 | 0:00–0:04 | Perbandingan dua layar: obrolan vs alur tool | `BUKAN CUMA CHATBOT` | "Chatbot menjawab. Agent memanggil alat dan melanjutkan tugas." |
 | 0:04–0:14 | Halaman kelas; scroll kurikulum; terminal sederhana; alur input→reasoning→action | `INPUT · REASONING · ACTION` | "Kelas mengajak membaca, menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model lokal sampai agent yang memanggil tool." |
-| 0:14–0:22 | Kartu modul: fondasi gratis, lanjutan premium; no price | `FONDASI GRATIS · LANJUTAN PREMIUM` | "Fondasi gratis, modul lanjutan berbayar. Belajar aktif, bukan menonton tab menumpuk." |
-| 0:22–0:26 | Teks batas: bukan jaminan karier; isi premium tidak di spoiler | `BUKAN JAMINAN KARIER` | "Ini program belajar, bukan jaminan karier." |
+| 0:14–0:22 | 8s | Kartu kelas: program belajar, isi & batas; no price | `ISI & BATAS` | VO: "Kelas adalah program belajar docs-driven; detail dan syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini. Belajar aktif, bukan menonton tab menumpuk." |
+| 0:22–0:26 | 4s | Teks batas: bukan jaminan karier; isi lanjutan tidak di spoiler | `BUKAN JAMINAN KARIER` | "Ini program belajar, bukan jaminan karier." |
 | 0:26–0:30 | End card + CTA | `LIHAT KELAS` | "Lihat kelasnya di [CTA_LINK — UTM]." |
 
 **VO penuh:**
 > Chatbot menjawab. Agent memanggil alat dan melanjutkan tugas. Kelas mengajak membaca,
 > menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model lokal sampai agent
-> yang memanggil tool. Fondasi gratis, modul lanjutan berbayar. Ini program belajar, bukan
+> yang memanggil tool. Kelas adalah program belajar docs-driven; detail dan syarat di kanal
+> resmi, dan tidak ada penawaran berharga dalam materi ini. Ini program belajar, bukan
 > jaminan karier. Lihat kelasnya di [CTA_LINK — UTM].
 
 **Caption:**
-> SPONSOR: Niumination. Kelas "AI Agent Self-Host" adalah program belajar docs-driven; fondasi
-> gratis, modul premium berbayar (harga `[HARGA — PLACEHOLDER]`). Bukan jaminan karier. Lihat
-> detail: [CTA_LINK — UTM]. #Niumination #Kelas #AIAgent
+> SPONSOR: Niumination. Kelas "AI Agent Self-Host" adalah program belajar docs-driven; detail
+> dan syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini. Bukan jaminan
+> karier. Lihat detail: [CTA_LINK — UTM]. #Niumination #Kelas #AIAgent
 
 **Thumbnail:** dua panel obrolan vs terminal/tool; teks `BUKAN CUMA CHATBOT`.
 **Platform:** YouTube Short, FB Reels, IG Reels, TikTok. Untuk feed, gunakan slide 1 + caption.
-**Catatan:** jangan tunjukkan kredensial, data klien, atau isi premium. Jangan klaim sertifikat
+**Catatan:** jangan tunjukkan kredensial, data klien, atau isi lanjutan. Jangan klaim sertifikat
 karier.
 
 ---
@@ -117,7 +118,7 @@ karier.
 ## 4. Checklist QC untuk ketiga video 30 detik
 
 - [ ] Label sponsor ada di video (verbal/on-screen) dan caption.
-- [ ] Tidak ada harga/offer tanpa placeholder + approval.
+- [ ] Tidak ada harga/offer/syarat di materi (OD-4).
 - [ ] Klaim produk cocok dengan `00-baca-dulu-kerangka.md`.
 - [ ] Tidak ada data pribadi/kredensial/log pengunjung.
 - [ ] Subtitle terbaca dan tidak menutupi CTA.

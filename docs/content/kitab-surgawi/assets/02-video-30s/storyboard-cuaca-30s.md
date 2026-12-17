@@ -6,7 +6,7 @@
 **Sumber:** `docs/content/kitab-surgawi/02-video-30-detik.md`, bagian 2.
 
 **Prinsip:** satu hook, satu masalah, satu demo, satu batas, satu CTA. Label sponsor di awal dan
-akhir, plus di caption. Harga selalu `[HARGA — PLACEHOLDER]` sampai owner approve.
+akhir, plus di caption. Harga/offer/syarat tidak dipakai (OD-4).
 
 ---
 
@@ -103,7 +103,7 @@ Label sponsor di baris pertama. Jangan hashtag yang menyiratkan dukungan keagama
 ## 8. Placeholder & keputusan owner
 
 - `[CTA_LINK — UTM]` — pemasaran/teknis; struktur: `/demo?utm_source=...&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=cuaca-30s`.
-- `[HARGA — PLACEHOLDER]` — tidak dipakai di naskah ini; bila ditambahkan, owner wajib approve.
+- Harga/offer/syarat tidak dipakai di naskah ini (OD-4); bila ditambahkan, owner wajib approve.
 - `[BUKTI: SUMBER & TANGGAL]` — wajib untuk peta/peringatan: sumber data, tanggal, interval pembaruan.
-- `[STATUS_DEMO]` — status produk (demo/produk/eksperimen) sebelum klaim "lihat peta".
+- Status: demo (OD-3); jangan ubah menjadi "produk".
 - `[TANGGAL]` — tanggal produksi/publikasi untuk keterangan data.

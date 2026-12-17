@@ -7,7 +7,7 @@
 
 ## 1. Peran & keputusan
 
-- **Owner:** menyetujui lane sponsor, harga/offer, klaim, dan nama pemasok.
+- **Owner:** menyetujui lane sponsor, klaim, dan nama pemasok (harga/offer dihapus OD-4).
 - **Script penulis:** naskah, caption, batas klaim.
 - **Producer/editor:** visual, VO, subtitle, thumbnail.
 - **Publisher:** upload, link UTM, komentar tersemat, jadwal.
@@ -21,11 +21,11 @@ Satu orang bertanggung jawab per tahap; jangan berkolaborasi tanpa catatan.
 
 - [ ] Keputusan lane: Kitab Surgawi boleh/tidak memuat promosi; jika tidak, lane B pindah channel.
 - [ ] Nama sponsor/pemasok dan pembicara disetujui.
-- [ ] Status produk: demo/produk/eksperimen; bukti fungsional dicek.
+- [ ] Status program: demo (OD-3); jangan ubah menjadi "produk"; bukti fungsional dicek.
 - [ ] Tanggal/cakupan data dicatat (mis. data pengadaan, cuaca).
 - [ ] Izin screenshot/rekaman layar dan penampilan orang.
 - [ ] Lisensi musik/gambar/font/ikon.
-- [ ] Harga/offer: placeholder atau final + syarat.
+- [ ] Harga/offer/syarat: tidak ada di materi (OD-4 tertutup).
 - [ ] UTM/link final atau placeholder jelas.
 - [ ] No PII/kredensial/log pengunjung dalam rencana.
 
@@ -72,7 +72,7 @@ Satu orang bertanggung jawab per tahap; jangan berkolaborasi tanpa catatan.
 
 - [ ] Label sponsor di awal/tengah/akhir + caption/deskripsi.
 - [ ] Klaim cocok dengan tabel batas klaim (`08`).
-- [ ] Tidak ada harga/offer tanpa placeholder/approval.
+- [ ] Tidak ada harga/offer/syarat di materi (OD-4).
 - [ ] Tidak ada PII/kredensial/log/data privat.
 - [ ] Sumber/tanggal data ada; angka bisa diverifikasi.
 - [ ] Lisensi aset/musik jelas.
@@ -135,4 +135,4 @@ Arsip tanpa mengubah file yang dipakai live (satu penulis per file — larangan 
 ## 10. Go/no-go ringkas
 
 **GO** jika: lane sponsor disetujui, label & klaim lulus, data/lisensi siap, link UTM hidup, QC diisi.
-**NO-GO** jika: ada harga/offer tanpa approval, PII, klaim tak berbukti, atau keputusan lane belum.
+**NO-GO** jika: ada klaim/placeholder yang belum tertutup, PII, klaim tak berbukti, atau keputusan lane belum.

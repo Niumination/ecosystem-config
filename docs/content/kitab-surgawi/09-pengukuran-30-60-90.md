@@ -8,11 +8,11 @@ dan iklan berbayar; jangan gabungkan tanpa keterangan.
 
 ## 1. Tujuan ukur
 
-1. Mana dari tiga produk yang paling diminati audiens (percaya dan mengambil langkah).
+1. Mana dari tiga demo yang paling diminati audiens (percaya dan mengambil langkah).
 2. Pesan/hook mana yang menghasilkan klik dan demo/permintaan.
 3. Efektivitas platform dan format (video pendek vs carousel).
 4. Kualitas lead: relevan, siap dipakai, bukan hanya jumlah.
-5. Keputusan produk unggulan, offer/pilot, dan alokasi waktu/anggaran.
+5. Keputusan mana dari tiga demo yang paling diminati, pilot, dan alokasi waktu/anggaran.
 
 **Satu siklus:** 0–30 validasi, 31–60 iterasi, 61–90 keputusan/skalabilitas.
 
@@ -83,7 +83,7 @@ jangan mengklaim kausalitas dari korelasi.
 **Yang diuji:**
 - Hook: masalah vs curiosity; CTA: demo vs kelas vs pilot.
 - Format: 15s vs 30s; carousel vs video; platform.
-- Bukti: contoh anonim, langkah, batas; jangan spoiler premium.
+- Bukti: contoh anonim, langkah, batas; jangan spoiler isi lanjutan.
 
 **Yang diukur:**
 - Perbedaan retensi/CTR/lead antara angle (peraset, perplatform).
@@ -102,16 +102,16 @@ sebagai fakta.
 
 ## 6. Fase 61–90: keputusan & skalabilitas
 
-**Tujuan:** pilih produk unggulan, siapkan offer/pilot, dan putuskan skala.
+**Tujuan:** pilih demo yang paling relevan, siapkan pilot, dan putuskan skala.
 
 **Yang diukur:**
 - CVR demo/lead per produk dan segmen.
 - Biaya per hasil, nilai/lead (jika data tersedia), dan kinerja retention.
-- Ketersediaan aset/produksi dan kesiapan landing/FAQ/offer.
+- Ketersediaan aset/produksi dan kesiapan landing/FAQ.
 
 **Keputusan:**
-- Produk mana naik ke "produk unggulan"; status demo/produk.
-- Offer/pilot mana yang siap; syarat dan harga (bila ada).
+- Demo mana yang paling relevan untuk skala; status tetap demo, bukan "produk".
+- Pilot mana yang siap; lingkup dan syarat (bila ada) ditetapkan owner.
 - Channel/sponsor: apakah Kitab Surgawi tetap memuat promosi atau pindah lane.
 - Skala organik vs iklan; batas dan risiko.
 

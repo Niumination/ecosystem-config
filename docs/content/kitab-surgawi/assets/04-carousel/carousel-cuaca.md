@@ -75,6 +75,6 @@ atas/bawah untuk crop 1:1). Nomor slide kiri bawah, di luar area crop kritis.
 **Produksi:** 5–7 slide; satu sesi desain untuk 5 set; screenshot produk disetujui; uji di HP;
 tanpa animasi berkedip. Catat tanggal pembuatan gambar peta dan sumber datanya di catatan aset.
 
-**Placeholder:** `[CTA_LINK — UTM]`. `[BUKTI: SUMBER & TANGGAL]` wajib untuk slide 2/4 bila ada angka atau klaim ketersediaan. `[STATUS_DEMO]` bila label status produk dipakai.
+**Placeholder:** `[CTA_LINK — UTM]`. `[BUKTI: SUMBER & TANGGAL]` wajib untuk slide 2/4 bila ada angka atau klaim ketersediaan. Status program: demo (OD-3); jangan ubah menjadi "produk".
 
 **Draf SVG:** `carousel-2-slide1.svg` (slide 1) dan `carousel-2-slide6.svg` (CTA). Slide 2–5 tetap perlu layout di Figma/Canva.

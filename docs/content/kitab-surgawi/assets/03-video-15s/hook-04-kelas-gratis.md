@@ -1,4 +1,4 @@
-# Kelas — Ada versi gratis
+# Kelas — Kenali dulu sebelum memilih
 
 **Asset ID:** `ks26_15s_kelas_gratis_niumination`
 **Status:** DRAFT v01 untuk brief produksi — bukan file video.
@@ -8,25 +8,23 @@
 
 ---
 
-**Asset:** `ks26_15s_kelas_gratis_niumination` · **Hook:** "Mau mulai, tapi takut bayar dulu?"
-**Isi:** fondasi gratis; lanjutan premium; isi tidak di spoiler. **CTA:** lihat detail.
+**Asset:** `ks26_15s_kelas_gratis_niumination` · **Hook:** "Mau mulai? Cek isi dan batasnya dulu."
+**Isi:** program belajar docs-driven; detail dan syarat di kanal resmi; tidak ada penawaran berharga dalam materi ini. **CTA:** lihat detail.
 
 | Waktu | Visual | Teks layar | VO |
 |---|---|---|---|
-| 0:00–0:03 | Kartu "gratis" dengan centang, tanpa harga | `ADA VERSI GRATIS` | "Mau mulai, tapi takut bayar dulu?" |
-| 0:03–0:10 | Halaman program; modul gratis dan premium disorot | `FONDASI GRATIS` | "Kelas punya fondasi gratis, lalu modul lanjutan berbayar." |
-| 0:10–0:13 | Teks batas/syarat | `SYARAT & ISI TERLIHAT` | "Baca syarat dan isinya sebelum memilih." |
+| 0:00–0:03 | Kartu netral "kenali dulu", tanpa harga | `KENALI DULU` | "Mau mulai? Cek isi dan batasnya dulu." |
+| 0:03–0:10 | Halaman program; alur belajar dan tugas disorot | `ISI & BATAS` | "Kelas adalah program belajar docs-driven; lihat isi, tugas, dan batasnya." |
+| 0:10–0:13 | Teks batas | `DETAIL & SYARAT` | "Detail dan syarat ada di kanal resmi." |
 | 0:13–0:15 | End card | `LIHAT KELAS` | "Lihat detailnya." |
 
-**VO:** "Mau mulai, tapi takut bayar dulu? Kelas punya fondasi gratis, lalu modul lanjutan berbayar. Baca syarat dan isinya sebelum memilih. Lihat detailnya."
+**VO:** "Mau mulai? Cek isi dan batasnya dulu. Kelas adalah program belajar docs-driven; lihat isi, tugas, dan batasnya. Detail dan syarat ada di kanal resmi. Lihat detailnya."
 
-**Caption:** SPONSOR: Niumination. Fondasi gratis; modul premium berbayar dengan harga dan syarat `[HARGA/OFFER — PLACEHOLDER]` yang diisi owner. [CTA_LINK — UTM]. #Niumination #Kelas
+**Caption:** SPONSOR: Niumination. Kelas adalah program belajar docs-driven; detail dan syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini. [CTA_LINK — UTM]. #Niumination #Kelas
 
-**Thumbnail:** kartu "GRATIS" + panah ke detail; jangan tampilkan angka harga. File: `thumb-15s-04-kelas-gratis.svg`.
+**Thumbnail:** kartu netral "KENALI DULU" + panah ke detail; jangan menampilkan harga atau tanda gratis/premium. File: `thumb-15s-04-kelas-gratis.svg`.
 
-**Catatan:** klaim "tanpa kartu pembayaran" hanya boleh dipakai jika tetap benar saat produksi; verifikasi di halaman harga/checkout. Isi premium tidak di spoiler.
-
----
+**Catatan:** klaim "tanpa kartu pembayaran" tidak dipakai di materi ini (OD-4). Isi lanjutan tidak di spoiler.
 
 ---
 

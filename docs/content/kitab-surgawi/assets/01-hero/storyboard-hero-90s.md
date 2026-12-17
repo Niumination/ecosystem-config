@@ -14,7 +14,7 @@
 
 ## 1. Tujuan & pesan
 
-- **Tujuan:** memperkenalkan tiga demo unggulan Niumination dan mengarahkan audiens ke coba demo /
+- **Tujuan:** memperkenalkan tiga demo Niumination dan mengarahkan audiens ke coba demo /
   minta pilot / lihat kelas.
 - **Pesan inti:** "Alat bantu untuk melihat dulu — bukan jaminan hasil."
 - **Audiens:** publik umum, admin sekolah, pengelola data/operasional, pengelola lahan, komunitas.
@@ -100,17 +100,16 @@ Format baris: **Waktu | Durasi | Visual | Teks layar | VO/audio | Transisi & saf
 ### H5 — 1:02–1:22 (20s) — Kelas
 
 - **Visual 1 (1:02–1:10, 8s):** halaman program "Bangun AI agent di mesinmu sendiri"; scroll
-  cepat kurikulum (tanpa spoiler isi premium).
+  cepat kurikulum (tanpa spoiler isi lanjutan).
 - **Visual 2 (1:10–1:17, 7s):** terminal/lokakarya: perintah sederhana, lalu agent memanggil
   tool (ilustrasi atau demo aman). Jangan tunjukkan kredensial atau data nyata.
-- **Visual 3 (1:17–1:22, 5s):** kartu "baca → jalankan → pahami"; tanda fondasi gratis/premium
-  (tanpa harga).
+- **Visual 3 (1:17–1:22, 5s):** kartu "baca → jalankan → pahami"; tanda kelas/isi (tanpa harga).
 - **Teks layar:** `KELAS — BANGUN AGENT DI MESINMU` → `BACA. JALANKAN. PAHAMI.` →
-  `MODUL GRATIS & PREMIUM` → `BUKAN JAMINAN KARIER`
+  `ISI & BATAS` → `BUKAN JAMINAN KARIER`
 - **VO (1:02):** "Kelas mengajak membaca, menjalankan, dan memahami: bangun agent AI di mesin
-  sendiri, dari model lokal sampai agent yang memanggil tool. Fondasi gratis, modul lanjutan
-  berbayar."
-- **Catatan:** jangan spoiler isi premium. Jangan tampilkan harga di video tanpa persetujuan.
+  sendiri, dari model lokal sampai agent yang memanggil tool. Kelas adalah program belajar
+  docs-driven; detail dan syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini."
+- **Catatan:** jangan spoiler isi lanjutan. Jangan tampilkan harga di video tanpa persetujuan.
 
 ### H6 — 1:22–1:30 (8s) — CTA & end card
 
@@ -137,7 +136,8 @@ Format baris: **Waktu | Durasi | Visual | Teks layar | VO/audio | Transisi & saf
 > kopi dan mitigasi bencana. Bantu Anda memantau kondisi sebelum mengambil keputusan operasional.
 >
 > Kelas mengajak membaca, menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model
-> lokal sampai agent yang memanggil tool. Fondasi gratis, modul lanjutan berbayar.
+> lokal sampai agent yang memanggil tool. Kelas adalah program belajar docs-driven; detail dan
+> syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini.
 >
 > Lihat dulu. Coba demo, minta pilot, atau pelajari kelasnya.
 
@@ -155,15 +155,15 @@ agar batas klaim terbaca.
 **Teks layar (ringkas):** `SPONSOR: NIUMINATION` · `3 ALAT, 1 PRINSIP` · `SERINTAH, TAPI SULIT DIBACA` ·
 `MATA — PENJAGA UANG PUBLIK` · `POLA YANG PERLU DIPERIKSA` · `INDIKASI, BUKAN VONIS` ·
 `CUACA — PERINGATAN DINI TANAH GAYO` · `SUMBER & TANGGAL` · `KELAS — BANGUN AGENT DI MESINMU` ·
-`BACA. JALANKAN. PAHAMI.` · `MODUL GRATIS & PREMIUM` · `BUKAN JAMINAN KARIER` · `COBA DULU` ·
+`BACA. JALANKAN. PAHAMI.` · `ISI & BATAS` · `BUKAN JAMINAN KARIER` · `COBA DULU` ·
 `[CTA_LINK — UTM]`
 
 **Caption platform (diaudit):**
 
 > SPONSOR: Niumination. Kitab Surgawi memuat bagian promosi ini secara terpisah dan diberi label.
 > MATA adalah alat indikasi berbasis data, bukan vonis; verifikasi di sumber resmi. Cuaca adalah
-> alat pemantauan, bukan janji cuaca. Kelas adalah program belajar; fondasi gratis, modul premium
-> berbayar (harga `[HARGA — PLACEHOLDER]`). Coba demo di [CTA_LINK — UTM].
+> alat pemantauan, bukan janji cuaca. Kelas adalah program belajar docs-driven; detail dan
+> syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini. Coba demo di [CTA_LINK — UTM].
 > #Niumination #KitabSurgawi #MATA #Cuaca #Kelas
 
 **Catatan caption:** label sponsor di baris pertama, bukan di akhir. Jangan hashtag yang
@@ -231,7 +231,7 @@ Bahasa Indonesia mudah dibaca, tidak terpotong; maksimal 2 baris, ~42 karakter p
 
 **QC sebelum produksi:**
 - [ ] Label sponsor di frame awal, tengah (bagian produk), dan akhir + caption.
-- [ ] Tidak ada harga/offer tanpa placeholder + approval owner.
+- [ ] Tidak ada harga/offer/syarat di materi (OD-4).
 - [ ] Klaim cocok dengan `08-disclosure-kompliance.md`.
 - [ ] Tidak ada data pribadi/kredensial/log pengunjung; screenshot difokus dan difokus-blur.
 - [ ] Tanggal/cakupan data dicatat (MATA, Cuaca).
@@ -246,13 +246,12 @@ Bahasa Indonesia mudah dibaca, tidak terpotong; maksimal 2 baris, ~42 karakter p
 
 | Placeholder | Muncul di | Siap isi oleh |
 |---|---|---|
-| `[HARGA — PLACEHOLDER]` | caption/end card (Kelas premium) | owner |
 | `[CTA_LINK — UTM]` | CTA akhir, deskripsi | pemasaran/teknis |
 | `[NAMA_PENGUCARA]` | VO/end card bila ada pembicara | owner |
 | `[TANGGAL]` | caption/evaluasi | operasional |
 | `[BUKTI: SUMBER & TANGGAL]` | data MATA/Cuaca | owner/teknis |
-| `[STATUS_DEMO]` | label status produk | owner |
-| Nama sponsor/pemasok | label sponsor | owner (keputusan 2 masih terbuka) |
+| Nama sponsor/pemasok | label sponsor | owner (OD-2 tertutup: Niumination; nama/jabatan pembicara tetap placeholder) |
 
-**Catatan:** keputusan 1 (sponsorship boleh dengan syarat) ada, D-2026-1217-03. Keputusan 2–7
-masih terbuka; tanpa itu, dokumen ini boleh dipakai untuk review internal, bukan publikasi.
+**Catatan:** keputusan 1 (sponsorship boleh dengan syarat) ada, D-2026-1217-03; OD-2/3/4 tertutup
+(2026-12-17). Keputusan 5–7, TC-1…TC-6, dan RD-1…RD-5 masih terbuka; tanpa itu, dokumen ini boleh
+dipakai untuk review internal, bukan publikasi.

@@ -17,7 +17,7 @@ hak dilindungi.
 - **Playlist/kompilasi:** jangan campur playlist keagamaan dengan playlist promosi. Jika satu
   unggahan memuat keduanya, pisahkan secara visual dan narration.
 
-**Status keputusan:** sponsorship/promosi dipersilakan untuk Kitab Surgawi dengan syarat label jelas, pemisahan dari materi religius/edukatif, tanpa klaim palsu, dan tanpa harga/offer tanpa keputusan (D-2026-1217-03). Jika suatu saat owner melarang, Lane B pindah ke channel/komunitas terpisah Niumination; jangan memaksa promosi ke konten keagamaan.
+**Status keputusan:** sponsorship/promosi dipersilakan untuk Kitab Surgawi dengan syarat label jelas, pemisahan dari materi religius/edukatif, tanpa klaim palsu, dan tanpa harga/offer (OD-4 menghapus semua penawaran berharga; D-2026-1217-03). Jika suatu saat owner melarang, Lane B pindah ke channel/komunitas terpisah Niumination; jangan memaksa promosi ke konten keagamaan.
 
 ---
 
@@ -51,7 +51,7 @@ hak dilindungi.
 |---|---|---|
 | MATA | Menandai pola D1–D6; membuka ke sumber; data publik | "Membuktikan korupsi", "menangkap penyelenggara", "hasil pasti" |
 | Cuaca | Peta cuaca, peringatan dini, logika agroclimate | "Jaminan panen", "akurasi 100%", "prediksi pasti" |
-| Kelas | Fondasi gratis, modul premium, docs-driven, tugas/progres | "Dapat kerja", "penghasilan pasti", "mengganti kursus formal" |
+| Kelas | Program belajar docs-driven, tugas/progres | "Dapat kerja", "penghasilan pasti", "mengganti kursus formal" |
 
 **Aturan klaim:**
 - Setiap klaim numerik wajib sumber + tanggal; jika tidak ada, hapus/ganti placeholder.
@@ -65,14 +65,12 @@ hak dilindungi.
 
 ---
 
-## 4. Harga, offer, dan syarat
+## 4. Penawaran & syarat (OD-4)
 
-- Selalu placeholder sampai owner menyetujui harga, isi, masa berlaku, dan pembayaran.
-- Cantumkan: apa yang termasuk, batas, cara bayar, refund/kebijakan, kewajiban, dan yang tidak termasuk.
-- Jangan pakai urgensi palsu ("hari terakhir" bila tidak benar), diskriminasi palsu, atau bundle
-  yang menyesatkan.
-- Bila ada otomatis berlangganan, nyatakan jelas dan cara berhenti.
-- Harga/offer final wajib cocok dengan halaman bayar; jangan ada selisih.
+Materi ini tidak memuat harga, offer, syarat pembayaran, refund, dukungan, atau penawaran berharga.
+OD-4 (2026-12-17) menghapus semua hal tersebut. Bila kelak ada komersial, syarat harus ditulis
+sebelum publikasi, cocok dengan halaman bayar, dan tidak boleh menggantikan batas klaim di §3.
+Jangan menambahkan angka, kewajiban, atau klaim dukungan tanpa keputusan owner dan bukti.
 
 ---
 
@@ -127,7 +125,7 @@ hak dilindungi.
 - [ ] Keputusan owner soal lane sponsor ada dan tercatat.
 - [ ] Label sponsor di awal/tengah/akhir + caption/deskripsi.
 - [ ] Semua klaim punya sumber/tanggal atau diganti.
-- [ ] Harga/offer placeholder sudah diisi/sesuai syarat, atau tidak dipublikasikan.
+- [ ] Tidak ada harga/offer/syarat di materi (OD-4).
 - [ ] Tidak ada PII/kredensial/log pengunjung.
 - [ ] Lisensi aset/musik jelas.
 - [ ] Subtitle/alt/kontras/di-uji HP.

@@ -27,6 +27,18 @@ dan `AD-REVIEW-2026-12-17.md` (temuan F-07…F-13).
 (`05` §2 catatan). TC dan RD menutup gate teknis/konsistensi; tanpa itu, GO tetap tidak mungkin
 meski OD tertutup.
 
+### 0.1 Status setelah wawancara owner, 2026-12-17
+
+- **OD-2 TERTUTUP:** sponsor = Niumination (entitas sendiri). Nama/jabatan pembicara spesifik tetap placeholder.
+- **OD-3 TERTUTUP:** tiga demo; hapus frasa "produk unggulan"; status demo tidak diubah menjadi "produk".
+- **OD-4 TERTUTUP:** hapus semua harga/offer/syarat/pembayaran/refund/dukungan dari materi; tidak ada penawaran berharga. Status "gratis" tidak boleh diklaim kecuali benar.
+- **OD-5/OD-6/OD-7 masih TERBUKA:** izin layar, akun lead/privasi, dan organik/berbayar.
+- **TC-1…TC-6 dan RD-1…RD-5 masih TERBUKA** kecuali RD-1/RD-2/RD-3/RD-4/RD-5 yang dicatat di §7 sebagai keputusan sementara/kerangka.
+- **URL CTA:** owner menyebut "sesuaikan dengan tepat"; sampai URL eksplisit diberikan, tetap `[CTA_LINK — UTM]`.
+- **DAO:** owner menunda pengiriman.
+
+**Ringkasan:** 4 dari 18 butir tertutup (OD-1, OD-2, OD-3, OD-4); 14 masih terbuka.
+
 ---
 
 ## 1. Cara pakai
@@ -167,17 +179,54 @@ Jika satu tahap belum: tunda, jangan "mungkin oke" (`05` §6, `10` §2).
 ## 7. Template catatan keputusan (salin per butir)
 
 ```
-ID:                     OD-__ / TC-__ / RD-__
-Tanggal:
-Pemutus (nama/jabatan):
-Keputusan (satu paragraf):
-Opsi yang ditolak + alasan:
-Ruang lingkup (asset/platform/kuartal):
-Berlaku sampai / review tanggal:
-Bukti (dokumen/hasil uji/link, tanpa secret):
-Dampak ke aset/file yang berubah:
-Yang TIDAK boleh dianggap demi keputusan ini (mis. harga, klaim, izin):
-Tanda tangan:
+ID:                     OD-2 / OD-3 / OD-4
+Tanggal:                 2026-12-17
+Pemutus:                 Afrizal Munthe (owner)
+Keputusan:               Sponsor = Niumination (entitas sendiri). Status = tiga demo; hapus frasa
+                         "produk unggulan". Harga/offer/syarat/pembayaran/refund/dukungan = dihapus;
+                         tidak ada penawaran berharga dalam materi ini.
+Opsi yang ditolak:       OD-2 B/C; OD-3 B/C; OD-4 B/C.
+Ruang lingkup:           Semua 11 aset manifest, 18 MD content kit, dan materi naskah yang relevan.
+Berlaku sampai / review: Sampai ada perubahan produk/offer atau akhir 2026Q1.
+Bukti:                   Wawancara Telegram owner, 2026-12-17; jawaban atas OD-2/OD-3/OD-4.
+Dampak:                  Ganti "tiga demo unggulan" -> "tiga demo"; ganti placeholder harga/offer
+                         menjadi pernyataan tanpa angka; URL CTA tetap `[CTA_LINK — UTM]` sampai
+                         URL final diberikan; nama pembicara spesifik tetap placeholder.
+Yang TIDAK boleh dianggap: URL final, nama/jabatan pembicara, status gratis/sertifikat,
+                         sumber data Cuaca, lisensi aset, izin layar.
+Tanda tangan:             Afrizal Munthe, 2026-12-17 (catatan wawancara; belum tanda tangan formal)
+```
+
+ID:                     TC-1 / TC-2 / TC-3 / TC-4 / TC-5 / TC-6
+Tanggal:                 2026-12-17
+Pemutus:                 Afrizal Munthe (owner) untuk keputusan; teknis masih terbuka
+Keputusan:               TC-1 label UTM/kuartal tetap terbuka; TC-2 URL final "sesuaikan dengan
+                         tepat" = placeholder sampai URL eksplisit diberikan; TC-3/TC-4/TC-5/TC-6
+                         masih terbuka.
+Opsi yang ditolak:       —
+Ruang lingkup:           `07`, manifest, `05`, `02`, `03`, `04`, `09`.
+Berlaku sampai / review: Sampai distribusi.
+Bukti:                   Jawaban owner 2026-12-17; URL belum eksplisit.
+Dampak:                  Tidak ada URL/CTA final; label UTM tidak diganti.
+Yang TIDAK boleh dianggap: URL live, status sertifikat, sumber data Cuaca, lisensi aset.
+Tanda tangan:             Belum
+
+ID:                     RD-1 / RD-2 / RD-3 / RD-4 / RD-5
+Tanggal:                 2026-12-17
+Pemutus:                 Afrizal Munthe (owner)
+Keputusan:               RD-1: CTA carousel 4 tetap di slide 5; slide 6 catatan penutup.
+                         RD-2: disclaimer carousel 5 di slide 7 + caption.
+                         RD-3: angka `1.240` tetap sementara; wajib label fiktif dan review ulang.
+                         RD-4: manifest = indeks QC, bukan salinan naskah; perbarui inventaris.
+                         RD-5: URL hardcode diganti placeholder sampai URL final diverifikasi.
+Opsi yang ditolak:       RD-1 B; RD-2 B/C; RD-3 A/B (sementara); RD-4 A/B; RD-5 A.
+Ruang lingkup:           `carousel-4-slide6.svg`, `carousel-steps.md`, `carousel-5-slide7.svg`,
+                         `carousel-faq.md`, `manifest.yaml`, `05-placeholders-and-decisions.md`.
+Berlaku sampai / review: Sampai distribusi / akhir 2026Q1.
+Bukti:                   Jawaban owner 2026-12-17; catatan wawancara.
+Dampak:                  Konsistensi CTA/disclaimer; angka fiktif tetap; manifest/05 diperbarui.
+Yang TIDAK boleh dianggap: validitas angka `1.240`, URL final, lisensi, klaim.
+Tanda tangan:             Afrizal Munthe, 2026-12-17 (catatan wawancara; belum tanda tangan formal)
 ```
 
 Larangan: jangan menaruh secret/token di dokumen ini; nama variabel cukup (`AGENTS.md` §7).
@@ -211,6 +260,6 @@ keputusan tidak menutup butir apa pun.
 
 ---
 
-**Ringkasan satu baris:** 1 dari 18 butir tertutup (sponsorship boleh dengan syarat), 17 terbuka;
-OD-2…OD-7 mengklaim dan komunikasi, TC-1…TC-6 mengunci teknis/kampanye/lisensi, dan RD-1…RD-5
-menyelesaikan tiga ketidakkonsistenan serta dua keputusan desain yang tidak boleh dibiarkan ambigu.
+**Ringkasan satu baris:** 4 dari 18 butir tertutup (OD-1, OD-2, OD-3, OD-4 setelah wawancara
+2026-12-17); 14 masih terbuka. OD-2 sponsor Niumination, OD-3 tiga demo tanpa "unggulan",
+OD-4 tanpa harga/offer; OD-5/6/7, TC-1…TC-6, dan RD-1…RD-5 masih perlu ditutup/final.

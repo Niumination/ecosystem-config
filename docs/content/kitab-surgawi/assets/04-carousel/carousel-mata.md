@@ -81,6 +81,6 @@ menulis 5 narasi berbeda untuk satu desain. Gunakan screenshot produk yang sudah
 merekam live yang berubah tanpa review. Uji di HP pada ukuran feed; pastikan judul terbaca
 sebelum swipe. Tanpa animasi berkedip.
 
-**Placeholder:** `[CTA_LINK — UTM]` (pemasaran/teknis). `[HARGA — PLACEHOLDER]` tidak dipakai di set ini; bila ditambahkan, owner approve.
+**Placeholder:** `[CTA_LINK — UTM]` (pemasaran/teknis). Harga/offer/syarat tidak dipakai di set ini (OD-4); bila ditambahkan, owner approve.
 
 **Draf SVG:** `carousel-1-slide1.svg` (slide 1) dan `carousel-1-slide6.svg` (CTA). Slide 2–5 tetap perlu layout di Figma/Canva; SVG hanya untuk proof of concept.

@@ -6,7 +6,7 @@
 **Audio:** VO + musik bed berlisensi/royalty-free atau audio native platform. Jangan gunakan lagu
 karya tanpa lisensi. Tidak ada file audio di dokumen ini.
 
-**Kontinuitas:** hero ini adalah tata letak tiga produk. Setiap produk punya naskah 30 detik sendiri
+**Kontinuitas:** hero ini adalah tata letak tiga demo. Setiap demo punya naskah 30 detik sendiri
 di `02-video-30-detik.md`; hero boleh dipakai sebagai pengganti ringkas, bukan sebagai pengganti
 naskah detail.
 
@@ -14,7 +14,7 @@ naskah detail.
 
 ## 1. Tujuan & pesan
 
-- **Tujuan:** memperkenalkan tiga demo unggulan Niumination dan mengarahkan audiens ke coba demo /
+- **Tujuan:** memperkenalkan tiga demo Niumination dan mengarahkan audiens ke coba demo /
   minta pilot / lihat kelas.
 - **Pesan inti:** "Alat bantu untuk melihat dulu — bukan jaminan hasil."
 - **Audiens:** publik umum, admin sekolah, pengelola data/operasional, pengelola lahan, komunitas.
@@ -80,10 +80,10 @@ Format baris: **Waktu | Visual | Teks layar | VO/audio**.
 - **Visual 1:** halaman program "Bangun AI agent di mesinmu sendiri"; scroll cepat kurikulum.
 - **Visual 2:** terminal/lokakarya: perintah sederhana, lalu agent memanggil tool (ilustrasi atau
   demo aman). Jangan tunjukkan kredensial atau data nyata.
-- **Visual 3:** kartu "baca → jalankan → pahami"; tanda fondasi gratis/premium (tanpa harga).
-- **Teks layar:** `KELAS — BANGUN AGENT DI MESINMU` → `BACA. JALANKAN. PAHAMI.` → `MODUL GRATIS & PREMIUM`
-- **VO:** "Kelas mengajak membaca, menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model lokal sampai agent yang memanggil tool. Fondasi gratis, modul lanjutan berbayar."
-- **Catatan:** jangan spoiler isi premium. Jangan tampilkan harga di video tanpa persetujuan.
+- **Visual 3:** kartu "baca → jalankan → pahami"; tanda kelas/isi (tanpa harga).
+- **Teks layar:** `KELAS — BANGUN AGENT DI MESINMU` → `BACA. JALANKAN. PAHAMI.` → `ISI & BATAS`
+- **VO:** "Kelas mengajak membaca, menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model lokal sampai agent yang memanggil tool. Kelas adalah program belajar docs-driven; detail dan syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini."
+- **Catatan:** jangan spoiler isi lanjutan. Jangan tampilkan harga di video tanpa persetujuan.
 
 ### 1:22–1:30 — CTA & end card
 - **Visual:** tiga tombol konsep: "Coba demo", "Minta pilot", "Lihat kelas". Logo Niumination.
@@ -105,7 +105,8 @@ Format baris: **Waktu | Visual | Teks layar | VO/audio**.
 > kopi dan mitigasi bencana. Bantu Anda memantau kondisi sebelum mengambil keputusan operasional.
 >
 > Kelas mengajak membaca, menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model
-> lokal sampai agent yang memanggil tool. Fondasi gratis, modul lanjutan berbayar.
+> lokal sampai agent yang memanggil tool. Kelas adalah program belajar docs-driven; detail dan
+> syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini.
 >
 > Lihat dulu. Coba demo, minta pilot, atau pelajari kelasnya.
 
@@ -117,13 +118,13 @@ dipakai jeda, b-roll, dan teks layar. Jangan memasukkannya ke 90 detik kalau ada
 ## 5. On-screen text & caption
 
 **Teks layar (ringkas):** `SPONSOR: NIUMINATION` · `3 ALAT, 1 PRINSIP` · `INDIKASI, BUKAN VONIS` ·
-`SUMBER & TANGGAL` · `BACA. JALANKAN. PAHAMI.` · `COBA DULU`
+`SUMBER & TANGGAL` · `BACA. JALANKAN. PAHAMI.` · `ISI & BATAS` · `COBA DULU`
 
 **Caption platform (diaudit):**
 > SPONSOR: Niumination. Kitab Surgawi memuat bagian promosi ini secara terpisah dan diberi label.
 > MATA adalah alat indikasi berbasis data, bukan vonis; verifikasi di sumber resmi. Cuaca adalah
-> alat pemantauan, bukan janji cuaca. Kelas adalah program belajar; fondasi gratis, modul premium
-> berbayar (harga `[HARGA — PLACEHOLDER]`). Coba demo di [CTA_LINK — UTM].
+> alat pemantauan, bukan janji cuaca. Kelas adalah program belajar docs-driven; detail dan syarat
+> di kanal resmi, dan tidak ada penawaran berharga dalam materi ini. Coba demo di [CTA_LINK — UTM].
 > #Niumination #KitabSurgawi #MATA #Cuaca #Kelas
 
 **Catatan caption:** label sponsor harus ada di baris pertama, bukan di akhir. Jangan gunakan
@@ -173,7 +174,7 @@ Pastikan bahasa Indonesia mudah dibaca, tidak terpotong.
 ## 8. Yang belum boleh dilakukan
 
 - Menambahkan ayat, doa, atau narasi keagamaan ke hero ini.
-- Menampilkan harga/offer tanpa placeholder dan approval owner.
+- Menampilkan harga/offer/syarat di materi (OD-4 menghapusnya).
 - Mengklaim MATA "membuktikan" atau Cuaca "menjamin".
 - Memakai data pengunjung, log, atau pribadi tanpa izin.
 - Publish sebelum label sponsor dan checklist QC di `10-checklist-produksi.md` lulus.

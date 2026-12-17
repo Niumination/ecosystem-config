@@ -343,10 +343,10 @@
 ## D-2026-1217-08 — REVIEW AD KITAB SURGAWI: NO-GO PUBLIKASI, REVIEW INTERNAL
 
 - **Status:** BERLAKU (2026-12-17)
-- **Keputusan:** Review internal dan perbaikan asset boleh dilanjutkan; **publikasi masih NO-GO**. 1/14 gate tertutup; 17/18 keputusan owner terbuka.
-- **Bukti:** `docs/reports/AD-REVIEW-2026-12-17.md` (337 baris) dan `docs/reports/OWNER-DECISIONS-2026-12-17.md` (215 baris, OD-1…7/TC-1…6/RD-1…5). Inventaris asset 40 file (18 MD/21 SVG/1 YAML).
-- **Remediasi teknis (2026-12-17):** 37 file diperbaiki. 21/21 SVG punya `<title>`+`<desc>`; footer DRAFT dalam crop; 4 thumbnail dan 1 px edge diperbaiki; CTA carousel 4/5 konsisten; hardcode domain di CTA diganti placeholder; disclaimer carousel 5 slide 7 ditambah; manifest/05 diselaraskan 14 token/40 file. Verifikasi: 21/21 XML valid, 0 overflow, manifest parse OK, 14/14 token match, 0 `Rp`, 0 URL hardcode di CTA.
-- **Masih terbuka:** 17 keputusan owner/placeholder; label fiktif `1.240` (RD-3/F-11); CTA slide 5 set 4 belum ada SVG-draf; gate G2–G14 tetap open.
-- **Temuan awal:** 0/21 SVG punya `<title>`/`<desc>`; footer DRAFT di luar safe area pada 21/21; 4 thumbnail teks di luar safe/card; 1 carousel 1 px di dalam edge; inkonsistensi CTA carousel 4/5; 5 slide CTA hard-code domain yang belum terverifikasi; manifest/05 gap 12 asset vs 9 token.
+- **Keputusan:** Review internal dan perbaikan asset boleh dilanjutkan; **publikasi masih NO-GO**. 1/14 gate tertutup; **4/18 keputusan owner tertutup (OD-1…OD-4), 14 terbuka (OD-5/6/7, TC-1…TC-6, RD-1…RD-5)**.
+- **Bukti:** `docs/reports/AD-REVIEW-2026-12-17.md` (337 baris) dan `docs/reports/OWNER-DECISIONS-2026-12-17.md` (216 baris, OD-1…7/TC-1…6/RD-1…5). Inventaris kit **52 file (29 MD/22 SVG/1 YAML)**; `assets/` 41 file.
+- **Remediasi OD-2/3/4 (2026-12-17):** sponsor = Niumination; tiga demo, tanpa "unggulan"; semua harga/offer/syarat/pembayaran/refund/dukungan dihapus. 22/22 SVG punya `<title>`+`<desc>`; footer DRAFT dalam crop; 4 thumbnail dan 1 px edge diperbaiki; CTA carousel 4/5 konsisten; slide 5 carousel 4 ditambah; hardcode domain di CTA dihapus; disclaimer carousel 5 slide 7 ada; manifest/05 diselaraskan. Verifikasi: 22/22 XML valid, manifest 14 assets/22 SVG, 0 mismatch token, 0 `Rp`, 0 URL hardcode di CTA.
+- **Masih terbuka:** OD-5/6/7, TC-1…TC-6, RD-1…RD-5; 8 placeholder aktif (`CTA_LINK`, `NAMA_PENGUCARA`, `TANGGAL`, `BUKTI`, `STATUS SERTIFIKAT`, `HALAMAN_PRIVASI`, `TARGET`, `AMBANG`); label fiktif `1.240` (RD-3); gate G2–G14 open.
+- **Temuan awal:** 0/21 SVG punya `<title>`/`<desc>`; footer DRAFT di luar safe area pada 21/21; 4 thumbnail teks di luar safe/card; 1 carousel 1 px di dalam edge; inkonsistensi CTA carousel 4/5; 5 slide CTA hard-code domain; manifest/05 gap 12 asset vs 9 token.
 - **Rujukan:** `docs/content/kitab-surgawi/assets/`; `docs/reports/AD-REVIEW-2026-12-17.md`; `docs/reports/OWNER-DECISIONS-2026-12-17.md`.
-- **Berikutnya:** isi keputusan owner/placeholder, lalu final QC 14/14 gate; jangan publikasi sebelum GO tertulis.
+- **Berikutnya:** tutup OD-5/6/7 dan TC/RD, isi 8 placeholder, final QC 14/14 gate; jangan publikasi sebelum GO tertulis.

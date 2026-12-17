@@ -68,7 +68,7 @@ carousel lebih cocok untuk 4:5; YouTube community post bisa untuk album.
 | 5 | 15s #1 MATA | TikTok + IG Reels |
 | 6 | 15s #2 Cuaca | TikTok + IG Reels |
 | 7 | 15s #3 Kelas | TikTok + IG Reels |
-| 8 | 15s #4 Kelas gratis | IG Reels + FB |
+| 8 | 15s #4 Kelas: kenali dulu | IG Reels + FB |
 | 9 | 15s #5 cross | Semua |
 | 10 | Carousel 1 MATA | IG/FB feed |
 | 11 | Carousel 2 Cuaca | IG/FB feed |

@@ -6,18 +6,18 @@
 
 Lima script pendek ini masing-masing satu ide dan satu CTA:
 
-| # | File | Produk | Hook |
+| # | File | Demo | Hook |
 |---|---|---|---|
 | 1 | `hook-01-mata.md` | MATA | Angka di laporan bisa berulang. Apakah itu wajar? |
 | 2 | `hook-02-cuaca.md` | Cuaca | Hujan nanti? Cek dulu, jangan menebak. |
 | 3 | `hook-03-kelas-agent.md` | Kelas | Chatbot menjawab. Agent bertindak. |
-| 4 | `hook-04-kelas-gratis.md` | Kelas | Mau mulai, tapi takut bayar dulu? |
-| 5 | `hook-05-cross.md` | Tiga produk | Tiga demo. Satu prinsip: coba dulu. |
+| 4 | `hook-04-kelas-gratis.md` | Kelas | Mau mulai? Cek isi dan batasnya dulu. |
+| 5 | `hook-05-cross.md` | Tiga demo | Tiga demo. Satu prinsip: coba dulu. |
 
 ---
 
 **Aturan:** 15 detik hanya untuk satu ide. Tidak ada dua produk dalam satu video. Label sponsor
-di awal (atau di frame pertama) dan di caption. Harga selalu placeholder.
+di awal (atau di frame pertama) dan di caption. Harga/offer/syarat tidak dipakai (OD-4).
 
 **Audio:** VO singkat atau teks + musik berlisensi. Bila tanpa VO, pastikan teks menyampaikan
 label sponsor dan batas klaim.
@@ -54,7 +54,7 @@ hook setelah produksi tanpa re-cut.
 
 ## Urutan rilis (saran)
 
-- **Pejutan organic:** 2× Kelas (modul gratis + agent), 2× Cuaca/MATA (topik publik), 1× cross.
+- **Pejutan organic:** 2× Kelas (kelas dasar + agent), 2× Cuaca/MATA (topik publik), 1× cross.
 - **Iklan berbayar:** mulai dari 1 hero potongan + 1 per produk; ukur 3 detik dan klik, bukan hanya reach.
 - **Pengulangan:** jangan tayang identik di semua platform dalam jam yang sama; geser jam dan format sesuai kapasitas tim.
 
@@ -77,13 +77,14 @@ hook setelah produksi tanpa re-cut.
 
 | Placeholder | Muncul di | Siap isi oleh |
 |---|---|---|
-| `[HARGA — PLACEHOLDER]` | 15s #3, #4 caption | owner |
-| `[HARGA/OFFER — PLACEHOLDER]` | 15s #4 caption | owner |
 | `[CTA_LINK — UTM]` | semua caption | pemasaran/teknis |
 | `[STATUS SERTIFIKAT — VERIFIKASI]` | 15s #3 catatan | owner/teknis |
 | `[BUKTI: SUMBER & TANGGAL]` | 15s #2 (data cuaca) | owner/teknis |
 | `[NAMA_PENGUCARA]` | bila VO ada pembicara | owner |
 | `[TANGGAL]` | keterangan data/evaluasi | operasional |
+
+OD-4 menghapus harga/offer/syarat; tidak ada token harga/offer/syarat di 15s. Status kelas: demo
+(OD-3); jangan ubah menjadi "produk".
 
 Campaign UTM tetap `kitab-surgawi-demo-2026q1` sesuai `07-cta-utm.md`; bila publikasi jatuh
 ke kuartal berikutnya, owner/teknis memilih label kampanye baru dan mencatatnya di manifest.

@@ -1,11 +1,12 @@
 # Kitab Surgawi / ZBMaus — Kemenyan Iklan Komersil Produk Demo Niumination
 
-**Status:** DRAFT PLAN — bukan materi terbit, bukan iklan live, bukan edit situs.
-**Tanggal:** 2026-12-17
+**Status:** DRAFT PLAN — bukan materi terbit, bukan iklan live, bukan edit situs. OD-1–OD-4
+tertutup (wawancara owner 2026-12-17); OD-5/6/7, TC-1…TC-6, dan RD-1…RD-5 masih terbuka.
+**Tanggal:** 2026-12-17 (diperbarui 2026-12-18)
 **Lokasi:** `docs/content/kitab-surgawi/`
 **Channel:** Kitab Surgawi (YouTube, verifikasi) · **Landasan brand:** ZBMaus / OMB (`zbmaus.abstract.biz.id`)
 **Pusat produk:** `niumination.web.id` (proposal; belum diubah)
-**Produk unggulan yang dipromosikan:** MATA (`mata.abstract.biz.id`), Cuaca (`cuaca.abstract.biz.id`), Kelas (`kelas.niumination.web.id`)
+**Tiga demo yang dipromosikan:** MATA (`mata.abstract.biz.id`), Cuaca (`cuaca.abstract.biz.id`), Kelas (`kelas.niumination.web.id`)
 
 > Batas kerja: dokumen ini hanya naskah, spesifikasi aset, copy, dan rencana ukur.
 > Tidak ada file video/audio, tidak ada upload, tidak ada deploy, tidak ada iklan live.
@@ -70,11 +71,11 @@ atau keberhasilan yang belum terverifikasi.
 
 ### Kelas — platform belajar agent AI self-host
 - **Fakta terverifikasi:** program belajar membangun AI agent di mesin sendiri; docs-driven, tanpa
-  video wajib; fondasi gratis, modul premium; akses seumur hidup + pembaruan (sesuai halaman public).
+  video wajib; akses/pembaruan sesuai halaman public (OD-4: tanpa penawaran berharga).
 - **Boleh:** "baca dulu, jalankan, pahami"; belajar lewat tugas dan artefak yang bisa diperiksa.
 - **Jangan:** "dapat kerja", "penghasilan pasti", "mengganti kursus formal", klaim sertifikasi
   yang tidak ada.
-- **Catatan:** isi premium tidak dibuka penuh di iklan. Jangan spoiler materi berbayar.
+- **Catatan:** isi lanjutan tidak dibuka penuh di iklan. Jangan spoiler materi program.
 
 ---
 
@@ -85,13 +86,13 @@ pembuat konten tanpa keputusan owner.
 
 | Placeholder | Arti | Siap isi |
 |---|---|---|
-| `[HARGA — PLACEHOLDER]` | harga/paket; belum ada keputusan owner | owner |
-| `[OFFER — PLACEHOLDER]` | kondisi promo, masa berlaku, syarat | owner |
 | `[CTA_LINK — UTM]` | URL final dengan parameter | pemasaran/teknis |
 | `[NAMA_PENGUCARA]` | nama pembawa acara yang berhak | owner |
 | `[TANGGAL]` | tanggal publikasi/evaluasi | operasional |
 | `[BUKTI: SUMBER & TANGGAL]` | data/statistik yang perlu sumber | owner/teknis |
-| `[STATUS_DEMO]` | status produk: demo/produk/eksperimen | owner |
+
+OD-3 menetapkan status = tiga demo (bukan "produk"); tidak ada token status. OD-4 menghapus
+harga/offer/syarat/pembayaran/refund/dukungan; tidak ada token harga/offer/syarat dalam materi.
 
 Aturan: placeholder tidak boleh muncul di materi final. Jika masih ada, materi belum lolos QC.
 
@@ -105,7 +106,7 @@ Aturan: placeholder tidak boleh muncul di materi final. Jika masih ada, materi b
 | `02-video-30-detik.md` | Tiga naskah 30 detik (MATA, Cuaca, Kelas) + spesifikasi |
 | `03-video-15-detik.md` | Lima naskah 15 detik + hook bank |
 | `04-carousel-5-set.md` | Lima set carousel, slide per slide, caption, desain |
-| `05-landing-faq-offer.md` | Copy landing, FAQ, bagian offer dengan placeholder |
+| `05-landing-faq-offer.md` | Copy landing, FAQ, dan batas tanpa penawaran berharga |
 | `06-platform-placement.md` | Peta platform: YouTube, Facebook, Instagram, TikTok |
 | `07-cta-utm.md` | Matriks CTA, konvensi UTM, lead capture, event |
 | `08-disclosure-kompliance.md` | Label sponsor, batas klaim, data/hak, checklist |
@@ -117,14 +118,17 @@ Aturan: placeholder tidak boleh muncul di materi final. Jika masih ada, materi b
 ## 6. Keputusan owner yang harus ditutup sebelum produksi
 
 1. **Apakah Kitab Surgawi boleh memuat sponsor/promosi?** **DISETUJUI: boleh**, dengan syarat label sponsor/promosi jelas, pemisahan dari materi religius/edukatif, tanpa klaim palsu, dan tanpa harga/offer tanpa keputusan. (D-2026-1217-03)
-2. **Siapa nama pemasok/sponsor** yang tercantum dan siapa yang berhak bicara.
-3. **Produk mana yang resmi "unggulan"** dan statusnya: demo atau produk.
-4. **Harga/offer** (semua placeholder sampai ada keputusan, term, pembayaran, refund, dukungan).
+2. **Siapa nama pemasok/sponsor** yang tercantum dan siapa yang berhak bicara. **DISETUJUI: sponsor = Niumination** (entitas sendiri); nama/jabatan pembicara spesifik tetap placeholder.
+3. **Produk mana yang resmi "unggulan"** dan statusnya: demo atau produk. **DISETUJUI: tiga demo; hapus frasa "unggulan"**; status tidak diubah menjadi "produk".
+4. **Harga/offer** (placeholder lama; OD-4 menghapusnya, termasuk term, pembayaran, refund, dukungan). **DISETUJUI: hapus semua harga/offer; tidak ada penawaran berharga; "gratis" hanya bila benar.**
 5. **Izin pengambilan layar** dan izin penampilan orang/klien (jika ada).
 6. **Akun/penanggung jawab** untuk lead, dan kebijakan data.
 7. **Keputusan iklan berbayar**: organic dulu atau iklan berbayar; jika berbayar, label platform.
 
-Keputusan 1 sudah ada (sponsorship boleh dengan syarat). Keputusan 2 masih terbuka; tanpa itu dan item lain di bawah, kit ini boleh dipakai untuk internal review, bukan publikasi.
+Keputusan 1–4 sudah tertutup (OD-1 = D-2026-1217-03; OD-2/3/4 dari wawancara owner
+2026-12-17). OD-5/6/7, TC-1…TC-6, dan RD-1…RD-5 masih terbuka. Ringkasan: 4 dari 18 butir
+tertutup; 14 masih harus ditutup/final. Tanpa OD-5/6/7 dan TC/RD, kit ini boleh dipakai untuk
+internal review, bukan publikasi.
 
 ---
 

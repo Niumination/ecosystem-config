@@ -31,7 +31,7 @@ hanya pada ikon/kartu produk.
 ## Slide 2 — Langkah 1
 
 - **Judul:** `Buka pusat produk`
-- **Isi:** `[CTA_LINK — UTM]` → bagian Produk Unggulan.
+- **Isi:** `[CTA_LINK — UTM]` → bagian Tiga Demo.
 - **Visual:** ilustrasi halaman (mock, bukan tangkapan live jika belum stabil).
 - **Catatan:** jangan tampilkan URL yang 404; gunakan struktur yang sudah disetujui.
 
@@ -77,6 +77,6 @@ hanya pada ikon/kartu produk.
 
 **Produksi:** 5–7 slide; satu sesi desain; mock halaman disetujui; uji di HP; tanpa animasi berkedip.
 
-**Placeholder:** `[CTA_LINK — UTM]`. `[SYARAT — PLACEHOLDER]` bila form/offer disebut. `[STATUS_DEMO]` bila label status produk dipakai.
+**Placeholder:** `[CTA_LINK — UTM]`. Status program: demo (OD-3); jangan ubah menjadi "produk".
 
-**Draf SVG:** `carousel-4-slide1.svg` (hook) dan `carousel-4-slide6.svg` (slide catatan penutup; CTA ada di slide 5). Slide 2–5 tetap perlu layout di Figma/Canva.
+**Draf SVG:** `carousel-4-slide1.svg` (hook), `carousel-4-slide5.svg` (langkah 5: CTA + form konsep), dan `carousel-4-slide6.svg` (slide catatan penutup; CTA ada di slide 5). Slide 2–4 tetap perlu layout di Figma/Canva.

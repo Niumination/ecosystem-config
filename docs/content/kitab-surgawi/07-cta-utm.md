@@ -24,8 +24,8 @@ Jangan menaruh tiga CTA utama dalam satu video. Satu kalimat CTA + satu tombol t
 | Hero 90s | Publik umum | Coba demo | Lihat kelas | `COBA DULU` / `LIHAT KELAS` |
 | MATA 30s | Pengadaan/transparansi | Coba MATA | Lihat batas/FAQ | `COBA MATA` |
 | Cuaca 30s | Petani/pengelola lahan | Lihat peta cuaca | Minta pilot | `LIHAT PETA` |
-| Kelas 30s | Pembelajar AI | Lihat kelas | Mulai gratis | `LIHAT KELAS` |
-| 15s #4 | Pembelajar baru | Lihat detail kelas | Mulai gratis | `LIHAT KELAS` |
+| Kelas 30s | Pembelajar AI | Lihat kelas | Lihat kelas | `LIHAT KELAS` |
+| 15s #4 | Pembelajar baru | Lihat detail kelas | Lihat kelas | `LIHAT KELAS` |
 | Carousel 4 | Umum | Lihat demo | Minta pilot | `COBA DULU` |
 | Carousel 5 | Ragu | Baca FAQ | Minta pilot | `BACA FAQ` |
 
@@ -54,16 +54,16 @@ Parameter:
 - `utm_campaign` — kampanye: `kitab-surgawi-demo-2026q1`.
 - `utm_content` — aset/spesifikasi: `hero-90s`, `mata-30s`, `cuaca-30s`, `kelas-30s`,
   `video-15-mata`, `carousel-1-mata`.
-- `utm_term` — opsional untuk iklan/pesan: `demo`, `pilot`, `gratis`.
+- `utm_term` — opsional untuk iklan/pesan: `demo`, `pilot`.
 
 **Aturan:** huruf kecil, tanda hubung, tanpa spasi/minus lain, tanpa PII, tanpa token.
 Jangan mengubah campagne di tengah jalan; buat kampanye baru bila perlu.
 
 **Contoh (struktur):**
 ```
-[Landing URL]/demo?utm_source=youtube&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=hero-90s
-[Landing URL]/kelas?utm_source=instagram&utm_medium=reels&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=kelas-30s
-[Landing URL]/kontak?utm_source=tiktok&utm_medium=video&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=video-15-cuaca
+[CTA_LINK — UTM]/demo?utm_source=youtube&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=hero-90s
+[CTA_LINK — UTM]/kelas?utm_source=instagram&utm_medium=reels&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=kelas-30s
+[CTA_LINK — UTM]/kontak?utm_source=tiktok&utm_medium=video&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=video-15-cuaca
 ```
 
 **Link akhir:** `[CTA_LINK — UTM]` di naskah diganti dengan URL final + parameter. Uji di HP dan desktop.
@@ -76,7 +76,7 @@ Jangan mengubah campagne di tengah jalan; buat kampanye baru bila perlu.
 |---|---|---|---|
 | `/produk` | Tiga produk | Hero/carousel | Lihat demo/FAQ |
 | `/demo` | Coba langsung | Semua video | Minta pilot/kontak |
-| `/kelas` | Belajar | Kelas 30s/15s | Mulai gratis/lihat premium |
+| `/kelas` | Belajar | Kelas 30s/15s | Lihat kelas/detail |
 | `/faq` | Menyinggung ragu | Semua | Demo/kontak |
 | `/kontak` | Lead | Pilot/kerjasama | Konfirmasi |
 

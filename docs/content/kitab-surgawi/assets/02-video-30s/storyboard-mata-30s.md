@@ -6,7 +6,7 @@
 **Sumber:** `docs/content/kitab-surgawi/02-video-30-detik.md`, bagian 1.
 
 **Prinsip:** satu hook, satu masalah, satu demo, satu batas, satu CTA. Label sponsor di awal dan
-akhir, plus di caption. Harga selalu `[HARGA — PLACEHOLDER]` sampai owner approve.
+akhir, plus di caption. Harga/offer/syarat tidak dipakai (OD-4).
 
 ---
 
@@ -88,7 +88,7 @@ Label sponsor di baris pertama. Jangan hashtag yang menyiratkan dukungan keagama
 - Subtitle dibaca di HP 360px; tanpa animasi berkedip.
 - **QC:**
   - [ ] Label sponsor di awal/tengah/akhir + caption.
-  - [ ] Tidak ada harga/offer tanpa placeholder + approval.
+  - [ ] Tidak ada harga/offer/syarat di materi (OD-4).
   - [ ] Klaim cocok dengan `08-disclosure-kompliance.md`.
   - [ ] Tidak ada PII/kredensial/log pengunjung.
   - [ ] Subtitle terbaca dan tidak menutupi CTA.
@@ -101,6 +101,6 @@ Label sponsor di baris pertama. Jangan hashtag yang menyiratkan dukungan keagama
 ## 8. Placeholder & keputusan owner
 
 - `[CTA_LINK — UTM]` — pemasaran/teknis; struktur: `/demo?utm_source=...&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=mata-30s`.
-- `[HARGA — PLACEHOLDER]` — tidak dipakai di video ini (MATA tidak punya penawaran berharga dalam naskah); bila ditambahkan, owner wajib approve.
+- Harga/offer/syarat tidak dipakai di video ini (OD-4); bila ditambahkan, owner wajib approve.
 - `[NAMA_PENGUCARA]` — bila VO dibicarakan orang; owner.
 - `[BUKTI: SUMBER & TANGGAL]` — bila angka pola ditampilkan; owner/teknis; default: jangan tampilkan angka tanpa cakupan/tanggal.

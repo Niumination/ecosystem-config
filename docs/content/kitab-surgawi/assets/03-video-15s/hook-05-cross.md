@@ -1,4 +1,4 @@
-# Tiga produk — Tiga demo, satu prinsip
+# Tiga demo — satu prinsip
 
 **Asset ID:** `ks26_15s_cross_niumination`
 **Status:** DRAFT v01 untuk brief produksi — bukan file video.
@@ -20,7 +20,7 @@
 
 **VO:** "Tiga demo, satu prinsip: coba dulu. MATA untuk pengadaan, Cuaca untuk tanah, Kelas untuk agent. Semua alat bantu; verifikasi dan sesuaikan kebutuhan Anda. Coba demo atau lihat kelasnya."
 
-**Caption:** SPONSOR: Niumination. Ketiga produk adalah alat bantu dengan batas masing-masing; MATA indikasi bukan vonis, Cuaca bukan janji cuaca, Kelas bukan jaminan karier. [CTA_LINK — UTM]. #Niumination #KitabSurgawi
+**Caption:** SPONSOR: Niumination. Ketiga demo adalah alat bantu dengan batas masing-masing; MATA indikasi bukan vonis, Cuaca bukan janji cuaca, Kelas bukan jaminan karier. [CTA_LINK — UTM]. #Niumination #KitabSurgawi
 
 **Thumbnail:** triptych tiga panel; teks `3 DEMO, 1 PRINSIP`. File: `thumb-15s-05-cross.svg`.
 

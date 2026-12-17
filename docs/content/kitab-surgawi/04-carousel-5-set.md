@@ -120,9 +120,9 @@ label sponsor."
 - Visual: tiga langkah + ikon kuis/ler.
 
 **Slide 4 — Struktur**
-- Judul: `Modul gratis dan premium`
-- Isi: fondasi gratis; modul lanjutan berbayar; akses/pembaruan sesuai ketentuan.
-- Visual: dua kolom; jangan spoiler isi premium.
+- Judul: `Struktur kelas`
+- Isi: program belajar docs-driven dengan tugas dan progres; akses/pembaruan sesuai ketentuan.
+- Visual: satu alur belajar; jangan spoiler isi lanjutan.
 
 **Slide 5 — Batas**
 - Judul: `Program belajar, bukan jaminan karier`
@@ -135,11 +135,11 @@ label sponsor."
 - Visual: tombol konsep + logo.
 
 **Caption:**
-> SPONSOR: Niumination. Kelas "AI Agent Self-Host" adalah program belajar docs-driven; fondasi
-> gratis, modul premium berbayar (harga `[HARGA — PLACEHOLDER]`). Bukan jaminan karier. Lihat
+> SPONSOR: Niumination. Kelas "AI Agent Self-Host" adalah program belajar docs-driven; detail dan
+> syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini. Bukan jaminan karier. Lihat
 > detail: [CTA_LINK — UTM]. #Niumination #Kelas #AIAgent
 
-**Alt text:** "Alur belajar agent AI: input, penalaran, aksi, dengan dua kolom modul gratis dan premium."
+**Alt text:** "Alur belajar agent AI: input, penalaran, aksi, dengan satu alur belajar dan batasnya."
 
 ---
 
@@ -153,7 +153,7 @@ label sponsor."
 
 **Slide 2 — Langkah 1**
 - Judul: `Buka pusat produk`
-- Isi: `[CTA_LINK — UTM]` → bagian Produk Unggulan.
+- Isi: `[CTA_LINK — UTM]` → bagian Tiga Demo.
 - Visual: ilustrasi halaman (mock, bukan tangkapan live jika belum stabil).
 
 **Slide 3 — Langkah 2–3**
@@ -194,10 +194,10 @@ label sponsor."
 - Visual: tanda tanya netral.
 - Label: `SPONSOR: NIUMINATION`
 
-**Slide 2 — Apakah gratis?**
-- Judul: `Ada yang gratis, ada yang berbayar`
-- Isi: Kelas punya fondasi gratis dan modul premium; produk demo lainnya punya cara coba.
-- Visual: dua kolom; harga `[HARGA — PLACEHOLDER]`.
+**Slide 2 — Sebelum memilih**
+- Judul: `Sebelum memilih`
+- Isi: Kelas adalah program belajar; detail dan syarat di kanal resmi. Produk demo lain punya cara coba.
+- Visual: satu kartu netral; tanpa angka atau label harga.
 
 **Slide 3 — Data & privasi**
 - Judul: `Data minimal`
@@ -225,12 +225,12 @@ label sponsor."
 - Visual: logo + tombol.
 
 **Caption:**
-> SPONSOR: Niumination. Informasi ini umum; harga/offer `[PLACEHOLDER]` dan syarat ditetapkan
-> owner. MATA indikasi, bukan vonis; Cuaca alat pemantauan; Kelas program belajar. Untuk
-> keputusan hukum/keuangan/pertanian, konsultasikan dengan tenaga berwenang. [CTA_LINK — UTM].
+> SPONSOR: Niumination. Informasi ini umum; tidak ada penawaran berharga dalam materi ini. MATA
+> indikasi, bukan vonis; Cuaca alat pemantauan; Kelas program belajar. Untuk keputusan
+> hukum/keuangan/pertanian, konsultasikan dengan tenaga berwenang. [CTA_LINK — UTM].
 > #Niumination #FAQ
 
-**Alt text:** "Tiga slide FAQ tentang harga, data privasi, dan batas klaim produk Niumination."
+**Alt text:** "Tiga slide FAQ tentang data privasi, batas klaim, dan pilihan pilot Niumination."
 
 ---
 

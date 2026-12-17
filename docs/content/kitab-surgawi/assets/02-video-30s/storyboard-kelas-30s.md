@@ -6,7 +6,7 @@
 **Sumber:** `docs/content/kitab-surgawi/02-video-30-detik.md`, bagian 3.
 
 **Prinsip:** satu hook, satu masalah, satu demo, satu batas, satu CTA. Label sponsor di awal dan
-akhir, plus di caption. Harga selalu `[HARGA — PLACEHOLDER]` sampai owner approve.
+akhir, plus di caption. Harga/offer/syarat tidak dipakai (OD-4).
 
 ---
 
@@ -15,7 +15,7 @@ akhir, plus di caption. Harga selalu `[HARGA — PLACEHOLDER]` sampai owner appr
 - **Hook (0–4s):** "Chatbot menjawab. Agent memanggil alat dan melanjutkan tugas."
 - **Tujuan:** membedakan agent dari chatbot, menunjukkan cara belajar self-host.
 - **Audiens:** pembelajar AI, pengembang, pengelola sistem, tim yang butuh agent internal.
-- **Batas:** program belajar, bukan jaminan karier; tidak ada janji penghasilan; isi premium
+- **Batas:** program belajar, bukan jaminan karier; tidak ada janji penghasilan; isi lanjutan
   tidak di spoiler; tanpa klaim sertifikasi yang belum diverifikasi.
 
 ---
@@ -26,8 +26,8 @@ akhir, plus di caption. Harga selalu `[HARGA — PLACEHOLDER]` sampai owner appr
 |---|---|---|---|---|
 | 0:00–0:04 | 4s | Perbandingan dua layar: obrolan vs alur tool | `BUKAN CUMA CHATBOT` | VO: "Chatbot menjawab. Agent memanggil alat dan melanjutkan tugas." |
 | 0:04–0:14 | 10s | Halaman kelas; scroll kurikulum; terminal sederhana; alur input→reasoning→action | `INPUT · REASONING · ACTION` | VO: "Kelas mengajak membaca, menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model lokal sampai agent yang memanggil tool." |
-| 0:14–0:22 | 8s | Kartu modul: fondasi gratis, lanjutan premium; no price | `FONDASI GRATIS · LANJUTAN PREMIUM` | VO: "Fondasi gratis, modul lanjutan berbayar. Belajar aktif, bukan menonton tab menumpuk." |
-| 0:22–0:26 | 4s | Teks batas: bukan jaminan karier; isi premium tidak di spoiler | `BUKAN JAMINAN KARIER` | VO: "Ini program belajar, bukan jaminan karier." |
+| 0:14–0:22 | 8s | Kartu kelas: program belajar, isi & batas; no price | `ISI & BATAS` | VO: "Kelas adalah program belajar docs-driven; detail dan syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini. Belajar aktif, bukan menonton tab menumpuk." |
+| 0:22–0:26 | 4s | Teks batas: bukan jaminan karier; isi lanjutan tidak di spoiler | `BUKAN JAMINAN KARIER` | VO: "Ini program belajar, bukan jaminan karier." |
 | 0:26–0:30 | 4s | End card + CTA | `LIHAT KELAS` | VO: "Lihat kelasnya di [CTA_LINK — UTM]." |
 
 **Total:** 30s. Tidak ada tambahan adegan di luar tabel.
@@ -39,7 +39,7 @@ x 108–972, y 288–1632. End card CTA di y 1200–1500.
 
 **Subtitle:** baked-in; maksimal 2 baris, ~42 karakter/baris; jangan menutupi terminal atau tombol akhir.
 
-**Catatan produksi:** jangan tunjukkan kredensial, data klien, atau isi premium. Jangan klaim
+**Catatan produksi:** jangan tunjukkan kredensial, data klien, atau isi lanjutan. Jangan klaim
 sertifikat karier. Status sertifikat: `[STATUS SERTIFIKAT — VERIFIKASI]`. Jika menunjukkan
 terminal, gunakan data fiktif/anonim dan matikan notifikasi.
 
@@ -49,7 +49,8 @@ terminal, gunakan data fiktif/anonim dan matikan notifikasi.
 
 > Chatbot menjawab. Agent memanggil alat dan melanjutkan tugas. Kelas mengajak membaca,
 > menjalankan, dan memahami: bangun agent AI di mesin sendiri, dari model lokal sampai agent
-> yang memanggil tool. Fondasi gratis, modul lanjutan berbayar. Ini program belajar, bukan
+> yang memanggil tool. Kelas adalah program belajar docs-driven; detail dan syarat di kanal
+> resmi, dan tidak ada penawaran berharga dalam materi ini. Ini program belajar, bukan
 > jaminan karier. Lihat kelasnya di [CTA_LINK — UTM].
 
 **Tempo:** ±62 kata → ±24–27 detik pada 140–160 wpm; sisa waktu untuk visual dan jeda.
@@ -58,16 +59,16 @@ terminal, gunakan data fiktif/anonim dan matikan notifikasi.
 
 ## 4. Teks layar ringkas
 
-`BUKAN CUMA CHATBOT` · `INPUT · REASONING · ACTION` · `FONDASI GRATIS · LANJUTAN PREMIUM` ·
+`BUKAN CUMA CHATBOT` · `INPUT · REASONING · ACTION` · `ISI & BATAS` ·
 `BUKAN JAMINAN KARIER` · `LIHAT KELAS`
 
 ---
 
 ## 5. Caption
 
-> SPONSOR: Niumination. Kelas "AI Agent Self-Host" adalah program belajar docs-driven; fondasi
-> gratis, modul premium berbayar (harga `[HARGA — PLACEHOLDER]`). Bukan jaminan karier. Lihat
-> detail: [CTA_LINK — UTM]. #Niumination #Kelas #AIAgent
+> SPONSOR: Niumination. Kelas "AI Agent Self-Host" adalah program belajar docs-driven; detail
+> dan syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini. Bukan jaminan
+> karier. Lihat detail: [CTA_LINK — UTM]. #Niumination #Kelas #AIAgent
 
 Label sponsor di baris pertama. Jangan hashtag yang menyiratkan dukungan keagamaan.
 
@@ -77,23 +78,23 @@ Label sponsor di baris pertama. Jangan hashtag yang menyiratkan dukungan keagama
 
 - **Thumbnail:** dua panel obrolan vs terminal/tool; teks `BUKAN CUMA CHATBOT`. File:
   `thumb-kelas-30s.svg` (1280×720).
-- **Varian 1:1:** crop tengah yang memuat kedua panel; jangan potong label modul.
+- **Varian 1:1:** crop tengah yang memuat kedua panel; jangan potong label isi.
 - **Platform:** YouTube Short, FB Reels, IG Reels, TikTok. Untuk feed, gunakan slide 1 + caption.
 - **Produksi:** tangkapan layar halaman program yang sudah disetujui; jangan merekam live yang
-  berubah tanpa review; isi premium tidak ditampilkan.
+  berubah tanpa review; isi lanjutan tidak ditampilkan.
 
 ---
 
 ## 7. Aksesibilitas & QC
 
 - Kontras: white on `#4C3FA8` = 8.13:1; ink `#12161A` on paper `#F6F3EC` = 16.4:1.
-- Subtitle dibaca di HP 360px; tanpa animasi berkedip; label "gratis"/"premium" ditulis, bukan hanya warna.
+- Subtitle dibaca di HP 360px; tanpa animasi berkedip; label teks ditulis, bukan hanya warna.
 - **QC:**
   - [ ] Label sponsor di awal/tengah/akhir + caption.
-  - [ ] Tidak ada harga/offer tanpa placeholder + approval.
+  - [ ] Tidak ada harga/offer/syarat di materi (OD-4).
   - [ ] Klaim cocok dengan `08-disclosure-kompliance.md`; tanpa janji karier/penghasilan.
   - [ ] Tidak ada PII/kredensial/log pengunjung; data terminal fiktif.
-  - [ ] Isi premium tidak di spoiler.
+  - [ ] Isi lanjutan tidak di spoiler.
   - [ ] Subtitle terbaca dan tidak menutupi CTA.
   - [ ] Thumbnail terbaca di 168px.
   - [ ] UTM final diuji; halaman tujuan hidup.
@@ -104,7 +105,5 @@ Label sponsor di baris pertama. Jangan hashtag yang menyiratkan dukungan keagama
 ## 8. Placeholder & keputusan owner
 
 - `[CTA_LINK — UTM]` — pemasaran/teknis; struktur: `/kelas?utm_source=...&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=kelas-30s`.
-- `[HARGA — PLACEHOLDER]` — caption/end card bila harga ditampilkan; owner.
-- `[SYARAT — PLACEHOLDER]` — akses/pembaruan/refund bila disebut; owner.
 - `[STATUS SERTIFIKAT — VERIFIKASI]` — owner/teknis; jangan klaim sertifikat sebelum dicek.
-- `[STATUS_DEMO]` — status program belajar; owner.
+- Status program: demo (OD-3); jangan ubah menjadi "produk".

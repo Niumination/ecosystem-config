@@ -1,13 +1,13 @@
 meta:
   project: "Kitab Surgawi / Niumination commercial creative pack"
-  version: "v01"
-  generated: "2026-12-17"
-  status: "DRAFT — not published, not encoded, no live-site edits, no git commit/push"
+  version: "v01.1"
+  generated: "2026-12-18"
+  status: "DRAFT — not published, not encoded, no live-site edits, no git commit/push; 4/18 decisions closed (OD-1–OD-4), OD-5/6/7 + TC/RD open"
   owner_of_record: "pending — see 05-placeholders-and-decisions.md"
 
 conventions:
   campaign: "kitab-surgawi-demo-2026q1"  # per 07-cta-utm.md; confirm quarter label before publish
-  base_url: "[Landing URL — PLACEHOLDER]"  # proposed structure; NOT verified live
+  base_url: "[CTA_LINK — UTM]"  # URL final + UTM; NOT verified live
   utm_rules: "lowercase, hyphens, no spaces/PII/tokens; one destination per campaign"
   placeholder_rule: "placeholders per aset = token yang benar-benar muncul di file aset; script_source bersama tidak menambah token untuk aset yang tidak memakainya."
   claim_limits:
@@ -15,22 +15,22 @@ conventions:
     Cuaca: "alat pemantauan/peringatan dini, bukan janji cuaca atau jaminan panen"
     Kelas: "program belajar docs-driven, bukan jaminan karier"
   placeholders:
-    - "[HARGA — PLACEHOLDER]"
-    - "[OFFER — PLACEHOLDER]"
-    - "[SYARAT — PLACEHOLDER]"
     - "[CTA_LINK — UTM]"
     - "[NAMA_PENGUCARA]"
     - "[TANGGAL]"
     - "[BUKTI: SUMBER & TANGGAL]"
-    - "[STATUS_DEMO]"
     - "[STATUS SERTIFIKAT — VERIFIKASI]"
-    - "[BIAYA — PLACEHOLDER]"
     - "[HALAMAN_PRIVASI]"
     - "[TARGET — SET BY OWNER]"
     - "[AMBANG — SET BY OWNER]"
-    - "[PLACEHOLDER]"
-  placeholder_variants:
-    - "[HARGA/OFFER — PLACEHOLDER]"  # gabungan HARGA + OFFER, dipakai di beberapa naskah
+  od4_removed:
+    - "[HARGA — PLACEHOLDER]"
+    - "[OFFER — PLACEHOLDER]"
+    - "[SYARAT — PLACEHOLDER]"
+    - "[BIAYA — PLACEHOLDER]"
+    - "[HARGA/OFFER — PLACEHOLDER]"
+    - "[PLACEHOLDER]"  # generik harga/offer
+  od3_status: "tiga demo; status demo tidak diubah menjadi produk"
 
 assets:
   - id: ks26_hero_90s_niumination
@@ -52,11 +52,9 @@ assets:
       - "01-hero/thumb-hero-b.svg"
       - "01-hero/thumb-hero-c.svg"
     placeholders:
-      - "[HARGA — PLACEHOLDER]"
       - "[CTA_LINK — UTM]"
-      - "[TANGGAL]"
-      - "[STATUS_DEMO]"
       - "[NAMA_PENGUCARA]"
+      - "[TANGGAL]"
       - "[BUKTI: SUMBER & TANGGAL]"
     status: draft-internal-review
 
@@ -80,7 +78,6 @@ assets:
       - "[CTA_LINK — UTM]"
       - "[BUKTI: SUMBER & TANGGAL]"
       - "[NAMA_PENGUCARA]"
-      - "[HARGA — PLACEHOLDER]"
     status: draft-internal-review
 
   - id: ks26_cuaca_30s_niumination
@@ -103,8 +100,6 @@ assets:
       - "[CTA_LINK — UTM]"
       - "[BUKTI: SUMBER & TANGGAL]"
       - "[TANGGAL]"
-      - "[STATUS_DEMO]"
-      - "[HARGA — PLACEHOLDER]"
     status: draft-internal-review
 
   - id: ks26_kelas_30s_niumination
@@ -114,7 +109,7 @@ assets:
     script_source: "02-video-30-detik.md"
     format: "9:16 1080x1920 30fps 30s; 1:1 variant"
     cta_primary: "Lihat kelas"
-    cta_secondary: ["Mulai gratis"]
+    cta_secondary: ["Lihat kelas"]
     utm_content: kelas-30s
     placements:
       - {platform: youtube, format: short, utm_source: youtube, utm_medium: shorts}
@@ -125,10 +120,7 @@ assets:
       - "02-video-30s/thumb-kelas-30s.svg"
     placeholders:
       - "[CTA_LINK — UTM]"
-      - "[HARGA — PLACEHOLDER]"
-      - "[SYARAT — PLACEHOLDER]"
       - "[STATUS SERTIFIKAT — VERIFIKASI]"
-      - "[STATUS_DEMO]"
     status: draft-internal-review
 
   - id: ks26_15s_mata_niumination
@@ -183,12 +175,11 @@ assets:
       - "03-video-15s/thumb-15s-03-kelas-agent.svg"
     placeholders:
       - "[CTA_LINK — UTM]"
-      - "[HARGA — PLACEHOLDER]"
       - "[STATUS SERTIFIKAT — VERIFIKASI]"
     status: draft-internal-review
 
   - id: ks26_15s_kelas_gratis_niumination
-    title: "15s #4 — Kelas: Ada versi gratis"
+    title: "15s #4 — Kelas: kenali dulu sebelum memilih"
     kind: video-script
     file: "03-video-15s/hook-04-kelas-gratis.md"
     script_source: "03-video-15-detik.md"
@@ -203,7 +194,6 @@ assets:
       - "03-video-15s/thumb-15s-04-kelas-gratis.svg"
     placeholders:
       - "[CTA_LINK — UTM]"
-      - "[HARGA/OFFER — PLACEHOLDER]"
     status: draft-internal-review
 
   - id: ks26_15s_cross_niumination
@@ -242,7 +232,6 @@ assets:
       - "04-carousel/carousel-1-slide6.svg"
     placeholders:
       - "[CTA_LINK — UTM]"
-      - "[HARGA — PLACEHOLDER]"
     status: draft-internal-review
 
   - id: ks26_carousel2_cuaca_ig
@@ -262,7 +251,6 @@ assets:
     placeholders:
       - "[CTA_LINK — UTM]"
       - "[BUKTI: SUMBER & TANGGAL]"
-      - "[STATUS_DEMO]"
     status: draft-internal-review
 
   - id: ks26_carousel3_kelas_ig
@@ -281,10 +269,7 @@ assets:
       - "04-carousel/carousel-3-slide6.svg"
     placeholders:
       - "[CTA_LINK — UTM]"
-      - "[HARGA — PLACEHOLDER]"
-      - "[SYARAT — PLACEHOLDER]"
       - "[STATUS SERTIFIKAT — VERIFIKASI]"
-      - "[STATUS_DEMO]"
     status: draft-internal-review
 
   - id: ks26_carousel4_steps_ig
@@ -300,11 +285,10 @@ assets:
       - {platform: facebook, format: carousel, utm_source: facebook, utm_medium: feed}
     thumbnails:
       - "04-carousel/carousel-4-slide1.svg"
+      - "04-carousel/carousel-4-slide5.svg"
       - "04-carousel/carousel-4-slide6.svg"
     placeholders:
       - "[CTA_LINK — UTM]"
-      - "[SYARAT — PLACEHOLDER]"
-      - "[STATUS_DEMO]"
     status: draft-internal-review
 
   - id: ks26_carousel5_faq_ig
@@ -325,15 +309,10 @@ assets:
       - "04-carousel/carousel-5-slide7.svg"
     placeholders:
       - "[CTA_LINK — UTM]"
-      - "[SYARAT — PLACEHOLDER]"
-      - "[STATUS_DEMO]"
-      - "[PLACEHOLDER]"
-      - "[HARGA/OFFER — PLACEHOLDER]"
-      - "[HARGA — PLACEHOLDER]"
     status: draft-internal-review
 
 svg_inventory:
-  count: 21
+  count: 22
   files:
     - {path: "01-hero/thumb-hero-a.svg", canvas: "1280x720", purpose: "Hero thumbnail A — three panels"}
     - {path: "01-hero/thumb-hero-b.svg", canvas: "1280x720", purpose: "Hero thumbnail B — indicator, not verdict"}
@@ -353,11 +332,12 @@ svg_inventory:
     - {path: "04-carousel/carousel-3-slide1.svg", canvas: "1080x1350", purpose: "Carousel 3, slide 1"}
     - {path: "04-carousel/carousel-3-slide6.svg", canvas: "1080x1350", purpose: "Carousel 3, slide 6 (CTA)"}
     - {path: "04-carousel/carousel-4-slide1.svg", canvas: "1080x1350", purpose: "Carousel 4, slide 1 (hook)"}
+    - {path: "04-carousel/carousel-4-slide5.svg", canvas: "1080x1350", purpose: "Carousel 4, slide 5 (CTA/form concept; CTA lives here)"}
     - {path: "04-carousel/carousel-4-slide6.svg", canvas: "1080x1350", purpose: "Carousel 4, slide 6 (closing note; CTA on slide 5)"}
     - {path: "04-carousel/carousel-5-slide1.svg", canvas: "1080x1350", purpose: "Carousel 5, slide 1"}
     - {path: "04-carousel/carousel-5-slide7.svg", canvas: "1080x1350", purpose: "Carousel 5, slide 7 (CTA & disclaimer)"}
 
-  note: "Seluruh 21 SVG adalah DRAFT v01, teks-based, tanpa aset eksternal, tanpa animasi, dan memakai satu <title> serta satu <desc>. Footer DRAFT berada di dalam area aman (baseline thumbnail 646; carousel 1196, masih di dalam batas crop 1:1 1215). Konversi teks ke outline dan ekspor hanya setelah review owner."
+  note: "Seluruh 22 SVG adalah DRAFT v01, teks-based, tanpa aset eksternal, tanpa animasi, dan memakai satu <title> serta satu <desc>. Footer DRAFT berada di dalam area aman (baseline thumbnail 646; carousel 1196, masih di dalam batas crop 1:1 1215). `carousel-4-slide5.svg` adalah draf CTA/form konsep untuk langkah 5 set 4; URL tetap placeholder dan form bukan form live. Konversi teks ke outline dan ekspor hanya setelah review owner."
 
 link_map:
   status: "NOT live/verified"
@@ -367,12 +347,12 @@ link_map:
     /kelas: "Class"
     /faq: "FAQ and limits"
     /kontak: "Pilot/lead form"
-  example: "[Landing URL — PLACEHOLDER]/demo?utm_source=youtube&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=hero-90s"
+  example: "[CTA_LINK — UTM]/demo?utm_source=youtube&utm_medium=shorts&utm_campaign=kitab-surgawi-demo-2026q1&utm_content=hero-90s"
 
 open_decisions:
-  - "Sponsor/supplier name and authorized spokesperson"
-  - "Product status (demo/product/experiment) and functional evidence"
-  - "Prices/offers/terms — all placeholders"
+  - "Authorized spokesperson name/title (sponsor = Niumination, entity itself; OD-2 closed)"
+  - "Product status: demo (OD-3 closed); functional evidence before public claims"
+  - "Prices/offers/terms: removed from all material (OD-4 closed); no paid offer"
   - "Screenshot and likeness consent"
   - "Lead owner and data policy"
   - "Organic first vs paid; platform label if paid"

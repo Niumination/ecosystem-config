@@ -8,7 +8,7 @@ Tanggal: 2026-12-17
 Empat jalur dikerjakan paralel:
 
 1. **Produk unggulan di `niumination.web.id`** — route `/produk` + section landing + kartu 3 kandidat (`MATA`, `Niu Gayo Agro-Climate`, `Kelas`).
-2. **Kit iklan Kitab Surgawi/ZBMaus** — 11 file content kit: hero 90s, 3x 30s, 5x 15s, 5 carousel, landing/FAQ/offer, platform/placement, CTA/UTM, compliance, 30/60/90, checklist. Asset lokal 40 file; 37 file diperbaiki teknis (title/desc, safe area, CTA, disclaimer, manifest); review **NO-GO publikasi**, review internal boleh.
+2. **Kit iklan Kitab Surgawi/ZBMaus** — 11 file content kit: hero 90s, 3x 30s, 5x 15s, 5 carousel, landing/FAQ/offer, platform/placement, CTA/UTM, compliance, 30/60/90, checklist. Kit lokal **52 file (29 MD/22 SVG/1 YAML)**; OD-2/3/4 ditutup (sponsor Niumination, tiga demo, tanpa harga/offer); review **NO-GO publikasi**, review internal boleh.
 3. **DAO Playables direction audit** — 192 baris; rekomendasi participatory audio-visual instruments, bukan game/toolbox; gate legal/permission.
 4. **Rust roadmap** — 293 baris; 3 kandidat evaluasi, criteria, 0–30/30–90/90–180, batas web/JS/TS, dan alasan jangan force-migrate DAO. Spike `layoutctl` 52/52 test, Windows link PASS, harness PASS, arm64 eksekusi BLOCKED; **CONDITIONAL GO 30 hari**.
 
@@ -63,7 +63,7 @@ Status: **LIVE** (`niumination.web.id/produk` HTTP 200). Push `dc9810f` dan auto
 2. **Produk**: belum ada harga/offer/kontrak. `Kelas` punya demo publik; `Cuaca` punya demo; `MATA` demo di-pause dan hanya repo.
 3. **DAO**: owner memilih jalur permission (D-2026-1217-04); kanal resmi `be.of.dao@gmail.com` terverifikasi, draft siap kirim, belum terkirim. Promosi tetap ditahan sampai izin tertulis.
 4. **Rust**: spike `layoutctl` selesai di scratch (D-2026-1217-07); **52/52 test**, 7 fixture, clean build, binary 1,191,944 B, startup median 0.0089 s; **Windows link PASS** 2,490,282 B (scratch repair), **harness PASS**, arm64 build 1,248,552 B tapi eksekusi BLOCKED. Gate **CONDITIONAL GO**. `latticesend` spike terpisah.
-5. **Deploy**: `/produk` live dan ter-push. Creative kit lokal 40 file; review iklan **NO-GO**, iklan belum dipublikasikan.
+5. **Deploy**: `/produk` live dan ter-push. Creative kit lokal 52 file; review iklan **NO-GO**, iklan belum dipublikasikan.
 
 ## 5. Langkah berikutnya
 

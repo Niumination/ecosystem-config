@@ -20,7 +20,8 @@
 
 **VO:** "Chatbot menjawab. Agent bertindak. Kelas mengajak membaca, menjalankan, dan memahami alur agent dari model lokal sampai tool. Ini program belajar, bukan jaminan karier. Lihat kelasnya."
 
-**Caption:** SPONSOR: Niumination. Program belajar docs-driven; fondasi gratis, premium berbayar (harga `[HARGA — PLACEHOLDER]`). Bukan jaminan karier. [CTA_LINK — UTM]. #Niumination #Kelas #AIAgent
+**Caption:** SPONSOR: Niumination. Program belajar docs-driven; detail dan syarat di kanal resmi,
+dan tidak ada penawaran berharga dalam materi ini. Bukan jaminan karier. [CTA_LINK — UTM]. #Niumination #Kelas #AIAgent
 
 **Thumbnail:** dua panel obrolan/terminal; teks `BUKAN CUMA CHATBOT`. File: `thumb-15s-03-kelas-agent.svg`.
 

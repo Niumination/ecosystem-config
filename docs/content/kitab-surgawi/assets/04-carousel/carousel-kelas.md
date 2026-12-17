@@ -31,7 +31,7 @@ untuk crop 1:1). Nomor slide kiri bawah.
 - **Judul:** `Bangun AI agent di mesinmu`
 - **Isi:** Dari model lokal sampai agent yang memanggil tool; docs-driven, tanpa video wajib.
 - **Visual:** alur input → reasoning → action.
-- **Catatan:** tanpa spoiler isi premium; tanpa nama model/klaim performa yang belum diverifikasi.
+- **Catatan:** tanpa spoiler isi lanjutan; tanpa nama model/klaim performa yang belum diverifikasi.
 
 ## Slide 3 — Cara belajar
 
@@ -42,10 +42,10 @@ untuk crop 1:1). Nomor slide kiri bawah.
 
 ## Slide 4 — Struktur
 
-- **Judul:** `Modul gratis dan premium`
-- **Isi:** Fondasi gratis; modul lanjutan berbayar; akses/pembaruan sesuai ketentuan.
-- **Visual:** dua kolom; jangan spoiler isi premium.
-- **Catatan:** harga `[HARGA — PLACEHOLDER]`; bila ditampilkan, hanya setelah owner approve dan cocok dengan halaman bayar.
+- **Judul:** `Struktur kelas`
+- **Isi:** program belajar docs-driven dengan tugas dan progres; akses/pembaruan sesuai ketentuan.
+- **Visual:** satu alur belajar; jangan spoiler isi lanjutan.
+- **Catatan:** harga/offer/syarat tidak dipakai (OD-4).
 
 ## Slide 5 — Batas
 
@@ -66,15 +66,16 @@ untuk crop 1:1). Nomor slide kiri bawah.
 
 ## Caption
 
-> SPONSOR: Niumination. Kelas "AI Agent Self-Host" adalah program belajar docs-driven; fondasi
-> gratis, modul premium berbayar (harga `[HARGA — PLACEHOLDER]`). Bukan jaminan karier. Lihat
-> detail: [CTA_LINK — UTM]. #Niumination #Kelas #AIAgent
+> SPONSOR: Niumination. Kelas "AI Agent Self-Host" adalah program belajar docs-driven; detail
+> dan syarat di kanal resmi, dan tidak ada penawaran berharga dalam materi ini. Bukan jaminan
+> karier. Lihat detail: [CTA_LINK — UTM]. #Niumination #Kelas #AIAgent
 
-**Alt text:** "Alur belajar agent AI: input, penalaran, aksi, dengan dua kolom modul gratis dan premium."
+**Alt text:** "Alur belajar agent AI: input, penalaran, aksi, dengan satu alur belajar dan batasnya."
 
 **Produksi:** 5–7 slide; satu sesi desain; screenshot halaman program yang disetujui; uji di HP;
-tanpa animasi berkedip. Jangan tampilkan isi premium atau kredensial.
+tanpa animasi berkedip. Jangan tampilkan isi lanjutan atau kredensial.
 
-**Placeholder:** `[CTA_LINK — UTM]`. `[HARGA — PLACEHOLDER]`, `[SYARAT — PLACEHOLDER]`, `[STATUS SERTIFIKAT — VERIFIKASI]`, `[STATUS_DEMO]`.
+**Placeholder:** `[CTA_LINK — UTM]`. `[STATUS SERTIFIKAT — VERIFIKASI]`. Status program: demo
+(OD-3); jangan ubah menjadi "produk".
 
 **Draf SVG:** `carousel-3-slide1.svg` (slide 1) dan `carousel-3-slide6.svg` (CTA). Slide 2–5 tetap perlu layout di Figma/Canva.
