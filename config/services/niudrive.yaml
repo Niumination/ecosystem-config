@@ -1,19 +1,20 @@
 id: niudrive
 device: zb-vela
 kind: file-storage-api
-runtime: systemd-user
-backend_unit: niudrive-backend.service
-frontend_unit: niudrive-frontend.service
+runtime: docker-compose
+tunnel: 3a74a97c-f6a7-452d-b0e4-a939e4b57591 (zb-vela)
+public_urls:
+  web: https://niudrive.abstract.biz.id (nginx :5173)
+  api: https://api.abstract.biz.id (backend :4000)
 backend_port: 4000
 frontend_port: 5173
+mcp:
+  server: /home/agentuser/niudrive/mcp-server/server.py (stdio, 6 tools)
+  auth: auto-load from backup/.env (backup-agent@abstract.biz.id); tested 8 accounts ~59 GB of 128 GB pool
+  handoff: Taildrop to zhalls-macbook-pro + lightvela 2026-12-17 (server.py, README.md, HANDOFF-MCP-NIUDRIVE.md)
 health:
   backend: http://127.0.0.1:4000/health
   frontend: http://127.0.0.1:5173/
 status: active
-repo: zv-rea-uncen/projects/niudrive
-evidence: "2026-12-16 ownership canonical zb-vela; live user units niudrive-backend/niudrive-frontend active; Mac copy remains legacy/mirror. Public target still mac-zhalls until cutover."
-notes: >
-  Canonical owner: zb-vela (D-2026-1216-01). Mac niudrive units are legacy/mirror
-  and must not be scaled as independent owners. Public DNS/tunnel still points to
-  Mac zb-mac (127.0.0.1:5173) until a separate cutover is approved. Storage is
-  remote Google Drive; no file bytes on either server disk.
+repo: local /home/agentuser/niudrive (upstream zenhosta/9drive)
+evidence: "2026-12-17: production HTTP 200 via tunnel zb-vela; MCP registered in Hermes, end-to-end test get_accounts 8 accounts ~59.0 GB; README/AGENTS.md updated to current state."
