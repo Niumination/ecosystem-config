@@ -1,6 +1,6 @@
 # Campaign Integration — Produk Demo, Iklan, DAO, Rust
 
-Status: **/produk LIVE; iklan/DAO/Rust masih draft/pilot. Tidak ada publikasi iklan.**
+Status: **/produk LIVE; kit creative local siap-review; DAO draft siap kirim; Rust masih berjalan.** Tidak ada iklan terbit.
 Tanggal: 2026-12-17
 
 ## 1. Rangkuman

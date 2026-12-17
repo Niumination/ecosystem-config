@@ -319,3 +319,11 @@
 - **Keputusan:** Owner memulai evaluasi Rust dengan baseline-only. Repo `hypr-rust` di-clone ke scratch, `cargo fmt --check` bersih, `cargo test --workspace` 29/29 lulus, `cargo build --release` sukses. `layoutctl` belum diimplementasi; tidak ada migrasi produk.
 - **Rujukan:** `docs/reports/RUST-PILOT-0-30-2026-12-17.md`; roadmap `docs/reports/RUST-ROADMAP-2026-12-17.md`.
 - **Berikutnya:** fixture JSON + spike `layoutctl`, ukur start/binary/determinisme, gate; baru pertimbangkan WASM. `latticesend` spike terpisah.
+
+## D-2026-1217-06 — KIT CREATIVE KITAB SURGAI LOKAL SIAP-REVIEW
+
+- **Status:** BERLAKU (2026-12-17)
+- **Keputusan:** Owner lanjut produksi creative lokal. Kit 39 file dibuat: 15 naskah/spesifikasi + 21 SVG draft + README/design tokens/manifest/placeholder decisions. Tidak ada encoding video/audio, publikasi, atau commit ke repo produksi.
+- **Rujukan:** `docs/content/kitab-surgawi/assets/` (`README.md`, `manifest.yaml`, `design-tokens.md`, `05-placeholders-and-decisions.md`).
+- **Verifikasi:** `manifest.yaml` 14 assets/21 SVG; check SVG 21/21 pass; scan claim/price clean; commit `9b24a94`.
+- **Batas:** Masih `DRAFT`; placeholder harga/offer/sponsor/CTA harus diisi owner sebelum publikasi.
