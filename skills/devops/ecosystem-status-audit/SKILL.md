@@ -1,7 +1,7 @@
 ---
 name: ecosystem-status-audit
 description: Use when auditing a Hermes ecosystem against its SSOT docs, or when the user says "up-biome" / "up-eco" / "cek ekosistem".
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Ecosystem Status Audit (documented vs. running)
@@ -15,8 +15,13 @@ Class of task: "periksa status orkestrasi terbaru di ekosistem X, mac sudah off,
 - **Secrets never appear** in output: parse env files per-line, print key NAMES and HTTP codes only.
 - Prefer a local clone of the SSOT repo if one exists (faster, has history); fall back to the GitHub API when it doesn't.
 - **"Up-eco" = full-sweep ecosystem audit (§5b).** User's shorthand; run the whole battery without asking which scope.
-- **"Up-biome" = up-eco penuh + lintas-host + trend disk + arsip (§7).** Manual trigger only — owner decided NO cron (2026-12-23). Mac SSH access pending owner-side setup.
+- **"Up-biome" = up-eco penuh + lintas-host + trend disk + arsip (§7).** Manual trigger only — no cron. It is a shorthand defined in this skill, not an executable; a missing `up-biome` binary is not evidence the feature is absent — check whether this skill is installed/synced on the host where the user invoked it.
 - **Drive is text-only for backups.** The `lightvela-google-drive` MCP `upload_file` accepts `content: string` (text) only — binary archives (zip/tgz) cannot go through it, and no rclone/gdrive CLI or Drive OAuth creds exist on the host. Route large binary archives to the private repo `Niumination/lightvela-hermes-backup` (push under `archive/<date>/`; ≤100 MB/file — split larger files with `split -b 90m -d` + SHA256SUMS) or Tailscale taildrop to the Mac, and use Drive only for the text catalog/manifest (SHA256 list + restore command). Verify the split restores byte-identical (`cat part-* | sha256sum` must equal the original's SHA) BEFORE pushing, verify the files landed via the GitHub contents API (name+size per file), and only then delete the local originals and the staging copies — a backup is not saf until proven restorable, and the repo already holds a 19 GB history so these pushes fit its purpose.
+
+## Skill distribution and promotion
+
+- **A trigger that exists only in a skill is distribution, not a missing binary.** If `up-biome` is unknown on a host, check whether `ecosystem-status-audit` is installed/synced there before searching PATH: `hermes skills list --source local | grep ecosystem-status-audit`. If it is missing, copy the whole folder (`SKILL.md`, `references/`, `scripts/`) to `~/.hermes/skills/devops/ecosystem-status-audit`, update the frontmatter description so the trigger phrase is discoverable, then verify with `hermes skills list --source local` and a source↔target hash.
+- For the skill bank, copy the folder to `skills/devops/ecosystem-status-audit`, regenerate `skills/manifest.json` and `skills/INDEX.md`, and commit only the skill folder plus those two files with `git commit -- <paths>`; a plain `git commit` sweeps previously staged files into the change. Push, then verify the remote `SKILL.md` hash matches the source. Keep the runtime copy and bank copy at the same description.
 
 ## Procedure
 
@@ -166,16 +171,16 @@ Workflow discipline (from the zb-vela→Mac consolidation):
 Full detail: `references/ecosystem-consolidation.md`.
 
 ### 7. Up-biome (up-eco + biome-wide modules; manual trigger only)
-Design approved by owner 2026-12-23 (no cron — trigger manual in chat). Battery = §5b full sweep on LightVela PLUS:
+Design approved by owner (no cron — trigger manual in chat). Battery = §5b full sweep on LightVela PLUS:
 1. **Cross-host via Tailscale SSH** (`tailscale ssh agentuser@<host> '...'`, no password, creds stay on host):
-   - `zb-vela` — VERIFIED working (probe `echo SSH-ZB-OK` 2026-12-23): uptime, disk, services, git sync of SSOT repo.
-   - `macbook-pro-zhall` — **UNCHECKED**: port 22 connection refused; owner must run `tailscale up --ssh --operator=agentuser` on the Mac once. Until then report Mac as UNCHECKED, not a defect. Aperture lives on the Mac.
+   - `zb-vela` — verified working: uptime, disk, services, git sync of SSOT repo.
+   - `macbook-pro-zhall` — access is direction-dependent. From the Mac, `tailscale ssh agentuser@lightvela` works; from the VPS to the Mac, port 22 is refused until the Mac runs `tailscale up --ssh --operator=agentuser`. Report the direction explicitly; a run on the Mac can use Mac→VPS probes, while a VPS-side battery needs the reverse path. A refused port is not proof the host is down — check `tailscale status` and the SSH policy first.
    - Peers offline >24h = note, not defect.
 2. **Disk trend**: append `df --output=used` + timestamp per host to one JSON file (e.g. `~/.hermes/cache/biome-disk-trend.json`); each run compares to the previous entry and reports delta/day; alert when growth >500 MB/day unexplained. Create the file on first run.
 3. **Archive integrity**: verify SHA256SUMS of the newest archive in `Niumination/lightvela-hermes-backup` (sample the 3 largest files, local hash vs recorded), backup age must be ≤26 h, GPG restore kit path exists (check presence only, never open contents).
 4. **Data-warga guard**: daily pgdump exists, size within ±30% of previous day, and NOT pushed plain (PII stays local — check backup log; see §6 rule 10).
 Output: one report, verdict per node (LightVela / zb-vela / Mac) + drift list + disk delta + archive & data status, same format as §5b (conclusion first, `## Bukti`).
-First-run lessons (2026-12-24):
+First-run lessons:
 - Backup age is read from `executions.db` (`SELECT started_at,status FROM executions WHERE job_id=<id> ORDER BY started_at DESC LIMIT 1`) — but `started_at` there is an ISO string (`2026-12-24T06:00:24.106320+08:00`), unlike state.db's float epoch; slice `[:16]` and compare as text, don't float() it.
 - Verify remote-host disk top-down with sudo: `du -sh /var/lib/docker /home/* /var/log` misses the real consumer on a 89%-full host — run `sudo du -sh /var/* /home/* | sort -rh` + `sudo journalctl --disk-usage` before proposing any cleanup; journal vacuum alone is the safe first reclaim.
 - Cron `enabled` count can drift between runs (new jobs enable silently) — always recount from `jobs.json` in the report instead of relying on the previous audit's number.

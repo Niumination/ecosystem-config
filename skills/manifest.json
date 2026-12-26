@@ -1,6 +1,6 @@
 {
   "fileCount": 1546,
-  "generatedAt": "2026-12-26T14:54:34.125510+00:00",
+  "generatedAt": "2026-12-26T15:06:27.089242+00:00",
   "skillCount": 328,
   "skills": {
     "asn/asn-dinas-jurnal": {
@@ -609,10 +609,10 @@
       }
     },
     "devops/ecosystem-status-audit": {
-      "bundleHash": "4af838e42d66a8dcacf0e551419efdfe6b2ee6261c5d8cf6e517900af8b7a58d",
+      "bundleHash": "bba126402e246cfab91d2d8189f968be248b5fe5bfa859b0aa34ebca968a59c1",
       "domain": "devops",
       "files": {
-        "SKILL.md": "4199066e2ab8f02695297598e3f02bbaf73ff3eff11c94f054d4aa2c3962ba89",
+        "SKILL.md": "84faf27eae28f9a903ca54c3e1275aebd27ef86f7cc3c9f3a0ac335aef93bf7f",
         "references/ecosystem-consolidation.md": "a16fc23ab4b2da02719096308228777a418348b3bc65b3a6bc61fb059061d143",
         "references/github-ssot-read.md": "2159f3ce4fa74ff72d55d62f7265073bbb73975752dda705c507fe8412d6af7e",
         "references/live-state-probes.md": "84c405ca5acdfb5774608015be459331f127900a1257d11a10e90ef9d9194e61",
