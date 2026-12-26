@@ -48,6 +48,7 @@
 | `development/pi-app-studio` | development | 5 | Bank Pusat | Use when building Pi apps via App Studio. Auth and payments. |
 | `devops/containerization-readiness-audit` | devops | 2 | Bank Pusat | Use when asked which projects need Docker. |
 | `devops/env-doctor` | devops | 8 | Bank Pusat | Recover dotfiles and shell after Stow or bulk delete. |
+| `devops/ecosystem-status-audit` | devops | 5 | Bank Pusat | Use when auditing a Hermes ecosystem against its SSOT docs, or when the user says "up-biome" / "up-eco" / "cek ekosistem". |
 | `devops/gh-pages-build-fix` | devops | 1 | Bank Pusat | Fix GitHub Pages Jekyll checkout failures. |
 | `devops/github-composio-ops` | devops | 1 | Bank Pusat | Use when pushing to GitHub or sending Telegram via Bot API. |
 | `devops/github-pages-deploy` | devops | 2 | Bank Pusat | Deploy static HTML to GitHub Pages via clean branch. |
