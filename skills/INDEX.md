@@ -5,9 +5,9 @@
 > **Sync:** ✅ `sync-to-agents.sh` — auto-copy ke Jcode + Hermes (local) + AGENTS.md (cron every 6h) — USB backup-only
 > **DOX Injection:** ✅ Layer 3 — 34 skill auto-loaded via trigger keyword di AGENTS.md
 > **Mission-Control Dashboard:** ✅ Layer 4 — Skill Monitor di `services/niu-mission-control/` (WebSocket, stats, stale, conflicts)
-> **Hermes Integration:** ✅ Semua 286 skill tersedia di Hermes catalog (USB: backup-only, ~/.hermes/: 198 = 144 bank + 54 bawaan Hermes)
+> **Hermes Integration:** ✅ Semua 328 skill tersedia di Hermes catalog (USB: backup-only, ~/.hermes/: 198 = 144 bank + 54 bawaan Hermes)
 > **Domain-based:** Semua skill dikategorisasi per domain, BUKAN per agent.
-> **Status:** 286 ✅ Aktif
+> **Status:** 328 ✅ Aktif
 >
 > | Skill | Status | Path | Deskripsi |
 > |-------|--------|------|-----------|
@@ -94,6 +94,7 @@
 | **dependency-doctor** | ✅ Aktif | Bank Pusat | 5.3 KB | >- |
 | **scope-creep-detector** | ✅ Aktif | Bank Pusat | 5.1 KB | >- |
 | **project-graveyard** | ✅ Aktif | Bank Pusat | 10.5 KB | >- |
+| **superagent** | ✅ Aktif | Bank Pusat | 8.3 KB | Superagent workflow, plan waves review verify finish. |
 
 ## Domain: Design
 
@@ -255,6 +256,29 @@
 | **asn-surat-dinas** | ✅ Aktif | Bank Pusat | 1.6 KB | Generate surat dinas. Use for Diskominfo Aceh Tengah. |
 | **ecosystem-zb-vela** | ✅ Aktif | Bank Pusat | 3.9 KB | Use when operating or referencing the zb-vela VPS node. |
 | **mirai-dashboard-maintenance** | ✅ Aktif | Bank Pusat | 3.3 KB | Use when editing MIRAI dashboard styling or regressions. |
+| **animate** | ✅ Aktif | Bank Pusat | 11.8 KB | Build an animation from scratch, making the decisions in the order that determines whether it feels right — sh… |
+| **animate-expo** | ✅ Aktif | Bank Pusat | 17.6 KB | Build animations in React Native and Expo, making the decisions in the order that determines whether they feel… |
+| **animation-performance** | ✅ Aktif | Bank Pusat | 13.7 KB | Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thre… |
+| **animation-vocabulary** | ✅ Aktif | Bank Pusat | 13.0 KB | Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term… |
+| **apple-design** | ✅ Aktif | Bank Pusat | 22.3 KB | Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or… |
+| **ask-emil** | ✅ Aktif | Bank Pusat | 4.8 KB | Ask which skill or flow fits your situation. A router over the skills in this repo. |
+| **ask-sonner** | ✅ Aktif | Bank Pusat | 7.2 KB | Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promi… |
+| **choreograph** | ✅ Aktif | Bank Pusat | 15.3 KB | Coordinate several elements that animate together — decide what moves, in what order, how much they overlap, a… |
+| **emil-design-eng** | ✅ Aktif | Bank Pusat | 27.6 KB | Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the in… |
+| **find-animation-opportunities** | ✅ Aktif | Bank Pusat | 9.7 KB | Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-o… |
+| **gestures** | ✅ Aktif | Bank Pusat | 8.6 KB | Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building… |
+| **improve-animations** | ✅ Aktif | Bank Pusat | 8.5 KB | Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and… |
+| **learn-taste** | ✅ Aktif | Bank Pusat | 9.0 KB | Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check. |
+| **mobile-native** | ✅ Aktif | Bank Pusat | 16.5 KB | Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser… |
+| **prototype** | ✅ Aktif | Bank Pusat | 7.9 KB | Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you… |
+| **remove-animations** | ✅ Aktif | Bank Pusat | 11.3 KB | Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency sur… |
+| **review-animations** | ✅ Aktif | Bank Pusat | 8.1 KB | Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering phi… |
+| **static-frontend-deploy** | ✅ Aktif | Bank Pusat | 7.7 KB | Use when a static site won't render or needs Vercel deploy. |
+| **superpowers-self-audit** | ✅ Aktif | Bank Pusat | 1.1 KB | Reflect past failures against Superpowers processes. |
+| **vps-service-exposure** | ✅ Aktif | Bank Pusat | 23.2 KB | Use when exposing a VPS service via Tailscale or Cloudflare. |
+| **write-swift** | ✅ Aktif | Bank Pusat | 41.8 KB | How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurre… |
+| **zb-team-orchestration** | ✅ Aktif | Bank Pusat | 14.1 KB | Use when setting up multi-bot Kanban orchestration. |
+| **zb-vela-ui** | ✅ Aktif | Bank Pusat | 2.5 KB | Adopsi prinsip "Ban the AI Look" (Griffin Wooldridge) + kurasi library Emil Kowalski untuk SEMUA frontend ekos… |
 
 ## Domain: Security
 
@@ -315,6 +339,23 @@
 | **gh-pages-build-fix** | ✅ Aktif | Bank Pusat | 1.7 KB | Fix GitHub Pages Jekyll checkout failures. |
 | **github-pages-deploy** | ✅ Aktif | Bank Pusat | 11.5 KB | Deploy static HTML to GitHub Pages via clean branch. |
 | **snapshot-verification** | ✅ Aktif | Bank Pusat | 7.3 KB | Verify static snapshot deployment and content. |
+| **github-composio-ops** | ✅ Aktif | Bank Pusat | 14.1 KB | Use when pushing to GitHub or sending Telegram via Bot API. |
+| **hermes-ecosystem-migration** | ✅ Aktif | Bank Pusat | 4.5 KB | Use when migrating a Hermes ecosystem into a main ecosystem. |
+| **kaggle-gpu-models** | ✅ Aktif | Bank Pusat | 32.4 KB | Use when managing Kaggle GPU kernels, tunnels, credentials. |
+| **kaggle-operations** | ✅ Aktif | Bank Pusat | 56.0 KB | Use when working with Kaggle kernels or GPU tunnels. |
+| **niudrive-backup** | ✅ Aktif | Bank Pusat | 31.5 KB | Use when deploying niudrive or backing up devices to it. |
+| **omb-operations** | ✅ Aktif | Bank Pusat | 19.6 KB | Use when diagnosing an OpenMausBot instance or its glue. |
+| **self-hosted-oauth** | ✅ Aktif | Bank Pusat | 5.2 KB | Use when setting up self-hosted OAuth on the VPS. |
+| **self-hosted-service-upgrades** | ✅ Aktif | Bank Pusat | 6.5 KB | Update self-hosted services; keep local edits. |
+| **staged-bundle-deployment** | ✅ Aktif | Bank Pusat | 3.9 KB | Use when applying an authored release bundle to the VPS. |
+| **vps-ai-tooling** | ✅ Aktif | Bank Pusat | 17.2 KB | Use when installing 9Router or OpenCode CLI on the VPS. |
+| **vps-remote-access** | ✅ Aktif | Bank Pusat | 4.8 KB | Use when exposing a loopback VPS service over Tailscale. |
+| **vps-storage-cleanup** | ✅ Aktif | Bank Pusat | 6.2 KB | Use when VPS disk is full or safe cleanup is requested. |
+| **watch-fit-ai-voice-gateway** | ✅ Aktif | Bank Pusat | 4.5 KB | Use for watch-fit-ai voice gateway deploy, devices, TTS. |
+| **zb-up** | ✅ Aktif | Bank Pusat | 2.7 KB | Use when user says zb-up. VPS ecosystem status report (read-only). |
+| **zb-vela-ecosystem** | ✅ Aktif | Bank Pusat | 8.6 KB | zb-vela VPS services, domains, tunnels, and access map. |
+| **zb-vela-ui-debug** | ✅ Aktif | Bank Pusat | 2.8 KB | Use when users report stale or wrong UI colors. |
+| **ecosystem-status-audit** | ✅ Aktif | Bank Pusat | 44.8 KB | Use when auditing a Hermes ecosystem against its SSOT docs, or when the user says "up-biome" / "up-eco" / "cek… |
 
 ---
 
@@ -350,6 +391,7 @@
 | **blogwatcher** | ✅ Aktif | Hermes (dipromosikan) | 5.0 KB | Monitor blogs and RSS/Atom feeds via blogwatcher-cli tool. |
 | **research-paper-writing** | ✅ Aktif | Hermes (dipromosikan) | 70.5 KB | Write ML papers for NeurIPS/ICML/ICLR: design→submit. |
 | **markitdown** | ✅ Aktif | Bank Pusat | 3.7 KB | Convert office docs, HTML, ZIP, media metadata to Markdown via Microsoft MarkItDown CLI. |
+| **free-model-access** | ✅ Aktif | Bank Pusat | 1.7 KB | Use when finding or wiring free AI model APIs for agents. |
 
 ---
 
@@ -444,12 +486,33 @@ Skill yang tidak berada dalam folder domain (langsung di `skills/`).
 | **asn-ekinerja-upload-package** | ✅ Aktif | Bank Pusat | 1.2 KB | Paket bukti dukung eKinerja. Use for upload packages. |
 | **asn-regulasi-lookup** | ✅ Aktif | Bank Pusat | 1.4 KB | Cari pasal peraturan. Use for regulation lookup. |
 
+## Domain: Stitch
+
+| Skill | Status | Source | Ukuran | Deskripsi |
+|-------|:------:|--------|-------:|-----------|
+| **code-to-design** | ✅ Aktif | Bank Pusat | 4.3 KB | >- |
+| **design-md** | ✅ Aktif | Bank Pusat | 8.1 KB | Analyze Stitch projects and synthesize a semantic design system into DESIGN.md files |
+| **enhance-prompt** | ✅ Aktif | Bank Pusat | 6.7 KB | Transforms vague UI ideas into polished, Stitch-optimized prompts. Enhances specificity, adds UI/UX keywords,… |
+| **extract-design-md** | ✅ Aktif | Bank Pusat | 19.5 KB | >- |
+| **extract-static-html** | ✅ Aktif | Bank Pusat | 10.9 KB | >- |
+| **generate-design** | ✅ Aktif | Bank Pusat | 13.6 KB | >- |
+| **manage-design-system** | ✅ Aktif | Bank Pusat | 8.2 KB | >- |
+| **react-components** | ✅ Aktif | Bank Pusat | 10.3 KB | >- |
+| **react-native** | ✅ Aktif | Bank Pusat | 13.9 KB | >- |
+| **react-vite-dashboard** | ✅ Aktif | Bank Pusat | 4.6 KB | Convert Stitch designs into production React + Vite dashboards with TanStack Query, accessible tokens from DES… |
+| **remotion** | ✅ Aktif | Bank Pusat | 13.5 KB | Generate walkthrough videos from Stitch projects using Remotion with smooth transitions, zooming, and text ove… |
+| **shadcn-ui** | ✅ Aktif | Bank Pusat | 9.2 KB | Expert guidance for integrating and building applications with shadcn/ui components, including component disco… |
+| **site-md** | ✅ Aktif | Bank Pusat | 3.2 KB | Analyze a project description or site requirements and synthesize a project constitution into SITE.md for the… |
+| **stitch-loop** | ✅ Aktif | Bank Pusat | 12.0 KB | Teaches agents to iteratively build websites using Stitch with an autonomous baton-passing loop pattern |
+| **taste-design** | ✅ Aktif | Bank Pusat | 12.5 KB | Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium,… |
+| **upload-to-stitch** | ✅ Aktif | Bank Pusat | 5.8 KB | >- |
+
 ## Ringkasan
 
 | Status | Jumlah |
 |--------|:------:|
-| ✅ Aktif | **286** |
-| **Total** | **286** |
+| ✅ Aktif | **328** |
+| **Total** | **328** |
 
 ## Catatan Penting — Potensi Konflik
 

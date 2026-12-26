@@ -2,7 +2,9 @@
 
 **Update:** 11 Okt 2026
 **Sumber kebenaran:** `~/.hermes/cron/jobs.json` (runtime) · dokumen ini = cermin status routing
-**Verifikasi:** `hermes cron list` — 14 job aktif. Tabel di bawah dibaca ulang dari perintah itu, bukan dari ingatan.
+**Verifikasi:** `hermes cron list` — 14 job aktif (6 paused sejak 11 Okt 2026, gagal karena fallback provider `openai` kosong HTTP 404). Tabel di bawah dibaca ulang dari perintah itu, bukan dari ingatan.
+
+> ⚠️ Catatan 2026-12-11 (maxinerja 9router): 6 cron paused (`6789760172b1`, `69fe96da4c90`, `15d9127ab8b0`, `525b540c1e86`, `e439b66b40b4`, `d0ab0fde1b2e`, `524a941977dd`, `f431f7c358b1`) tidak termasukkan rencana maxinerja karena penyebabnya bukan provider 9router — fallback global mereka memakai provider `openai` yang kosong (HTTP 404 `No active credentials`). Jangan jadikan scope 9router sampai provider `openai` aktif (mengandai perubahan global, bukan subset per-thread).
 
 ## Thread Telegram Mission Control
 

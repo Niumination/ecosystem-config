@@ -49,13 +49,37 @@
 | `devops/containerization-readiness-audit` | devops | 2 | Bank Pusat | Use when asked which projects need Docker. |
 | `devops/env-doctor` | devops | 8 | Bank Pusat | Recover dotfiles and shell after Stow or bulk delete. |
 | `devops/gh-pages-build-fix` | devops | 1 | Bank Pusat | Fix GitHub Pages Jekyll checkout failures. |
+| `devops/github-composio-ops` | devops | 1 | Bank Pusat | Use when pushing to GitHub or sending Telegram via Bot API. |
 | `devops/github-pages-deploy` | devops | 2 | Bank Pusat | Deploy static HTML to GitHub Pages via clean branch. |
+| `devops/hermes-ecosystem-migration` | devops | 1 | Bank Pusat | Use when migrating a Hermes ecosystem into a main ecosystem. |
+| `devops/kaggle-gpu-models` | devops | 1 | Bank Pusat | Use when managing Kaggle GPU kernels, tunnels, credentials. |
+| `devops/kaggle-operations` | devops | 3 | Bank Pusat | Use when working with Kaggle kernels or GPU tunnels. |
 | `devops/macos-launchd-services` | devops | 10 | Bank Pusat | Keep macOS always-on services alive; recover launchd plists. |
+| `devops/niudrive-backup` | devops | 3 | Bank Pusat | Use when deploying niudrive or backing up devices to it. |
+| `devops/omb-operations` | devops | 2 | Bank Pusat | Use when diagnosing an OpenMausBot instance or its glue. |
 | `devops/production-env-vars` | devops | 1 | Bank Pusat | Use when changing or rotating env vars on a live app (Vercel). Decode pulled values, verify functionally, keep a rollback path. |
+| `devops/self-hosted-oauth` | devops | 2 | Bank Pusat | Use when setting up self-hosted OAuth on the VPS. |
+| `devops/self-hosted-service-upgrades` | devops | 2 | Bank Pusat | Update self-hosted services; keep local edits. |
 | `devops/snapshot-verification` | devops | 3 | Bank Pusat | Verify static snapshot deployment and content. |
+| `devops/staged-bundle-deployment` | devops | 3 | Bank Pusat | Use when applying an authored release bundle to the VPS. |
+| `devops/vps-ai-tooling` | devops | 2 | Bank Pusat | Use when installing 9Router or OpenCode CLI on the VPS. |
+| `devops/vps-remote-access` | devops | 1 | Bank Pusat | Use when exposing a loopback VPS service over Tailscale. |
+| `devops/vps-storage-cleanup` | devops | 1 | Bank Pusat | Use when VPS disk is full or safe cleanup is requested. |
+| `devops/watch-fit-ai-voice-gateway` | devops | 1 | Bank Pusat | Use for watch-fit-ai voice gateway deploy, devices, TTS. |
+| `devops/zb-up` | devops | 1 | Bank Pusat | Use when user says zb-up. VPS ecosystem status report (read-only). |
+| `devops/zb-vela-ecosystem` | devops | 1 | Bank Pusat | zb-vela VPS services, domains, tunnels, and access map. |
+| `devops/zb-vela-ui-debug` | devops | 1 | Bank Pusat | Use when users report stale or wrong UI colors. |
 | `ecosystem/agent-desktop` | ecosystem | 1 | Bank Pusat | 'Use when operating desktop apps via accessibility tree.' |
+| `ecosystem/animate` | ecosystem | 2 | Bank Pusat | Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations. |
+| `ecosystem/animate-expo` | ecosystem | 2 | Bank Pusat | Build animations in React Native and Expo, making the decisions in the order that determines whether they feel right — should it animate, which thread it runs on, which properties, spring or timing, how the gesture hands off, how it degrades. Writes the implementation with Reanimated, Gesture Handler, Expo Router and expo-haptics. Use when animating anything in an Expo app, adding gestures, sheets, screen transitions, press feedback or haptics, or fixing motion that stutters on device. For web animation use `animate`. |
+| `ecosystem/animation-performance` | ecosystem | 1 | Bank Pusat | Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or GPU layers. For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations. |
+| `ecosystem/animation-vocabulary` | ecosystem | 1 | Bank Pusat | Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term ("the bouncy thing when a popover opens" → Pop in; "the iOS rubber-band scroll" → Rubber-banding). Use when the user asks "what's it called when…", or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one. |
+| `ecosystem/apple-design` | ecosystem | 1 | Bank Pusat | Apple's approach to interface design and fluid, physical motion, translated for the web. Use when building or reviewing gesture-driven UI, spring animations, drag/swipe/sheet interactions, momentum and interruptible transitions, translucent materials and depth, typography (optical sizing, tracking, leading), reduced-motion, or the design foundations (feedback, spatial consistency, restraint) behind Apple-style interfaces. |
+| `ecosystem/ask-emil` | ecosystem | 1 | Bank Pusat | Ask which skill or flow fits your situation. A router over the skills in this repo. |
+| `ecosystem/ask-sonner` | ecosystem | 2 | Bank Pusat | Guide to Sonner, the React toast library — install and wire up the Toaster, pick the right toast() call, promise and loading toasts, updating, dismissing and persisting toasts, styling, theming and icons, positioning and multiple toasters. Use when working with Sonner or troubleshooting it — toasts that don't appear, appear twice, lose their styles, ignore Tailwind classes, sit behind a modal, or don't follow dark mode. |
 | `ecosystem/asn-notulensi-rapat` | ecosystem | 1 | Bank Pusat | Generate notulensi rapat. Use for Diskominfo meetings. |
 | `ecosystem/asn-surat-dinas` | ecosystem | 1 | Bank Pusat | Generate surat dinas. Use for Diskominfo Aceh Tengah. |
+| `ecosystem/choreograph` | ecosystem | 2 | Bank Pusat | Coordinate several elements that animate together — decide what moves, in what order, how much they overlap, and what stays still — so a group reads as one intentional motion instead of a pile of separate animations. Use when building or fixing a staggered list, a hero entrance, a view swap inside a container, a multi-step flow, an element leaving while its siblings close the gap, a morph between rich states, or any interaction with several moving parts (icon + background + lines, panel + content, items flying into a target). Triggers on — stagger, sequence, choreography, "one after another", crossfade, AnimatePresence mode, hero entrance, multi-step, useAnimate, "feels mechanical", "too much going on", "feels slow to open". |
 | `ecosystem/ecosystem-hermes/ecosystem-general/arena-patch-adoption` | ecosystem | 5 | Bank Pusat | Use when applying arena.ai zip patch stacks to a repo. |
 | `ecosystem/ecosystem-hermes/ecosystem-general/device-migration-disaster-recovery` | ecosystem | 7 | Bank Pusat | Use when planning backup, restore, or device migration. |
 | `ecosystem/ecosystem-hermes/ecosystem-general/ecosystem-architecture-adoption` | ecosystem | 2 | Bank Pusat | Adapt external architecture into existing project. |
@@ -162,13 +186,29 @@
 | `ecosystem/egm-style-editor` | ecosystem | 1 | Bank Pusat | 'Use when editing doc style. Fixes prose, formatting.' |
 | `ecosystem/egm-tech-lead` | ecosystem | 1 | Bank Pusat | 'Use when reviewing architecture. Assesses trade-offs.' |
 | `ecosystem/egm-zoom-out-architect` | ecosystem | 1 | Bank Pusat | 'Use when macro-reviewing design. Checks big picture.' |
+| `ecosystem/emil-design-eng` | ecosystem | 1 | Bank Pusat | Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great. Use when building or reviewing a UI component's interactions and polish (press and hover states, popover origin, tooltip timing, transitions vs keyframes, clip-path techniques, drag details) and no narrower skill fits. |
+| `ecosystem/find-animation-opportunities` | ecosystem | 1 | Bank Pusat | Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks "what could be animated here?" or wants to "make this feel more alive". For fixing existing animations, use improve-animations or review-animations instead. |
+| `ecosystem/gestures` | ecosystem | 1 | Bank Pusat | Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture — drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm — or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. Triggers on — gesture, drag, swipe, fling, sheet, snap points, Vaul, Motion drag props, rubber-band, pull to refresh, hold to delete, touch-action, "doesn't follow my finger", "jumps when I let go", "can't grab it mid-animation". |
 | `ecosystem/google-colab-integration` | ecosystem | 1 | Bank Pusat | Use when integrating Google Colab. Cloud GPU/TPU notebooks. |
 | `ecosystem/hermes-release-and-update-forensics` | ecosystem | 1 | Bank Pusat | Use when auditing a Hermes release or update. |
+| `ecosystem/improve-animations` | ecosystem | 3 | Bank Pusat | Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to "improve the animations", "audit the motion", "make this app feel better", or wants a roadmap of animation fixes rather than a review of a single diff. |
+| `ecosystem/learn-taste` | ecosystem | 1 | Bank Pusat | Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check. |
 | `ecosystem/mirai-dashboard-maintenance` | ecosystem | 1 | Bank Pusat | Use when editing MIRAI dashboard styling or regressions. |
+| `ecosystem/mobile-native` | ecosystem | 1 | Bank Pusat | Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something "works in Chrome but feels wrong on my phone", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo. |
+| `ecosystem/niu-9router-maintain` | ecosystem | 5 | Bank Pusat | Maintenance router model lokal 9router (localhost:20128) untuk ekosistem Niumination — health check, tes akses semua model, disable provider/model yang gagal, restart daemon otomatis. Gunakan saat user tambah provider/model manual ke 9router atau minta "cek/rawat 9router". |
 | `ecosystem/niumination-ecosystem-change-discipline` | ecosystem | 2 | Bank Pusat | Editing Niumination files or committing to repos. |
 | `ecosystem/opencode-troubleshooting` | ecosystem | 2 | Bank Pusat | Fix OpenCode CLI/Desktop errors and config issues. |
+| `ecosystem/prototype` | ecosystem | 2 | Bank Pusat | Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right. |
+| `ecosystem/remove-animations` | ecosystem | 1 | Bank Pusat | Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app "feels slow", "has too much animation", "feels over-animated", wants to "tone down the motion", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations. |
+| `ecosystem/review-animations` | ecosystem | 2 | Bank Pusat | Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned. |
+| `ecosystem/static-frontend-deploy` | ecosystem | 2 | Bank Pusat | Use when a static site won't render or needs Vercel deploy. |
+| `ecosystem/superpowers-self-audit` | ecosystem | 1 | Bank Pusat | Reflect past failures against Superpowers processes. |
 | `ecosystem/utcp-integration` | ecosystem | 1 | Bank Pusat | Use when integrating UTCP. Direct native endpoint calls. |
+| `ecosystem/vps-service-exposure` | ecosystem | 8 | Bank Pusat | Use when exposing a VPS service via Tailscale or Cloudflare. |
 | `ecosystem/wiki` | ecosystem | 1 | Bank Pusat | Use when the owner, the business, or anything the crew has read is in play. |
+| `ecosystem/write-swift` | ecosystem | 1 | Bank Pusat | How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurrency (@concurrent, main-actor-by-default, actors, task groups), protocols and generics (some vs any), API design, performance and ARC, Swift Testing, macros, and the modern language features agents don't know about yet. Use when writing, reviewing, or migrating Swift, or when a concurrency error, a hang, a data race, a retain cycle, or a performance problem needs fixing. |
+| `ecosystem/zb-team-orchestration` | ecosystem | 2 | Bank Pusat | Use when setting up multi-bot Kanban orchestration. |
+| `ecosystem/zb-vela-ui` | ecosystem | 1 | Bank Pusat | Adopsi prinsip "Ban the AI Look" (Griffin Wooldridge) + kurasi library Emil Kowalski untuk SEMUA frontend ekosistem zb-vela (9Drive/niudrive, PiPatung, dashboard). Gunakan saat membangun atau mengubah UI di ekosistem ini. |
 | `github/github-auth` | github | 3 | Bank Pusat | GitHub auth setup: HTTPS tokens, SSH keys, gh CLI login. |
 | `github/github-auth-recovery` | github | 1 | Bank Pusat | Recover broken GitHub auth and rotate compromised keys. |
 | `github/github-code-review` | github | 2 | Bank Pusat | Review PRs: diffs, inline comments via gh or REST. |
@@ -205,6 +245,7 @@
 | `remotion-project/remotion-upgrade` | remotion-project | 3 | Bank Pusat | Upgrade Remotion, and related packages |
 | `repo-zip-overlay` | repo-zip-overlay | 1 | Bank Pusat | Overlay a zip onto a git repo, preserving local config. |
 | `research/blogwatcher` | research | 1 | Bank Pusat | Monitor blogs and RSS/Atom feeds via blogwatcher-cli tool. |
+| `research/free-model-access` | research | 2 | Bank Pusat | Use when finding or wiring free AI model APIs for agents. |
 | `research/markitdown` | research | 1 | Bank Pusat | Convert office docs, HTML, ZIP, media metadata to Markdown via Microsoft MarkItDown CLI. |
 | `research/research-paper-writing` | research | 56 | Bank Pusat | Write ML papers for NeurIPS/ICML/ICLR: design→submit. |
 | `security/apk-reverse` | security | 123 | Bank Pusat | Reverse engineer, debloat, de-ad, patch, or re-sign Android APKs, and analyze their runtime and server-side behaviour. Use for an .apk/.aab/.dex/.so sample, smali or dex patching, Frida hooking, repacking, ad or SDK removal, API probing, or deciding whether a client-side patch can work. Covers recon, anti-tamper, membership limits, surgical dex patching, repack pitfalls, device setup, and a failure catalogue. |
@@ -248,7 +289,7 @@
 | `software-development/ponytail-help` | software-development | 1 | Bank Pusat | Quick-reference card for all ponytail modes, skills, and commands. One-shot display, not a persistent mode. Trigger: /ponytail-help, "ponytail help", "what ponytail commands", "how do I use ponytail". |
 | `software-development/ponytail-review` | software-development | 1 | Bank Pusat | Code review focused exclusively on over-engineering. Finds what to delete: reinvented standard library, unneeded dependencies, speculative abstractions, dead flexibility. One line per finding: location, what to cut, what replaces it. Use when the user says "review for over-engineering", "what can we delete", "is this over-engineered", "simplify review", or invokes /ponytail-review. Complements correctness-focused review, this one only hunts complexity. |
 | `software-development/positive-verification` | software-development | 1 | Bank Pusat | Verify hand-edited escapes before claiming the fix correct. |
-| `software-development/pre-cleanup-artifact-preservation` | software-development | 1 | Bank Pusat | Before deleting refs or files, preserve the only copy. |
+| `software-development/pre-cleanup-artifact-preservation` | software-development | 2 | Bank Pusat | Before deleting refs or files, preserve the only copy. |
 | `software-development/premortem` | software-development | 1 | Bank Pusat | Assume a project or plan has already failed, then work backward to identify the most likely causes before committing to it. Catches failure modes that forward-looking planning misses. |
 | `software-development/project-graveyard` | software-development | 4 | Bank Pusat | >- |
 | `software-development/project-handover-package` | software-development | 2 | Bank Pusat | Use when handing a project over to another team. |
@@ -261,6 +302,7 @@
 | `software-development/scope-creep-detector` | software-development | 4 | Bank Pusat | >- |
 | `software-development/simplify-code` | software-development | 1 | Bank Pusat | Parallel 4-agent cleanup of recent code changes. |
 | `software-development/subagent-driven-development` | software-development | 1 | Bank Pusat | Use when executing implementation plans with independent tasks in the current session — dispatches fresh subagent per task with two-stage review. |
+| `software-development/superagent` | software-development | 1 | Bank Pusat | Superagent workflow, plan waves review verify finish. |
 | `software-development/surgical-refactor` | software-development | 2 | Bank Pusat | Keep UI intact, replace only data/backend logic. |
 | `software-development/swift-cli-development` | software-development | 3 | Bank Pusat | Swift CLI tools with SPM without Xcode.app — concurrency. |
 | `software-development/systematic-debugging` | software-development | 3 | Bank Pusat | 4-phase root cause debugging: understand bugs before fixing. |
@@ -270,9 +312,25 @@
 | `software-development/verification-before-completion` | software-development | 1 | Bank Pusat | Use when ABOUT to claim work is complete, fixed, or passing — before committing or creating PRs. Requires running verification commands and confirming output before any success claims. |
 | `software-development/vnc-rfb-debugging` | software-development | 3 | Bank Pusat | Debug VNC/RFB protocol for macOS Screen Sharing.app. |
 | `software-development/vnc-server-python` | software-development | 2 | Bank Pusat | Implement VNC/RFB server in Python + ADB integration. |
-| `software-development/web-dashboard-maintenance` | software-development | 1 | Bank Pusat | Maintenance patterns for unified dashboards (Mission Control) using template-based generation. |
+| `software-development/web-dashboard-maintenance` | software-development | 2 | Bank Pusat | Maintenance patterns for unified dashboards (Mission Control) using template-based generation. |
 | `software-development/writing-plans` | software-development | 1 | Bank Pusat | Use when you have a spec or requirements for a multi-step task, BEFORE touching code. Creates detailed implementation plans with bite-sized tasks. |
+| `stitch/code-to-design` | stitch | 1 | Bank Pusat | >- |
+| `stitch/design-md` | stitch | 3 | Bank Pusat | Analyze Stitch projects and synthesize a semantic design system into DESIGN.md files |
+| `stitch/enhance-prompt` | stitch | 3 | Bank Pusat | Transforms vague UI ideas into polished, Stitch-optimized prompts. Enhances specificity, adds UI/UX keywords, injects design system context, and structures output for better generation results. |
+| `stitch/extract-design-md` | stitch | 9 | Bank Pusat | >- |
+| `stitch/extract-static-html` | stitch | 11 | Bank Pusat | >- |
+| `stitch/generate-design` | stitch | 4 | Bank Pusat | >- |
+| `stitch/manage-design-system` | stitch | 3 | Bank Pusat | >- |
+| `stitch/react-components` | stitch | 15 | Bank Pusat | >- |
+| `stitch/react-native` | stitch | 12 | Bank Pusat | >- |
+| `stitch/react-vite-dashboard` | stitch | 2 | Bank Pusat | Convert Stitch designs into production React + Vite dashboards with TanStack Query, accessible tokens from DESIGN.md, and Web3-ready patterns (ethers/viem). |
+| `stitch/remotion` | stitch | 7 | Bank Pusat | Generate walkthrough videos from Stitch projects using Remotion with smooth transitions, zooming, and text overlays |
+| `stitch/shadcn-ui` | stitch | 11 | Bank Pusat | Expert guidance for integrating and building applications with shadcn/ui components, including component discovery, installation, customization, and best practices. |
+| `stitch/site-md` | stitch | 1 | Bank Pusat | Analyze a project description or site requirements and synthesize a project constitution into SITE.md for the Stitch Build Loop |
+| `stitch/stitch-loop` | stitch | 6 | Bank Pusat | Teaches agents to iteratively build websites using Stitch with an autonomous baton-passing loop pattern |
+| `stitch/taste-design` | stitch | 2 | Bank Pusat | Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict typography, calibrated color, asymmetric layouts, perpetual micro-motion, and hardware-accelerated performance. |
+| `stitch/upload-to-stitch` | stitch | 4 | Bank Pusat | >- |
 
-_Last sync: 2026-12-06 22:26:16_
+_Last sync: 2026-12-17 00:25:05_
 
 <!-- SKILL_REGISTRY_END -->
