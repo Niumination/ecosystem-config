@@ -1,3 +1,7 @@
+## 2026-12-26 — Referensi: Blood (bahasa pemrograman Anomaly)
+- Riset bahasa sistem pre-alpha anomalyco/blood (MIT, 11.8K stars) tersimpan: docs/reports/REFERENSI-BLOOD-LANG-2026-12-26.md
+- Status: kandidat pantauan, DILARANG produksi (crypto/TLS belum diaudit). Tidak ada aksi infra.
+
 # 📋 BACKLOG — Niumination Ecosystem — MASTER DOCUMENTATION
 
 > **UPDATE: December 10, 2026** — **MIGRASI ZB-VELA → NIUMINATION DIMULAI** (keputusan [D-2026-1210-01](docs/DECISIONS.md), override sekali pakai freeze D-1013-05). VPS zb-vela berakhir 17 Des 2026. Fase 0 (final-backup → niudrive, checksum OK) & Fase 1 (paket terenkripsi 190 MB via Taildrop, sha256 terverifikasi, diterima di Mac) SELESAI. Fase 2 (registry & dokumentasi) SELESAI (commit a20d33e). Lanjutan: Fase 3 restore runtime di Mac, Fase 4 tunnel Cloudflare replace-style, Fase 5 go-live & dekomisi. Rincian: [docs/reports/MIGRATION-ZB-VELA-2026-12-10.md](docs/reports/MIGRATION-ZB-VELA-2026-12-10.md).
