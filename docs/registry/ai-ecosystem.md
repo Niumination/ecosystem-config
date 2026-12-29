@@ -2,7 +2,7 @@
 
 | # | Agent | Role | Provider/Model | Status |
 |:-:|-------|------|----------------|:------:|
-| 1 | **Hermes Agent** | Main orchestrator — single gateway, 10 Telegram threads, cron, A2A, cross-thread dispatch, health monitoring | Multi-model per-thread (9router, nous, openrouter, huancheng) | ✅ **Live** — macOS 26.7.1, launchd `ai.hermes.gateway` PID 91477, gateway port 9900 (Tailscale 100.120.57.37), 9router katalog berflapping 168↔126 (declared 168), huancheng declared 14 (**key 401 — lihat `model-mapping.md`**), MCP 3 (filesystem, github, context7), skill bank 238 skill/1176 file, **14 cron job aktif** |
+| 1 | **Hermes Agent** | Main orchestrator — single gateway, 10 Telegram threads, cron, A2A, cross-thread dispatch, health monitoring | Semua thread di 9router (`muse/muse-spark-1.3`, `8853` = `muse/muse-ember-1.1`); 8 cron @ `oc/flint-40b-free` 9router + 3 @ `tencent/hy4-flash:free` nous; huancheng terkonfigurasi tapi tak dipakai | ✅ **Live** — macOS 26.7.1, launchd `ai.hermes.gateway` PID 91477, gateway port 9900 (Tailscale 100.120.57.37), 9router 125 model (ukuran 29 Des 2026), huancheng terkonfigurasi (11 model, tidak dipakai thread/cron), MCP 4 (filesystem, github, context7, composio), skill bank 339 skill/1583 file (manifest.json 29 Des 2026T11:33Z), Hermes 403 skill (18 hub + 52 builtin + 333 lokal; 403 enabled/0 disabled), 27 cron entri — 1 aktif / 26 paused |
 | 2 | **Claude Code CLI** | Side coding agent | Anthropic — `claude-sonnet-4` | ✅ **Live** — `claude -p "..."` |
 | 4 | **Codex CLI** | OpenAI coding agent | OpenAI — Codex CLI | ✅ **Live** — goals DB, logs |
 | 5 | **OpenCode CLI** | Standalone coding agent | OpenCode config — 146 skills | ✅ **Live** — ACP headless |
@@ -20,7 +20,7 @@
 | 4 | Monitoring — `ecosystem-health.py` cron tiap 2 jam | ✅ Done — commit `2bbb330` + `7bdf4e0` |
 | 5 | Future — multi-agent orchestration (optional, belum dibutuhkan) | 📌 Deferred |
 
-**Live components:** Hermes gateway (PID 91477), 10 Telegram threads (1 · 802 · 803 · 804 · 1172 · 7402 · 8853 · 12595 · 12707 · 13902), A2A Mac↔Cloud, mac-relay, 9router katalog berflapping 168↔126, skill bank 238 skill, 14 cron job aktif.
+**Live components:** Hermes gateway (PID 91477), 10 Telegram threads (1 · 802 · 803 · 804 · 1172 · 7402 · 8853 · 12595 · 12707 · 13902), A2A Mac↔Cloud, mac-relay, 9router 125 model (ukuran 29 Des 2026), skill bank 339 skill/1583 file, Hermes 403 skill, 27 cron entri (1 aktif / 26 paused).
 
 **Archived:** Mission Control (off), `agents/orchestrator/`, `agents/characters/`, Observer AI (not installed), Munder Difflin, model selection drafts.
 

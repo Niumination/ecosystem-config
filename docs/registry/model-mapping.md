@@ -2,15 +2,17 @@
 
 > Auto-generated from live 9router discovery + Hermes provider config.
 > Source of truth: `scripts/model-checker.py` + `~/.hermes/config.yaml`.
-> Last snapshot: **2026-11-18** — `huancheng` key HIDUP (HTTP 200), 21 model terdaftar;
-> 12 teruji OK, `sensenova-6.8-flash-lite` **pulih** (`sensenova-u1.5-lite` tetap mati),
-> thread 8853 → `DeepSeek-V4.1-Flash`. Check-in harian wajib lewat mini-program WeChat.
-> (verified: katalog 9router **berflapping** 168 ↔ 126, `providers.9router.models` 168 ·
-> `providers.huancheng.models` 12, primary 9router + nous).
+> Last snapshot: **2026-12-29** — 9router 125 model (ukuran live); provider aktif
+> `9router` (default) + `huancheng` (terkonfigurasi, tidak dipakai thread/cron) + `atria`.
+> 10 thread Telegram semuanya `9router`: `muse/muse-spark-1.3`, kecuali `8853`
+> `muse/muse-ember-1.1`; `x_search` juga `muse/muse-spark-1.3` @ 9router.
+> (verified: katalog 9router 125 model pada 29 Des 2026; snapshot 18 Nov 2026 —
+> `huancheng` key HIDUP, 21 model, thread 8853 → `DeepSeek-V4.1-Flash` — dipertahankan
+> sebagai riwayat).
 > Snapshot sebelumnya 28 Sep 2026 (70 model) sudah kedaluwarsa — dipertahankan sebagai riwayat saja.
 >
-> ⚠️ **Angka katalog adalah snapshot, bukan nilai tetap.** Katalog 9router terukur bergerak
-> `168 ↔ 126` dalam hitungan detik. Untuk angka terkini, baca langsung:
+> ⚠️ **Angka katalog adalah snapshot, bukan nilai tetap.** Katalog 9router terukur
+> `125` pada 29 Des 2026 dan sebelumnya berflapping `168 ↔ 126`. Untuk angka terkini, baca langsung:
 > `curl -s http://localhost:20128/v1/models | jq '.data | length'`
 
 ## Auto-Discovery Procedure
@@ -69,7 +71,35 @@
   - Detecting new model availability
 - Update this reference by re-running the checker; it overwrites the report files.
 
-## Mapping Aktif — 8 Okt 2026 (combo 9router dari opencode-free)
+## Mapping Aktif — 29 Des 2026 (10 thread + cron)
+
+Diukur dari `~/.hermes/config.yaml` (`platforms.telegram.channel_overrides`, `x_search`)
+dan `~/.hermes/cron/jobs.json` (27 job: 1 aktif / 26 paused).
+
+| Lokasi config | Model | Provider |
+|---|---|---|
+| `auxiliary.delegation` | (tidak di-set — `auto`) | — |
+| `x_search` | `muse/muse-spark-1.3` | 9router |
+| `channel_overrides.1` | `muse/muse-spark-1.3` | 9router |
+| `channel_overrides.802` | `muse/muse-spark-1.3` | 9router |
+| `channel_overrides.803` | `muse/muse-spark-1.3` | 9router |
+| `channel_overrides.804` | `muse/muse-spark-1.3` | 9router |
+| `channel_overrides.1172` | `muse/muse-spark-1.3` | 9router |
+| `channel_overrides.7402` | `muse/muse-spark-1.3` | 9router |
+| `channel_overrides.8853` | `muse/muse-ember-1.1` | 9router |
+| `channel_overrides.12595` | `muse/muse-spark-1.3` | 9router |
+| `channel_overrides.12707` | `muse/muse-spark-1.3` | 9router |
+| `channel_overrides.13902` | `muse/muse-spark-1.3` | 9router |
+
+Katalog 9router: 125 model (ukuran up-eco 18:46 WIB, 29 Des 2026; bacaan langsung saat
+reconciliasi 118 — katalog berflapping; `curl -s http://127.0.0.1:20128/v1/models`);
+kedua model pin ada di katalog (`muse/` = 12 slug).
+
+Cron (`jobs.json`, 27 entri): 16 job tanpa model eksplisit, 8 memakai `oc/flint-40b-free`
+@ 9router, 3 memakai `tencent/hy4-flash:free` @ nous. Hanya `034116abd040` (Sync 9router
+models to config) yang enabled; 26 lainnya paused.
+
+## Mapping Aktif — 8 Okt 2026 (combo 9router dari opencode-free) — SUPERSEDED, lihat 29 Des 2026
 
 Seluruh mapping dipindahkan ke **combo 9router** yang anggotanya model `oc/*`
 (opencode-free, diakses lewat 9router). Combo dibuat di dashboard 9router
@@ -121,7 +151,7 @@ beralih ke anggota berikutnya. Pantau `usageDaily` di sqlite 9router.
 
 - `channel_overrides.803` = `kr/deepseek-3.2` (9router) — masih aktif
 
-## ⚠️ Status Provider — 18 Nov 2026
+## ⚠️ Status Provider — 18 Nov 2026 (snapshot riwayat; 8853 tidak lagi memakai huancheng sejak 29 Des 2026)
 
 ### `huancheng` — key HIDUP, 21 model terdaftar
 
@@ -170,6 +200,9 @@ memakai `sensenova-6.8-flash-lite` → 503 setiap panggilan. Dipindahkan ke
 **Alternatif kalau DeepSeek-V4.1-Flash ditarik nanti:** 9router `gemini/gemini-3.8-flash`
 (uji HTTP 200). Sensenova **tidak ada** di katalog 9router — tidak bisa dipinjamkan.
 
+**Pemakaian 29 Des 2026:** tidak ada `channel_overrides` atau cron yang menunjuk
+`huancheng`; provider tetap terkonfigurasi (`providers.huancheng.models` 11 model, `key_env: HUANCHENG_API_KEY`). Thread 8853 sudah pindah ke 9router.
+
 
 ### `pixz` (9router) — key DIGANTI, hidup kembali
 
@@ -186,8 +219,9 @@ Audit ulang: **70 dari 83** model pixz menjawab OK. Katalog 9router naik kembali
 
 ### Katalog 9router berflapping
 
-Total katalog terukur bergerak `168 ↔ 126` dalam hitungan detik — provider pixz (83 model)
-keluar-masuk agregat saat upstream-nya error lalu pulih. Diuji langsung ke `api-inference.pixz.dev`:
+Total katalog terukur bergerak `168 ↔ 126` dalam hitungan detik (snapshot 18 Nov 2026);
+pada 29 Des 2026 terukur **125** model. Provider pixz (83 model) keluar-masuk agregat
+saat upstream-nya error lalu pulih. Diuji langsung ke `api-inference.pixz.dev`:
 pixz sendiri **stabil di 83**, jadi flapping ada di lapisan agregasi 9router, bukan di provider.
 
 **Konsekuensi:** angka "katalog N model" di dokumen mana pun adalah snapshot, bukan nilai tetap.
