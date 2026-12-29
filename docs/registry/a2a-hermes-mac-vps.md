@@ -1,9 +1,10 @@
 # A2A Hermes — Mac ↔ VPS Connection Guide
 
 > **Status:** IMPLEMENTED + credential-hygiene fix (2026-10-04) — LightVela cloud ↔ Mac via Tailscale
-> **Dibuat:** 2026-09-14 · **Diupdate:** 2026-10-04
+> **Dibuat:** 2026-09-14 · **Diupdate:** 2026-12-29 (audit IP/bind/port read-only)
 > **Protokol:** A2A v1.0 (Agent2Agent, Linux Foundation)
 > **Token:** rotated 2026-10-03, stored in `~/.hermes/.env` + `vault/a2a-token.txt` (both mode 600)
+> **Status 29 Dec 2026:** A2A listening on `100.100.97.63:9900` (Mac), `100.65.20.34:9900` (LightVela), `100.77.18.39:9900` (zb-vela); agent card 200 di ketiga-tiganya.
 
 ---
 
@@ -12,14 +13,15 @@
 ```
 ┌─────────────────────────┐          ┌──────────────────────────────┐
 │  Hermes Mac (lokal)     │  A2A     │  LightVela VPS (cloud)      │
-│  Tailscale: 100.120.57.37│ ◄──────► │  Tailscale: 100.65.20.34    │
-│  A2A port: 9900         │  :9900   │  A2A port: 9900              │
-│  Role: client + server  │          │  Role: server                │
+│  Tailscale: 100.100.97.63│ ◄──────► │  Tailscale: 100.65.20.34    │
+│  A2A port: 9900         │  :9900   │  A2A port: 9900             │
+│  Role: client + server  │          │  Role: server               │
 └─────────────────────────┘          └──────────────────────────────┘
 ```
 
 > IP di bawah adalah Tailscale CGNAT (100.64.0.0/10) — stabil per device, bukan IP publik/ISP.
 > Peer cloud terdaftar di `~/.hermes/config.yaml` → `a2a_agents.cloud` (bukan `vps-mata` lagi).
+> **Ukur 29 Dec:** Mac `100.100.97.63` (bukan `100.120.57.37` — host itu offline 7 hari); LightVela `100.65.20.34`; zb-vela `100.77.18.39`. A2A bind ke IP tailnet masing-masing, bukan `0.0.0.0`.
 
 ---
 
@@ -50,9 +52,10 @@ gateway:
 
 Set environment variables:
 ```bash
-export A2A_HOST=0.0.0.0
+export A2A_HOST=100.65.20.34
 export A2A_BEARER_TOKEN="<generate-32-char-random>"
-export A2A_PUBLIC_URL="http://103.30.146.232:9900"
+export A2A_PUBLIC_URL="http://100.65.20.34:9900"
+# A2A_HOST = IP tailnet LightVela (bukan 0.0.0.0): bind tailnet saja, publik tidak terpapar.
 ```
 
 Enable toolset + restart:
@@ -63,7 +66,7 @@ launchctl kickstart -k gui/$(id -u)/ai.hermes.gateway
 
 Verify:
 ```bash
-curl http://103.30.146.232:9900/.well-known/agent-card.json
+curl http://100.65.20.34:9900/.well-known/agent-card.json
 ```
 
 ### Step 2 — Mac (client)
@@ -77,8 +80,8 @@ hermes tools enable a2a --platform cli
 Register VPS peer in `~/.hermes/config.yaml`:
 ```yaml
 a2a_agents:
-  vps-mata:
-    url: "http://103.30.146.232:9900"
+  cloud:
+    url: "http://100.65.20.34:9900"
     auth:
       type: bearer
       token: "<same-token-as-vps>"
@@ -95,13 +98,13 @@ launchctl kickstart -k gui/$(id -u)/ai.hermes.gateway
 
 From Mac terminal:
 ```bash
-curl http://103.30.146.232:9900/.well-known/agent-card.json
+curl http://100.65.20.34:9900/.well-known/agent-card.json
 ```
 
 From Hermes chat:
 ```
-"Discover agent di http://103.30.146.232:9900"
-"Ask vps-mata to run git log in repo mata-aihackfest-2026"
+"Discover agent di http://100.65.20.34:9900"
+"Ask lightvela to run git log in repo mata-aihackfest-2026"
 ```
 
 ---
@@ -110,9 +113,9 @@ From Hermes chat:
 
 ### Mac → VPS (outbound call)
 ```
-"Ask vps-mata to pull the latest changes in mata-aihackfest-2026"
-"Ask vps-mata to check the MATA dashboard status"
-"Ask vps-mata to run a probe on INAPROC API"
+"Ask lightvela to pull the latest changes in mata-aihackfest-2026"
+"Ask lightvela to check the MATA dashboard status"
+"Ask zb-vela to run a probe on INAPROC API"
 ```
 
 ### VPS → Mac (inbound call)
