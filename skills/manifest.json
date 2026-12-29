@@ -1,6 +1,6 @@
 {
   "fileCount": 1583,
-  "generatedAt": "2026-12-29T11:40:01.733531+00:00",
+  "generatedAt": "2026-12-29T11:48:24.600042+00:00",
   "skillCount": 339,
   "skills": {
     "asn/asn-dinas-jurnal": {
@@ -1585,10 +1585,10 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/software-development/agent-shell-command-guards": {
-      "bundleHash": "4df8dcdc9b2f0c322c140e705a7001239c958e7a95381c90da9e03d32f8e9b01",
+      "bundleHash": "b93e96bd32d084fbdd5e12d5e913e565d4dfd4cb1278d045f07c42cb6891b1b9",
       "domain": "ecosystem/ecosystem-hermes/hermes-misc/software-development",
       "files": {
-        "SKILL.md": "e35ff59ce7c871408181f92b4745940c54d3ab646764d672e79e36d9812c34b5"
+        "SKILL.md": "c2f8d098bddd0f87cfa705b1e6560102ae05e881dc37d3466e5b22ccf3cc8cef"
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/software-development/measure-before-write": {
@@ -1773,10 +1773,10 @@
       }
     },
     "ecosystem/ecosystem-zb-vela": {
-      "bundleHash": "5013ce8d88aeed6bdf412ca8f153fa372cfc008a1a1b88cd7738e0ce3b44345f",
+      "bundleHash": "e34f49cadbf35f2d3d3a095a1fc3e1802ea5b73b4a1437cf77e78894aebf1588",
       "domain": "ecosystem",
       "files": {
-        "SKILL.md": "41190f2c749027549682b8e9580a702c8af0f078222062f47426f21fed3d0b86"
+        "SKILL.md": "f02bab90f98d18230747f4659c8df3ab86079d3eb1d60b12f510778c1b219ec4"
       }
     },
     "ecosystem/egm-bootstrap": {
@@ -1945,11 +1945,11 @@
       }
     },
     "ecosystem/opencode-troubleshooting": {
-      "bundleHash": "de8af3b2907415de6d77a8fc8b24bd47c8744a1ac17de05bdbcb0a370a1c8243",
+      "bundleHash": "419594604d3992060dcfaa23575d44510b2aba83bdc2a316aa04dcf48f71291c",
       "domain": "ecosystem",
       "files": {
-        "SKILL.md": "6dadbbda1b599dd181527f8f8063756da010ccd7b686f348285b585911374c9c",
-        "references/9router-config.md": "12ee4b25eb2e20036b76661354f89507cdd01f36da01954712a62a043b7663d8"
+        "SKILL.md": "9531ed8cbbd39382270ef11ecee1043aa8895ad53c08a5ef84237ed785874c0c",
+        "references/9router-config.md": "3067816031c16c81c7ba9187849704de54f88ee8272727432e7c842e324bb49a"
       }
     },
     "ecosystem/production-command-suite": {

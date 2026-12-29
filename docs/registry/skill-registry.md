@@ -203,7 +203,7 @@
 | `ecosystem/mobile-native` | ecosystem | 1 | Bank Pusat | Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate "a website in a browser" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something "works in Chrome but feels wrong on my phone", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo. |
 | `ecosystem/niu-9router-maintain` | ecosystem | 5 | Bank Pusat | Maintenance router model lokal 9router (localhost:20128) untuk ekosistem Niumination — health check, tes akses semua model, disable provider/model yang gagal, restart daemon otomatis. Gunakan saat user tambah provider/model manual ke 9router atau minta "cek/rawat 9router". |
 | `ecosystem/niumination-ecosystem-change-discipline` | ecosystem | 3 | Bank Pusat | Editing Niumination files or committing to repos. |
-| `ecosystem/opencode-troubleshooting` | ecosystem | 2 | Bank Pusat | OpenCode errors, config, and remote access setup. |
+| `ecosystem/opencode-troubleshooting` | ecosystem | 2 | Bank Pusat | Fix OpenCode CLI/Desktop errors and config issues. |
 | `ecosystem/production-command-suite` | ecosystem | 2 | Bank Pusat | Use for ecosystem commands: up-eco, buka-produksi. |
 | `ecosystem/prototype` | ecosystem | 2 | Bank Pusat | Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right. |
 | `ecosystem/remove-animations` | ecosystem | 1 | Bank Pusat | Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app "feels slow", "has too much animation", "feels over-animated", wants to "tone down the motion", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations. |
@@ -343,6 +343,6 @@
 | `stitch/taste-design` | stitch | 2 | Bank Pusat | Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict typography, calibrated color, asymmetric layouts, perpetual micro-motion, and hardware-accelerated performance. |
 | `stitch/upload-to-stitch` | stitch | 4 | Bank Pusat | >- |
 
-_Last sync: 2026-12-29 18:38:17_
+_Last sync: 2026-12-29 18:48:39_
 
 <!-- SKILL_REGISTRY_END -->

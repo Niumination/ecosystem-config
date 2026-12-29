@@ -114,11 +114,23 @@ python3 -c "import shutil; shutil.rmtree('archive/old-dir')"
 python3 -c "import os,shutil; [shutil.rmtree(os.path.join(r,d)) for r,ds,_ in os.walk('.') for d in ds if d=='__pycache__']"
 ```
 
-## 9. Long SSH/remote commands hit the tool timeout before they finish
+## 9. Long-running commands: tracked background, not shell background wrappers
 
-A single remote command that runs longer than the tool limit is blocked before it reports success; that is not proof the remote change happened, and retrying the same outcome can look like consent. Use short, bounded commands with `-o ConnectTimeout=...`, scope work per unit/file, or run the change on the target when possible.
+A command that legitimately outlives one tool cell (19 MB DB import, large backup, long migration) must be started as a Hermes background task with `terminal(..., background=true, notify_on_complete=true)`, output to a log, and polled in separate calls. Do not use `nohup`, `disown`, `setsid`, or a trailing `&` inside a foreground terminal call: the tool rejects shell-level background wrappers and tells you to use tracked background. A short foreground timeout or a blocked cell is not evidence the work failed — inspect the log and process before retrying, and do not blindly repeat the same foreground call with a guessed longer timeout.
 
-**Rule:** if an SSH command is blocked/timed out, stop, report the remote state, and wait for an explicit route or approval. Do not loop, rewrap, or switch to the same destructive action through another wrapper.
+Exit 0 alone is not proof for an import or migration: capture the command, exit status, and the post-condition in the same log (table count, key row counts, checksum, or listener/probe result). If the post-condition is missing, the run is `UNCHECKED` even when the process exited cleanly.
+
+## 10. Large transfers and stalled SCP
+
+Large downloads must be tracked background sessions with a log and periodic polling. `scp` can stall at a partial size and still leave a plausible-looking file; never use a partial. Before use, compare size and SHA-256 with the source, run `gzip -t`/`unzip -t` for archives, and treat any size mismatch as incomplete. If a transfer stalls, stop it, re-check the source, and restart it as a tracked background task; do not assume the partial is complete.
+
+## 11. macOS tool timeouts
+
+`timeout` may not exist on macOS; use the Hermes tool/background timeout or poll the log instead. A blocked cell or a short foreground timeout is a tool limit, not proof the command failed. Inspect the log/process before retrying; do not rephrase, loop, or route a blocked destructive command through another tool.
+
+## 12. launchd maintenance from a separate shell
+
+If the gateway guard blocks `launchctl bootstrap`, perform authorized maintenance from a separate Terminal/osascript process only with explicit user authorization. Do not switch verbs, wrap the command to evade the guard, or use `nohup`/`&` inside the gateway shell. Put secrets in a mode-600 env file and source it from a wrapper; launchd does not source shell rc, so set an absolute PATH/interpreter in the wrapper (a missing `node` commonly exits 127). Verify with `launchctl print` (running/active, no restart loop), port listeners, and local/public probes. Rollback: `launchctl bootout` the label and restart the old process only if the new one fails; do not stop a live old origin before the new path is verified.
 
 ## Reporting
 
