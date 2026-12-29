@@ -3,10 +3,10 @@ kind: NodeManifest
 metadata:
   id: zb-vela
   name: zb-vela VPS (SSOT hub)
-  version: '2026-12-15'
+  version: '2026-12-29'
   status: active
   owner: Afrizal Munthe
-  updated: '2026-12-15'
+  updated: '2026-12-29'
 device:
   id: zb-vela
   hostname: zb-vela
@@ -15,9 +15,9 @@ device:
   status: active
   address: 100.77.18.39
   resources:
-    disk_free: 7.9G (84% used)
-    uptime: 59 days
-    last_verified: '2026-12-15'
+    disk_free: 3.0G (94% used)
+    uptime: 73 days (boot 2026-10-17)
+    last_verified: '2026-12-29'
 agents:
   - id: hermes-zb
     runtime: hermes
@@ -88,12 +88,13 @@ sync:
   branch: main
   applyPolicy: manual-approval
   driftCheckMinutes: 60
-  lastAppliedCommit: 49ab272
-  lastVerified: '2026-12-15'
+  lastVerified: '2026-12-29'
 notes: >
   SSOT hub per D-2026-1214-09/11 + D-2026-1215-02. Device lain pull dari repo ini; perubahan
-  konfigurasi lewat commit + approval. 2026-12-15: 10 agents live; cloudflared active tapi
-  disabled boot; zb-backup-full last ENOSPC 13 Des; hermes-agent-os-dashboard 503 (cwd deleted);
-  zb-humanoid cwd deleted + literal token 664; cron 4 defined / 2 active. Config-only fresh
-  start: pull SSOT + coverage matrix; no runtime restart/delete. DSH canonical here; cutover
-  to dsh.niumination.id pending; dsh.abstract.biz.id retire only after verification.
+  konfigurasi lewat commit + approval. 2026-12-29 audit penuh: 13 unit user + 5 system aktif;
+  disk 94% (3,0G bebas) — sempit; uptime 73 hari tanpa reboot. TEDEO backend live via Docker
+  (tedeo-backend :3000 + postgres); repo tedeo-build sinkron 0cf0140. zb-biome-dash + collect
+  timer aktif, grid.abstract.biz.id 200. Known: voice.abstract.biz.id 404 (route ingress
+  hilang, container 8091 sehat), opencraft 404, pipatung 502 (app mati), vela-x11vnc failed,
+  zb-humanoid root 404 tapi /api/health 200 (path-aware, bukan outage). DSH cutover ke
+  dsh.niumination.id pending. Kaggle arb/ryuarch banned final (2 Des) — tidak ada akun baru.

@@ -1,6 +1,6 @@
 # ZB-Vela — Status Ekosistem
 
-> Tanggal: **25 November 2026** (pembaruan: voice-gateway↔OMB, storage, Kaggle uncensored LIVE 64K, OpenCode `limit.context`; audit dasar 21 Nov tetap berlaku) • VPS: VM-11-184-ubuntu (Tailscale: zb-vela, 100.77.18.39)
+> Tanggal: **29 Desember 2026** (audit penuh terbaru — lihat §12) · audit sebelumnya: 25 November 2026 • VPS: VM-11-184-ubuntu (Tailscale: zb-vela, 100.77.18.39)
 > Semua status diverifikasi langsung via systemctl / curl / journalctl / DB pada tanggal di atas.
 > Dokumen ini menggantikan versi 19 November 2026. Riwayat keputusan lama tetap dipertahankan di seksi 8b–8e.
 
@@ -286,3 +286,49 @@ composio proxy "https://api.github.com/repos/OWNER/REPO/contents/PATH" -t github
 **Progres:** F0 final-backup niudrive ✅ · F1 paket 190 MB GPG via Taildrop, diterima di Mac ✅ · F2 registry (commit a20d33e) ✅ · F3 restore runtime 🟢 step 0–4 selesai (step 5 9Router launchd aktif: wrapper PTY + CI=1, runs=1, `/v1/models` 200/608 model; scrub 20271 404 root wajar) (40 skill, plugin; OMB ARCHIVED/CONSOLIDATED tarball sha cocok; 9Router 34 koneksi, 608 model, Strata nonaktif; step 4 kredensial: vault 43/43 OK, secrets ke `~/zbmaus-vela-secrets` + `~/.openmausbot-ombnew`, NINEROUTER terpasang) F4 tunnel 🟡 partial: `zb-mac` + OMB/yt hidup, DNS `zbmaus`/`yt` cutover; lihat `reports/ZB-VELA-F4-2026-12-10.md`. Niudrive/domain lain belum · F5 go-live & dekomisi ⬜.
 **Rincian & checklist per fase:** [reports/MIGRATION-ZB-VELA-2026-12-10.md](reports/MIGRATION-ZB-VELA-2026-12-10.md)
 **Batas:** VPS hidup sampai 15 Des (cron backup terakhir 02:00), dimatikan 17 Des.
+
+## 12. Audit Penuh 29 Desember 2026 (status aktual — terverifikasi langsung)
+
+> Catatan: rencana migrasi §11 (zb-vela → Mac) **TIDAK terjadi** — per D-2026-1215-02 zb-vela tetap hidup sebagai hub SSOT/config/agents sampai **2027-01-17**; Mac bukan target 24/7. VPS masih berjalan & sehat.
+
+### 12a. Host & layanan (29 Des 2026, 14:18 WIB)
+- **Uptime 10 minggu 3 hari** (boot 17 Okt 2026, tanpa reboot). **Disk 94% (3,0 GB bebas / 50 GB)** — ⚠️ sempit lagi; docker images 6,9G & modules-2 dipertahankan (dibutuhkan build TEDEO).
+- **13 unit user aktif**: 9router + 9router-scrub-proxy, hermes-gateway, hermes-agent-os-dashboard, niudrive-backend/frontend, novnc-gate, omb-relay-bridge, ombnew, zb-biome-dash, zb-humanoid, dbus-broker, gpg-agent.
+- **System**: cloudflared, tailscaled, deepseek-harness, ytoauth, docker — semua active.
+- **TEDEO backend live di Docker** (`tedeo-backend` :3000, `tedeo-postgres`); repo `~/zb/tedeo-build` HEAD `0cf0140` = origin/main (sinkron).
+- ⚠️ `vela-x11vnc` failed (exit 2, sejak 9 Des) & `vela-novnc` inactive — remote desktop VNC mati (novnc-gate tetap jalan).
+- Biome: `zb-biome-dash.service` + `zb-biome-collect.timer` (2 menit) active; dashboard **grid.abstract.biz.id = 200**.
+
+### 12b. Endpoint publik (probe 29 Des)
+| Hostname | Kode | Catatan |
+|---|---|---|
+| zbmaus.abstract.biz.id | 200 | ✅ |
+| ombrelay…/health | 200 | ✅ |
+| yt…/health | 200 | ✅ |
+| api…/health | 200 | ✅ (niudrive backend) |
+| niudrive.abstract.biz.id | 200 | ✅ |
+| grid.abstract.biz.id | 200 | ✅ dashboard biome |
+| asn.abstract.biz.id | 200 | ✅ (Vercel) |
+| dsh.abstract.biz.id | 401 | ✅ token-gate benar |
+| zb-humanoid.abstract.biz.id | 404 | ⚠️ service jalan di :3001, root & /health 404 tapi **/api/health 200** — path-aware app; bukan outage |
+| pipatung.abstract.biz.id | 502 | ⚠️ app belum jalan (sudah lama, manual start) |
+| voice.abstract.biz.id/health | 404 | ⚠️ container gateway-gateway-1 sehat (`127.0.0.1:8091/health` = ok) tapi route ingress tunnel **tidak ada** — hilang saat migrasi ingress 3a74a97c; perlu re-add ingress (replace-style, kirim daftar lengkap) |
+| opencraft.abstract.biz.id | 404 | ⚠️ gate tidak aktif (novnc-gate :6081 jalan; perlu cek upstream/route) |
+| arbitrage-model (Kaggle) | 000 | sesuai ekspektasi — akun arb/ryuarch banned final, GPU mati |
+
+### 12c. Kaggle & H3 (Des 2026)
+- **ryuarch BANNED final 2 Des** (NSFW konten sesi, appeal ditolak) — Kaggle GPU/endpoint mati; GGA+Bonsai dibatalkan. Tidak boleh buat akun baru.
+- Notebook h3-turbo-video-t4 v28 tetap tersimpan; draft notebook baru LLM-server (Muse Glimmer 1.5, 2×T4, DFlash speculative decoding) **hanya draft** di `~/zb/kaggle-llm-server-muse-glimmer-draft.ipynb` — menunggu keputusan akun + approval user (tanpa auto-action).
+
+### 12d. TEDEO (Des 2026 — proyek aktif di VPS ini)
+- Backend E2E: webhook Midtrans, alur kurir, chat real-time, push wiring, rating — commit `017920d`, `cbba258`.
+- APK release `tedeo-1.0.0-20261229-cbba258-release.apk` (57 MB, CN=TEDEO Release) — build sukses, terkirim via Taildrop ke infinix-gt-30-pro; menunggu tes device asli + Midtrans server key user.
+- `mobile/android/` kini ter-track di git (fix root .gitignore, commit `0cf0140`); local.properties tetap gitignored.
+
+### 12e. Pending (Des 2026)
+1. Route ingress `voice.abstract.biz.id` hilang — re-add via tunnel config replace-style.
+2. `opencraft` 404 — cek route/upstream.
+3. Disk 94% — bersihkan sebelum build berikutnya.
+4. `vela-x11vnc` failed — reset bila remote desktop dibutuhkan.
+5. DSH cutover ke `dsh.niumination.id` (D-2026-1215-02) belum dieksekusi.
+6. Update OMB ke v0.1.173 tetap ditunda (§8c).
