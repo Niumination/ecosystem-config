@@ -48,7 +48,7 @@ Perintah:
 | State | `~/.hermes/state.db` 678MB | ada |
 | Config | `~/.hermes/config.yaml` ada, 1244 baris | provider/model/gateway/telegram/a2a/9router ada |
 | Env | `~/.hermes/.env` ada | 43 key; token tidak dicetak |
-| Cron | 27 job di `~/.hermes/cron/jobs.json` | `up-eco` report cron_active=0, mungkin semua disabled atau scheduler belum aktif |
+| Cron | 27 job di `~/.hermes/cron/jobs.json` | `up-eco` report snapshot 23 Des: `cron_active=0`, mungkin semua disabled atau scheduler belum aktif. **Pembaruan 29 Des:** runtime 1 aktif (`034116abd040`) / 26 paused — snapshot 23 Des sudah kedaluwarsa |
 
 Perintah:
 - `hermes --version`

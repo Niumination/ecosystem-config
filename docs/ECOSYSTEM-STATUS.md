@@ -1,12 +1,21 @@
 # ZB-Vela — Status Ekosistem
 
-> Tanggal: **29 Desember 2026** (audit penuh terbaru — lihat §12) · audit sebelumnya: 25 November 2026 • VPS: VM-11-184-ubuntu (Tailscale: zb-vela, 100.77.18.39)
-> Semua status diverifikasi langsung via systemctl / curl / journalctl / DB pada tanggal di atas.
+> Ditulis: 21 November 2026 · diperbarui: 29 Desember 2026 (§12 status aktual) · audit sebelumnya: 25 November 2026 • VPS: VM-11-184-ubuntu (Tailscale: zb-vela, 100.77.18.39)
+> Bagian 1–3 adalah data 21 Nov (riwayat); §12 adalah status aktual 29 Des 2026. Setiap status diverifikasi sesuai bagiannya via systemctl / curl / journalctl / DB.
 > Dokumen ini menggantikan versi 19 November 2026. Riwayat keputusan lama tetap dipertahankan di seksi 8b–8e.
 
 ---
 
-## 1. Ringkasan Kondisi (21 Nov 2026 — audit langsung)
+### Status aktual 29 Des 2026 (ringkas)
+- VPS zb-vela: up 10 minggu 3 hari, disk 94% (3,0 GB bebas / 50 GB), 13 unit user active; TEDEO backend live Docker; `grid.abstract.biz.id` 200.
+- `vela-x11vnc` unit failed sejak 9 Des, `vela-novnc` inactive, tetapi proses `x11vnc` manual masih hidup di `:5903`.
+- zb-vela tetap hub SSOT/config/agents + DB + OMB canonical + DSH sampai 2027-01-17 (D-2026-1215-02); rencana migrasi ke Mac **tidak dijalankan**.
+- Endpoint: `zbmaus` 200, `dsh` 401, `niudrive` 200, `api/health` 200, `yt/health` 200, `ombrelay/health` 200, `zb-humanoid/api/health` 200; `pipatung` 502; `voice`/`opencraft` 404. LightVela `maus` NXDOMAIN (layanan terpisah).
+- Disk 94% — bersihkan sebelum build berikutnya.
+
+---
+
+## 1. Ringkasan Kondisi (data 21 Nov 2026 — riwayat; status aktual §12)
 
 - **VPS sehat**: uptime **5 minggu 4 jam** (sejak 17 Okt 2026, **tanpa reboot**), disk **72% (14 GB bebas / 50 GB)**, RAM **3,3/7,4 GiB used (4,2 GiB available)**, kernel `6.8.0-101-generic`.
 - **9 layanan user + 4 layanan system + OMB + DSH** semuanya **active** (daftar §2). Tailscale `100.77.18.39` online.
@@ -279,10 +288,11 @@ composio proxy "https://api.github.com/repos/OWNER/REPO/contents/PATH" -t github
 ```
 
 
-## 11. Migrasi 2026-12-10 — zb-vela bergabung ke ekosistem
+## 11. Migrasi 2026-12-10 — RANCANGAN (dibatalkan: zb-vela tetap hub)
 
-**Keputusan:** [D-2026-1210-01](DECISIONS.md) — override sekali pakai freeze D-1013-05.
-**Mengapa:** VPS zb-vela berakhir 17 Des 2026; semua layanan dipindahkan ke Mac (node #3 topologi → Mac).
+**Status: DIBATALKAN** oleh [D-2026-1215-02](DECISIONS.md) — zb-vela tetap hub SSOT/config/agents + DB + OMB canonical + DSH sampai **2027-01-17**; Mac bukan target 24/7. Rencana ini disimpan sebagai riwayat, bukan status.
+**Keputusan asli:** [D-2026-1210-01](DECISIONS.md) — override sekali pakai freeze D-1013-05.
+**Rencana:** VPS zb-vela berakhir 17 Des 2026; semua layanan dipindahkan ke Mac (node #3 topologi → Mac).
 **Progres:** F0 final-backup niudrive ✅ · F1 paket 190 MB GPG via Taildrop, diterima di Mac ✅ · F2 registry (commit a20d33e) ✅ · F3 restore runtime 🟢 step 0–4 selesai (step 5 9Router launchd aktif: wrapper PTY + CI=1, runs=1, `/v1/models` 200/608 model; scrub 20271 404 root wajar) (40 skill, plugin; OMB ARCHIVED/CONSOLIDATED tarball sha cocok; 9Router 34 koneksi, 608 model, Strata nonaktif; step 4 kredensial: vault 43/43 OK, secrets ke `~/zbmaus-vela-secrets` + `~/.openmausbot-ombnew`, NINEROUTER terpasang) F4 tunnel 🟡 partial: `zb-mac` + OMB/yt hidup, DNS `zbmaus`/`yt` cutover; lihat `reports/ZB-VELA-F4-2026-12-10.md`. Niudrive/domain lain belum · F5 go-live & dekomisi ⬜.
 **Rincian & checklist per fase:** [reports/MIGRATION-ZB-VELA-2026-12-10.md](reports/MIGRATION-ZB-VELA-2026-12-10.md)
 **Batas:** VPS hidup sampai 15 Des (cron backup terakhir 02:00), dimatikan 17 Des.
@@ -296,7 +306,7 @@ composio proxy "https://api.github.com/repos/OWNER/REPO/contents/PATH" -t github
 - **13 unit user aktif**: 9router + 9router-scrub-proxy, hermes-gateway, hermes-agent-os-dashboard, niudrive-backend/frontend, novnc-gate, omb-relay-bridge, ombnew, zb-biome-dash, zb-humanoid, dbus-broker, gpg-agent.
 - **System**: cloudflared, tailscaled, deepseek-harness, ytoauth, docker — semua active.
 - **TEDEO backend live di Docker** (`tedeo-backend` :3000, `tedeo-postgres`); repo `~/zb/tedeo-build` HEAD `0cf0140` = origin/main (sinkron).
-- ⚠️ `vela-x11vnc` failed (exit 2, sejak 9 Des) & `vela-novnc` inactive — remote desktop VNC mati (novnc-gate tetap jalan).
+- ⚠️ `vela-x11vnc` unit failed (exit 2, sejak 9 Des) & `vela-novnc` inactive — tetapi proses `x11vnc` manual masih hidup di `:5903`; unit/novnc belum active (novnc-gate tetap jalan).
 - Biome: `zb-biome-dash.service` + `zb-biome-collect.timer` (2 menit) active; dashboard **grid.abstract.biz.id = 200**.
 
 ### 12b. Endpoint publik (probe 29 Des)

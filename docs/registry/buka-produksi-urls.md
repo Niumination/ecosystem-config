@@ -1,6 +1,6 @@
 # buka-produksi URL registry
 
-Last updated: 2026-12-17
+Last updated: 2026-12-29
 Command: `buka-produksi` (see `scripts/buka-produksi.sh`)
 
 This registry is a launch table, not a health check. Re-probe before calling a URL live. Do not put tokens or credentials here.
@@ -36,7 +36,7 @@ This registry is a launch table, not a health check. Re-probe before calling a U
 | demo | https://mata.abstract.biz.id/ | MATA watchdog demo | Cloudflare; 200 checked |
 | demo | https://cuaca.abstract.biz.id/ | Cuaca / agroclimate demo | Cloudflare/LightVela; 200 checked |
 | demo | https://edu.niumination.web.id/ | Education site demo | GitHub Pages/Vercel; probe before use |
-| demo | https://kelas.niumination.web.id/ | Class platform demo | Vercel/custom domain; probe before use |
+| demo | https://kelas.niumination.web.id/ | Class platform demo | 000 (timeout; DNS resolve, koneksi gagal) — probe 29 Des 2026 |
 | demo | https://niumination.github.io/SPBE-DevOps-Academy/ | SPBE DevOps Academy demo | GitHub Pages |
 | dao | https://dao-playables.vercel.app/ | DAO playables — direction fix required | Vercel; not a demo until direction fix |
 | tools | https://oc.niumination.id/ | OpenCode / OC workspace | Cloudflare/Cloudbaik; 200 checked |

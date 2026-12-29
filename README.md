@@ -1,7 +1,7 @@
 # 🏔️ Niumination Ecosystem
 
-> **Version:** 4.2 | **Updated:** 15 Dec 2026
-> **SSOT:** repo ini; peran final `D-2026-1214-11`; kontinuitas `D-2026-1215-02` | **Validator:** `OK: 5 devices, 20 services, 9 domains, 1 backups`
+> **Version:** 4.3 | **Updated:** 29 Dec 2026
+> **SSOT:** repo ini; peran final `D-2026-1214-11`; kontinuitas `D-2026-1215-02` | **Validator:** `OK: 5 devices, 25 services, 9 domains, 1 backups`
 > **Index:** tabel proyek di bawah dikembalikan dari versi sebelumnya; detail/riwayat: [Project Catalog](docs/registry/project-catalog.md) · [BACKLOG](BACKLOG.md)
 
 ---
@@ -56,13 +56,13 @@ Niumination/
 ├── BACKLOG.md         ← Master project portfolio
 ├── README.md          ← This file — ecosystem index
 │
-├── apps/              🏭 13 PRODUCTION — deployed & battle-tested
-├── services/          🔧 6 BACKEND — servers & engines
-├── sites/             🌐 5 FRONTEND — web applications
-├── desktop/           🖥️ 4 NATIVE — desktop & mobile
-├── agents/            🤖 4 AI — agents & automation
-├── labs/              🔬 5 EXPERIMENTS — active research
-├── sandbox/           🧪 7 DORMANT — experiments (ex-incubator)
+├── apps/              🏭 0 PRODUCTION (moved/archived)
+├── services/          🔧 1 BACKEND — servers & engines
+├── sites/             🌐 3 FRONTEND — web applications
+├── desktop/           🖥️ 0 NATIVE (moved/archived)
+├── agents/            🤖 1 AI — agents & automation
+├── labs/              🔬 2 EXPERIMENTS — active research
+├── sandbox/           🧪 0 DORMANT (moved/archived)
 │
 ├── docs/              📚 DOKUMENTASI TERPADU
 │   ├── reference/     ← Panduan, migration docs
@@ -163,20 +163,20 @@ Niumination/
 
 ---
 
-## 📊 Ekosistem Stats (July 29, 2026)
+## 📊 Ekosistem Stats (29 Des 2026)
 
 | Kategori | Count | Size | Maturity |
 |----------|:-----:|:----:|:--------:|
-| 🏭 **apps/** | 13 | 10 GB | Production |
-| 🔧 **services/** | 6 | 2.1 GB | Active |
-| 🌐 **sites/** | 5 | 1.3 GB | Active |
-| 🖥️ **desktop/** | 4 | 949 MB | Active |
-| 🤖 **agents/** | 4 (incl profile) | 33 MB | Active |
-| 🔬 **labs/** | 2 | 1.2 GB | Research |
-| 🧪 **sandbox/** | 7 | 600 MB | Dormant |
-| 📚 **docs/** | ~24 files | 240 KB | Maintained |
-| ⚙️ **scripts/** | 21 files | 128 KB | Maintained |
-| **Total** | **~40 git repos** | **~18 GB** | |
+| 🏭 **apps/** | 0 | — | moved/archived |
+| 🔧 **services/** | 1 | — | Active |
+| 🌐 **sites/** | 3 | — | Active |
+| 🖥️ **desktop/** | 0 | — | moved/archived |
+| 🤖 **agents/** | 1 (incl profile) | — | Active |
+| 🔬 **labs/** | 2 | — | Research |
+| 🧪 **sandbox/** | 0 | — | moved/archived |
+| 📚 **docs/** | 456 Markdown / 496 tracked | — | Maintained |
+| ⚙️ **scripts/** | 21 files | — | Maintained |
+| **Total** | **15 git repo lokal** | — | |
 
 ---
 

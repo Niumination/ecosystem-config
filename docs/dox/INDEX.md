@@ -1,6 +1,6 @@
 # DOX — Index Dokumentasi Niumination
 
-**Dibuat:** 2026-08-22 · **Diperbarui:** 2026-09-16 · **Sumber:** filesystem `docs/` (142 file, 135 tracked)
+**Dibuat:** 2026-08-22 · **Diperbarui:** 2026-12-29 · **Sumber:** filesystem `docs/` (456 Markdown, 496 tracked)
 **Tujuan:** Peta tunggal seluruh dokumentasi di `docs/` agar tidak ada file yang "tersesat".
 
 ---
@@ -11,11 +11,11 @@
 |--------|------|--------|
 | `docs/dox/` | **Index ini + analisis dox** (joy-connect-for-mac, trancast-protocol, niu-cast) | 🟢 Aktif |
 | `docs/architecture/` | Konsep arsitektur (autoskills-pattern, personal-ai-os) | 🟢 Referensi |
-| `docs/audit/` | Audit historis (AGENTS.md.pre-slim-53k.bak, CORE-REPAIR, ERRATA-AUDIT-V1) | 🟡 Arsip |
-| `docs/references/` | **74 file** — arsip studi/analisis (`archive/` 8 entri + `drafts/` 1 entri) | 🟡 Arsip + draft |
-| `docs/registry/` | **8 file** — registry hidup (skill-registry auto-generated, project-catalog, deployment-status, ai-ecosystem, model-mapping, a2a-hermes-mac-vps, composio-integration-plan, composio-free-tier-tools) | 🟢 Hidup |
+| `docs/audit/` | Tidak ada file Markdown (folder kosong) | ⚪ Kosong |
+| `docs/references/` | **57 file** — arsip studi/analisis (`archive/` 8 entri + `drafts/` 1 entri) | 🟡 Arsip + draft |
+| `docs/registry/` | **21 file** — registry hidup (skill-registry auto-generated, project-catalog, deployment-status, ai-ecosystem, model-mapping, a2a-hermes-mac-vps, buka-produksi-urls, composio-integration-plan, composio-free-tier-tools, dan lain-lain) | 🟢 Hidup |
 | `docs/reports/` | Laporan status (healthcheck, prioritas kerja, status hukum/otoritas model, rekonstruksi) | 🟢 Aktif |
-| `docs/superpowers/` | Kosong (hanya .DS_Store) | ⚪ Kosong |
+| `docs/superpowers/` | Tidak ada (folder tidak dibuat) | ⚪ Tidak ada |
 | `docs/notebooklm/` | README + RECONNECT_GUIDE (integrasi NotebookLM) | 🟢 Aktif |
 | `(level-atas)` | `SESSION-2026-08-10.md`, `skill-ecosystem-guide.md` | 🟢 Aktif |
 

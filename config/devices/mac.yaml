@@ -1,11 +1,11 @@
-id: mac-zhalls
-hostname: zhalls-macbook-pro
+id: macbook-pro-zhall
+hostname: macbook-pro-zhall
 platform: macOS
 role: mitigation-staging
-address: 100.120.57.37
+address: 100.100.97.63
 status: active
 inventory:
-  date: "2026-12-14"
+  date: "2026-12-23"
   disk: "128G, 12G used, 16G free (43%)"
   launchd:
     - com.zbvela.omb
@@ -41,3 +41,5 @@ notes: >
   9router-scrub-proxy is zb-vela (D-2026-1216-01); these Mac units are legacy
   mirrors and must not be scaled as independent owners. Public DNS/tunnel still
   targets Mac zb-mac until a separate cutover is approved.
+  A2A :9900 was not listening (000) on 29 Dec 2026; restart Hermes and update
+  A2A_HOST/env are required before treating it as reachable.

@@ -1,6 +1,7 @@
 # Ecosystem SSOT — inventory consolidation (2026-12-13)
 
 - **Status:** Read-only consolidation. No service started/stopped/reconfigured, no DNS/tunnel change, no DSH change, no data copy, no apply/migration/wave-2/cleanup.
+- **Pembaruan 29 Des 2026:** skill manifest 339/1583 (report ini 13 Des 2026: 326/1,540 — riwayat).
 - **Time:** 2026-12-13 ~12:45 WIB (`2026-12-13T05:45Z`). Mac checks 12:38–12:41 WIB; SSH checks 12:39–12:41 WIB. zb-vela/Lightvela timestamps below are local CST (UTC+8) where shown.
 - **Scope:** Mac `zhalls-macbook-pro`; zb-vela `100.77.18.39`; Lightvela `100.65.20.34`; Cloudbaik `103.30.146.23`; new/unknown VPS.
 - **Not in scope / UNCHECKED:** any node not listed. Absence is not “healthy”.
