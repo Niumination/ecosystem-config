@@ -1437,3 +1437,36 @@ is recorded. Two traps recur: regex metacharacters that are legal characters in 
 descriptors, `[` in array types, `.` in package names), and representation mismatches that hide
 behind a matching line count. The encoding cousins of this failure are in `framework-runtimes.md`
 and the line-ending trap in `patch-audit.md`.
+
+---
+
+## P48. A "format probe" against a write endpoint committed a real record
+
+**Symptom**
+
+While varying a field's encoding to learn what the server accepts, one variant returns a normal
+success response — and a real server-side record now exists carrying a value you did not intend.
+There is no client error, and the app's own history agrees the write happened.
+
+**Root cause**
+
+Write endpoints have no dry-run mode. The probe carried valid credentials and valid identifiers,
+so the variant with the correct format passed every gate and committed. The question you meant to
+ask ("which format is accepted?") and the action you performed ("create a record with this
+format") are the same request.
+
+**Why it is hard to see**
+
+The request is framed as investigation, so it is not reviewed as a transaction. The response is an
+ordinary `200`, and the damage lives on the server rather than as a client-side failure. Correcting
+the record later may be impossible through the same client.
+
+**Do instead**
+
+- Map validation order with deliberately invalid values first, then break an **earlier** gate to
+  make the field you are studying safe to vary.
+- Re-read the request before sending it and ask: *if every field is accepted, what gets created?*
+- Verify server state after the probe instead of trusting the response code alone.
+- Prefer a disposable account or record. If none exists, state the constraint before probing.
+
+See `references/server-api.md` §Probing a write endpoint without committing state.

@@ -492,6 +492,7 @@ User bertanya "apakah semua bukti dukung yang ditampilkan punya 1 sumber atau ba
 
 ## Pitfalls
 
+- ❌ **Dokumen ASN/PEMDI internal di repo publik**: laporan dan analisis kedinasan (termasuk analisis nilai PEMDI/SPBE) masuk repo privat `dinas/asn-admin` — `docs/` untuk laporan internal non-PII, `inbox/` untuk input mentah pemilik. Jangan tulis ke `docs/reports/` root ekosistem (publik). Repo itu punya gate sendiri: jalankan `scripts/secret-scan.py` sebelum commit, jangan `git add -f` untuk `*.pdf` (di-ignore sebagai artefak build), NIP tidak boleh masuk nama file. User mengoreksi penempatan ini secara eksplisit — defaultkan semua urusan kedinasan ke repo privat ASN.
 - ❌ **Local path assumption**: File di `public/bukti/` (LEGACY, 302MB, gitignored) tidak ter-deploy ke Vercel — it's the dead pre-restrukturisasi folder. File live ada di `public/bukti-dukung/` (tracked, 62 file) atau pakai source URL sebagai `url_preview` fallback. Jangan copy bukti baru ke `public/bukti/` — gunakan `public/bukti-dukung/`.
 - ❌ **Level naming dari Excel**: Jangan copas nama level dari Excel — bisa beda dengan PermenPANRB. Validasi dulu ke modul page.
 - ❌ **ID mismatch**: `pemdi.json` pakai ID `I1` (tanpa leading zero), tapi bukti dari Arena pakai `I01`. Mapping `pad_indicator()` wajib.
@@ -626,3 +627,15 @@ User: "perbaiki section contoh bukti dukung (modul) di bawah kriteria per level 
 **UI**: section render per level — badge solid `L{n}` (LEVEL_WARNA) + label + `<ul>` items; subteks "Disusun sesuai kondisi Pemkab Aceh Tengah — cocokkan dengan item bukti per level di atas."
 
 **Verifikasi**: `next build` 0 error; browser buka modul → Contoh Bukti Dukung tampil per level dengan dokumen Aceh Tengah yang cocok dengan kartu kriteria di atas. Jangan push sebelum user setuju.
+
+### 27. Analisis Capture Portal Evaluasi (eval.spbe.go.id) — nilai sementara Penilaian Mandiri
+
+User mengirim capture Dashboard + Penilaian Mandiri dari `eval.spbe.go.id` ("nilai terakhir sementara"). Perlakukan sebagai data sementara, bukan hasil evaluasi:
+
+1. **Dua angka utama bisa berbeda — flag, jangan pilih diam-diam.** Dashboard "Penilaian Berjalan" vs halaman Penilaian Mandiri (INDEKS PM) pernah berbeda (1,53 vs 2,20). Laporkan keduanya dan tandai diskrepansi sebagai hal pertama yang perlu dipastikan di portal sebelum angka dipakai ke mana pun.
+2. **Verifikasi INDEKS PM sendiri**: hitung ulang Σ(skor aspek PA M × bobot aspek) — harus ≈ INDEKS PM tertulis sebelum angka itu dikutip. Tidak cocok = capture tidak konsisten, laporkan apa adanya.
+3. **Bottleneck sebenarnya = kelengkapan bukti (kolom Upload x/y per indikator)**, bukan skor aspek. Skor PA M bersifat sementara selama bukti internal belum ter-upload. Urutkan indikator dari upload terendah (0% dst) — itu daftar tugas, bukan daftar skor.
+4. **Baca sensitivitas bobot secara numerik**: aspek berbobot terbesar menentukan indeks paling kuat per +1,0 skor (aspek 25% → +0,25 indeks; aspek 15% → +0,15). Sebutkan tuasnya dengan angka, bukan generik.
+5. **Indikator eksternal (PI M)** — Satu Data, IPS, Simpul Jaringan — datang ter-skor dari indeks nasional, tanpa kolom upload. Jangan perlakukan "belum upload" sebagai kekurangan pada indikator ini.
+6. **Penilaian Mandiri ≠ Hasil Evaluasi.** Selama dashboard Hasil Evaluasi masih 0/belum ada data, semua angka adalah self-assessment sementara — jangan sajikan sebagai nilai final ke pihak mana pun, termasuk bahan sosialisasi.
+7. Simpan sebagai laporan internal: capture mentah → `inbox/<tanggal>-pemdi-.../` di repo asn-admin, analisis → `docs/` repo yang sama (lihat pitfall penempatan).

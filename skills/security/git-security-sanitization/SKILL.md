@@ -37,6 +37,8 @@ Class-level workflow for removing leaked credentials and PII from repositories, 
 17. **Verify from the remote, not from the push exit code.** GitHub reports `The remote end hung up unexpectedly` / `failed to read response body from server` when the connection drops after the ref update was already accepted. Re-pushing to "fix" it risks a non-fast-forward rejection or a duplicate commit. Run `git fetch` and read `git log --oneline origin/main` for your commit; if it is there, the transfer completed and the local tree is simply behind — reconcile locally and stop.
 18. **Gate every scanner hit on git-tracked membership before counting it.** A working-tree scan (`gitleaks detect --no-git`) reads gitignored build output (`.next/`, `dist/`, minified bundles), whose concatenated hashes match generic credential rules; cross-check each finding's file against `git ls-files` — a hit that is not tracked is not a leak, and reporting it as one forces a public retraction. Triage from the report's own file+line fields (parse the JSON), never from rule names or a skim: a skim misattributes findings to clean source files, which is worse than the original alert.
 
+19. **A scanner that reads staged blobs needs a separate disk-read mode before it can be reused in CI.** `git show :path` returns an empty blob for paths supplied by `git diff base..head`, so forwarding those paths to a staged-only scanner reports clean while scanning nothing. Add an explicit `--files` mode that opens the working-tree file, keep the default staged behavior for the pre-commit hook, and prove both modes with a negative fixture before enabling the gate.
+
 ## Workflow
 
 ### 1. Triage

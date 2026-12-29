@@ -54,6 +54,14 @@ Establish layer ownership **before** investing in a patch direction.
   platform-channel mechanism, whose class names are frequently obfuscated.
 - Because channel classes may be renamed, locate them **by method signature and call shape**, not by
   class name.
+- **Check for `assets/flutter_assets/kernel_blob.bin` before assuming AOT-only.** Debug-style
+  Flutter builds ship a Dart kernel snapshot instead of (or alongside) `libapp.so`, and its
+  strings are readable Dart source fragments in plain UTF-8 — `grep -oE "Text\('[^']+'"`
+  yields real UI labels, `BottomNavigationBarItem(... label: '...')` yields the tab structure,
+  and endpoint paths appear verbatim. A missing `libapp.so` is therefore not a dead end for
+  string-led recon; it is the easier target. Run the UTF-8/UTF-16LE dual-encoding check from
+  §Locating logic without symbols on whichever artifact actually ships, and treat a 50–100 MB
+  `kernel_blob.bin` as the primary string source.
 
 ### Where to intervene in a Flutter app
 

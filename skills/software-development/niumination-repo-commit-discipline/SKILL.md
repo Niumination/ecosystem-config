@@ -10,7 +10,8 @@ Committing changes to the Niumination ecosystem without breaking repo boundaries
 
 ## Standing rules
 
-- **Approval gate.** Destructive or risky actions — deleting, force-push, `git reset --hard`, mass chmod, editing a config marked "under repair" — only after an explicit trigger word: "gas" / "kerjakan" / "fix". "Pelajari" means study, report, wait.
+- **Approval gate.** Destructive or risky actions — deleting, `git reset --hard`, mass chmod, editing a config marked "under repair" — only after an explicit trigger word: "gas" / "kerjakan" / "fix". "Pelajari" means study, report, wait.
+- **Never force-push to a shared branch.** No trigger word overrides this — it is the owner's standing rule. `git push --force`, `--force-with-lease`, and `-f` are all out. A rejected push means the remote moved; reconcile, do not overwrite.
 - **Verify before committing, not after.** Confirm `git diff --cached --name-only` is exactly your files. In a multi-user setup, other agents edit concurrently, so unmodified-by-you files appearing in `git status` is normal — leave those unstaged and uncommitted.
 - **Secrets never go in a repo.** Never `git add -f` anything a `.gitignore` excludes. Secrets live in `~/.hermes/.env` or `vault/` only; repos carry `.env.example`.
 - **No new cron, no daemons.** The machine is a laptop, not a server. Scheduled work runs manually on demand. Standing owner decision.
@@ -62,7 +63,18 @@ remote_sha=$(git ls-remote origin refs/heads/main | tr -d '\t' | cut -d' ' -f1)
 
 The `tr -d '\t'` is not optional cosmetics. Without it, identical trees report as diverged because `git ls-remote` emits a trailing tab. Then confirm `git status --porcelain` is empty — and check each repo separately, since the root `git status` cannot see ignored nested repos.
 
-## What the pre-commit gate rejects (and what to do)
+### Pushing a repo whose `main` auto-deploys
+
+For Vercel/Netlify-linked repos, a push to `main` is a deploy. Treat the explicit deployment approval as the gate, not just the commit approval.
+
+1. Run the project's typecheck/tests/build and a local smoke request for the changed route.
+2. Stage only your explicit paths; run `git diff --cached --name-only` and confirm it is exactly yours.
+3. Commit, then `git fetch origin` before judging a push.
+4. If push is rejected as non-fast-forward, rebase onto `origin/main`; never force. If the connection drops, fetch and check `git ls-remote origin refs/heads/main` / `git log origin/main` before retrying — the server may already have it.
+5. After the push lands, verify the remote SHA with `git rev-parse HEAD` vs `git ls-remote origin refs/heads/main`, then verify the live HTTP route and key content/asset. Git sync alone is not a deploy verification.
+6. Record the final hash only after the remote ref matches; a rebase/amend changes it.
+
+### What the pre-commit gate rejects (and what to do)
 
 Every commit in this ecosystem runs gates that fail **before** the commit is created. A failed
 gate looks like an unexplained "nothing committed": check `git log --oneline -1` — if it still
@@ -99,6 +111,28 @@ git status --porcelain
 
 If your commit appears in `origin/main`, the transfer succeeded and the local side is simply stale: reconcile with `git reset --hard origin/main` (or a fetch-driven rebase) and stop. If it is genuinely missing, then — and only then — retry the push. Note that concurrent commits from other threads move the remote twice during one push; the end state can still be correct even though the command reported failure. Re-pushing a commit that already landed produces a non-fast-forward rejection, and a retry that lands twice produces two commits where one was intended.
 
+### A true non-fast-forward rejection is a reconcile, not a retry
+
+`! [rejected] main -> main (fetch first)` with `git status -sb` reading `[ahead N, behind M]` is a
+different case from the dropped-connection messages above: another writer genuinely moved the
+branch. Reconcile once, then push — never force.
+
+```bash
+git fetch origin main
+git status -sb          # ahead N, behind M
+git pull origin main    # rebase local commits onto the moved remote
+git push origin main    # clean fast-forward
+```
+
+**Fetch before you read the branch state.** A stale local remote-tracking ref makes a diverged branch
+read as `[ahead N]` only, so the rejection looks self-contradictory — the server says it has work you
+lack while `git status -sb` and `git rev-parse origin/main` both say you are merely ahead. After
+`git fetch` the same commands read `[ahead N, behind M]` and the reconcile is obvious. Never diagnose a
+rejected push from an unfetched ref.
+
+If the rebase surfaces conflicts, stop and report them. Resolving a conflict on shared history by
+rewriting it is not an option.
+
 ### Commit hashes are mutable until the push lands
 
 A rebase or amend changes the SHA even when the content is unchanged. Do not copy a local commit
@@ -126,6 +160,7 @@ pulled a docs-only commit, record the manifest baseline and note the docs pull s
   in the commit message which aggregates were deliberately left out and why. Staging them publishes another
   thread's unfinished work under your commit; leaving them stale blocks the commit. Regenerating satisfies the
   gate without either.
+- **A gate failure on a file you did not edit is aggregate staleness, not a reason to touch that file.** Regenerate the aggregate, stage only your explicit paths, and if regeneration still fails leave the commit blocked and report the exact gate output. Do not edit the unrelated file to silence the gate and do not bypass it.
 - **Stage by explicit path, never `git add -A` or `git add .`, whenever aggregates are dirty.**
   `git add <your paths>` then read `git diff --cached --name-only` back is the only way to keep a
   whole-tree regeneration from riding along.

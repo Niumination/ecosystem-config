@@ -728,60 +728,156 @@
       "bundleHash": "4d4e399a23042419435261709420bf424e4f98b50cb2a9d880311d9aa2094bb3",
       "source": "/Users/zaryu/Migration/migration-stage/p4-hermes/skills/zb-vela-ui",
       "promotedAt": "2026-12-10T04:43:16.130302+00:00"
+    },
+    "ecosystem/android-https-interception": {
+      "name": "android-https-interception",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "d90250e65ced24e3386c0615a6f2ecc7f1bb4ec56be2b993efc3be3ca3c2faba",
+      "source": "/Users/zaryu/.hermes/skills/android-https-interception",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
+    },
+    "devops/homebrew-intel-maintenance": {
+      "name": "homebrew-intel-maintenance",
+      "domain": "devops",
+      "files": 1,
+      "bundleHash": "bb80b018504d1de8762320652348aae6268dd0194f080bceb1ea2fdf95d10615",
+      "source": "/Users/zaryu/.hermes/skills/devops/homebrew-intel-maintenance",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
+    },
+    "ecosystem/ecosystem-routing": {
+      "name": "ecosystem-routing",
+      "domain": "ecosystem",
+      "files": 1,
+      "bundleHash": "f2fa91e21dbbba791e505cf0156dbfee7de97591134e2923becb861de2a66dce",
+      "source": "/Users/zaryu/.hermes/skills/ecosystem-routing",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
+    },
+    "ecosystem/ecosystem-ssot-centralization": {
+      "name": "ecosystem-ssot-centralization",
+      "domain": "ecosystem",
+      "files": 3,
+      "bundleHash": "bb97b0e0435047e69ce69c440faceb241987ed0db7beccc6a51a5c065b74802e",
+      "source": "/Users/zaryu/.hermes/skills/ecosystem-ssot-centralization",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
+    },
+    "ecosystem/flutter-webview-auth": {
+      "name": "flutter-webview-auth",
+      "domain": "ecosystem",
+      "files": 2,
+      "bundleHash": "c9a28377384bf6d6b35736b2db3c60c8fda40a170b418fbd4e23341eb6e31c7e",
+      "source": "/Users/zaryu/.hermes/skills/flutter-webview-auth",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
+    },
+    "ecosystem/long-form-video-assembly": {
+      "name": "long-form-video-assembly",
+      "domain": "ecosystem",
+      "files": 3,
+      "bundleHash": "cb7cdc7287854b6f9398c1fdc44f0f260557a03785faee7034a525d73c4d58fa",
+      "source": "/Users/zaryu/.hermes/skills/long-form-video-assembly",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
+    },
+    "ecosystem/production-command-suite": {
+      "name": "production-command-suite",
+      "domain": "ecosystem",
+      "files": 2,
+      "bundleHash": "2e7e5cbdccd5f3766adc932ac94a85efc1f6a1cc403af807587c6455468de1cc",
+      "source": "/Users/zaryu/.hermes/skills/production-command-suite",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
+    },
+    "research/tor-osint": {
+      "name": "tor-osint",
+      "domain": "research",
+      "files": 2,
+      "bundleHash": "b64133c65108c99ad100e79eafe58c9e7ccce7dbe87167f184ff5d2f8b37be41",
+      "source": "/Users/zaryu/.hermes/skills/research/tor-osint",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
+    },
+    "software-development/macos-trackpad-customization": {
+      "name": "macos-trackpad-customization",
+      "domain": "software-development",
+      "files": 1,
+      "bundleHash": "4912ae0c923a8b5067692aee69e967ee230bb9345a5fcdc916a502762b52dd47",
+      "source": "/Users/zaryu/.hermes/skills/software-development/macos-trackpad-customization",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
+    },
+    "software-development/repo-evaluation": {
+      "name": "repo-evaluation",
+      "domain": "software-development",
+      "files": 2,
+      "bundleHash": "05c956bfaee88f489cf148927da28ff174810e8354960babf19f707799bb475d",
+      "source": "/Users/zaryu/.hermes/skills/software-development/repo-evaluation",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
+    },
+    "software-development/voice-agent-gateway-integration": {
+      "name": "voice-agent-gateway-integration",
+      "domain": "software-development",
+      "files": 5,
+      "bundleHash": "e3dca2d0fe43342d67ad78e1b0b0f45eadd09100ba06bc399da41aa3e769613f",
+      "source": "/Users/zaryu/.hermes/skills/software-development/voice-agent-gateway-integration",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
+    },
+    "ecosystem/watch-fit-ai": {
+      "name": "watch-fit-ai",
+      "domain": "ecosystem",
+      "files": 3,
+      "bundleHash": "99b0c7ced9b11e4109f2360f3706eeb42445b288f8eeb293bba717666958ad77",
+      "source": "/Users/zaryu/.hermes/skills/watch-fit-ai",
+      "promotedAt": "2026-12-29T11:32:58.251210+00:00"
     }
   },
   "ignored": {
     "apple-notes": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "apple-reminders": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "findmy": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "imessage": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "claude-code": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "codex": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "computer-use": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "hermes-agent": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "opencode": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "architecture-diagram": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "ascii-video": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "baoyu-infographic": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "claude-design": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "design-md": {
       "reason": "bundled",
@@ -789,163 +885,163 @@
     },
     "humanizer": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "manim-video": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "p5js": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "popular-web-designs": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "songwriting-and-ai-music": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "sdlc-review": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "email-inbox-triage": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "himalaya": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "gif-search": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "songsee": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "youtube-content": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "obsidian": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "airtable": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "box": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "document-to-action-items": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "docx": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "google-workspace": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "maps": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "meeting-action-items": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "notion": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "pdf": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "powerpoint": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "product-price-monitor": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "teams-meeting-pipeline": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "weekly-review-planning": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "xlsx": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "arxiv": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "competitor-news-monitor": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "grounded-citations": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "llm-wiki": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "xurl": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "codebase-inspection": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "dogfood": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "github": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "inspecting-hermes-desktop-dom": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "node-inspect-debugger": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "python-debugpy": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "spike": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "test-driven-development": {
       "reason": "bundled",
-      "checkedAt": "2026-12-10T04:43:16.130302+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "blocked-page-recovery": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     },
     "ecosystem-recovery/references/9router-3agent-hybrid-2026-08-28.md": {
       "reason": "rejected: pola kredensial: openai-style key",
@@ -957,9 +1053,9 @@
     },
     "microsoft-office": {
       "reason": "bundled",
-      "checkedAt": "2026-11-13T17:36:59.532865+00:00"
+      "checkedAt": "2026-12-29T11:32:58.251210+00:00"
     }
   },
   "tombstones": [],
-  "updatedAt": "2026-12-10T04:43:16.130302+00:00"
+  "updatedAt": "2026-12-29T11:32:58.251210+00:00"
 }

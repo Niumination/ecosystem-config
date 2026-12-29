@@ -68,3 +68,25 @@ Procedure:
 
 Keep the jump minimal inside the major line; escalate to the next major only
 with owner approval (React/App Router migration risk).
+
+## Local `next build` security nudge — one-shot, not a failure
+
+A **local** `npm run build` can abort with:
+
+```
+Error [SecurityFatalError]: Your version of Next.js is affected by a known
+security vulnerability. ... This command stopped to show the upgrade
+recommendation. Retry the same command to continue the original task.
+```
+
+This is a **one-time interactive gate**, not a build failure and not the
+platform CVE block above. Re-running the identical command completes the build
+normally (exit 0, full route table printed).
+
+- Do **not** react by upgrading Next.js, and do not record the commit as
+  "build broken" — the same tree builds green on the second run.
+- Do **not** treat it as the deploy block either; that one happens on Vercel
+  after `Build Completed`, this one happens on your machine before any upload.
+- Worth one line in the report (the installed line is flagged upstream) plus the
+  minimal patch bump from the procedure above as routine hygiene — not as an
+  emergency triggered by the nudge.

@@ -71,6 +71,27 @@ Verify by reading the file back with `xxd` before launching.
 
 Simple XML. Edit with the app stopped. Types are explicit (`<boolean>`, `<int>`, `<long>`, `<string>`). Same ownership rules.
 
+**Flutter apps** store these in `shared_prefs/FlutterSharedPreferences.xml` and prefix every key
+with `flutter.`: a Dart key `app_unique_device_id` appears as `flutter.app_unique_device_id`.
+Search the file for the suffix, not the bare name. Device identity (`device_id`, installation id)
+is commonly kept here as a UUID.
+
+**Writing prefs on a non-rooted device:** if you rebuild the app with `android:debuggable="true"`,
+`adb shell run-as <pkg>` reaches its data dir. To write a file, pipe through `tee` from the host:
+
+```bash
+adb shell run-as <pkg> tee shared_prefs/FlutterSharedPreferences.xml < local.xml
+```
+
+Do **not** use `run-as <pkg> sh -c "cat > path"` — the nested shell loses the app's context and
+fails with `Permission denied` on create, while `tee` under `run-as` lands with the right uid.
+Verify by reading the file back through `run-as ... cat`, then force-stop and relaunch.
+
+**A stored identity value is not proof of the value sent.** Some apps derive the identity at
+runtime (UUID v5 seeded from the package name, `device_info_plus` androidId) and ignore the stored
+value, or send a different field entirely. After writing a device id, confirm what the app actually
+sends before concluding the write matters (`references/server-api.md`, `P10` in `pitfalls.md`).
+
 ## MMKV (Tencent)
 
 Common in apps whose SDK stack is Chinese-market. One file per named store under `files/mmkv/`,

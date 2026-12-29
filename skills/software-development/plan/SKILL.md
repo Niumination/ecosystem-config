@@ -242,6 +242,7 @@ Check:
 - [ ] Commands are exact with expected output
 - [ ] No missing context
 - [ ] DRY, YAGNI, TDD principles applied
+- [ ] When asked to verify an existing blueprint: run critic/comprehension/structural/tech-lead plus premortem/redteam/tripwire, then patch the plan in place with exact corrections. Never append an `UPDATE: actually...` section after the original text.
 
 ## Principles
 

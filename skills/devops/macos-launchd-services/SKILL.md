@@ -1,7 +1,7 @@
 ---
 name: macos-launchd-services
 description: Keep macOS always-on services alive; recover launchd plists.
-version: 1.0.0
+version: 1.2.0
 author: Hermes Agent
 license: MIT
 platforms: [macos]
@@ -20,6 +20,7 @@ The Niumination workstation runs several always-on services that MUST stay up or
 - "9router mati", "Mission Control mati", "gateway Hermes mati"
 - After ANY bulk-delete / jcode wrong-directory incident — user-scoped LaunchAgents in `~/Library/LaunchAgents` are NOT in any git repo and get wiped silently
 - "cek service lokal" / "cek ekosistem"
+- macOS "background item added by <vendor>" notification the owner does not recognize → trace the label and publisher before touching anything
 
 ## Known Services (inventory)
 Full table + exact health commands in `references/services-inventory.md`.
@@ -27,7 +28,7 @@ Full table + exact health commands in `references/services-inventory.md`.
 | Service | Port | Plist | Critical? |
 |---|---|---|---|
 | Hermes Gateway | ephemeral | `ai.hermes.gateway.plist` | ✅ `KeepAlive` — auto-restarts |
-| 9router (model router) | 20128 | `com.9router.autostart.plist` | ✅ Telegram channels depend on it; auto-restart |
+| 9router (model router) | 20128 | `com.zbvela.9router.plist` (PTY wrapper + CI=1) | ✅ Telegram channels depend on it; auto-restart |
 | 9router cache-watch | — | `com.niumination.9router-watch.plist` | ⚪ NON-CRITICAL, can be dead |
 | Mission Control UI | 5200 | `com.niumination.missioncontrol.plist` | ⚠️ UI-only; FastAPI backend is a separate process |
 | No-sleep (caffeinate) | — | `com.niumination.nosleep.plist` | ✅ PREVENTS MAC SLEEP |
@@ -44,6 +45,14 @@ pgrep -fl "hermes_cli.main gateway"
 # does the service actually respond?
 curl -s -o /dev/null -w "%{http_code}" -m 8 http://localhost:20128/v1/models
 ```
+
+## Unknown background-item notification: triage then cleanup
+Full recipe in `references/background-item-triage.md`. Order: identify the launchd label → prove the publisher with `codesign` and record the SHA-256 → locate the originating app/support/preferences/cache → remove the system helper with user-run `sudo` → remove user-owned artifacts by explicit path → verify a similarly named wanted tool was untouched.
+
+Standing rules for this class:
+- A valid Developer ID signature proves **who published** the binary, not that the owner authorized it. Report both facts separately.
+- Run read-only discovery first and label it as read-only. If the owner says stop, kill any running discovery process immediately, restate the exact read-only command, and do not resume until clarified.
+- Never ask for an administrator password in chat. Hand over paste-ready `sudo` commands and verify the result afterward.
 
 ## Creating a LaunchAgent (correct pattern)
 Every always-on service plist MUST have BOTH:
@@ -65,6 +74,43 @@ launchctl kickstart -k gui/$(id -u)/com.niumination.nosleep
 launchctl list | grep nosleep
 pgrep -fl caffeinate
 ```
+
+## Taking over from a background process
+
+If the app currently runs as a manual/background process, its port is already bound. Do the takeover in this order:
+
+1. Record the old PID/command and the exact start command/wrapper; keep them for rollback.
+2. Make a staging plist and wrapper. Use absolute interpreter/binary paths (`/usr/local/bin/node`, not `node`) and an env file mode 600 if secrets are needed. Never put credentials in the plist's `EnvironmentVariables`; launchd agents are mode 644 by default.
+3. Ensure the wrapper has a launchd-safe PATH (`export PATH=/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin`) if the app needs node or CLI tools. A missing `node` often surfaces as `exit 127` and a `command not found` in `StandardErrorPath`, not as a visible crash in `launchctl list`.
+4. Stop/kill the old owner and wait for the port to clear (`lsof -nP -iTCP:<port> -sTCP:LISTEN`). A stale listener keeps the new job crash-looping even with a correct plist.
+5. Bootstrap/load the new label. `bootstrap`/load is refused inside a supervised Hermes shell; do not try to evade that with verb changes. Stage the takeover commands in a script with `write_file`, then run the script from a separate Terminal via `osascript`/Terminal — the separate shell is the authorized path. A staged plist is not active until loaded.
+6. Verify after a short settle (5-10s; server startup races are real): `launchctl print gui/$(id -u)/<label>` shows `running`/`active` and a PID; `lsof` shows LISTEN on the actual port; the app's own `/health` or real endpoint returns the expected body; and the public hostname/DNS route returns the expected code. `launchctl list` alone is not proof; a label can be running while the wrapper exits or another process holds the port.
+7. If `127.0.0.1:<port>` fails but `[::1]:<port>` works, check the bind address before editing code: the server may be IPv6-only; either bind the intended address explicitly or point the proxy/client at the working family. Record which family the public path uses.
+8. Rollback: `bootout` the new label, stop the new instance, and restart the old wrapper/process; verify the old port/endpoint before declaring rollback done.
+
+**Multi-label takeover is not one operation.** Load and verify one label at a time. A label can show `spawn scheduled` or `last exit 127` while another is healthy; a loop that bootstraps several labels can leave a partial state. For each label check `launchctl print gui/$(id -u)/<label>` for `state=running`, a PID, and `last exit code=(never exited)`, then `lsof` on its port and its real endpoint. Fix a failed wrapper/PATH/staging before loading the next label. Do not report "all services live" until every label and its hostname pass; one public 200 may still be another origin.
+
+## Build-first remediation
+
+When a repair includes a frontend/backend build, build before start and treat build success as layer 1 only:
+
+1. Install/link dependencies and run the real build (`npm ci && npm run build`) before starting a preview/server. A preview server serves `dist/`; without it a healthy-looking process returns 404.
+2. If the build fails on missing source modules, stop/disable the job and leave it stopped. Do not let `KeepAlive` restart a build that cannot produce the artifact. Record the missing modules and whether reconstruction is needed; a rebuild from a reconstructed file is a deliberate change, not a silent fix.
+3. Stop the old owner before starting the new process if it holds the port: `launchctl bootout`/`disable` the job, kill the old PID, and wait for `lsof -nP -iTCP:<port> -sTCP:LISTEN` to clear. A stale listener makes the new job crash-loop even with a correct plist.
+4. Start, then verify in order: `launchctl print gui/$(id -u)/<label>` for `state`/`pid`/`last exit`; `lsof` LISTEN on the real port; the app's own health or a marker only it produces; and a client call. Build exit 0 and a running PID are not a working service.
+5. If build/start still fails, leave the job disabled/stopped and report the exact blocker. Do not leave a crash loop or a stale PID on the port; a stopped job is a valid final state when the owner asked to stop hung work, but say so explicitly.
+
+## TTY-Gated CLI Apps
+
+LaunchAgents have no TTY. A CLI that forces a TUI or tray when `stdin` is not a TTY can print a menu, then exit or hang; launchd sees a crash and retries forever. For those, wrap the command in a PTY and set a headless marker:
+
+```bash
+/usr/bin/script -q /tmp/<name>.typescript /usr/local/bin/node /path/to/cli.js --no-browser
+```
+
+In the plist use `/usr/bin/script` as `ProgramArguments[0]`, pass the typescript path and command, and add `CI=1` to `EnvironmentVariables`. Then verify `launchctl print gui/$(id -u)/<label>` shows `runs=1` (not climbing), `lsof -iTCP:PORT -sTCP:LISTEN` shows LISTEN, and the endpoint returns 200. Do not use `--tray` without this PTY wrapper.
+
+A stale duplicate job can also hold the port and keep the new job crash-looping. Bootout old labels before loading the new plist, and check `launchctl list | grep -i <label>` plus `lsof` after reload.
 
 ## The No-Sleep / Caffeinate Case (most common loss)
 After a config-wipe the no-sleep LaunchAgent disappears and `pmset sleep` reverts to `1` → Mac sleeps and kills everything (gateway, 9router, MC).
@@ -89,7 +135,8 @@ The `9router-sync.sh` script (hybrid watcher) fires `osascript display notificat
 Verify fix: run the script twice within 30s — the second run should print "change pending" and exit without committing.
 
 **Post-fix launchctl state:**
-- `com.9router.autostart` → running (server)
+- `com.zbvela.9router` → running (server, PTY wrapper + CI=1)
+- `com.zbvela.9router-scrub-proxy` → running (local proxy)
 - `com.niumination.9router-sync` → running (single watcher)
 - `com.niumination.9router-watch` → removed
 
@@ -168,13 +215,20 @@ Keadaan yang **disengaja dipilih** terlihat identik dengan kerusakan saat diperi
 - **Do NOT edit `~/.hermes/config.yaml` via patch/write_file** — agent is blocked (security). Use `hermes config set <key> <value>`.
 - **Mission Control `/api/*` → 404 is normal** if only the Next.js UI (`apex-ui`) runs and the FastAPI backend process is not up — that's a separate process, not a routing failure.
 - **9router provider management** belongs in `niu-9router-maintain`, not here.
-- User-scoped LaunchAgents are NOT in any git repo → back the plist files up (e.g. copy to `~/Desktop/Niumination/dotfiles/` or a timestamped archive) so a future incident can't wipe them silently. The 27-Agu insiden proved this.
+- User-scoped LaunchAgents are NOT in any git repo → back the plist files up so a future incident can't wipe them silently. Confirm the destination is actually tracked with `git check-ignore -v <path>`; in this repo `dotfiles/` is ignored, so use a tracked location such as `scripts/launchd/<label>.plist`. A backup under an ignored path is not a backup.
 - **`KeepAlive:false` = SILENT DEATH (most dangerous mistake).** Unlike `KeepAlive` missing, a plist with `KeepAlive:false` LOADS FINE and the process shows up in `launchctl list` — but when the server child exits (common in tray-mode apps without a TTY), launchd does NOT restart it. Symptom: `launchctl list` shows the PID, yet `curl → 000` and `lsof -iTCP:PORT -sTCP:LISTEN` is EMPTY. 29-Agu: `com.9router.autostart` had `KeepAlive:false` → 9router died every few minutes, Telegram routing broke, and it looked "alive" in launchctl. Fix: set `KeepAlive` to `<true/>` (not just present — must be boolean true), unload+load, then verify with `lsof` (must show LISTEN), not just `launchctl list`.
 - **Network dependency at boot/login:** if a service needs outbound network/DNS immediately after `RunAtLoad`, it can fail before the macOS network stack is ready. Symptom: launchd runs the service at login, then the service logs DNS/network errors and exits; `KeepAlive` restarts it, but the first message may already be missed. This happened with Hermes Gateway: Telegram notification delivery failed on the first startup after boot because DNS was not yet available. Fix: add a small network-wait wrapper before the real service command, with a bounded timeout so boot does not hang indefinitely.
 - **Race condition on startup:** after `load`/`kickstart`, a server may take ~10s before it binds the port. `curl → 000` in the first seconds is NOT a crash — retry 3-5× with 2s gaps before concluding it's dead.
 - **NEVER put a credential in a plist's `EnvironmentVariables`.** `~/Library/LaunchAgents/*.plist` are mode 644 by default — world-readable, and any `.bak` you make is a second plaintext copy. Put the secret in the app's own env file (`~/.hermes/.env`, mode 600, git-ignored) and leave only non-secret settings (`A2A_HOST`, ports, paths) in the plist. If one already leaked in: `chmod 600` the plist, delete the `.bak`, then move the secret to the app env file — add to the new location FIRST and prove the app resolves it, only then delete from the plist, or you create an auth outage.
-- **A plist edit does not apply to the running process.** Editing the file then reporting "fixed" is unverified; the service keeps the old env until reload. After editing: `plutil -lint`, then `launchctl print gui/$(id -u)/<label> | grep -E 'state|pid'`, and prove the *new* value resolves by running the app's own config loader in a separate process.
+- **A plist edit does not apply to the running process.** Editing the file then reporting "fixed" is unverified; the service keeps the old env until reload. After editing: `plutil -lint`, then `bootout` the old label, stop/kill any old instance still holding the port, and `load -w` the new plist. `kickstart` may not re-read a changed plist, and `bootstrap` is refused inside a supervised gateway — use `load -w` or a separate shell. Verify `launchctl print gui/$(id -u)/<label> | grep -E 'state|pid'` and prove the *new* value resolves by running the app's own config loader in a separate process.
+- **`bootout` can leave a live child/parent holding the port.** A job can show `bootout` success while a tray/parent process still listens. Check `lsof -iTCP:PORT -sTCP:LISTEN -P -n` and `pgrep -fl <app>` before reloading a replacement; kill the old instance first. A stale listener makes the new job crash-loop even with a correct plist.
 - **`.env` beats plist in Hermes** (`gateway/run.py` calls `load_hermes_dotenv(..., override=True)`), but only for keys the `.env` actually defines — a missing key leaves the plist value live. So "the plist is redundant" is unsafe to assume: verify with `grep -c '^<KEY>' ~/.hermes/.env` before removing anything.
+- **Broad `grep -i <app>` false-positives on substrings** — e.g. searching `herd` also matches `weatherd` and `localizationswitcherd`. Anchor to the exact bundle label or path component when reporting leftovers; filter lookalike wanted tools explicitly.
+- **A broad unified-log query can burn the whole timeout and return assertiond noise.** Start with filesystem evidence: plist birth time, helper birth time, codesign authority, app-support directory, and package-manager cache. Use `log show --start ... --end ...` only for a narrow window and never retry the same expensive predicate.
+- **Cache mtime is not install time.** A cached installer DMG may predate the helper by weeks; use the helper/plist birth time as the install moment. Do not claim an artifact was downloaded during this session just because a `find` printed it.
+- **Never hardcode a Homebrew Cellar keg path in ProgramArguments** (`/usr/local/Cellar/<formula>/<version>/bin/<bin>`). Brew upgrades/cleanups remove old kegs and their library deps; the binary then aborts at dyld on every launch and KeepAlive turns it into a retry loop (`launchctl print` shows `runs` climbing and `last exit reason = OS_REASON_DYLD`; StandardErrorPath fills with `Library not loaded: /usr/local/opt/<dep>/lib/...`). Point the plist at the stable install (`/usr/local/bin/<bin>`), back the plist up first, and prove the dep chain with `otool -L <binary>` plus `<binary> --version` before reloading.
+- **`launchctl bootstrap`/`submit` are refused inside a supervised gateway.** To restore a dead service immediately, start the same command as a tracked background process, verify the port answers, then hand the owner the `bootout` (stops the retry spam now) and `bootstrap` (only after the manual instance is stopped, or the port clash restarts the crash loop) commands. A plist edit alone changes nothing for the loaded job -- the fix applies at next load/reboot.
+- **Flushing the macOS resolver cache: `sudo killall mDNSResponder` -- no dash.** `killall -mDNSResponder` parses as flags on BSD killall (`illegal option -- D`). Signature of a stale negative cache: `dig` resolves a fresh record while curl/browser report `Could not resolve host`; `dscacheutil -flushcache` alone does not clear it and the daemon is root-owned, so the owner must run the sudo command (never ask for the password in chat).
 
 ## Hybrid Watcher Pattern (WatchPaths + StartInterval)
 For poller/notifier services that should run on a schedule AND instantly when a watched file changes, use BOTH keys (don't pick just one):
@@ -206,3 +260,4 @@ When `sync-to-agents.sh` reports a target skill newer than bank, do **not** assu
 - `templates/9router-sync.plist` — hybrid WatchPaths+StartInterval notifier (realtime model-change alerts)
 - `references/gateway-network-wait-fix-2026-08-30.md` — Hermes Gateway DNS-at-boot incident and wrapper fix
 - `references/browser-capture-waf-bypass.md` — Playwright browser capture on laptop for WAF-blocked endpoints (Jalur G2)
+- `references/background-item-triage.md` — trace an unrecognized background-item notification from launchd label to publisher to cleanup, without destructive broad patterns

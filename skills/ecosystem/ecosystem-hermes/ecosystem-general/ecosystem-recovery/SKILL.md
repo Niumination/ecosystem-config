@@ -48,7 +48,7 @@ for t in starship fzf zoxide bat rg fd eza thefuck tmux stow; do command -v $t &
 
 ```bash
 python3 scripts/skill-manifest.py              # generate
-python3 scripts/skill-manifest.py --check      # should be 0 mismatch, 68 skill/348 file
+python3 scripts/skill-manifest.py --check      # should be 0 mismatch; read skill/file counts from the manifest
 ```
 
 3 mismatches (`telegram-router-orchestration`, `hermes-provider-config`, `up-eco`) → regenerate fixes. Never sync with stale manifest.
@@ -90,8 +90,8 @@ Do NOT `git add .` — trash would be committed.
 ```bash
 bash skills/sync-to-agents.sh
 # expected:
-# Jcode: 68 skill disinkronkan → ✅ verifikasi hash LULUS
-# Hermes: 68 skill disinkronkan → 1 mismatch simplify-code/SKILL.md is warning-only
+# Jcode: <manifest skillCount> skill disinkronkan → ✅ verifikasi hash LULUS
+# Hermes: <manifest skillCount> skill disinkronkan → 1 mismatch simplify-code/SKILL.md is warning-only
 ```
 
 If Hermes `simplify-code` mismatch persists: `rm -rf ~/.hermes/skills/simplify-code && bash skills/sync-to-agents.sh`.
@@ -154,7 +154,7 @@ bash scripts/up-eco.sh
 
 ## Verification
 
-- `bash scripts/up-eco.sh` → 0 mismatch, Jcode 68/68, root 0 dirty, 0 ahead
+- `bash scripts/up-eco.sh` → 0 mismatch, Jcode <manifest skillCount>/<manifest skillCount>, root 0 dirty, 0 ahead
 - `jcode run "say PONG"` → PONG (hy3-free)
 - `https://cc-acehtengah.vercel.app/api/health` → 200 healthy + Bapokting live
 - `git -C ~/Desktop/Niumination status --short` → clean after AGENTS.md commit

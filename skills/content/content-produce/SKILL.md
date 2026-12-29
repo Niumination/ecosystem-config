@@ -187,7 +187,7 @@ Buat **3 varian thumbnail** (kata berbeda/warna berbeda) untuk A/B. Carousel: re
 ### G. Handoff ke publish
 Tulis `project/<slug>/output/MANIFEST.md`: daftar file, platform tujuan, rasio, durasi, checksum, caption/deskripsi, hashtag, CTA, kredit aset, status AI disclosure. Lalu panggil `content-publish`.
 
-## Pitfalls
+## Patched test
 
 - **Jangan pakai model non-komersial** (FLUX.1/2 [dev], XTTS v2, F5-TTS weights, SVD, Wav2Lip) untuk konten yang menghasilkan uang.
 - **Remotion >30 detik di CPU = terlalu lambat.** Potong durasi atau fallback HyperFrames.

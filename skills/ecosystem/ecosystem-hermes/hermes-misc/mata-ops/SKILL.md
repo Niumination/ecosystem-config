@@ -86,3 +86,39 @@ Salin ke worktree yang dituju: `mata.db`, `status.json`, `flags_latest.json`, `k
 
 Dengan `mata.db` produksi terpasang, angka jadi final (662 paket · 14 indikasi · 3 tinggi) dan
 catatan "mata.db Mac = 48 record demo" di atas tidak berlaku lagi.
+
+## Jalur G — edge collection via CDP pasif (data.inaproc.id)
+
+`data.inaproc.id` memblokir IP datacenter di WAF; data hanya bisa ditarik dari browser asli user di
+Mac. Metodenya **passive CDP tap**: `scripts/edge_collect.py` hanya mengamati respons XHR/fetch dari
+tab yang dibuka MANUSIA. Agen TIDAK BOLEH membuka URL sumber, men-fetch endpoint, atau memaksainya
+dengan curl/requests. Handoff untuk jalur ini biasanya dikirim VPS via Taildrop dan mendarat di
+`~/Downloads` (cek `ls -lt ~/Downloads | head`).
+
+Urutan langkah:
+1. Siapkan repo di `~/projects/mata` (handoff path; boleh beda dari checkout utama di `labs/`):
+   `git clone <repo> ~/projects/mata` dan pastikan HEAD minimal commit yang diinstruksikan.
+2. venv khusus edge: `python3 -m venv ~/projects/mata/.venv-edge && ~/projects/mata/.venv-edge/bin/pip install websocket-client`
+3. Chrome debug di profil terpisah (JANGAN profil harian):
+   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --remote-debugging-port=9222 --user-data-dir="$HOME/.mata-chrome"`
+   Verifikasi: `curl -s http://127.0.0.1:9222/json/version`. Chrome yang sudah jalan tanpa flag ini tidak tampil di /json.
+4. Jalankan collector sebagai **background + notify** (job ±300 dtk; foreground default-timeout membunuh di 180 dtk):
+   `cd ~/projects/mata/mata && ../.venv-edge/bin/python scripts/edge_collect.py --host data.inaproc.id --wait 300`
+   Tambah `--push` hanya kalau token tersedia.
+5. **User membuka halaman realisasi/RUP Aceh Tengah di jendela debug** sampai tabel tampil (Cmd+Shift+R kalau perlu). Tanpa itu hasilnya `Tercatat: 0 respons` — itu bukan error skrip, tinggal ulangi dengan halaman terbuka.
+6. Verifikasi panel (hanya baca, bukan sumber): `curl -s https://mata.abstract.biz.id/api/inaproc` → berhasil jika `stale=False` dan umur < 1 jam. Sebelum uji umumnya `stale=True`, umur ratusan jam.
+
+Aturan token (`MATA_EDGE_PUSH_TOKEN`, push ke `$MATA_URL/api/edge-push`):
+- Tidak pernah masuk chat, git, file repo, atau log — hanya env var shell.
+- SSH Mac→LightVela **ditolak tailnet policy** (dicoba sebagai `zaryu` maupun `archk4li`) — agen tidak bisa mengambil token dari `~/mata/mata/config.json` di VPS. Token harus diberikan owner di luar band, atau jalankan tanpa `--push` (capture tersimpan di `mata/data/edge_capture.jsonl`) dan push terpisah setelah token tersedia.
+- Sebelum mengklaim berhasil: tutup Chrome debug dan `unset MATA_EDGE_PUSH_TOKEN`.
+
+Jebakan:
+- Chrome debug bisa hilang di antara cek (ditutup/crash) — verifikasi ulang 9222 tepat sebelum collector dijalankan, relaunch bila perlu.
+- Handoff Taildrop yang menyebut commit pin (mis. HEAD ≥ f189f34): verifikasi dengan `git rev-parse --short HEAD`, jangan asal clone.
+- Handoff menyebut "jangan ubah kode VPS dari Mac" — jalur edge hanya mengukur; perubahan collector/panel tetap dikerjakan di sisi VPS oleh VPS-side agent.
+- **Collector hanya men-tap `pages[0]`** (target page pertama di `:9222/json`) — gunakan SATU tab dan navigasikan antar halaman di tab itu; jangan buka tab baru. Cek baris "Tab:" di log sebelum menerima hasil.
+- **Ingest VPS hanya menerima** `dashboard-api/realisasi/table`, `realisasi/summary`, `rup/table` (jenis=4 instansi=D6). Halaman `/realisasi-rup` memproduksi `realisasi-rup/summary` yang DILEWATI ingest — buka `/realisasi` lalu `/rup`, bukan `/realisasi-rup`.
+- **Capture tabel hanya halaman 1** (limit 20, `hasMore:true`); semua baris hanya ada di CSV hasil download dari situs (contoh: 1.124 realisasi, 8.630 RUP). CSV pelengkap, tapi di luar format edge-push.
+- **Push tanpa token di Mac:** `tailscale file cp <file> lightvela:` → di VPS `tailscale file get .` lalu push token lokal (`~/mata/mata/scripts/push_edge.py`). JANGAN kirim ulang file yang sama — feed hanya bertambah duplikat (captured_at sama tidak menimpa).
+- **Push dari Mac via urllib ditolak Cloudflare** (403/error 1010) ke `https://mata.abstract.biz.id/api/edge-push`; di VPS push via localhost `127.0.0.1:8787` lolos.

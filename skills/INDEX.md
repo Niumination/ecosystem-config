@@ -5,9 +5,9 @@
 > **Sync:** ✅ `sync-to-agents.sh` — auto-copy ke Jcode + Hermes (local) + AGENTS.md (cron every 6h) — USB backup-only
 > **DOX Injection:** ✅ Layer 3 — 34 skill auto-loaded via trigger keyword di AGENTS.md
 > **Mission-Control Dashboard:** ✅ Layer 4 — Skill Monitor di `services/niu-mission-control/` (WebSocket, stats, stale, conflicts)
-> **Hermes Integration:** ✅ Semua 327 skill tersedia di Hermes catalog (USB: backup-only, ~/.hermes/: 198 = 144 bank + 54 bawaan Hermes)
+> **Hermes Integration:** ✅ Semua 339 skill tersedia di Hermes catalog (USB: backup-only, ~/.hermes/: 198 = 144 bank + 54 bawaan Hermes)
 > **Domain-based:** Semua skill dikategorisasi per domain, BUKAN per agent.
-> **Status:** 327 ✅ Aktif
+> **Status:** 339 ✅ Aktif
 >
 > | Skill | Status | Path | Deskripsi |
 > |-------|--------|------|-----------|
@@ -95,6 +95,9 @@
 | **scope-creep-detector** | ✅ Aktif | Bank Pusat | 5.1 KB | >- |
 | **project-graveyard** | ✅ Aktif | Bank Pusat | 10.5 KB | >- |
 | **superagent** | ✅ Aktif | Bank Pusat | 8.3 KB | Superagent workflow, plan waves review verify finish. |
+| **macos-trackpad-customization** | ✅ Aktif | Bank Pusat | 4.8 KB | Configure macOS trackpad gestures and actions per-app. |
+| **repo-evaluation** | ✅ Aktif | Bank Pusat | 4.4 KB | Evaluate an external repo before adoption or integration. |
+| **voice-agent-gateway-integration** | ✅ Aktif | Bank Pusat | 11.2 KB | Use when wiring a voice agent gateway pipeline. |
 
 ## Domain: Design
 
@@ -279,6 +282,13 @@
 | **write-swift** | ✅ Aktif | Bank Pusat | 41.8 KB | How to write modern Swift well — modeling with value types, Swift 6 data-race safety and approachable concurre… |
 | **zb-team-orchestration** | ✅ Aktif | Bank Pusat | 14.1 KB | Use when setting up multi-bot Kanban orchestration. |
 | **zb-vela-ui** | ✅ Aktif | Bank Pusat | 2.5 KB | Adopsi prinsip "Ban the AI Look" (Griffin Wooldridge) + kurasi library Emil Kowalski untuk SEMUA frontend ekos… |
+| **android-https-interception** | ✅ Aktif | Bank Pusat | 16.2 KB | Route Android app HTTPS through mitmproxy for API debugging. |
+| **ecosystem-routing** | ✅ Aktif | Bank Pusat | 2.4 KB | Use when routing work to the correct Mac workspace. |
+| **ecosystem-ssot-centralization** | ✅ Aktif | Bank Pusat | 19.6 KB | Use when designing one source of truth and periodic sync. |
+| **flutter-webview-auth** | ✅ Aktif | Bank Pusat | 16.4 KB | Use when adding Flutter WebView SSO/OAuth login flows. |
+| **long-form-video-assembly** | ✅ Aktif | Bank Pusat | 9.4 KB | Susun video panjang dari footage mentah: dedup, cut, QC. |
+| **production-command-suite** | ✅ Aktif | Bank Pusat | 9.5 KB | Use for ecosystem commands: up-eco, buka-produksi. |
+| **watch-fit-ai** | ✅ Aktif | Bank Pusat | 21.8 KB | Use when patching or verifying the watch-fit-ai repo. |
 
 ## Domain: Security
 
@@ -356,6 +366,7 @@
 | **zb-vela-ecosystem** | ✅ Aktif | Bank Pusat | 8.6 KB | zb-vela VPS services, domains, tunnels, and access map. |
 | **zb-vela-ui-debug** | ✅ Aktif | Bank Pusat | 2.8 KB | Use when users report stale or wrong UI colors. |
 | **ecosystem-status-audit** | ✅ Aktif | Bank Pusat | 44.8 KB | Use when auditing a Hermes ecosystem against its SSOT docs, or when the user says "up-biome" / "up-eco" / "cek… |
+| **homebrew-intel-maintenance** | ✅ Aktif | Bank Pusat | 4.4 KB | Use when Homebrew on Intel Mac builds from source or fails. |
 
 ---
 
@@ -392,6 +403,7 @@
 | **research-paper-writing** | ✅ Aktif | Hermes (dipromosikan) | 70.5 KB | Write ML papers for NeurIPS/ICML/ICLR: design→submit. |
 | **markitdown** | ✅ Aktif | Bank Pusat | 3.7 KB | Convert office docs, HTML, ZIP, media metadata to Markdown via Microsoft MarkItDown CLI. |
 | **free-model-access** | ✅ Aktif | Bank Pusat | 1.7 KB | Use when finding or wiring free AI model APIs for agents. |
+| **tor-osint** | ✅ Aktif | Bank Pusat | 5.7 KB | Tor research: daemon setup, circuit proof, onion search |
 
 ---
 
@@ -511,8 +523,8 @@ Skill yang tidak berada dalam folder domain (langsung di `skills/`).
 
 | Status | Jumlah |
 |--------|:------:|
-| ✅ Aktif | **327** |
-| **Total** | **327** |
+| ✅ Aktif | **339** |
+| **Total** | **339** |
 
 ## Catatan Penting — Potensi Konflik
 

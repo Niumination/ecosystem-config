@@ -18,12 +18,19 @@ Menghentikan proyek tanpa membunuhnya: GitHub archived+private (history aman), V
 
 **Validated 21 Sep 2026** — cc-acehtengah: 873 MB folder → 76 MB backup, 656 berkas SHA-256, restore test 0 mismatch.
 
+## Archive Without Deletion Is Not Hibernation
+
+If the owner asks to "save/archive" a staging/runtime source or a project folder while the source must remain active, do not treat it as hibernation. Do not run Fase 3/4 (GitHub archive/pause, local folder deletion), do not rename it, and do not change its catalog status to hiatus. Create a new archive with `pre-cleanup-artifact-preservation` (exclusions, manifest, restore diff, provenance), update only references that point at the old path, and leave the source in place.
+
+Hibernation is for a deliberate retirement: the owner accepts that the local copy is removed and the project is out of active use. If there is any doubt, ask; archive-only is the reversible default and never requires deleting the live copy.
+
 ## Trigger
 
 - User: "pindah ke proyek lain", "pause proyek ini", "hapus dari ekosistem", "hemat ruang Mac", "kapan saja bisa dikembalikan"
 - Client pindah platform (mis. cc-acehtengah → sapa-ai)
 - Vercel deployment sudah di-pause pemilik + repo perlu diarsipkan
 - BACKLOG.md proyek ditandai 💤 Hiatus
+- Owner asks which repos are worth archiving → select candidates first with `references/archive-candidate-selection.md`; do not archive during the selection pass.
 
 ## Prinsip
 
@@ -96,6 +103,8 @@ python3 "<root>/skills/ecosystem/ecosystem-hibernation/scripts/generate-manifest
 
 **Completion criteria:** MANIFEST.sha256.json terbuat; `file_count` di manifest == jumlah berkas di folder; folder vault 700/file 600; `git check-ignore vault/` mengembalikan path (vault HARUS ter-ignore, tidak pernah ter-commit).
 
+**Vault write gate:** bila AGENTS.md aktif menandai `vault/` sebagai human-only, jangan menulis ke sana. Pakai path backup alternatif yang disetujui owner di luar vault, harden 700/600, dan sebut path itu di laporan. Jangan diam-diam mengabaikan batas penulisan resource.
+
 ### Fase 2 — Uji restore SEBELUM hapus (wajib)
 
 ```bash
@@ -127,6 +136,8 @@ gh api /repos/<owner>/<repo> --jq '{archived, private, default_branch}'
 
 **Urutan ini tidak bisa dibalik.** Tag setelah archive = push ditolak. Private sebelum archive menutup kebocoran riwayat sebelum read-only.
 
+**Mirror backup tag push:** clone `--mirror` membuat `remote.origin.mirror=true`; `git push origin refs/tags/<tag>` ditolak karena `--mirror` tidak bisa digabung refspec. Pakai `git -c remote.origin.mirror=false --git-dir=<mirror.git> push origin refs/tags/<tag>`. Bila repo sudah terlanjur diarchive saat tag gagal, unarchive → push tag → archive lagi; jangan force-push.
+
 **Token pitfall (Niumination):** berkas env memuat DUA token — `GITHUB_TOKEN` kedaluwarsa (401), `GH_TOKEN` valid (200). Selalu `source <env>; unset GITHUB_TOKEN` dulu, atau semua panggilan API gagal **senyap**.
 
 ### Fase 4 — Hapus folder lokal (setelah Fase 2 hijau)
@@ -137,6 +148,8 @@ df -h /     # bandingkan baseline Fase 0
 ```
 
 **Completion criteria:** folder tidak ada (`ls <kategori>/ | grep <proyek>` kosong); ruang lega terlihat di `df`.
+
+Bila kandidat tidak punya folder lokal, lewati Fase 4: riwayat GitHub tetap menjadi salinan otoritatif dan mirror backup menjadi salinan pemulihan lokal. Jangan menghapus apa pun hanya untuk membersihkan daftar.
 
 ### Fase 5 — Perbarui referensi aktif
 

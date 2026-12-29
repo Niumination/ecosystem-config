@@ -160,6 +160,20 @@ done
 
 ---
 
+## Named Custom Providers (`custom_providers:` list)
+
+A `custom_providers:` list entry is a separate mechanism from a `providers.<name>` block. Valid entry fields include `name`, `base_url`, `api_key`, `api_mode`, `model`, `models`, `context_length`, `rate_limit_delay`, `extra_body`, `ssl_ca_cert`, `ssl_verify`, `key_env`, `catalog_provider`. A credential is NOT implied by a reachable `base_url`: resolution order is inline `api_key` → `key_env`/`api_key_env` → `key_cmd` → credential pool keyed `custom:<name>` → literal placeholder `no-key-required`. When no credential resolves, Hermes still sends the placeholder, and an auth-validating endpoint answers HTTP 401 `Invalid API key` / `Missing API key` — in chat this surfaces as `custom:<name> rejected your API key ... HTTP 401`.
+
+Procedure when `custom:<name>` returns 401:
+1. Read the entry; check for `api_key`, `key_env`, `key_cmd`, and check `~/.hermes/auth.json` `credential_pool` for `custom:<name>`. A missing `key_env` alone is not proof of a missing credential — the pool may hold one.
+2. Prefer `key_env` naming an existing env var over inlining a secret into config.yaml. Write it with the assert-on-anchor exact-string replace from `hermes-config-mutation-safety`, backup first and diff after. `hermes config check` exit 0 does NOT validate credentials.
+3. Prove credential resolution with a one-shot through the named provider using a known-good model on that endpoint: `hermes --provider custom:<name> -m <verified-model> -z 'Reply with exactly: OK'`. Require exit 0 plus text output and no 401. Pick a non-contributor model for the probe: `-contributor` tiers are refused in non-interactive one-shot mode by the data-training gate.
+4. Only then probe the originally failing model. If it times out with a valid key, that is an upstream-route problem independent of auth — report it separately instead of widening the credential fix.
+
+**Pitfall — a 200 from `/v1/models` proves nothing about auth.** Listing endpoints commonly answer 200 for any key, including a deliberately invalid control key. Prove the endpoint validates auth with a chat completion using a bad control key (expect 401), then retry with the real credential. Conversely, a 401 on one model is not evidence the model is dead: validate auth with a known-good model on the same endpoint before judging the original model.
+
+---
+
 ## Investigation Workflow
 
 When a provider isn't working or you need to understand its status:

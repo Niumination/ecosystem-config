@@ -74,6 +74,9 @@ Assume an adversarial perspective to identify attack surfaces, failure modes, an
 - `reasoning/premortem — `premortem` for complementary failure analysis
 - `reasoning/tripwire — `tripwire` for single-risk prioritization after redteam
 
+## References
+- `references/instruction-layer-applicability.md` — evaluating third-party jailbreak / persona / policy files: the two preconditions, where each holds, the three-run empirical probe, cleanup checklist
+
 ## Token Optimization Notes
 - Cap initial brainstorm at 10-15 vectors, then rank and cull to top 5-7 for detailed writeup.
 - Focus on *exploitable* vulnerabilities, not hypothetical "what ifs" with no practical attack path.

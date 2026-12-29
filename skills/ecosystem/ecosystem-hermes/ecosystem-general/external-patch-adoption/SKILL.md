@@ -30,6 +30,8 @@ Tulis brief pengarahan berpatokan **child AGENTS.md** (kontrak mengikat repo tar
 Backup file tabrakan → branch baru dari base → `git am` berurutan → DoD repo (typecheck/test/build) → reproduksi metrik klaim → push branch → lapor + tunggu, tanpa merge.
 
 ## Pitfall
+- **Anchor-based patch packs (dokumen): assert each anchor once.** A pack of markdown fragments with insertion points is not a git patch; before writing, grep each anchor and require exactly one hit, then re-check after writing (`grep -c`). A pack applied "somewhere in the file" either double-inserts or silently skips, and the commit is the only place it becomes visible.
+- **Pack message & gates:** use the pack's prescribed commit message and run the repo's pre-commit gates; never `--no-verify` to force a pack — a gate failure means the pack or the repo is wrong, not the gate.
 - **Worktree ≠ sumber**: worktree zip bisa bawa artefak sandbox (status `D`, symlink hilang). Ambil hanya objek git.
 - **Tabrakan file ignored**: patch pembuat file ter-track baru gagal bila file itu ada di worktree sebagai ignored (`already exists in working directory`). Backup → singkirkan → apply → bandingkan → pertahankan yang benar.
 - **`| head && echo OK` menipu**: `&&` menguji exit `head`. Tangkap exit eksplisit (`; echo exit=$?`).

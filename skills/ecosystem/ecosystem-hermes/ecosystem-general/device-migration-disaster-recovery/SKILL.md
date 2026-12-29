@@ -39,9 +39,19 @@ artifacts are rebuilt from source; copying them slows every run and hides what a
 7. **State residual risk instead of implying safety.** Clones taken before a history rewrite, host-side
 blobs awaiting GC, and a private repo that syncs off the same laptop all keep exposure alive.
 8. **Check the destination's limits before promising coverage.** Git hosts cap single files (GitHub:
-100 MB hard, 50 MB warning) and degrade on multi-GB repos, so a large binary state DB cannot be pushed
-as-is — plan to compress and split it, or export only the tables that matter. Discover this while
-planning, not on the first push.
+   100 MB hard, 50 MB warning) and degrade on multi-GB repos, so a large binary state DB cannot be pushed
+   as-is — plan to compress and split it, or export only the tables that matter. Discover this while
+   planning, not on the first push.
+9. **A laptop or mobile device is a mitigation target, not a 24/7 production target.** A temporary
+   cutover there is valid for testing mitigations, reboots, tunnels, and failure paths; keep an
+   always-on target (VPS or equivalent) alive for final production. A soak on a laptop is mitigation
+   evidence only — do not use it to approve deleting or retiring the production target or to claim
+   24/7 readiness.
+10. **A backup is not a restore point until it is decrypt-verified and drilled.** The encrypted archive
+   must decrypt, list, and contain the key paths/config hashes; a database dump must be imported into a
+   throwaway database and row-counted. Label `ARCHIVED` (files safe, not restored), `RESTORED` (files
+   in place), or `STARTED` (health 200). Do not call a backup final, and do not authorize destructive
+   cleanup, until the drill has passed.
 
 ## Procedure
 
@@ -65,7 +75,26 @@ proves it: `references/hermes-home-backup.md`. Restoring onto a different OS or 
 `references/cross-os-restore.md`. Staging the archive at an offsite destination and fetching it back:
 `references/offsite-artifact-staging.md`. Structuring the deliverable itself — a private restore repo with a build
 side and a restore side, release-hosted blobs, and a repeatable drill harness:
-`references/restore-repo-layout.md`.
+`references/restore-repo-layout.md`. Public tunnel/DNS cutover: `references/cloudflare-tunnel-cutover.md`.
+Remote selective bundle over SSH with tar/zstd/GPG, plus a throwaway-database restore drill:
+`references/remote-bundle-restore-drill.md`.
+
+### 0a. Verify the handoff's key/secret is present before the first decrypt
+
+A handoff runbook can assert a key is in the target keychain and be wrong — the decrypt then fails at step 0 and looks like a packaging problem. Check before extracting:
+```bash
+gpg --list-secret-keys --keyid-format long | grep -i <KEYID>   # must print the key
+```
+If it prints nothing, stop and obtain the key/secret from its documented source (owner, VPS, vault). Do not substitute another key, do not guess a passphrase, and do not proceed "without the archive" — an unverified migration is not a restore.
+
+A passphrase-protected key needs a batch-safe procedure — interactive prompts abort non-interactive restores:
+```bash
+gpg --batch --yes --pinentry-mode loopback --passphrase-file ~/.gnupg/vault-passphrase --import key.asc
+printf '%s:6:\n' "$(gpg --with-colons --list-secret-keys | awk -F: '/^fpr/{print $10; exit}')" > /tmp/ownertrust.txt
+gpg --batch --import-ownertrust /tmp/ownertrust.txt          # trust ultimate; --edit-key is interactive
+gpg --batch --pinentry-mode loopback --passphrase-file ... -d pack.gpg | tar -xz -C dest   # under pipefail
+```
+`--edit-key` needs a TTY and `--command-filename` is unavailable in GnuPG 2.5; ownertrust is the batch path. On 2.5 with keyboxd, `--list-secret-keys` can print nothing while the key is present — treat the verbose import line ("secret key imported"/"not changed") as the presence signal, read the fingerprint from `--with-colons`, and prove it with a successful decrypt/export before calling the key usable. Keep the passphrase in a 600 file and pass the path; never type it into a command or chat.
 
 ### 1. Measure the real exposure — never assume a layer exists
 ```bash
@@ -140,6 +169,8 @@ converges. When the owner says a revision is still not finished, the next round 
 the current plan are still unverified and testing those.
 
 ### 6. Implement, then drill
+Before restoring any database, decide source-vs-target: compare row counts/schema and freshness, back up the target, and merge only missing rows by a natural key; replace wholesale only when the source is proven richer or newer. A complete archive is not a running service — label the step ARCHIVED/CONSOLIDATED, RESTORED, or STARTED, and health-probe before claiming the latter. Public DNS/tunnel cutover is a separate change with its own rollback; see `references/cloudflare-tunnel-cutover.md`.
+
 A restore that has never been performed is an assumption, not a backup. Drill at minimum: clone the
 config/portable repo into a clean directory, restore the encrypted credential file, restore one state DB,
 and open one project. Record what failed — that record is the only evidence the plan works.
@@ -153,6 +184,37 @@ Compare restored identity and config files by **hash against the live source**, 
 drift check on the restored copy. A drill that reports a count has not verified intent — the count and the file can
 both be wrong while looking green.
 
+### 7. Reconcile restore evidence instead of demanding an identical dump
+
+A restored dump can legitimately differ from an older one because the source is newer. The pass criterion is reconciliation, not equality.
+
+1. Record the source/target table count from `information_schema.tables WHERE table_type='BASE TABLE'`.
+2. For every table, record `COUNT(*)` on both sides.
+3. For each non-zero delta, prove it is explained by newer rows: count rows in the restored side with `created_at > (SELECT MAX(created_at) FROM <old_db>.<table>)`. If the counts do not match, stop — do not call the drill passed.
+4. Keep the final encrypted archive and its SHA-256. Drop every throwaway database, stop the temporary server, and remove temporary dump/data files before reporting.
+5. Label the result `DRILL PASSED WITH EXPLANATION` or `DRILL FAILED`, not `IDENTICAL` unless every delta is zero. A backup is final only after the drill, and destructive cleanup still needs separate approval.
+
+Use `mysql` with a temporary socket/datadir on the machine in front of you. Do not open a live production database for this; use a copy or an isolated import. Keep the passphrase in a 600 file and pass the path — never print it.
+
+### 8. Clean up only after inventorying what the directory contains
+
+A recursive delete is not cleanup until the scope is known. Before `rm -rf`:
+
+- `du -sh` the parent and each candidate path; record before/after and free space.
+- Separate irreplaceable originals from rebuildable/expendable artifacts: extracted copies, partial download parts, installers, temporary MySQL data, test dumps, logs.
+- Delete only named temporary targets, not a whole parent directory by default. Keep an original archive if it may be the only copy.
+- After deletion, verify the kept archive (`gzip -t` / `tar -tf` / SHA as appropriate), recheck public health for affected services, and confirm free space actually increased.
+- Write the before/after and the exact deleted paths into the report; do not claim a clean directory when a known file was intentionally deferred.
+
+### 9. Name the final 24/7 target before calling the migration complete
+
+A laptop or mobile host can pass health checks and even a 24h soak, but that is
+mitigation evidence, not a production soak. Before declaring the service ready for
+24/7, identify the always-on target (VPS or equivalent), verify the service there,
+and keep the temporary host clearly labeled as a test path. A migration is complete
+when the final target runs the service with its own data plane, monitoring, backup,
+and rollback — not when the old or temporary host looks healthy.
+
 ## Pitfalls
 
 - **Time Machine can be silently absent.** `tmutil destinationinfo` answers it in one line; check before
@@ -165,9 +227,24 @@ copy invites assuming coverage.
 - **A public config repo removes plaintext as an option.** Use an encrypted blob or a private target,
 and keep the pre-commit credential gate enabled on every repo touched.
 - **The backup itself is a copy of the secret.** A mirror/tar made during a rewrite, or a plaintext
-snapshot repo, is now a second place the credential lives — delete it once verified and say that you did.
+  snapshot repo, is now a second place the credential lives — delete it once verified and say that you did.
+- **A foreign host's config is not a superset.** Diff before merging: a source config can carry a different
+  model/provider baseline and overwrite the target's working settings when copied wholesale. Merge
+  additively (plugins, profiles, skills) and keep the working config; replace wholesale only when the diff
+  is a known, intended delta — and back up the target config first.
 - **Blocked/destructive steps are not retried by another route.** If restoring or a forced operation
 needs approval, sequence it, ask, and continue with the non-destructive parts meanwhile.
+- **A source database is not automatically the one to restore.** The source can be older or smaller than a working local DB; a row-count difference is the only warning. Compare counts/schema first, back up the target, and merge missing rows by a natural key instead of replacing the whole file.
+- **A complete archive is not a restored service.** Label it ARCHIVED/CONSOLIDATED (data safe, app not installed), RESTORED (files in place), or STARTED (health 200); a verified backup does not prove the app runs.
+- **A laptop soak is not a production soak.** A 24h healthy run on a laptop proves only that that laptop, network, launchd, and the tested path stayed healthy for the window. It does not prove VPS 24/7, power/network resilience, or that the final data plane is migrated. Do not gate VPS shutdown, wave-2 deletion, or cleanup on it; require the soak on the final always-on target or record it explicitly as mitigation evidence.
+- **A local database is not the final data plane.** If the service is meant to return to a VPS, a healthy local DB on the laptop proves the import and the app, not that the VPS target has the same schema, rows, storage links, or freshness. Export/import, compare counts and key rows, verify remote storage separately, and decide explicitly whether test uploads are included or cleaned before migration.
+- **Metadata is not the data plane.** A complete DB dump can coexist with a remote object store or remote drive; the app may store file bytes elsewhere. Verify the data plane separately (provider, counts/checksums/permissions), and treat an archive of the repo/backup as not user upload content.
+- **A public hostname is a fourth fact, not a data file.** `ARCHIVED/CONSOLIDATED` means data safe but the app is not serving; `RESTORED` means files in place; `STARTED` means local health 200; public serving requires DNS/cutover and is verified per hostname. A 200 on the old origin, a clean `rsync`, or a valid archive does not prove the new path is live. Cut one hostname at a time, keep the old tunnel/origin alive, and record the rollback before changing production DNS.
+- **Large transfers fail at the transfer layer, not the checksum layer.** scp has no resume; a timeout leaves a truncated file that later looks like a checksum mismatch. For an SSH `cat` stream, resume each part with `tail -c +$((offset+1)) remote_part >> local_part`, using remote `wc -c` (GNU) rather than BSD `stat -f%z`, and verify each part's size before concatenating. `rsync --append --partial` is an alternative only if it proves the exact byte range; then verify sha256 and archive integrity — a 'sent/received' message is not a verified receipt.
+- **Preflight free space before a tar/zstd stream.** A stream can start filling a disk and then die at ENOSPC, leaving a partial extraction and an ambiguous exit code. Measure source payload with the same excludes plus `df -h` on the destination before starting; if free space is below payload plus a margin, change scope or destination first. A tar that exits nonzero is `PARTIAL`, never `ARCHIVED`.
+- **Permission-denied files need a read path with rights, not `--ignore-failed-read`.** If tar exits 2 with `Cannot open: Permission denied` for files owned by another user, rerun the same stream with a user/account that can read them (e.g. `sudo` on the source) or use a privileged rsync. Silently skipping those files drops data; then verify with `rsync -an --itemize` and require zero changed files for the intended scope. Keep database backups separate and check `PRAGMA integrity_check`/sha256.
+- **Do not call a failed stream complete because the extraction directory exists.** Compare source and target by `rsync` dry-run/itemize with the same excludes and require zero changed files; also check DB backups and directory/file counts. A partial target with the right size can still miss files.
+- **Credential restore is a merge, not a dump.** Decrypt into a 700 temp, verify the manifest hash before use, append only missing keys to an existing .env with a timestamped backup, never print values, never import private keys from a staging bundle without owner confirmation, and delete the plaintext temp after the drill.
 - **The scary-looking number is not the scope.** An ecosystem can hold six figures of ignored files and
 still have only a few dozen that cannot be rebuilt. Sweep, filter, report survivors — a raw ignored count
 either alarms the user or gets dismissed as noise.
@@ -261,6 +338,17 @@ the one thing worth keeping. Decide file by file inside each ignored tree.
   MISSING for a file that was present, and only the drill exposed it (present *and* absent were both reported
   wrongly at different times). Capture the listing to a file, or use `grep -c` and test the count, before letting
   the result drive a verdict.
+
+## Reporting labels
+
+Use one explicit label per claim, not a blended “all good”:
+
+- `SNAPSHOT` — point-in-time checks only (services, ports, public HTTP, launchd, disk). Can be green; does not imply a 24h window.
+- `SOAK 24H` — an actual observation window with a stated start, reset rule, and health criterion. If it was canceled or shortened, say `CANCELED`/`SHORTENED` and list residual risk.
+- `DRILL PASSED WITH EXPLANATION` — restore drill passed with every row-count delta reconciled to newer rows. `DRILL FAILED` if any delta is unexplained.
+- `ARCHIVED` / `RESTORED` / `STARTED` — archive safe; files in place; service health 200. None of these alone proves public serving or final production readiness.
+
+A snapshot plus a canceled soak is a valid decision only when the residual risk is stated and accepted. Do not rewrite the snapshot into a soak pass.
 
 ## Verification
 

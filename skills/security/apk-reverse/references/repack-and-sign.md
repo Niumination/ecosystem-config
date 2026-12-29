@@ -55,7 +55,11 @@ Verify by reading the archive, not by trusting the writer: for each entry Androi
 cares about, parse its local header, compute `header_offset + 30 + namelen +
 extralen`, and check `compress_type == 0` and `offset % 4 == 0`.
 `repack.py` prints exactly this ("alignment gate") and `check_alignment()`
-returns the complaint list programmatically.
+returns the complaint list programmatically. Never hand-roll a ZIP writer to fix
+alignment — use the real `zipalign` binary or `repack.py`; a hand-written
+local-header/central-directory packer fails silently (struct-level slips produce
+archives no signer can even open) and burns the round a one-line
+`zipalign -p -f 4` finishes.
 
 **Do not plan on repairing alignment with `zipalign` after the fact when you can
 produce a correct archive directly.** A post-hoc pass rewrites the file; on a
@@ -205,6 +209,10 @@ Always pass the explicit range (Route B above) and read the scheme list from tha
 | Test-only flag needed | add `-t` |
 
 Useful detail: keeping the same keystore across builds lets you iterate with `-r` and **preserve a logged-in session**, which matters a lot when the feature you are testing needs auth.
+
+### Cloned/parallel package installs
+
+When the package is renamed for side-by-side installation, also rename every custom `<permission android:name>` and every provider `android:authorities` value. Android treats permission names and provider authorities as system-wide unique identifiers; keeping the original strings under a different signing certificate produces duplicate-permission or provider-install conflicts against the installed original.
 
 ### Vendor install interception (OEM shells)
 

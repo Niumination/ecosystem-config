@@ -45,6 +45,11 @@ source: autoskills registry — addyosmani/web-quality-skills
 ```
 `source:` baris baru = traceability asal skill (pola skills-lock.json).
 
+**Skill kurasi/routing** (lookup table, "pilih library yang tepat") sebaiknya tidak auto-load di setiap
+giliran. Tambahkan `disable-model-invocation: true` di frontmatter — kunci ini didukung Hermes dan
+membuat skill hanya aktif bila dipanggil eksplisit. Tanpa itu, deskripsi yang mirip dengan topik
+percakapan akan memicunya terus-menerus.
+
 ## 4. Update INDEX.md
 
 - Tambah baris ke tabel domain yang sesuai (kolom: Skill | Status | Source | Ukuran | Deskripsi):
@@ -63,14 +68,6 @@ bash skills/sync-to-agents.sh              # 3 target harus "verifikasi hash LUL
 Catatan: `--structure domain` wajib digunakan untuk verifikasi target Hermes/USB via skill-manifest.py.
 
 ## 6. Commit + push
-
-```bash
-git add -A && git commit -m "feat(skills): adopsi <skill> (lisensi, sumber)"
-git push
-```
-Commit message sertakan: lisensi, sumber asli, nilai untuk ekosistem, hasil verifikasi.
-
-## 7. Commit + push
 
 ```bash
 git add -A && git commit -m "feat(skills): adopsi <skill> (lisensi, sumber)"

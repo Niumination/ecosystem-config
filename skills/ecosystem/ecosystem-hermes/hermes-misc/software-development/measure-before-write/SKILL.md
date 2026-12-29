@@ -19,6 +19,9 @@ the reason rather than rounding it to something plausible.
 
 **Duration and timing.** Run it.
 
+**Backup/restore figures are different populations.**
+`tar -tzf <archive> | wc -l` counts archive entries, not restored files; an extracted-tree count counts extracted files, not records; `information_schema` counts tables, rows, and users; a frontend build reports modules and bytes from build output, not the served bundle. If a report needs a count after restore, name the population and the command that produced it. Never carry one count into another slot.
+
 **Sample rate, channels, bitrate.**
 `ffprobe -show_entries stream=sample_rate,channels -of default=noprint_wrappers=1 <file>`.
 
@@ -38,6 +41,11 @@ may mean verbosity in the next, and the parse failure is silent.
 
 **Version and provenance of a file.** `grep -m1 '^version:'` on the file
 itself, not the version a summary or report attributes to it.
+
+**Free disk space on macOS APFS.** Measure `/System/Volumes/Data` and any
+mounted `/Volumes/...` data volume, not `/` alone. `/` is the sealed system
+volume; its free-space figure can differ sharply from the writable data volume
+that actually receives work.
 
 **Whether a function is reachable.** Count call sites, not text matches.
 A grep for `name(` counts the `def name(...)` line too, so a match count of

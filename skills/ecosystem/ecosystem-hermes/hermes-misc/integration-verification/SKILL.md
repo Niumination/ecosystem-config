@@ -12,6 +12,22 @@ description: Verify whether external services, APIs, or toolkits are actually co
 ## Core Rule
 Verify live connectivity before declaring status. Do not rely on config entries, env vars, CLI presence, or past session success as proof of current integration.
 
+## "Is it already active here?" — verify adoption, not availability
+
+When asked whether a tool is already in use automatically, answer from dependency manifests and the diff — not from a report or skill note that describes it.
+
+```bash
+grep -rl '<pkg>' --include=package.json --include='*.lock' --include=pnpm-lock.yaml \
+  --include='*.ts' --include='*.tsx' --include='*.js' . | grep -v node_modules
+git show --stat --oneline <head>
+```
+
+Classify each layer separately and report the layer actually reached: **knowledge** (report/skill note) → **dependency** (manifest entry) → **wiring** (API calls registered with a runtime) → **adoption** (used in a real flow). An empty grep plus a commit touching only docs proves layer one and nothing more.
+
+Pitfall: a note inside a skill is knowledge, not capability. Check frontmatter for `disable-model-invocation: true` before promising automatic use — such a skill is not auto-loaded.
+
+For functional browser behavior against a local dev server, use the self-check probe in `references/headless-browser-probe.md`.
+
 ## Workflow
 
 1. **Identify integration surface**
@@ -33,6 +49,35 @@ Verify live connectivity before declaring status. Do not rely on config entries,
 4. **Report with evidence**
    - State + evidence fields + exact status or error.
    - Include next action when not ACTIVE.
+
+5. **Probe the entitlement, not only the endpoint**
+   A `200` with a real payload proves the credential authenticates; it says nothing about whether the
+   account can still do what you rely on it for. Quota, plan tier, rate limit, and feature gating are
+   separate axes from authentication, and the cheapest authenticated call exercises none of them.
+   Before reporting ACTIVE, name the entitlement the integration exists to provide and find the call
+   that consumes it — a working `/v1/models` beside an exhausted balance is a degraded integration,
+   not a healthy one.
+
+### When the question is a vendor panel's behaviour, read its shipped bundle
+
+A provider's own status endpoint reports **configuration**, not effective behaviour. Flags exposed
+by a panel's `/api/status` are set by the vendor's admin and can be vestigial, renamed, or gated by a
+second flag — a `True` can coexist with the feature being switched off elsewhere. The ground truth is
+the panel's own UI text.
+
+Fetch the SPA shell, resolve its JS bundles, and grep them for the setting key and the
+administrator-facing description strings:
+
+```bash
+curl -s https://<host>/ -o /tmp/panel.html
+grep -oE '<script[^>]*src="[^"]+"' /tmp/panel.html          # bundle paths
+curl -s "https://<host>/static/js/<bundle>.js" -o /tmp/bundle.js
+grep -ohE '"[^"]{0,80}<setting_key>[^"]{0,80}"' /tmp/bundle.js
+```
+
+The admin-toggle description is the sentence that settles it — a string stating what enabling the
+flag actually does ("the site no longer grants X directly; rewards are issued as codes") outweighs
+the flag's boolean. Bundles are large: work in scratch and delete them afterwards.
 
 ## Pitfalls
 - **A vendor listing your tool as "supported" is not evidence the integration exists in YOUR install.**
@@ -126,6 +171,16 @@ first, and here is the command that proves it" is.
 - **Auth expiry:** OAuth tokens often expire silently. Always check scopes/expiry when available.
 - **GitHub PAT scope mismatch:** A fine-grained PAT may work for `/user` but return 404 for `/orgs/<org>`. This does NOT mean token is invalid — it means the token lacks `repo` or `read:org` scope. Verify at the `/user` level first.
 - **`/orgs/<org>` 404 is not "token invalid"**: GitHub returns 404 for org endpoints when the PAT lacks org membership or read:org scope, even though the token is perfectly valid for user-level API calls. See `references/github-token-probe.md`.
+- **A status flag is a configuration value, not an observed behaviour.** Treat `/api/status`-style
+  payloads as a map of what the vendor's admin *set*, never as proof of what the product *does*. When
+  the flag's meaning is load-bearing, read it out of the shipped frontend bundle (see the procedure
+  above) rather than inferring it from the key name — key names describe the setting, not its effect.
+- **Authentication success is not account health.** A valid key returning `200` and a real completion
+  is the floor, not the verdict. Probe the entitlement the account is depended on (quota, tier,
+  gating) before telling the owner the integration is fine; a provider can be fully reachable and
+  simultaneously unable to serve the one thing it was kept for.
+- **Probe peer reachability credential-free before scripting any token.** For A2A-style peers, a status-code-only `curl -s -o /dev/null -w '%{http_code}' --max-time 10 http://<peer>/.well-known/agent.json` separates the layers: `200` = listener up and discovery open, `401` = up but auth-gated, `000` = unreachable. Report reachable, discovery-open, and authenticated-task-path as separate verdicts. Extracting a bearer token from config into a probe script both trips gateway guards and writes the secret into logs — use the runtime's own peer tooling (an `a2a_list`-style listing/metrics call, persisted-conversation counts) to evidence the auth path instead of handling the token yourself.
+- **Read only the endpoint line from peer config, never the auth block.** `grep -n 'url:' <config>` around the peer entry; dumping the surrounding block puts bearer tokens into tool output and session context where they do not belong and cannot be recalled.
 
 ## References
 - `references/composio-sdk-patterns.md` — verified Composio Python SDK patterns from session.

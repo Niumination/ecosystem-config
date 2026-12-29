@@ -106,6 +106,16 @@ A report that contradicts a machine is a finding, not something to reconcile qui
 external author already flagged a claim as unverified, carrying that label forward is correct
 behaviour, not weakness.
 
+### 6a. Multi-host audits
+When a claim belongs to a host you cannot reach, mark it `Unverifiable here` and emit a
+read-only probe command for the owner to relay to that host. Do not fill the gap with a
+guessed value, and do not run a remote command you were not asked to run. In the command
+block, reference credentials through an env var or file path; never put a literal token in
+the report or the command.
+
+Commit the report path only. If the local branch is ahead with commits from sibling threads,
+report the hold instead of pushing them under a study-only request.
+
 ### 7. Gate before applying
 
 Proposals stay proposals. Any remediation drawn from the report — key rotation, allowlist changes,

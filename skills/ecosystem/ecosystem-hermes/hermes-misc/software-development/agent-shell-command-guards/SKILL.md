@@ -114,6 +114,12 @@ python3 -c "import shutil; shutil.rmtree('archive/old-dir')"
 python3 -c "import os,shutil; [shutil.rmtree(os.path.join(r,d)) for r,ds,_ in os.walk('.') for d in ds if d=='__pycache__']"
 ```
 
+## 9. Long SSH/remote commands hit the tool timeout before they finish
+
+A single remote command that runs longer than the tool limit is blocked before it reports success; that is not proof the remote change happened, and retrying the same outcome can look like consent. Use short, bounded commands with `-o ConnectTimeout=...`, scope work per unit/file, or run the change on the target when possible.
+
+**Rule:** if an SSH command is blocked/timed out, stop, report the remote state, and wait for an explicit route or approval. Do not loop, rewrap, or switch to the same destructive action through another wrapper.
+
 ## Reporting
 
 State the result with the command that produced it and its exit status. If a step could not

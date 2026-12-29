@@ -206,6 +206,16 @@ gh repo list --limit 20
 gh search repos "machine learning" --language python --sort stars
 ```
 
+### Inventory and candidate filtering
+
+When auditing an owner's repositories, capture the full inventory once and filter locally:
+
+```bash
+gh repo list OWNER --limit 500 --json name,isPrivate,isFork,isArchived,archivedAt,createdAt,updatedAt,pushedAt,diskUsage,description,url,homepageUrl,primaryLanguage,stargazerCount,forkCount,isEmpty,isTemplate,isUserConfigurationRepository > repos.json
+```
+
+Use `isFork` to exclude forks, `isPrivate` for visibility, `diskUsage` for size, and `pushedAt` for dormancy. `visibility`, `size`, and `isDisabled` are not valid `gh repo list --json` fields; run `gh repo list --json` with no field list to see the valid set before composing a query. An unknown field name aborts the WHOLE command (exit 1, empty stdout, error only on stderr) — e.g. the archive field is `archivedAt` (null = not archived), not `archived`. Read `open_issues_count` with `gh api repos/OWNER/REPO --jq '.open_issues_count'` only for shortlisted repos; that field counts pull requests too, so inspect PRs separately before claiming there are none.
+
 **With curl:**
 
 ```bash
@@ -272,6 +282,18 @@ gh repo edit --default-branch main
 gh repo edit --add-topic "machine-learning,python"
 gh repo edit --enable-auto-merge
 ```
+
+### About/homepage URL
+
+`--homepage` controls the public Website link in About, not repository content. Prefer the canonical audience-facing web URL (project site or dashboard), not `https://github.com/OWNER/REPO#readme`.
+
+```bash
+gh repo edit OWNER/REPO --homepage "https://example.org/"
+gh repo view OWNER/REPO --json homepageUrl --jq '.homepageUrl'
+curl -sSI "https://example.org/" | head -n 1
+```
+
+If the URL is a GitHub Pages site, separately verify build/source/content; a 200 does not prove the intended commit is live.
 
 **With curl:**
 

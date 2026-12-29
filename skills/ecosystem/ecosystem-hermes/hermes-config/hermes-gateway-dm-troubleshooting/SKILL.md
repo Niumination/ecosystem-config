@@ -172,5 +172,46 @@ After the UPDATE the gateway's drain loop resumes on next inbound message — th
 
 **Pitfall — a cron turn hard-coded to a dead model causes the next drain to fail even after FIFO is unblocked.** After resolving `unknown_execution`, watch gateway.log for `RuntimeError: HTTP 404: Model '...' not found` — this means a job or cron references a model that no longer exists in the router catalog. Fix: update the cron job's model to an active one (verify with `curl -s -X POST http://localhost:20128/v1/chat/completions -H "Authorization: Bearer $NINE_ROUTER_API_KEY" -d '{"model":"<model>","messages":[...],"max_tokens":5}'`).
 
+## Telegram Desktop: "Pesan tidak didukung" (sendRichMessage / Bot API 10.1)
+
+**Symptom:** User sees "Pesan ini tidak didukung oleh versi Telegram Desktop Anda" on a message Hermes sent. The message never rendered — Telegram Desktop showed an unsupported-message placeholder instead.
+
+**Root cause:** Hermes uses `sendRichMessage` (Bot API 10.1) when `platforms.telegram.extra.rich_messages: true`. Telegram Desktop versions before ~5.x cannot render this message type and show the placeholder. This is a client-version mismatch, not a Hermes bug — the message was delivered successfully from the bot's perspective.
+
+**Confirm it is this cause:**
+```bash
+grep -n "rich_messages" ~/.hermes/config.yaml
+# Expect: rich_messages: true
+grep -n "sendRichMessage" /Users/zaryu/src/hermes-agent/plugins/platforms/telegram/adapter.py | head -5
+# Confirm the feature is present in the installed version
+```
+
+**Fix — two options (pick one):**
+
+Option A — Update Telegram Desktop (recommended). Settings → Advanced → Check for Updates, or download from `desktop.telegram.org`. After update, `sendRichMessage` renders natively.
+
+Option B — Disable rich messages (no restart of Telegram needed; gateway restart required):
+```bash
+hermes config set platforms.telegram.extra.rich_messages false
+# Then restart gateway (not while gateway is under active load)
+```
+Trade-off: Option B falls back to MarkdownV2 for all messages; native tables and math annotations are lost.
+
+**Pitfall — this is NOT caused by a Hermes upgrade or model switch.** `rich_messages: true` is a standing config value. The trigger is usually that the Bot API server started serving a richer wire format that an older Telegram Desktop cannot decode, or the user switched to a device/client that predates Bot API 10.1 support.
+
+**Pitfall — do not set `rich_messages: false` without checking `allow_cjk_rich_messages`.** Both flags live under `platforms.telegram.extra`; disabling rich globally also disables CJK-safe path, which is harmless but worth knowing.
+
+## Bulk Stop All Active Cron Jobs
+
+**Symptom:** Owner asks to stop/disable all active Hermes cron jobs ("matikan semua cronjob yang aktif saat ini").
+
+**Procedure:**
+1. `hermes cron status` — read `N active job(s)` and next scheduled run.
+2. `hermes cron list` — collect every `[active]` job ID.
+3. `hermes cron pause <job_id>` — repeat per active ID (no bulk-pause action exists).
+4. Re-run `hermes cron status` — confirm `No active jobs`.
+
+**Pitfall:** No bulk-pause command — must iterate per active job ID; one missed ID leaves a live job behind.
+
 ## User Preference
 Afrizal Munthe expects DM responses within minutes. Delays indicate upstream provider issues or hook/MCP failures.

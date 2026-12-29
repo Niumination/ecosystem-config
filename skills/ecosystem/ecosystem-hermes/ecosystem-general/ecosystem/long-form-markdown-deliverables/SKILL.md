@@ -28,7 +28,7 @@ It correlates with length and with dense technical prose, and it can hit a `writ
 
 ## Procedure
 
-1. **Write the file with `write_file`, never a heredoc.** A multi-line `git commit -F - <<'EOF'` came back as one enormous message containing CJK prose and a stray tool-call fragment; the commit landed with that message. `write_file` lets you re-read before it counts.
+1. **Write the file with `write_file`, never a heredoc.** A multi-line `git commit -F - <<'EOF'` came back as one enormous message containing CJK prose and a stray tool-call fragment; the commit landed with that message. `write_file` lets you re-read before it counts. This applies to appends too: an append-only incident log is still a full-file rewrite with `write_file` after reading the old content; do not use `cat >>` or shell heredocs.
 2. **Re-read the file** after any write longer than a few hundred characters. Check the paragraphs you did not intend to change, not just the first lines.
 3. **Run the scanner on every file you wrote:**
    ```bash
@@ -36,7 +36,7 @@ It correlates with length and with dense technical prose, and it can hit a `writ
    ```
    Exit 0 = clean. Exit 1 = findings with line numbers and context. Fix each one, then re-run.
 4. **Read the flagged context, do not assume.** A CJK hit is usually a whole spliced phrase that must be rewritten, not one character to delete.
-5. **Commit messages go through a file.** Write the message with `write_file`, re-read it, confirm zero foreign characters, then `git commit -F <file>`. Verify afterwards with `git log -1 --format='%B'`.
+5. **Commit messages: use a file for long or assembled prose; short plain imperative `-m` is acceptable.** Write long/fragment-assembled messages with `write_file`, re-read them, confirm zero foreign characters, then `git commit -F <file>`. Verify afterwards with `git log -1 --format='%B'`. A single-line imperative with no pasted prose may use `-m`.
 6. **When a commit message or file is already corrupted,** amend rather than adding a second commit. Confirm the *files* are clean separately (`git show --stat`, then scan each path) before assuming the damage was only in the message.
 
 ## Latin-script splices are not regex-detectable

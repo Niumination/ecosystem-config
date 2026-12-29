@@ -44,6 +44,7 @@
 - No external API key needed — uses local key from `~/.hermes/.env`
 - Free models available: `nous/meituan/longcat-2.5-preview:free`, `nous/stepfun/step-5-preview:free`, `nous/upstage/solar-mini4:free`
 - `combo-delegasi` is a Hermes concept, NOT a 9router model ID — use actual model IDs from `/v1/models`
+- OpenCode Zen free stealth models are published under the `oc/` prefix (`oc/big-pickle`, `oc/space-bunny-free`, `oc/beam-free`, `oc/mimo-v2.6-flash-free`, `oc/longcat-2.5-preview-free`). They accept a caller-supplied system message, which is why they are the usual target for custom instruction files. A dead one answers HTTP 410 `ModelDeprecated` — that is a retired model, not a config fault; drop it from the catalog instead of debugging auth.
 - Config file: `~/.config/opencode/opencode.json`
 - If `opencode.jsonc` exists, it overrides `opencode.json` — disable it with `mv opencode.jsonc opencode.jsonc.disabled`
 

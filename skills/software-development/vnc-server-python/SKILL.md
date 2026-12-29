@@ -101,14 +101,25 @@ rfb_to_android = {
 
 ## ADB Integration
 
-**Screen capture (PNG → raw RGB):**
+**Screen capture (PNG → raw BGRX, urutan byte yang dijanjikan ServerInit):**
 ```python
 result = subprocess.run(
     [adb_path, "-s", serial, "shell", "screencap", "-p"],
     capture_output=True, timeout=5
 )
-# PIL: Image.open(io.BytesIO(result.stdout)).convert('RGBA').tobytes()
+img = Image.open(io.BytesIO(result.stdout))
+if img.mode != 'RGB':
+    img = img.convert('RGB')           # WAJIB di-assign
+width, height = img.size
+frame = img.tobytes('raw', 'BGRX')     # len harus == width * height * 4
 ```
+
+`screencap -p` menghasilkan PNG. Dua kesalahan yang tampak benar tapi mematikan pipeline:
+
+1. **PIL tidak punya packer RGBA→BGRX.** `tobytes('raw','BGRX')` pada gambar RGBA melempar `No packer found from RGBA to BGRX`. Konversi ke RGB dulu.
+2. **`img.convert('RGB')` sebagai statement berdiri sendiri membuang hasilnya.** PIL tidak mengubah objek in place, jadi `img` tetap RGBA. Harus `img = img.convert('RGB')`.
+
+Keduanya biasanya tertutup `try/except` yang jatuh ke `return result.stdout` — sehingga **klien menerima PNG mentah, bukan framebuffer**, dan sesi terlihat "tersambung tapi rusak" alih-alih error. Jangan pernah fallback ke bytes mentah tangkapan; biarkan gagal keras, dan assert `len(frame) == width*height*4` sebelum mengirim.
 
 **Input forwarding:**
 ```python
@@ -282,6 +293,16 @@ result = subprocess.run(['adb', 'devices'], capture_output=True, text=True)
 print(result.stdout)  # cek device terhubung
 "
 ```
+
+### Bukti bahwa pikselnya benar (handshake OK tidak membuktikan apa pun)
+
+Handshake sukses hanya membuktikan protokol jalan. Bug format piksel lolos dari semua cek handshake, jadi ukur dua hal:
+
+**1. Ukuran frame = `width * height * 4`.** Angka yang tidak bulat/lebih kecil berarti konversi gagal — bukan "device lambat". Catat sebelum/sesudah fix; ini bukti paling murah.
+
+**2. Tarik satu frame lewat RFB dan lihat isinya.** Klien minimal, ~40 baris: connect → baca 12B versi → kirim `RFB 003.008\n` → baca `num_types` + types → pilih type 1 (None) → baca 4B security result → kirim shared flag `\x01` → baca ServerInit (`!HH` w/h, 16B pixel format, `!I` name_len, name) → kirim FramebufferUpdateRequest `struct.pack('!BBHHHH', 3, 0, 0, 0, w, h)` → baca header `!BBH` → per rect baca `!HHHHi` (x,y,w,h,encoding) + `w*h*bpp/8` byte data → `Image.frombytes('RGBX', (w,h), data)` → paste ke kanvas → simpan PNG.
+
+Frame yang benar memperlihatkan UI device yang utuh. Frame yang warna tertukar (R↔B) berarti shift pixel format tidak cocok dengan urutan byte; frame yang separuh benar berarti stride salah.
 
 ---
 

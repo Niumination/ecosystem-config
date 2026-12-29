@@ -36,6 +36,23 @@ hypothesis is **creation context differs**, not "X has special treatment".
 | `local` | Save to `~/.hermes/cron/output/` only — **no message sent anywhere** |
 | `telegram:<chat_id>:<thread_id>,local` | Post to that specific thread AND save a local copy |
 
+## Creating a one-shot verification/reminder job
+
+Use this when the deliverable is a scheduled read-only check plus a report to a known peer or chat, not a recurring automation.
+
+1. **Create with an explicit schedule and one-shot repeat.** Use `cronjob_manage create` with `schedule` (cron expression), `timezone`, `deliver`, `workdir`, `enabled_toolsets`, and `repeat:1`. A bare cron expression can default to `repeat:forever`; verify `repeat:"once"` in the resulting job. For a one-shot date, use an absolute cron expression (`30 2 15 12 *`) and set the timezone; do not hand-compute a duration that crosses day or time boundaries.
+2. **Make the prompt self-contained.** A cron run has no current-chat context. Include the exact task, absolute paths, the gate or threshold, what to measure, what counts as pass/fail, the required output format, and the destination. Avoid `today` or `now` without an anchor; state the date or require the current timestamp. Use absolute paths, never `~` or a bare relative path.
+3. **Separate report from action.** Default to read-only verification. The prompt must state that the job must not delete or modify VPS, Mac disk, storage, or config, and that a schedule fire is not authorization. Require an explicit `READY`/`NOT READY` verdict with blockers and evidence. If a precondition (soak, backup gate, artifact SHA) is unmet, the job reports pending or not ready, not cleanup. This guard is what turns a scheduled report into an unauthorized cleanup.
+4. **Verify the job as scheduled.** Re-list with `cronjob_manage list` and confirm job id, schedule, next run, `repeat:"once"`, `enabled:true`, `state:"scheduled"`, and the delivery target. Do not rely on the create response alone. If possible, force a run and inspect `~/.hermes/cron/output/<id>/`; if the job is far in the future and cannot be forced safely, say the next fire is the proof.
+5. **Set the failure path deliberately.** Use `failure_deliver` when a failed run must reach someone; otherwise a failure may follow the normal delivery and be missed. For a report job, route both success and failure to the intended thread or use `local` plus a separate user alert.
+
+Pitfalls:
+
+- `repeat` can default to `forever` for cron-style schedules. A one-shot reminder left recurring becomes a periodic or yearly job; check and set `repeat:1`/once.
+- A prompt that says "prepare the final report" but also "cleanup" is a recipe for unauthorized action. Constrain to read-only and make the readiness gate the decision.
+- `deliver` controls the final response; it does not make the job self-contained. A bare "check it" prompt will guess or ask, and a cron job cannot ask. Put the procedure and acceptance criteria in the prompt.
+- A one-shot job in the future is not proven by creation. Confirm `next_run_at` and `repeat`; a forced run may fire early only if the job supports it, otherwise document that the schedule is the proof.
+
 Prefer the explicit form `telegram:<chat_id>:<thread_id>,local` over `origin` for any job
 whose destination is known. `local` alone is correct when the user wants the artefact and no
 chat noise. The trailing `,local` is what gives you both without losing the file.

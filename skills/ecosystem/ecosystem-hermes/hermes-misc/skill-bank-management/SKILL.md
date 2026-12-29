@@ -26,13 +26,13 @@ changes:
 - Perlu menghapus, memindahkan, atau mempromosikan skill antar "plane" (bank ↔ target ↔ HOME)
 - **Bila sesi lain mencoba memuat `skill-bank-integrity` / `-maintenance` / `-operations` / `-ops` / `-sync`: kelima skill itu sudah dihapus 18 Sep 2026 dan disatukan ke sini.**
 
-## Angka & peta otoritatif (diverifikasi 2026-09-18)
+## Peta otoritatif (angka selalu dari manifest)
 
 | Hal | Nilai |
 |---|---|
-| Bank pusat (single source of truth) | `~/Desktop/Niumination/skills/` — **144 skill**, 712 berkas (setelah konsolidasi) |
+| Bank pusat (single source of truth) | `~/Desktop/Niumination/skills/` — jumlah skill dan berkas **selalu baca dari `skills/manifest.json`**, bukan dari angka di tabel ini |
 | Target Hermes | `~/.hermes/skills/` — isinya **bank + skill bawaan Hermes** |
-| Skill bawaan Hermes (bukan milik kita) | **±54** — author `Hermes Agent`, `Nous Research`, `community`, kontributor pihak ketiga (contoh: `apple/*`, `autonomous-ai-agents/codex`, `creative/manim-video`) |
+| Skill bawaan Hermes (bukan milik kita) | selisih isi target terhadap manifest; kenali dari `author`/`source` di frontmatter (contoh: `Hermes Agent`, `Nous Research`, `community`) |
 | Sumber angka otoritatif | `skills/manifest.json` (dibuat tool), **bukan** hitungan glob manual |
 
 **Konsekuensi yang wajib dipahami:**
@@ -125,6 +125,23 @@ rm -rf ~/.hermes/skills/<domain>/<nama>
 
 Kalau skill yang dihapus punya berkas pendukung (`references/`, `scripts/`) — **pindahkan dulu** isinya yang masih berguna ke skill penerus sebelum `rm`.
 
+#### Nama sama di dua path (duplikat bank)
+
+`up-eco` melaporkan `Konflik: skill '<nama>' muncul di 2 path!`. Itu **duplikat bank nyata**, beda
+dari collision loader (`skill-loader-name-collision` — di situ kedua salinan hidup di bank dan
+target dengan path relatif sama). Urutan penyelesaian:
+
+1. **Bandingkan kedua salinan terhadap `HEAD`, bukan terhadap working tree.** Sesi lain sering
+   sudah menimpa satu salinan sehingga `diff` working-tree berkata identik, padahal `HEAD` tiap
+   salinan berbeda: `git show HEAD:<path>/SKILL.md | grep -c '<penanda unik>'` untuk keduanya.
+2. **Kanonical = path bank** `skills/<domain>/<nama>/` (hasil promosi), bukan salinan bersarang
+   `skills/ecosystem/ecosystem-hermes/...`.
+3. **Selamatkan `references/`/`scripts/`** yang hanya ada di salinan yang akan dihapus.
+4. **`git rm -r -f`** — `git rm` tanpa `-f` menolak bila salinan itu punya modifikasi lokal
+   (timpa = hilangkan perubahan thread lain tanpa jejak).
+5. Regenerate manifest → INDEX → sync → verify. Jumlah skill turun 1; pastikan counter INDEX
+   dan manifest ikut turun.
+
 ### Promosi skill dari HOME → bank (internal)
 Berbeda dari adopsi eksternal: sumbernya HOME aktif, bukan registry. Klasifikasikan dulu — jangan promosikan buta:
 
@@ -172,6 +189,19 @@ Prosedur rinci + contoh: `references/adopt-external-skill.md`.
 11. **File target lebih baru ≠ error.** Itu drift historis yang sah (rsync `-u` by design); bukan alasan force-overwrite otomatis.
 12. **Jangan klaim "tersinkron" tanpa `--verify-target` LULUS** — keberadaan berkas bukan bukti.
 13. **Pre-commit hook menolak skill pihak ketiga (false positive)** — `secret-scan-staged.py` menandai kode penangan kredensial milik target (mis. generator password keystore lokal) sebagai `generic_secret_assignment`; `stray-glyphs` menghitung komentar CJK/non-ASCII di dokumentasi skill sebagai "skrip asing". Kalau terbukti false positive, `git commit --no-verify` dengan alasan tercatat di pesan commit. Detail di `references/adopt-external-skill.md` bagian 8.
+14. **`up-eco` → "INDEX.md memuat N nama unik — mismatch" sering false positive.** Verifikasi dengan
+    `python3 scripts/gen-skill-index.py`: bila outputnya "tidak ada perubahan — N skill (idempoten)",
+    INDEX sudah benar dan **jangan** diedit. Generator INDEX adalah sumber kebenaran, bukan penghitung
+    nama unik up-eco (format tabel INDEX membuat penghitungan-naif meleset).
+15. **Promosi dua arah, bukan sekadar tambah.** `promote-skills.py` menyinkronkan target→bank dan juga
+    menyerap balik skill yang berubah di target, jadi paket dari host lain bisa menimpa skill bank yang
+    lebih baru. Jalankan `--dry-run` dulu; untuk setiap entri "update diserap", backing-up skill bank,
+    menjalankan promosi, lalu memulihkan versi bank (verifikasi hash) — atau terima penggantiannya
+    sengaja. Jangan promosi tanpa melihat daftar update-nya.
+16. **Glif asing bisa konten, bukan false positive.** `stray-glyphs` menolak teks CJK/Arab yang sah sebagai
+    contoh/katalog. Jangan `git commit --no-verify` sebagai penyelamatan: pindahkan skill tersebut ke luar
+    bank (quarantine), regenerasi manifest supaya bank dan commit konsisten, lalu putuskan — sanitasi
+    contohnya atau tetap di luar repo. Default aman: promosikan hanya subset yang bersih.
 
 ## Referensi
 

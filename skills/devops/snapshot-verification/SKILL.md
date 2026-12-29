@@ -97,6 +97,17 @@ After deploying snapshot to GitHub Pages:
 4. **Content integrity**: Check file size matches expected, key data markers present
 5. **HTML validation**: `grep -c "<script" <file>` and `grep -c "SNAP\|static mode"` for snapshot-specific markers
 
+### Deployment Truth: a 200 Is Not a New Build
+
+GitHub Pages can keep serving the last successful build while newer builds fail or are still building. Treat HTTP 200 as "a page is available", not "this commit is deployed".
+
+1. Read current Pages config: `gh api repos/{owner}/{repo}/pages --jq '{status,source,https_enforced}'`. `source` gives branch/path; a legacy `/docs` source means `index.html` there is the deploy root.
+2. Read build history: `gh api repos/{owner}/{repo}/pages/builds?per_page=20` returns an **array**; use jq `.[]`. Check latest `status` (`building`, `errored`, `built`) and `created_at`/`commit`. A `building` row is not success; an `errored` row is not the page currently served.
+3. Compare the live artifact to the source. For a static page, check `title`, baked version/date, a data marker, and preferably SHA-256 or byte size against a fresh fetch; `Last-Modified` is cache/build metadata, not proof of the intended commit.
+4. If build history is `errored`/`building` and the page still answers 200, report "stale/degraded build", not "deployed". Fix or re-run the build, then re-verify with a marker unique to the new content.
+5. Keep surfaces separate: GitHub Pages URL, custom domain/Cloudflare, and app dashboard are different targets. A custom domain returning `525` is an origin/SSL failure, not a Pages build result; a dashboard 200 does not prove the static page.
+6. Before changing a repo About/homepage URL, identify the canonical audience-facing web URL and confirm it returns 200. A repo self-link (`.../repo#readme`) is not automatically the web presence.
+
 ### Custom Domain Verification
 
 If a custom domain is configured (e.g., via Cloudflare CNAME):

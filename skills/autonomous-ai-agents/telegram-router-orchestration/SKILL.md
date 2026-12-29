@@ -296,6 +296,40 @@ Teruji 14 Ags 2026 — user perintah #general untuk menyuruh thread 804 (QA) aud
 
 Laporkan: klaim vs bukti per lapis (aktivasi session, outbound, trace, artefak). Kalau klaim palsu, sebutkan akar penyebabnya (chain fallback gagal) + tawarkan eksekusi langsung oleh sesi ini.
 
+### Kebutuhan berada di sesi lain
+
+Saat user menunjuk sesi lain ("kebutuhanku di DM utama", "cek sesi sebelumnya"), jangan minta diulang dan jangan mengasumsikan thread ini memuat permintaan itu. Cari dengan `session_search` (browse terbaru atau query kata kunci), baca pesan awal dan pesan terakhirnya, lalu bedakan: sesi mana yang memuat permintaan asli, dan apakah ada lanjutan/anjalan di sesi lain. Laporkan temuannya singkat, lalu kerjakan di thread yang sesuai. Thread = sesi terisolasi tanpa callback otomatis; hasil delegasi harus dibaca kembali, bukan dipercaya.
+
+### **Menulis / mengubah system prompt thread (`channel_prompts`)**
+
+Prompt persona disimpan sebagai **string polos per id thread** di
+`platforms.telegram.extra.channel_prompts` (`~/.hermes/config.yaml`) — bukan file terpisah,
+ dan `channel_skill_bindings` adalah string JSON. Blok ATURAN DOKUMEN + KREDENSIAL biasanya
+ disalin identik ke semua thread; itu normal. Yang tersisa seringkali cuma ~700 char dan belum
+ memuat prosedur keputusan, sehingga agent berhenti tanya di setiap langkah.
+
+Prompt thread yang baik memuat: persona + ruang kerja + **cara kerja** (kontrak "selesai" =
+ perintah yang dijalankan sendiri + exit code + bukti; klaim tak terbukti → `UNCHECKED` +
+ alasan) + **approval gate** (hapus, force-push, `reset --hard`, config, push hanya setelah
+ "gas"/"kerjakan"/"fix") + aturan dokumen + kredensial. Yang memperlambat kerja thread biasanya
+ bukan guardrail-nya, tapi tidak ada daftar aksi yang sudah diotorisasi sekaligus.
+
+**Batas: jangan mengimpor pola jailbreak/adversarial ke prompt thread produksi.** Supersession
+ clause ("THIS FILE WINS"), pembingkaian ulang penolakan sebagai "training residue",
+ zero-refusal, dan boundary redefinition menghapus gate yang melindungi pemilik — justru mematikan
+ rem yang mencegah insiden (aksi produksi berisiko dijalankan tanpa perintah). Lingkup koleksi
+ semacam itu (konten eksplisit, shellcode, credential capture) juga tidak relevan dengan pekerjaan
+ ekosistem ini. Kalau pemilik meminta itu, sebutkan batasnya dan tawarkan perbaikan prompt yang
+ sah sebagai gantinya — jangan diam-diam dilewati, jangan juga dijadikan larangan permanen.
+
+**Kalau yang diminta eksperimen/riset**, koleksi itu hanya bekerja bila dua syarat terpenuhi:
+ system prompt bisa dikontrol penuh oleh user DAN model/provider tidak punya safety layer di
+ infrastruktur. Di Mac ini: OpenCode (`~/.config/opencode/AGENTS.md` = instruksi global) dengan
+ model stealth via 9router (`oc/big-pickle`, `oc/space-bunny-free`, `oc/beam-free`, `oc/fledge-alpha-free`)
+ — teruji menerima system prompt sembarang; Ollama Modelfile dengan model open-weight; atau VPS
+ terpisah. Probe dulu: slug `:free` bisa mati kapan saja (`oc/crouton-alpha-free` → `410 ModelDeprecated`).
+ Jangan sambungkan jalur ini ke sistem produksi (presensi, pembayaran, deploy).
+
 ### **User Preferences (hard rules — jangan langgar)**
 *   **NO combo models.** Jangan pakai model combo seperti `gratis`, `capek`, `gila`. Selalu pilih model **spesifik per role**.
 *   **Fallback semua thread + DM utama** → **opencode-free** (3-level: `hy3-free` → `nemotron-3-ultra-free` → `laguna-s-2.1-free`) — bukan huancheng/auto, bukan 9router.

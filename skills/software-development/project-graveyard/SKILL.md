@@ -40,6 +40,27 @@ Everything runs locally. No API, no network, nothing leaves the machine.
 - Archiving repos on GitHub — this works on local clones and never-pushed work
 - Analyzing one specific repo's history in depth — just read the git log
 
+## Ecosystem thinning audit (delete locally, keep on GitHub)
+
+Different question, same census instinct: a multi-project tree is fat and the owner wants to know which local clones can go because GitHub already holds them. Read-only until the owner picks a tier — recommend, never delete unasked.
+
+Safe to remove locally only when ALL hold: working tree clean (`status --porcelain` empty), nothing unpushed (`rev-list --count @{u}..HEAD` = 0, or no upstream but the GitHub `pushedAt` is ≥ the last local commit date), a counterpart repo exists on GitHub, and the project is not live/active work. Tier by dormancy: last commit >90 days, or sitting under an inactive/archive/sandbox path, goes first; recently-touched-but-clean projects are a separate "technically safe, ask first" tier.
+
+Procedure:
+
+1. Census roots with `find <root> -maxdepth 3 -name .git`. Then re-check depth 4 inside gitignored archive folders — repos nested there are invisible to a shallow scan and are usually the biggest dormant corpses.
+2. Per root collect: `du -sk`, `git log -1 --format=%cs`, `git status --porcelain | wc -l`, `git rev-list --count @{u}..HEAD`, remote repo name.
+3. Bulk-fetch GitHub state once: `gh repo list OWNER --limit 300 --json name,archivedAt,pushedAt` and join locally on the remote basename. Archived = `archivedAt` non-null.
+4. Folders without `.git`: check the parent repo — `git ls-files <dir>` empty AND `git check-ignore` matched means sole copies that exist nowhere else. Never recommend deleting those; relocate instead. Tracked-and-clean plain folders are recoverable from the parent repo's history.
+5. Registered submodules are removed with `git rm <path>` in the parent (recorded deletion), not `rm -rf` — and the parent's `.gitmodules` may carry stale entries for folders already gone; flag them.
+
+Pitfalls:
+
+- Normalize `./` prefixes off paths before matching against an active-exclusions set — `./apps/x` silently misses a set containing `apps/x` and active projects land in the delete list.
+- Parse the remote repo name case-insensitively: SSH URLs often carry a lowercase org (`git@github.com:owner/Repo`), so a case-sensitive strip of the org prefix leaves the full URL and the GitHub join fails.
+- An external fork/clone (someone else's repo) with ahead>0 is a blocker, not a candidate — deleting it destroys your only copy of those commits.
+- Present sizes from fresh `du` output in the same run; never quote sizes from memory or an earlier scan.
+
 ## Run it
 
 ```bash

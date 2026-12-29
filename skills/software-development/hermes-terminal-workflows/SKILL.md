@@ -17,6 +17,8 @@ metadata:
 
 Background terminal processes do not inherit variables exported in earlier foreground calls — a watcher that authenticates fine interactively fails with 401 in background. Inline every export the command needs inside the background command string itself (`export GH_TOKEN=...; gh ...`); never rely on session-persisted env. When a background watcher reports auth errors, suspect the missing environment first, not the credential.
 
+For parallel one-worker-per-argument jobs, write the worker to a scratch script and call it with `xargs -P N -I{} /path/to/worker.sh {}`. A long inline `xargs ... sh -c '...'` fails with `xargs: command line cannot be assembled, too long` once quoting and environment expansion push the assembled command over the limit; a file-backed worker also avoids re-escaping nested quotes. Keep output in a log file and check it directly instead of polling the process repeatedly.
+
 ## Extracting Secrets From Files
 
 Extract secret-shaped values with python, never `grep -oE`: the shell layer may route grep through rg, which misparses patterns like `ghp_...` as an encoding flag and fails the whole command. Prefer `python3 -c "import re;print(re.findall(r'PATTERN', open('FILE').read())[0])"`. The `(eval):1: can't change option: zle` preamble on background shells is harmless noise — judge the command by its real output, not the header.
@@ -45,7 +47,28 @@ terminal(command="sleep 10 &")
 terminal(command="npm run build", background=true, notify_on_complete=true)
 ```
 
+A foreground call that runs past the tool's default timeout (~180s) is killed with exit 124 even though the command itself is fine — the output shows the job's progress, then `[Command timed out]`. Do NOT re-run the same foreground command hoping it finishes; either set `timeout` above the job's duration (foreground cap 600s) or use `background=true` with `notify_on_complete=true`. Re-issuing the identical call is the common failure mode — change the invocation, not the luck.
+
 The dedicated `background=true` parameter handles process tracking, completion notification, and timeouts correctly. Shell backgrounding bypasses Hermes process management entirely.
+
+## Driving an Interactive CLI (wizard) Headlessly
+
+A tool that prints "requires an interactive terminal" is telling you to change transport, not to hand the command to the user. Run it as a tracked background process with a pseudo-terminal and drive it through `process_manage`:
+
+```python
+terminal(command="python3 tool.py --collect-android OUT", background=True, pty=True, notify=True)
+# then repeat, reading before each answer:
+process_manage(action="log", session_id=...)     # what is on screen right now
+process_manage(action="write", data="\x1b[B")   # arrow down (\x1b[A up, \x1b[C right)
+process_manage(action="submit", data="\n")      # Enter
+process_manage(action="wait", session_id=..., timeout=60)
+```
+
+- `pty=True` requires `background=True`; a foreground PTY is refused with a message pointing at the tracked-background form.
+- **Read the log before every answer and answer only the prompt actually on screen.** Arrow-key menus redraw the whole list on each keypress, so the log grows fast and a batched guess lands on the wrong row.
+- **Consent prompts inside a third-party tool are the owner's to give.** The standing "gas" covers a scan the owner asked for, but show the prompt text you are answering.
+- **A piped command hides the real exit code.** `cmd | tail -40; echo $?` reports `tail`'s status, so a tool that exited nonzero prints `0`. Read the tool's own report field (e.g. `exit_code` in its JSON) or drop the pipe and capture `rc=$?` on the bare command.
+- **A foreground call whose `timeout` exceeds the cap is promoted to a tracked background process** (`promoted_from_foreground`) instead of being refused — do not re-run it; poll the returned session id.
 
 ## Heredoc Pitfalls
 
@@ -155,6 +178,10 @@ right, the ordering was wrong.
 5. **Offer decisions as numbered options (A/B/C) with a recommendation**, not as an open question. This
    user answers in one word ("gas", "kerjakan", a letter) and works fastest when the trade-off is
    already stated; do not make them read implementation detail to choose.
+
+## Tool Name Resolution
+
+The Hermes tool surface has no tool literally named `shell`. Command execution is exposed as the `terminal` tool (also addressable as `run_command`). Calling `shell ...` fails fast with "Tool 'shell' does not exist" and burns a full turn before anything runs. When a task needs a shell command, call `terminal` with `command`; add `workdir` for a different directory and `timeout` for long commands. For logic between calls (filter/reduce/batch), prefer `execute_code` over chained single-purpose tool calls.
 
 ## User Continuation Signals
 

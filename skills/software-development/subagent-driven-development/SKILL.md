@@ -123,6 +123,18 @@ Ledger entry: `Task <N>: complete (commits <base>..<head>, review clean)`
 - Hapus workspace (`rm -rf <workspace>`)
 - Panggil `finishing-a-development-branch`
 
+## Parallel Fan-Out (bukan sekuensial)
+
+Untuk pekerjaan yang terbagi natural (dokumen + situs + script sync), dispatch beberapa child **paralel dalam satu delegate_task** alih-alih rantai task-review sekuensial di atas. Pola yang terbukti:
+
+1. **Parent menulis kontrak bersama di spec SEBELUM dispatch** — skema file yang disentuh >1 child (mis. `data.json`: field, urut terbaru-dulu) ditulis eksplisit di prompt tiap child yang relevan. Child tidak bernegosiasi satu sama lain.
+2. **Satu penulis per file bersama.** Bila dua child sama-sama menghasilkan file yang sama (seed vs generator), urutkan mereka atau tunjuk satu penulis — dua penulis paralel = yang selesai terakhir menimpa tanpa jejak.
+3. **Child write-only, parent yang mengintegrasikan.** Child dilarang commit/push/deploy dan dilarang mengedit file di luar daftarnya. Parent menjalankan scan, commit, push, deploy — menghindari `index.lock` race dan commit setengah jadi.
+4. **Verifikasi output child dengan perintah sendiri** (file ada, JSON valid, scan exit 0) sebelum mengklaim selesai — self-report child bukan bukti.
+5. Bila child gagal di tengah, re-dispatch dengan spec yang sama; file tulisannya yang setengah jadi diperiksa sebelum ditimpa.
+
+Mode ini untuk build paralel yang batasnya jelas. Mode sekuensial + review di atas tetap untuk pekerjaan yang urutannya saling mengunci atau berisiko.
+
 ## Integrasi Ekosistem
 
 | Skill | Hubungan |

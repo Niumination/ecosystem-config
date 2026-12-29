@@ -57,6 +57,13 @@ Skip any step = lying, not verifying
 | Endpoint works | Typed field asserted (`json.n === 5`) | Substring found in page text |
 | Copy is complete | `diff -rq src dst` → zero output | "I copied it", file count |
 | Data matches source | Identity column diffed, not just row count | Equal totals |
+| Cleanup/restore complete | Per-item check (each target missing or present) + explicit list of owner-deferred items | Blanket "clean" when some items are intentionally deferred |
+| Restore complete | Archive integrity + extraction exit 0 + data import count + service health + per-hostname cutover | One archive extraction or one 200 |
+| Build/serve | Build exit 0 + served artifact identity (title/marker/hash) | Build exit 0 alone |
+| Service repair | listener on the real port + app-specific health/marker + launchd state/log for the new config | build exit 0, old PID, `launchctl list` showing a dead job |
+| App/install repair | bundle deep verify + launch/URL marker + version from the running binary | installer exit 0, app exists |
+| Repair batch | per-layer status (source/build/bundle/process/listener/health) and stopped/disabled jobs recorded | aggregate "all fixed" |
+| Handoff pack applied | Every pack item verified present/absent + commit + gate output | "Pack applied" without per-item check |
 
 **A status code identifies the response, not the surface.** A 200 can be a platform's own login
 wall, a generic "not found" page, or a cached stale build — each renders as a clean pass. Assert

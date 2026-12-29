@@ -76,6 +76,17 @@ Zip itu adalah SOP produksi video yang sudah terbukti jalan dan bisa dipakai ula
 
 **Gerbang kualitas video (jangan dilewati):** HTML polos tanpa timeline animasi dan desain matang menghasilkan MP4 yang tidak layak tayang. Template/komposisi wajib punya track animasi per scene (`data-start`/`data-duration` per clip) dan lakukan cek 3 frame kunci (`ffprobe` durasi + ekstrak frame) sebelum render penuh. Sampaikan gerbang ini sebagai syarat, bukan saran.
 
+### 3b. Paket aset kreatif (SVG/carousel)
+
+Paket aset bukan "naskah + render"; itu satu artefak dengan inventaris, metadata, dan batas karya. Evaluasi paket, bukan satu file:
+
+- **Inventaris dua arah.** Bandingkan manifest/katalog dengan filesystem per tipe dan per direktori. Cek "terdaftar tetapi hilang" dan "ada tetapi tidak terdaftar"; jumlah total yang cocok bisa menyembunyikan kesalahan distribusi (mis. manifest menyebut 21 SVG tetapi filesystem punya 22, dengan satu duplikat/dup).
+- **Metadata SVG.** Setiap SVG yang dipakai sebagai aset tampil harus punya tepat satu `<title>` dan satu `<desc>` non-placeholder; XML well-formed; `aria`/decorative di-markup eksplisit. Kurang/tumpuk metadata adalah temuan, bukan styling.
+- **Batas karya dan crop.** Ukur bounding box teks/gambar terhadap kanvas dan crop/publikasi. Footer atau CTA di luar safe area adalah defect publikasi; font/teks yang bergeser bisa memicu overflow pada elemen tetangga, jadi periksa banyak elemen, bukan hanya yang diperbaiki.
+- **Placeholder dan klaim komersial.** Pisahkan placeholder aktif yang disengaja dari token harga/offer/syarat/biaya/pembayaran/refund/support yang harus dihapus. Global grep tidak cukup: lakukan diff per aset dan per dokumen, dan pastikan token yang dihapus tidak muncul di aset (hanya mungkin di meta/dokumen keputusan).
+- **Pembacaan laporan.** "Tidak ada harga/offer" perlu bukti negatif yang sah: cari semua token komersial di ruang konten dan aset, bukan hanya di dokumen naskah. "Gratis" hanya jika benar dan didukung; label sponsor harus jelas dan terpisah dari materi agama/edukasi.
+- **Gerbang publikasi.** Kesiapan teknis bukan izin tayang. Keputusan pemilik yang terbuka, placeholder hidup, gate yang belum ditutup, dan klaim yang tidak didukung membuat paket tetap `NO-GO`, meski semua file lolos teknis. Laporkan gate dan keputusan terpisah; jangan biarkan remediasi teknis menutup keputusan pemilik.
+
 ### 4. Hilir — distribusi/publikasi
 Baca daftar toolkit ACTIVE dari output `up-eco.sh` (seksi Composio). Kanal sosial yang relevan: instagram, tiktok, facebook, buffer, ayrshare, postiz. Bila tidak ada satu pun kanal sosial yang ACTIVE → unggah masih manual; tulis itu sebagai blocker hilir utama dan **jangan** menjanjikan posting otomatis.
 Rencana yang sudah ada di ekosistem: `docs/registry/composio-integration-plan.md` (toolkit dalam Composio) + `docs/registry/composio-free-tier-tools.md` (katalog free-tier luar). Katalog free-tier menyatakan angkanya belum diverifikasi ulang — verifikasi ke halaman resmi sebelum mengutip nama tool atau kuota sebagai fakta.

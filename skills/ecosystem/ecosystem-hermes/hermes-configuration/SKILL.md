@@ -372,8 +372,8 @@ python3 ~/Desktop/Niumination/scripts/model_status_report.py
 When cron jobs fail with 429 (rate limit), 402 (quota exceeded), or 404 (no credentials) due to model issues:
 
 1. **Identify failing jobs**: `hermes cron list` — look for jobs with error status
-2. **Change model to combo-delegasi**: `hermes cron edit <job-id> --model "combo-delegasi"`
-   - combo-delegasi routes via 9router and avoids quota issues from direct provider calls
+2. **Verify the replacement model is live first** — combo aliases (`combo-delegasi`, `combo-gateway`) are relay-side and can 404 (`No active credentials`) while still listed; probe with a minimal chat completion before prescribing. Never prescribe a replacement from catalog or memory.
+3. **Change model**: `hermes cron edit <job-id> --model "<verified-model>"`
 3. **Resume paused jobs**: `hermes cron resume <job-id>`
 4. **Verify**: `hermes cron list` — all jobs should show active status
 

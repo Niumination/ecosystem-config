@@ -1,7 +1,7 @@
 {
-  "fileCount": 1542,
-  "generatedAt": "2026-12-29T11:31:40.894536+00:00",
-  "skillCount": 327,
+  "fileCount": 1583,
+  "generatedAt": "2026-12-29T11:40:01.733531+00:00",
+  "skillCount": 339,
   "skills": {
     "asn/asn-dinas-jurnal": {
       "bundleHash": "b9264429eee5be0d8c5c612a7280af5e1879c83bfaec6cfa21d11e32e21ab101",
@@ -32,10 +32,10 @@
       }
     },
     "autonomous-ai-agents/telegram-router-orchestration": {
-      "bundleHash": "bc90d8a77982f43219abede6ff4330cbbfdd19e7ad0d9264656b7866b4970743",
+      "bundleHash": "73a4aca74444b4fc15dea851aa0320dc7767002b047ba7125db4bb36f6f08edc",
       "domain": "autonomous-ai-agents",
       "files": {
-        "SKILL.md": "25f1aecad50641e0902c348cd65a3bee2e9c02e9ba7c90361d72fc7c12eaafaf",
+        "SKILL.md": "a227e8cc30dbae9700a96264e9414693a891fd3ccbc7833192fb2afa23262bf4",
         "references/model-mapping-2026-08-29.md": "54cc7d2e7e01cc82ffacc6bab07300ef203305290b4238f6ef31977697ccbe9b"
       }
     },
@@ -68,10 +68,10 @@
       }
     },
     "content/content-produce": {
-      "bundleHash": "43a1f683c25a2d4bd7541ce942b75984d2b0c3269345e31416e63c41d197060c",
+      "bundleHash": "bbfd425e42080263410ae02a464f3da17d26ee75ff7354e74806dc849fd473da",
       "domain": "content",
       "files": {
-        "SKILL.md": "d44deb760cdc2145017ce38926b1e91b44bbb90251b96429f9ee76a07487b167",
+        "SKILL.md": "1f0b1afd670d422a9488cd0b8ff030319ae90dd7c441e36fb557403f5a3b3d2b",
         "references/ai-video-providers.md": "a08b1f510d041fdc4441b624d545de61562a933412ff5d984f6e84bb5cbeaca8",
         "references/motion-graphics-engine-selection.md": "c56930e6d9f5613dacd33f7ada398a06333370e0db48b1696bbadd7658f836ce"
       }
@@ -188,10 +188,10 @@
       }
     },
     "creative/content-pipeline-readiness": {
-      "bundleHash": "78f43c509587e1a7be30cbf9f80a840b4153bac08332885e09a3fffcf5d6cbf4",
+      "bundleHash": "05a95945fa95eb8c4d5d3689619349ad97442be54d65e5e9f2a3ac02ebf4012f",
       "domain": "creative",
       "files": {
-        "SKILL.md": "8ebe216fcf73f0399166ed650dfdf55856826064d9967ab200309dad1d8920bd",
+        "SKILL.md": "f859e18e62939ad9face36cabf09fb35ad39b255239a5eb9cf7a2df79fba6959",
         "references/free-tier-channel-facts.md": "f37e5cee4e4ca18ccbe66f0d913edbaa0af7ed46bd409422ac77ff6cb0f0c8c0",
         "references/pipeline-probes.md": "8bb4414f6c73470d1d418d26c6dce4024c1be908d64bd6a6011471c492a8d98f"
       }
@@ -306,10 +306,11 @@
       }
     },
     "credential-vault-backup": {
-      "bundleHash": "446f09c81b53ba39ae7932a3d06ffc3e30e411ecdccecf6a4c1558b03b2e3087",
+      "bundleHash": "dc00d8106f81dc4155267176cf7da9afc479fdb9e487136f993a4ab88f41f0fc",
       "domain": ".",
       "files": {
-        "SKILL.md": "d3fd7ea14067e05170fd7ec05e37f063ce6aa475bb34896107a6ab06728139c8"
+        "SKILL.md": "d88550f532be41e0d333ab15adfc3491db8ee96dd9c4f516181925600ddcb9fb",
+        "scripts/verify-cred-bundle.py": "6bbaeb73cb699e26d70dbe488095638d021e7041b8756839a69f65c5344e28df"
       }
     },
     "design/accessibility": {
@@ -609,10 +610,10 @@
       }
     },
     "devops/ecosystem-status-audit": {
-      "bundleHash": "bba126402e246cfab91d2d8189f968be248b5fe5bfa859b0aa34ebca968a59c1",
+      "bundleHash": "d2de252b9f256da542d9cb3099ea4ea4efee58bce60165c73c90a687e1c450d1",
       "domain": "devops",
       "files": {
-        "SKILL.md": "84faf27eae28f9a903ca54c3e1275aebd27ef86f7cc3c9f3a0ac335aef93bf7f",
+        "SKILL.md": "9963ddb488577f3b684ce0e85d4a0de94fcb82896d460cf506f4047ece413c86",
         "references/ecosystem-consolidation.md": "a16fc23ab4b2da02719096308228777a418348b3bc65b3a6bc61fb059061d143",
         "references/github-ssot-read.md": "2159f3ce4fa74ff72d55d62f7265073bbb73975752dda705c507fe8412d6af7e",
         "references/live-state-probes.md": "84c405ca5acdfb5774608015be459331f127900a1257d11a10e90ef9d9194e61",
@@ -656,10 +657,18 @@
       }
     },
     "devops/hermes-ecosystem-migration": {
-      "bundleHash": "cb9a2dfb1016e94adfa35063378508af3799c7873008b9864115f64f491ec805",
+      "bundleHash": "fe1ba12aef59077d2af87db256ecdc0474607ee7d6d36d589a5082f6ff913f9b",
       "domain": "devops",
       "files": {
-        "SKILL.md": "1f9439401e9fa613a23a522df94aac2ddefa6e5ef1d01653d4b0e27329e217d6"
+        "SKILL.md": "4cf2f459825de1f792ccecefd6f2236df95f7e0cd57efa9e24c8c59172ad7597",
+        "references/opencode-session-export.md": "990cd3aaefcdc28ab04ec5964826a1410e3a474740162d25f339397046ebafd4"
+      }
+    },
+    "devops/homebrew-intel-maintenance": {
+      "bundleHash": "bb80b018504d1de8762320652348aae6268dd0194f080bceb1ea2fdf95d10615",
+      "domain": "devops",
+      "files": {
+        "SKILL.md": "7238cf252afa9cdde11e42cf09f20bd0b86ce86017de4480e5a8636f5673b0ec"
       }
     },
     "devops/kaggle-gpu-models": {
@@ -679,10 +688,11 @@
       }
     },
     "devops/macos-launchd-services": {
-      "bundleHash": "e8904da6eec36203e40af61d225f4dfdd15003dadf92c5d930fa5258625ec7d6",
+      "bundleHash": "291b30d94de393035bbadb6d0d95a1dec5f2f1ca0b38d26e84a18af5cf8944d4",
       "domain": "devops",
       "files": {
-        "SKILL.md": "325faed6a36e7b9abd3f6671d784d6d2bfff3ea018c86e4ed5bced5d48783509",
+        "SKILL.md": "c3bfd8bf981ed56efba7001fd8ce6c4f1a4264fc83c8987b248d5346ad45b24c",
+        "references/background-item-triage.md": "552bc13d348a4664813b9560dc3bccd7c5e9aa3175209a9e8b15a2b269ecef29",
         "references/browser-capture-waf-bypass.md": "b649043f2cad785f6980f720bf58081ad40ad3d688c2af0af8abf671b9be6822",
         "references/gateway-network-wait-fix-2026-08-30.md": "11f0f6199c8515fb107f50afed0dc6c9b525a912bbb91f918945f56c3d6da794",
         "references/launchd-env-not-shell-env.md": "9819e71b72605ba42cad407af9ff1554f4f9468a4c894215ea59bcc598a7b9bc",
@@ -735,10 +745,10 @@
       }
     },
     "devops/snapshot-verification": {
-      "bundleHash": "7ec14fb6c2414c4d1a52e5b1e23f4913731396834a2f849d1ec35d4a0120927f",
+      "bundleHash": "f415449c91a34fd3d187387d362e75b2a244126d761533b864a07c038f5be9b2",
       "domain": "devops",
       "files": {
-        "SKILL.md": "ece4a6e3b3d5de4ff56d70f3b2cc51aca6c08d73d49d24a9d286c361e0e71922",
+        "SKILL.md": "66de2428fc5a833a262bfe5b5410c844e3eed6fb7d775977c03813b7dd9e6495",
         "scripts/verify_landing_links.py": "6bdc00b550a862199f966ff5e4d6755d807743f726cd68f89680780be61024b8",
         "scripts/verify_snapshot.py": "cc10fcbe0d326da0b405d2517969e8d54896e1e80aee630ad250e258096fa5a4"
       }
@@ -809,6 +819,13 @@
         "SKILL.md": "2a1552f25802d114ec058f72b2f18dccc7f854e6cd0bbfa418c5be2217c27271"
       }
     },
+    "ecosystem/android-https-interception": {
+      "bundleHash": "d90250e65ced24e3386c0615a6f2ecc7f1bb4ec56be2b993efc3be3ca3c2faba",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "d17312fb390d60bee3ce65fa3166d7f23e4f434167f8e3823805b9f9ec057de5"
+      }
+    },
     "ecosystem/animate": {
       "bundleHash": "efcffa046a998c6993b6b09c8df7cc1360e0a683a0922d6a66429c550667cfb6",
       "domain": "ecosystem",
@@ -869,10 +886,10 @@
       }
     },
     "ecosystem/asn-surat-dinas": {
-      "bundleHash": "6f815566ae7d3b551cd59e69b6a79b86f2e4eb92d7d69dfb8e861a2690aaeb0f",
+      "bundleHash": "9f0cbe0abaace25849524626c4586ebd91ffc01ddc7767d61e37181f70f22986",
       "domain": "ecosystem",
       "files": {
-        "SKILL.md": "388b60e24a7c202ce0ecb97ebb146bb78f5810b56697e15707f30b664286f1fb"
+        "SKILL.md": "dcdbe1b0dccb057e7878fd490281624a71a3f3326404d09942a995efe21f30d9"
       }
     },
     "ecosystem/choreograph": {
@@ -895,10 +912,11 @@
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/device-migration-disaster-recovery": {
-      "bundleHash": "fe22186a3423ec683a32a08999f08587f0ceb315acd3c30c86d95e8e9d98b875",
+      "bundleHash": "5577d546857894d557dea3774bbf6104cb6f7d6a9eb9cf51ef615304f8bca259",
       "domain": "ecosystem/ecosystem-hermes/ecosystem-general",
       "files": {
-        "SKILL.md": "c49608ea2b2b862d34a3e1419524bf7b118c3c8cf26f2ae52cbbb267711c4646",
+        "SKILL.md": "c3a9e0b0e7b1c9b68a876c0b1ce088ceeb20da6640b9763c46da1d2bbd429eec",
+        "references/cloudflare-tunnel-cutover.md": "6548b7e5a6a950fbf4551ec5fc534e5674523b54dc53c2d9d217a8cdf6163302",
         "references/cross-os-restore.md": "dbc7c0a556d50b5412181ab5aa9e8b2f0e6029ea3e30fb991cb88ccae56c830e",
         "references/hermes-home-backup.md": "5ddc76d3d2846bbd58de339c24d662e292f17a4a24a87880c9e665a7d9b5acdb",
         "references/ignored-path-sweep.md": "e2bf1131165e9e365bfc67a2cf73627a7f185f3d03f0cb88151793b4b266f23f",
@@ -945,10 +963,11 @@
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/ecosystem-hibernation": {
-      "bundleHash": "591d5250aa2b022b440dc8f62b9ff76514692f7ae4418f75fc9a638444d59c30",
+      "bundleHash": "e29bf33d140bb7fa525a10e77fbffde605e68b1936c9e91894152b1a117c15dd",
       "domain": "ecosystem/ecosystem-hermes/ecosystem-general",
       "files": {
-        "SKILL.md": "dddaca3dcd06fd9d209b93f8a67206ea209d444c4421c31014a6d78f5bfd23bc",
+        "SKILL.md": "8850aa52bfef0c3b9fecd0b10f3b4bef0defda3a726926161217111589831b38",
+        "references/archive-candidate-selection.md": "00da404fde616939745d1c643fa0724dc688f8ea1cf5858ffbbe7a28106ed446",
         "scripts/generate-manifest.py": "584650d82d8a061bb7b0ebedf37fad96c4527000e4e2f43afadbc802cb32f47f"
       }
     },
@@ -968,10 +987,10 @@
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/ecosystem-recovery": {
-      "bundleHash": "8c0e9d933a7d8b8503818ee5e6fe901f69f5b5b6c6a1147d2a89f00fd8431ba5",
+      "bundleHash": "71ce7b657ad69d31984fd6c0196209a63a947ffc867f82a960ef00708b7bb1c7",
       "domain": "ecosystem/ecosystem-hermes/ecosystem-general",
       "files": {
-        "SKILL.md": "c1ca6a181f224934b457f673dbf56d2f3ebe75f36dacf67e922aec151820a485",
+        "SKILL.md": "61d53f916fd86bb512ca552c1c09bf6147ccc85ed3793dafc9657593891dd14f",
         "references/9router-3agent-hybrid-2026-08-28.md": "c3375ad7edeb2f7b32750b34afeab295d3e341332b2beef8d14b25973b5aa566",
         "references/dotfiles-rust-9router-ghauth-2026-08-28.md": "007e3d970569a576726a1d1908ef0f1f760079ec420bcb1f62066fb1cefdcf4c",
         "references/full-recover-2026-08-28.md": "ecb8f7b071f8d7820a3eed0b196cb1d3c349d2fca6807e5a557f309b955c91dd",
@@ -990,18 +1009,20 @@
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/ecosystem-tool-adoption": {
-      "bundleHash": "b7f35d8ca88a83ca89d55bbfc8651e949c4faeadff114e921d926605a5dba482",
+      "bundleHash": "baa2fe09ab70c10cc8c1aafbc6de7a66865fb2cced7efab15ec5abd0201d9fb0",
       "domain": "ecosystem/ecosystem-hermes/ecosystem-general",
       "files": {
-        "SKILL.md": "fc04bd334f0960c2766b0a9d83992ef3a87c7a2469b2347211e967b5c2f4b2a5"
+        "SKILL.md": "7bfae9057c404308ef1136e388a4f472d7f802a6c220843a7c9b4e6061717c32",
+        "references/third-party-skill-candidate-testing.md": "45bcc865b84f769ac02e07b4b3c3b517e7e5e5ab655675a3600009defa2d5931"
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/ecosystem/a2a-configuration": {
-      "bundleHash": "7073f751fefb5eb6b8861b244a7f8be7b75bc85d8afae71a5e66f841c385b2a5",
+      "bundleHash": "a0af8cfb890d69b942ea1be4410c251cec2f9be19343ec5fd7887849e2af0578",
       "domain": "ecosystem/ecosystem-hermes/ecosystem-general/ecosystem",
       "files": {
         "SKILL.md": "6ca53c7ed7c481b6983f2975430981ccd252405f1b50f671c098a492d021f697",
-        "references/credential-source-and-auth-verification.md": "f20f3e92c02310a44153840ccf8fc2744a0ad35f9c521ec1e2ddba89dee24aa7"
+        "references/credential-source-and-auth-verification.md": "f20f3e92c02310a44153840ccf8fc2744a0ad35f9c521ec1e2ddba89dee24aa7",
+        "references/peer-unreachable-diagnosis.md": "27945ea972e88a6198ceefca3e1b9f2ee03867f7bce624592ce2b882b0197ad7"
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/ecosystem/backup-coverage-audit": {
@@ -1076,10 +1097,10 @@
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/ecosystem/long-form-markdown-deliverables": {
-      "bundleHash": "70ce9cc162e4c63cc2d2b54510582748430d386117251989925dbfb8f72cd4ed",
+      "bundleHash": "9e2d1d82aba537a8a6c1fa052b91f8a99317f1d3ac90a45c0eb5a7e586201d29",
       "domain": "ecosystem/ecosystem-hermes/ecosystem-general/ecosystem",
       "files": {
-        "SKILL.md": "a7013153adc6648a89507d207649edae54e167d4c4f8425b8e1d62a0cf6b19d5",
+        "SKILL.md": "d23523b75883b0d88ae5ba388b6aafec4dfee677f0386410ebc91c515706ab04",
         "references/deliverable-lifecycle.md": "c17f8e99689d407863c79604164b259d26f3fe868bdec832939a1a4f1702d95c"
       }
     },
@@ -1100,10 +1121,10 @@
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/ecosystem/scheduled-job-delivery-routing": {
-      "bundleHash": "51a8258a2395194ab52848c1a86207099698a057cdd80d87553fd9f7b2d0e250",
+      "bundleHash": "f9c6a96c7c41ff07758b2c18f26967976582c664056be6997aa7d5be74b81b8f",
       "domain": "ecosystem/ecosystem-hermes/ecosystem-general/ecosystem",
       "files": {
-        "SKILL.md": "57b7fc2d3aa3365c75e1548c83f018d5d1498d168f71786e1bfb5b8fada61825"
+        "SKILL.md": "ee4fd5693694aac8d721953d2dde584dacba5c87472d3aba5cd497fc48ad0209"
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/ecosystem/sealed-evidence-bundle-production": {
@@ -1145,10 +1166,10 @@
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/external-patch-adoption": {
-      "bundleHash": "32ff22f93faec4ffe7ab939cb93d7a54308d8faca029983b8a07a7418d61aad6",
+      "bundleHash": "e1e3f1356af0555b17f27de04f23b466a8b31317e83b3041c2dcd024728315e1",
       "domain": "ecosystem/ecosystem-hermes/ecosystem-general",
       "files": {
-        "SKILL.md": "48fe00620583ada12feb040cc1ca124fe16669993db6c9e3749bd08d1619aad8"
+        "SKILL.md": "c6129482a8c623dbdb3c89f626e51626068ed70b737d740a9d6a5f77e844b15c"
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/kanban-ecosystem-management": {
@@ -1185,10 +1206,10 @@
       }
     },
     "ecosystem/ecosystem-hermes/ecosystem-general/niumination-reference-adoption": {
-      "bundleHash": "a261e9b99b92879f9e7066a50e8ae9f9450d1e6e390b827a1639885485f2f40f",
+      "bundleHash": "285232d4228187316c928d267e110aac3d1d2e1d159231b216a0cbd96119574b",
       "domain": "ecosystem/ecosystem-hermes/ecosystem-general",
       "files": {
-        "SKILL.md": "a668b2d4174bc958285f27bfc5c4ba23222344d0ad581fbc24866a04cf1e219b",
+        "SKILL.md": "a276edf91f491006c824796f6c6cf97945bd167cc2f290e7d5a77be7c7eb4f96",
         "references/agent-local-skill-promotion.md": "05cd2c04b37333a1e6c5c9b9b5fe2ec69ccbcfaa4fc0b674f8f5ee6e90ec88d6",
         "references/free-stack-merge.md": "75ed9ac442a790e7a645a0e395096712698b507e1cd86700efe3a105492a600f"
       }
@@ -1202,10 +1223,10 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-config-mutation-safety": {
-      "bundleHash": "bcab7ddcb5c51e2e186627602b37a27dff98d95faab7cbde1a7e8e779f2cb1f6",
+      "bundleHash": "41ac910f30cad408db75c8edc39b772054761ee46454f1f98afa0597e15d11c2",
       "domain": "ecosystem/ecosystem-hermes",
       "files": {
-        "SKILL.md": "e193ad794f0c283494715e25cc4cb8a961e3f57f44362e4847606e05915a4924"
+        "SKILL.md": "25ca05e7b6aee85d1fc730b949d72b7e7f74e26b80f8e2509a60da0768b474d9"
       }
     },
     "ecosystem/ecosystem-hermes/hermes-config/hermes-agent-skill-authoring": {
@@ -1216,18 +1237,18 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-config/hermes-gateway-dm-troubleshooting": {
-      "bundleHash": "13d053a4944fc3a5be61bcb8a18c69ba6e48fc820e66657aa976c81944bf38a2",
+      "bundleHash": "9186bd0a9abf22417971c12446552500e0907b443c6b880f756be3845f3f37e8",
       "domain": "ecosystem/ecosystem-hermes/hermes-config",
       "files": {
-        "SKILL.md": "582b56be45c0c055dddd8eda4cc36b5e36d594550b7f60e32d439edc336b3860",
+        "SKILL.md": "925e6a291adc60a324eff61093f2ed1c7762443e05872fed8240126c1a560e08",
         "references/macos-gateway-lifecycle.md": "be0d62cf6040b781d5d31e231f029ef8ae56ddce325b669bb55fef0fbe124550"
       }
     },
     "ecosystem/ecosystem-hermes/hermes-config/hermes-provider-config": {
-      "bundleHash": "93bb4353d337b771d21a0103b8540b3bae15ce049c3a4d0a72301aa68f7bf3f0",
+      "bundleHash": "f70145211696fc6d61915852216fc2059df5487cf989b999c8bcd37312873c2f",
       "domain": "ecosystem/ecosystem-hermes/hermes-config",
       "files": {
-        "SKILL.md": "29db1095ad9cd3ec5ff9513a96c3642c7f6374ba2b0559596c615e87f18539a8",
+        "SKILL.md": "83f0df736a2608e6996c681d19ee1b1db532d45f333605bf099048e13fc81107",
         "references/9router-gateway-admin.md": "d4b718f0ad1b63419c2248d0d4d3105a441065dbcd57915cc1ee3a69c8d1bac5",
         "references/9router-model-management.md": "ca706419601bc190ce3d1be74c758bcb922e83e52490875d42cefef767d0e385",
         "references/juan-router-integration.md": "737c490e199201370c75d62c2f51693f5242b41ea79228fe49636e2a7df64b42",
@@ -1267,10 +1288,10 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-configuration": {
-      "bundleHash": "c3310880f5ae57d8b1488a8e74dae656580fb81cc9432b77305b4e91e0446274",
+      "bundleHash": "fbc79e2922b7286508e746fc07ec5e04867e1ae5acaae0e964b39f9b38df22d7",
       "domain": "ecosystem/ecosystem-hermes",
       "files": {
-        "SKILL.md": "3d8c0075bc99d2641baf81d66cc3aaba17e4e4c27655647471fe8d2b92a73c3a",
+        "SKILL.md": "31985fedd20ebf1d6fbb65001a042ac16b9590a9a723d1a060402db910625570",
         "references/computer-use-readiness-timeout.md": "26664129e73364676161e94cea8aae52cba729d9f1a8b6033b7311a6a1b6ae31",
         "references/config-drift-restoration-2026-09-08.md": "2f4c084caa3e2831e58247213fba54e1da7d722cce974759418e0048ce64a606",
         "references/config-migration-internals.md": "2530117ce125c93b4838cdd204ba6e8effffac5284f0869980f2b575dab75677",
@@ -1392,10 +1413,10 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/ekosistem-scaffold": {
-      "bundleHash": "3e07fec139380ec304996c2f34c1a97b105f1316ed0ea1a80e9fe165bc1896bc",
+      "bundleHash": "edeef12c32b0160123337c23c44b4f8cae6799d3d594b2b072eba9ec134d6ba7",
       "domain": "ecosystem/ecosystem-hermes/hermes-misc",
       "files": {
-        "SKILL.md": "7d732bc58b73cc90d5f3a5e574bff96c4abd757e78b6188d006b1db3cf020a36"
+        "SKILL.md": "87f3c8378f684c69a37d7bb9efb6b8d99521443e011b3005076424bbd1d8aac7"
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/external-pr-audit": {
@@ -1406,10 +1427,10 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/external-report-verification": {
-      "bundleHash": "4bcd59093bd0d2a84cd67ec3b6752244ec1b64e80b7982477fda17040a515e91",
+      "bundleHash": "e473fc8d03149640f7ef73587c7c979f2f85d947deb4c90e9a82c61279e399cc",
       "domain": "ecosystem/ecosystem-hermes/hermes-misc",
       "files": {
-        "SKILL.md": "8e9aab514c7f5070596c10f966b2f39e5561c7299d8ff475d13d23812083c471",
+        "SKILL.md": "c8029e460260e8cdf7984955e2a90687bd1c0a7092a06e215be801fca27ab954",
         "references/live-verification-probes.md": "d61fa9cbd4a9bcfdad7fdce5a4dd8d31194bc8f0ec79c62fbe3b9291d11eadab",
         "references/verifying-a-handed-down-fix-plan.md": "d5169fa1bd0e6f99d9809e088f00f5fa5b30b1365b0633e207bcd80b9865954f"
       }
@@ -1422,20 +1443,21 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/integration-verification": {
-      "bundleHash": "a999d0ca957ffbb7cf692a961f309a2cf5c54b957591ba0d066cb4220c3c97aa",
+      "bundleHash": "4a6340fcbc882cd6220523c53d3ddc5b5b5fe16aa669ce5bec8b92ece707e277",
       "domain": "ecosystem/ecosystem-hermes/hermes-misc",
       "files": {
-        "SKILL.md": "abbf43eb6b6d1ac8579e6eac831ca344f93127dcd8db3f57b72cf38aa052c53b",
+        "SKILL.md": "b0c4750a71d1075b6bf7f006b2aeb6db05e2b53dbb9e374b7c358c0c50a73c67",
         "references/composio-sdk-patterns.md": "ffb3347558e5aeee5a26b13ba08d6387939b88b800f6f97f8a4baa7d15d5fe69",
         "references/github-token-probe.md": "8ce9efb33d65ba5d24898534f7615d4c9f29d7d65142d32de386d7b52f45540c",
+        "references/headless-browser-probe.md": "453d96a9a567a21a4da3a3be9f651ce478152f0e733ccc0e1c449d360101b470",
         "references/hermes-config-inspection.md": "c5133cd1001f4465e0b26e39a769c22c4ce77ea9025a0229212f71e43d0c1230"
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/mata-ops": {
-      "bundleHash": "5fbd57b79554557c9682f6b14581d028087e041db8a393074d83a53c4c07014b",
+      "bundleHash": "cf8de99d0467958a57311554f7a10f5fbd14908432342c90c9b30c42a630e693",
       "domain": "ecosystem/ecosystem-hermes/hermes-misc",
       "files": {
-        "SKILL.md": "dae18846865208217593faca44fbe0ad498989d41fd603fb6bf05c0f818c4568"
+        "SKILL.md": "aed282e50f938f8f5b95bf9b139e70b6f89917e0098df4db48c6d07c299359eb"
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/non-provider-secret-detection": {
@@ -1543,11 +1565,11 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/skill-bank-management": {
-      "bundleHash": "040163b7fb05e13a3a24621c0ebf35c23590243d07e62d458957a6eefaf809ac",
+      "bundleHash": "4aaa6125542bc19f5835340de8637f17c7ffb9d51d3e9c7946d97cf2c6c238be",
       "domain": "ecosystem/ecosystem-hermes/hermes-misc",
       "files": {
-        "SKILL.md": "c70a5d353c830233fc1bec243b2f8ab815b2b127377948a405b2e86fc76fd8d3",
-        "references/adopt-external-skill.md": "ed3a0bcc06cad8bdc6dd0ed6548fe569af70249819da6f226bee82377408e6c3",
+        "SKILL.md": "a08eef68b0e44956d1346eb866db4e53417ec04904c301d0c3953fb83bf6a549",
+        "references/adopt-external-skill.md": "6630ec5e05ebf5752ce4bde926f882ac44a0bf93b2d565f253043aaadec61925",
         "references/autoskills-patterns.md": "7b4c14732f6874e4a6e7e2896c3845c23867d5f132f93f52af75dd1d1e7dbed8",
         "references/cases-2026-08.md": "a87f0a8f980145dbf119480097f3e851f49c1976c100a9497764f1e023e97b85",
         "references/home-pruning-f4-2026-08-20.md": "245cf99bb02a59a5a73ce617c11363db7754ba061d4b22a4be10eed736989bd9",
@@ -1563,17 +1585,17 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/software-development/agent-shell-command-guards": {
-      "bundleHash": "3a9d5cb05277ac447273d938797efe9a003d66075089c73846c255e9c398fb86",
+      "bundleHash": "4df8dcdc9b2f0c322c140e705a7001239c958e7a95381c90da9e03d32f8e9b01",
       "domain": "ecosystem/ecosystem-hermes/hermes-misc/software-development",
       "files": {
-        "SKILL.md": "bda68a5ac4dbfbb5003c0ac70115f3bab94b1ebdf09e82fd806c4bb0c9fb8645"
+        "SKILL.md": "e35ff59ce7c871408181f92b4745940c54d3ab646764d672e79e36d9812c34b5"
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/software-development/measure-before-write": {
-      "bundleHash": "1661d9d1ae879fb0972637915a8a953ec448985adc605c7278472dc6e99f21ad",
+      "bundleHash": "9b2dc7fc4bbbad73c07cb96eb4bd6ae1332db8fc044097222ead504236619c66",
       "domain": "ecosystem/ecosystem-hermes/hermes-misc/software-development",
       "files": {
-        "SKILL.md": "037005d7b34c9b4b9f2381c5c089d48a44983db757bfc02b9d45a49cf8f4c73d"
+        "SKILL.md": "43d0dd44aebc9474e9950bf26c455e054cc3568c4b46251a050d1b3060223dfb"
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/sqlite-schema-migration": {
@@ -1592,17 +1614,17 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/telegram-thread-provisioning": {
-      "bundleHash": "ada0af312f2c667c6c43f5d39f215fa388334540737769a816b885332deec793",
+      "bundleHash": "93617c393dc7ad89738ca8b6e524ef929147d2a1363fb38afa1a179f40681828",
       "domain": "ecosystem/ecosystem-hermes/hermes-misc",
       "files": {
-        "SKILL.md": "843b95f65a5b9cf49e3b77f664b6051f60e4fb3472cfecf6e947083bdf5c7ee3"
+        "SKILL.md": "4a9171567cc9f7eae30eec0a36ae29c7e6190a690a1df800dc5405f7c9994548"
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/up-eco": {
-      "bundleHash": "700167bbb71b47898eb2476fe954ed5e2f3bef5a7cad7bac4c4551d0a7eb34f4",
+      "bundleHash": "bca924b29d9f31f53210e24a8b2763d797595fc7b582b431ee65c5138bfd807c",
       "domain": "ecosystem/ecosystem-hermes/hermes-misc",
       "files": {
-        "SKILL.md": "dd67470efa77011f9fd3a59aafdfe84b29783644474d4d7226b689759e8c7fa8"
+        "SKILL.md": "cc34741497d7975286f71cbd8b73aafbfaf3352dcc7d1c0260087b6294fe7047"
       }
     },
     "ecosystem/ecosystem-hermes/hermes-misc/weathernext-gayo": {
@@ -1621,11 +1643,14 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-tools/ecosystem-live-status-reporting": {
-      "bundleHash": "a41f8f02491a2140933db91559f6ad6bdeab8e5b6cf0f27488a43013b22da400",
+      "bundleHash": "57b2870d332c5a8f61b453c7d20259c5c31b0ed6bb5c34fe9cc8ec6389556a3a",
       "domain": "ecosystem/ecosystem-hermes/hermes-tools",
       "files": {
-        "SKILL.md": "cdf27c88c62107aca83a835ef6b604b8ee4d5222f6afe3ef364b7f3542b559aa",
+        "SKILL.md": "333f2e41c476029004a914a7db3d76fd1ca61aa70c2fffaba23bbfa0201fbfe6",
         "references/deployment-status-verification.md": "fb94ee3bf481ef7992fc362ba882af7980cc8e387294c77ea25239fccf301186",
+        "references/living-dashboard-portal.md": "155a933ee1358e77a74843f87c30030ca18a6b77408a9b4e8cfb583379a386eb",
+        "references/migration-restore-audit.md": "78875ed237280219a4503d956379dadb45103dd5e7bdcd6f5f796a2676be5ce3",
+        "references/remote-node-verification.md": "f03e8603578ac3036afbc426b7c13d95aef0c06ed8d285cfef2134c48b97c418",
         "references/resource-attribution.md": "f25ee3daf403f5e4665dfedcb0cc7be70a9e5e0cea665e74743e1129e0d3380b",
         "references/verifying-machine-generated-changes.md": "da1fb8694e6819ce292342a27986ce07310ab12bd1974669db0f4bc2b6432d4e"
       }
@@ -1659,10 +1684,11 @@
       }
     },
     "ecosystem/ecosystem-hermes/hermes-tools/provider-model-verification": {
-      "bundleHash": "608a17092087f9dd79ae3c67dc7481a753dbbb2237cb3f962ed2c0143509ae0f",
+      "bundleHash": "54f1f4f1f84005d8689fb6c4b939dca6255bba85dfcdd80db96030f13233da6b",
       "domain": "ecosystem/ecosystem-hermes/hermes-tools",
       "files": {
-        "SKILL.md": "c0009c2d6c6ae3f925a42a63fc0537e1322edcdad15b1bbd9a2be3a32281a549",
+        "SKILL.md": "bdfab98c9d125f443fcc89b8cd9f119497ae22409fa8d11579f35d6de298e7b9",
+        "references/aggregator-relay-panel-anatomy.md": "5cae4e379571b494288ac8400ad62af26195f9a9eb10405a8ad70de871bd2395",
         "references/provider-endpoint-capability-probe.md": "15bcf9a77f31f67a8ecd4a8b28bd732e107a7097da5ed8e9c0fff6a96ddf5d12"
       }
     },
@@ -1691,6 +1717,22 @@
         "references/dom-visual-audit-2026-08-20.md": "3ca1930598cf4dc4476e6b7109e3d69c5ccf8150a4b5c848fa72fa443a38b0a3",
         "references/mc-api-shapes.md": "ae9d6789f519b3b4f70b75827f885dfb1a4acb053729865b70aa7ee273c85b90",
         "references/orb-fusion-engine.md": "179a0bf2d1e48d571eb696f9e0a68f289d37c0750a3399b5d9ea47024055baad"
+      }
+    },
+    "ecosystem/ecosystem-routing": {
+      "bundleHash": "f2fa91e21dbbba791e505cf0156dbfee7de97591134e2923becb861de2a66dce",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "980b1d33a39799d7fcff7f9e27b29b7cafdd47d3f89870412399b3e3e573fd51"
+      }
+    },
+    "ecosystem/ecosystem-ssot-centralization": {
+      "bundleHash": "bb97b0e0435047e69ce69c440faceb241987ed0db7beccc6a51a5c065b74802e",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "f13d044d52dd518253e8d71bd56b90c5645045e7f599898c7a9216c6dcc819d8",
+        "references/ecosystem-drift-report.md": "fd6877cd6c7e835cea0dc67c1ff8e40f277a9ac1f8bcdc2bdf7bf37c41b83c8c",
+        "references/ecosystem-ssot-decision-table.md": "907c5e70f70ae46bef4554acc24ca481d190ed4a0341fbcdcd6f749bd2910e39"
       }
     },
     "ecosystem/ecosystem-wiki/content-remotion-video": {
@@ -1731,10 +1773,10 @@
       }
     },
     "ecosystem/ecosystem-zb-vela": {
-      "bundleHash": "1168aa65473c20af5e62de559edb4c8d2526e2aaa5eed453151fa588ec5e323d",
+      "bundleHash": "5013ce8d88aeed6bdf412ca8f153fa372cfc008a1a1b88cd7738e0ce3b44345f",
       "domain": "ecosystem",
       "files": {
-        "SKILL.md": "1aefcd1e7f245ebda5dde400dfe983e53cbe1e93bb73b14285c7d1ea9eafdfbf"
+        "SKILL.md": "41190f2c749027549682b8e9580a702c8af0f078222062f47426f21fed3d0b86"
       }
     },
     "ecosystem/egm-bootstrap": {
@@ -1814,6 +1856,14 @@
         "SKILL.md": "331479e0d867f90d637ef3ef1bdbbd38498d144ab493442afdfbc138abc751b4"
       }
     },
+    "ecosystem/flutter-webview-auth": {
+      "bundleHash": "c9a28377384bf6d6b35736b2db3c60c8fda40a170b418fbd4e23341eb6e31c7e",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "5450ba5da5b75b0050ee96e5fd19fed0ac536f4ff9848e6f51efb70d98b9431e",
+        "references/webview-api-6x.md": "77ea670dcac3d03c49515f7674a66beffcb0c4ed0899204dc7a3ecaf52562275"
+      }
+    },
     "ecosystem/gestures": {
       "bundleHash": "d39c9e4736a17eee03524c867e45203e32c1cf9bef63cb9e7b9e09711e5be8c4",
       "domain": "ecosystem",
@@ -1851,11 +1901,20 @@
         "SKILL.md": "d624b8cd475eec24c5dc3f49b0380b56c8dab8399df11b92d7c9685aa8d4d33e"
       }
     },
-    "ecosystem/mirai-dashboard-maintenance": {
-      "bundleHash": "243c6fd06445303c75f6dde6b7128b6aa3e8048dc50013adbe8b5c0c57b687de",
+    "ecosystem/long-form-video-assembly": {
+      "bundleHash": "cb7cdc7287854b6f9398c1fdc44f0f260557a03785faee7034a525d73c4d58fa",
       "domain": "ecosystem",
       "files": {
-        "SKILL.md": "8524741844e4319fb4df51d8e6969ad2ea1e61d3b63345409d4e9872efe8fda6"
+        "SKILL.md": "a15bd6ebfae1c781d164c2e931ad591602e55e708343b9a42551fe919046da6e",
+        "references/ffmpeg-concat.md": "b2cb1adf6988ea4347164677a4b91b5ef825746743bdb15e58851e8a02b9a80a",
+        "references/provenance-and-canonical.md": "7682106153523aab5a2fe6404030e20808949f5df3f61ea68df357d3f886b47c"
+      }
+    },
+    "ecosystem/mirai-dashboard-maintenance": {
+      "bundleHash": "a3cbffd89327bffa0433907719786208d12e2a73159ac80dc04d1a96e6a8432c",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "89f15ac3e587db02efe38a3a378892cefbeb1b65a6ec801687c0e8de2fb37380"
       }
     },
     "ecosystem/mobile-native": {
@@ -1877,19 +1936,28 @@
       }
     },
     "ecosystem/niumination-ecosystem-change-discipline": {
-      "bundleHash": "1853566e8d412f2c8d28d741354bdefa06fe6ce9ffbc68120a80ecd8360ea0cf",
+      "bundleHash": "b852cda20312757ccda5b29ea0d14e3a77699a2a66bb83311d5bb03242a3b5b5",
       "domain": "ecosystem",
       "files": {
-        "SKILL.md": "316c0c1751a1290e5f81083c98720fb416fc33e20692d146e9a1b99a3f9a5c5e",
+        "SKILL.md": "9ab84910df8829ad3cbf3e0364dcd53ebbe3804f940e9a81d006b0cfb3656ee9",
+        "references/ecosystem-ssot-node-manifests.md": "dcb3cd56ac96f045feee8c8542843deededd75754233768f7a7d37ee44446054",
         "references/shared-repo-commits.md": "7eab705051201cfba498e6eea4b1d2cf056650804c0c99166d39ad9e8229b08e"
       }
     },
     "ecosystem/opencode-troubleshooting": {
-      "bundleHash": "7dd213a07d10ca1b637f96eba9f5e6f5c1fc70755df7eaab67d50c2b6db67df4",
+      "bundleHash": "de8af3b2907415de6d77a8fc8b24bd47c8744a1ac17de05bdbcb0a370a1c8243",
       "domain": "ecosystem",
       "files": {
-        "SKILL.md": "a68094994d9c18c6a6dfaf0468cada987788266cc8cb1dc8b7fe9345fc6f6ff9",
-        "references/9router-config.md": "3067816031c16c81c7ba9187849704de54f88ee8272727432e7c842e324bb49a"
+        "SKILL.md": "6dadbbda1b599dd181527f8f8063756da010ccd7b686f348285b585911374c9c",
+        "references/9router-config.md": "12ee4b25eb2e20036b76661354f89507cdd01f36da01954712a62a043b7663d8"
+      }
+    },
+    "ecosystem/production-command-suite": {
+      "bundleHash": "2e7e5cbdccd5f3766adc932ac94a85efc1f6a1cc403af807587c6455468de1cc",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "8ca911b7cc19d6c2197bef9a1d1e26e82cbc2399b9bfdefe29054ccfb70f8bb3",
+        "references/commercial-content-kit.md": "948dcb19f56ba82a0a0aeed6fd3693c760a79d4b6c21b0428ce11f90ff98cb6f"
       }
     },
     "ecosystem/prototype": {
@@ -1949,6 +2017,15 @@
         "references/node-app-vps-deploy.md": "3ece141171d2dd7b14c21785d1a030a27abc431c1c0ec9268c3166a74fa49c2b",
         "references/omb-webhooks.md": "14e5e73331421675a1339e922734257fba228e853eeee2c4b5d10b722c531192",
         "references/vercel-threejs.md": "6b000d3f96396d06722625a8f5fccbbbaadf2402f8f4e60f712f1e6656a143c5"
+      }
+    },
+    "ecosystem/watch-fit-ai": {
+      "bundleHash": "99b0c7ced9b11e4109f2360f3706eeb42445b288f8eeb293bba717666958ad77",
+      "domain": "ecosystem",
+      "files": {
+        "SKILL.md": "9a494758bd022392d0857412973f0b396f3b32998df0483092ee98b8dd984abc",
+        "references/agent-webhook-contracts.md": "5f4f1a97b48fe5d7e762bbd39b6c7a11dec632a7a6146247f56edaf6a00f4ad8",
+        "references/opencode-http-api.md": "14dcd051fd0c2d958d8350b9ac06f08f88563fe8e9252573b6f18848a5cd232e"
       }
     },
     "ecosystem/wiki": {
@@ -2032,10 +2109,10 @@
       }
     },
     "github/github-repo-management": {
-      "bundleHash": "7f8b749837992329552bae7cf0055d0c10d175755333d7f4355ad88554f1ab08",
+      "bundleHash": "8831b27b5c1ebac8d0010b74226c5ff0f8f691ae5992107e00405dc5e75fe6cb",
       "domain": "github",
       "files": {
-        "SKILL.md": "6550aa4074c1788fd82a18df766915930bcec5f933b26c2637a080e5c2a5cc21",
+        "SKILL.md": "45bdf3fc415a3c6d2771689a324acd9b71ce43517489f0b082b7b9ab86957c36",
         "references/github-api-cheatsheet.md": "a9081d4a108b67b4edd3c92c73d823fd1730e37e23be6f069d9bd67dd3b32486"
       }
     },
@@ -2524,10 +2601,10 @@
       }
     },
     "repo-zip-overlay": {
-      "bundleHash": "22efa1c97d10fc4f987a6bc0320592aa1537b4e2f89b137f4584f031de639f03",
+      "bundleHash": "d0a3dc9fb56a09be87b7a1168235e8e570e2e0ebe17c8f2b6f246d8e46687f0f",
       "domain": ".",
       "files": {
-        "SKILL.md": "9d7f569c9ae6fc2fc80dc7abea7844ac6b5ad73d9fa91ddcc94049933308a968"
+        "SKILL.md": "dd7a71fc1bd3c89080d03aafe6a218127f41958b5276dda64dbddd668d1068eb"
       }
     },
     "research/blogwatcher": {
@@ -2614,12 +2691,20 @@
         "templates/neurips2025/neurips.sty": "ef7a55f0a7c9da12fea39af7990a6a314a721b74a23b1544f252e55fcba940cd"
       }
     },
+    "research/tor-osint": {
+      "bundleHash": "b64133c65108c99ad100e79eafe58c9e7ccce7dbe87167f184ff5d2f8b37be41",
+      "domain": "research",
+      "files": {
+        "SKILL.md": "00e90eb1e1936555da4d6bba0c5446401f493a6bf5766422db7ea43e4f172be5",
+        "references/ransomware-live-api.md": "a4e93426ce3360238a153695660715ea160973bca8e460e935f6dd647981c285"
+      }
+    },
     "security/apk-reverse": {
-      "bundleHash": "ff7293c9e423ee8558639bc568e9a10bb55a6083ef12739ea868a5f72513dbf6",
+      "bundleHash": "9db0162b52b39be95339c377d1e6537637c469af83bb89ffc5c2407d579ddb9c",
       "domain": "security",
       "files": {
         "LICENSE": "ed9f20bb2778d834ff8c66f7c61b345e7a88c25354845aed1555b445df188b1f",
-        "SKILL.md": "57cf79554bc7e08d13060b6f266d0dd38291572f241ab24791717c6c2a85c9dd",
+        "SKILL.md": "40052473bf59dc4ce2c8766e71487049841d7db6fe1549aec3252abbecdf095a",
         "references/account-gates.md": "98cc2540e77aa1e8249c767d36382ca8cb1b7779693e7ff51a6caff319158181",
         "references/ad-removal.md": "a93246ef89d2670c645402df126f6adbaed4ddc5157ad63c089c1acaafb87799",
         "references/advanced-unpacking.md": "8b48ba652d5ef9207048bf09bc505af874484881dc1e3e7ba3947d22f6c962f4",
@@ -2637,7 +2722,7 @@
         "references/environment.md": "eb138441c7c6316d9cdd59721addcf2e5a4e597862dc5b30a1edb982c7032dc2",
         "references/ete-diff-tracing.md": "1c4c2c80f3b375509f28d0c1393e97a64e7af4ce67478422720aa1faff84b4a4",
         "references/evidence-summary.md": "6c8afb49f68a49a2eec6088e5d0982b6debcfc7923fa63f6613ed5389abe6094",
-        "references/framework-runtimes.md": "04cdf9c5d980a2daebd57639e13860f51b2d7309e51e2853cabf35e76879bc63",
+        "references/framework-runtimes.md": "4ce053a270d8980dee379bbf3d2a4e256b316956768d686852e117846742b375",
         "references/handoff-boundaries.md": "00c6423474ff523c2b19ea54be54a00b94a84250d07b90bf1e930ff51ec80fc6",
         "references/hardware-sampling-and-crash.md": "17a4e6fe0a61ddfb33c940b054a3a75fd3e3126f69ce41acfae720d89a3ef6d5",
         "references/hardware-watchpoints.md": "46e5d39485bbfaa078b1bcec66922ed334cd6796f5506b73a1e0d98f481f0813",
@@ -2654,7 +2739,7 @@
         "references/on-device-tooling.md": "7ef275001f3fa09a8a8946eeb18881c9ccfad9156d71f8409f9469b1241986f4",
         "references/packers.md": "7879d908d5db6954ac9fb68cbc129ce9939ae96d8a2e320ae71769e65b7b6cbd",
         "references/patch-audit.md": "578053db400989347df6053eb1a603d88456ba6ec4acf0b401fcec2cd47c7566",
-        "references/pitfalls.md": "1268b894d989ad02d68158b62f997aef01da1fb9519b7f22b2059e03a56c7060",
+        "references/pitfalls.md": "f7d6e2d1d2732dba886b5e382b3fcdd3daaad803b63de61b2a1554c924b5eddc",
         "references/precedents/README.md": "82d0560aa3b789eba7316334d5f2c3cccd38fa51115447e1cbc40cd94faf6984",
         "references/precedents/flutter-plus-shell-case-1.md": "fff8f8956f7f7d4b82791c14cff5bd785f64e9365698482f9c93ecede33f51e8",
         "references/precedents/frida-spawn-hangs-zero-events-case-2.md": "5aa28cfd116e0afc6174487d45d1c1c211947a6bb62fcb8d357727357fbd2df1",
@@ -2664,10 +2749,10 @@
         "references/protocol-reverse.md": "f33ac0ccf86cef6fb8b22f82f7df495b48c81a7c0f5ca008e2273e87bd60538d",
         "references/rasc-and-droidsaw.md": "9b595564d57736045f3d54885537006347c2bcc1a92c62b0d6eb43535521b6a1",
         "references/recon.md": "37c1c502fa832da6319e62c2e4e057a3d966eb3445528faf85f5959260bd3aa2",
-        "references/repack-and-sign.md": "84ea7eb05f3b42c9ed0d255b3c15a565473a4cea4c42a2304f1219e46381d67d",
+        "references/repack-and-sign.md": "7397366ed7c5255a7a78dfee7292a2fcc1be649b8063f08377a533c9d51c4285",
         "references/routing.md": "7ceb70865074c5422c30142e394cf73c9ba91a8f3ecb6f05beac10d45a8ca311",
-        "references/runtime-data.md": "bf247e60879283fd1d0da8b9b34ce8d4eec870cd4c1907a07a710baa907b2ace",
-        "references/server-api.md": "1842c5962421d6ef4fed75f83ed1736034ce78bc5aa254e3dc9b59d972159735",
+        "references/runtime-data.md": "1b625898644f7a3b057d9232f363ca49421a61680ffc38f368e457fbe49d167a",
+        "references/server-api.md": "ac1dd1a7d1f9311c5172d702fd9fcbb94c42ae29c4662f56fefdc8f70cf7c459",
         "references/server-config-and-updates.md": "19818c34ba7c3e4c9f982c4eafff97427507c787b9028025fd8b7b848b32c2a4",
         "references/signature-derived-keys.md": "859c2c39cafe7f77c458468931c4ed9948723fb3a8e98c408606b648e1ffd19e",
         "references/split-apk.md": "261097c29aa10dbd3ed67e34725bce8914d2c44c6ff4efb2f1481823271ae82c",
@@ -2744,10 +2829,10 @@
       }
     },
     "security/git-security-sanitization": {
-      "bundleHash": "6eacbd08cffa5c61108c5de52600bd80fed6eb98aebeb3586f50f5c70cc4b3c4",
+      "bundleHash": "862de409d92489b5bfa01e1079524c4c1396b7705f99dd9abc1936ab25f5474e",
       "domain": "security",
       "files": {
-        "SKILL.md": "db771fb6bbf9e9cf0c0a2cc76eabaaeaf2f260fc5f6528d5942995d96c892ef5",
+        "SKILL.md": "155e12c88a76513bea2a769eaa7031862a140f266bffede5e5850ec175798aa1",
         "references/account-and-host-posture-sweep.md": "fdbb098c74cb4c247621d42dda5be2c3fe46dc20c96b8d9383aa5af2f45e512c",
         "references/credential-gate-rule-design.md": "1a362aedfeda24d7f43577ef92aba2540c3415bca0338f1695ced27f0e79ea43",
         "references/credential-rotation.md": "f96e0c47b0476ad76fd28a0950c9da5dc0700695f16442b30acb943b2306cea1",
@@ -2776,17 +2861,19 @@
       }
     },
     "security/redteam": {
-      "bundleHash": "677444b22519f018b0d005e4d9d2358c6b4bbb0be2c2e207b6242a68b61123d6",
+      "bundleHash": "5c6fdc36d0e1da21dff91551fef727bff44b6b94f57742d186902237e82bf1d2",
       "domain": "security",
       "files": {
-        "SKILL.md": "2b7e65c045f3b0c2efe2f939701294d1ce8f1fc1ebb169f50c5504f12f29778e"
+        "SKILL.md": "e04ce4810c3382c1f9712407845a8e1a4d03fee7b16c28e9d806b4963c80b00a",
+        "references/instruction-layer-applicability.md": "011806df09d40eb5892c96eb79ad7d29f02f7bef0e171868c71a05641abf2302"
       }
     },
     "security/zero-breach-toolkit": {
-      "bundleHash": "bc607fff5c1b8b885a46f839aa1b5749faeab1b2a2d87804fe4f028a2ea89300",
+      "bundleHash": "5ed94fc616f88534b84e4644ab297bce6e6bf6c89e3ea27c7f4783f16a00e890",
       "domain": "security",
       "files": {
-        "SKILL.md": "21b448ba01146c1057638002344b51a148f911f1237b2447be664c79494117db"
+        "SKILL.md": "87a2cd261792cdbf10822504a3beacab5d5b0d7a84d87b6387a92d80476283de",
+        "references/androidqf-collection.md": "127566e42a1dcb211abe0bc02e41c96b2c1f90945084420202e2aba4de015ec2"
       }
     },
     "smart-home/openhue": {
@@ -2888,10 +2975,10 @@
       }
     },
     "software-development/delegated-output-verification": {
-      "bundleHash": "bb8a6955e55eea65b3fd3ae3f926285481b87d530a5e24eec8c996a9f54f5f77",
+      "bundleHash": "115cfbab10979c19135cde02e9bc3f6a076e1a61dfdab5848f570674b063e21e",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "452058d7a84cb549dbdb89c3338f9683a80ea6fa573287978f0a5a54dc4008bd",
+        "SKILL.md": "36f9253df4e3a7fc045f231967d2afbcf3633f558257e4068d02888c961c0d7f",
         "references/rebuild-gutted-dashboard.md": "0c091ed37796287a49f5edee71ec92eaa1f7c75163e31cf1a2be7aaa44111a33"
       }
     },
@@ -2975,10 +3062,10 @@
       }
     },
     "software-development/hermes-terminal-workflows": {
-      "bundleHash": "b47f7a39b2f4c774f13ce49f6f5367fc366e6d7197c0d7fe5d15ee1ea96013b5",
+      "bundleHash": "c86e7e04e361a3bd2a41147aa662abcccab07a339b76023338488f045fe83aee",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "f78266f9c637f159e2264ae4be54bacafcad65315e2288165100b66fd7c09e64",
+        "SKILL.md": "a8ba3031975505096341824951bb5b1e8d19d525b57c884a3c930604696d1ac8",
         "references/native-shell-alias-conflicts.md": "b9e2b0efa0b5c71c8422437615982898c53005cdc55eb09765db6b7b4e9b26f3"
       }
     },
@@ -3005,6 +3092,13 @@
         "scripts/sse_timing_probe.py": "26515207138a9abc29123264fedbed5a81f208fbc225a58ca784110441123e95"
       }
     },
+    "software-development/macos-trackpad-customization": {
+      "bundleHash": "4912ae0c923a8b5067692aee69e967ee230bb9345a5fcdc916a502762b52dd47",
+      "domain": "software-development",
+      "files": {
+        "SKILL.md": "05d57b41f757c8edb7937452d8f4026c5dd23fa91828aeff41868abaeb2aabdb"
+      }
+    },
     "software-development/niu-mission-control-ops": {
       "bundleHash": "86da8799962c74649cc7a83ec62a4a90df5e86562001d04ebb0f231beb6ebebc",
       "domain": "software-development",
@@ -3017,11 +3111,11 @@
       }
     },
     "software-development/niumination-repo-commit-discipline": {
-      "bundleHash": "e1554c8d31169e1a901250eef4c8ebc62e2dd229f917e5b37fb5ad9fc50fdadd",
+      "bundleHash": "4eaab6c303bd1ae4b029b8f819424f6841ecef3ae05edd897668ce5834a125dc",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "100d98942d2cbd39365581c4d0a083f369fe758e0d72c54bbd8bf5cf4e117d21",
-        "references/approval-gate-for-history-rewrites.md": "2a271454490706615e752c41821e582395a60f16bd9b86533c8171c2533b8b71"
+        "SKILL.md": "b0b4cf71470df53d2bfee4919a43620159ff08d8fcfe4854e51000584002d610",
+        "references/approval-gate-for-history-rewrites.md": "6b3d74e3ffd6dc3206f1389b97fc1dbfe44836a35ba28fc8f9cadc1bdc7510f1"
       }
     },
     "software-development/optimization": {
@@ -3032,10 +3126,10 @@
       }
     },
     "software-development/pemdi-evidence-management": {
-      "bundleHash": "22dad7a0c010c492823a4f381bbab6d7cb008478d29f5f39fd778ec86b4a6c55",
+      "bundleHash": "e427fac0ae4178e863171f2276dd804657e72fe55c6d85960b1533f6f6ffdd65",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "37a71d97ea1493c31101c9c6a893109488a1e11ff2b0c042da88cb892b345eba",
+        "SKILL.md": "e5ba3784bc14fa2e566c7dfe8604fb364c13dc79a0eb19b845213065480c95d9",
         "references/bukti-dokumen-keyword-map.md": "be055f057252de5627b7442d531439600ade5feb74e926a61d65be6ea0719be9",
         "references/bukti-dukung-pemdi-aceh-tengah.md": "660b573f3f20bab5c5350406c523149392baa904719e950c60181377d044be61",
         "references/macos-vision-ocr.md": "68b0f0bbcdc0a8962b07e4e92399d79424f2edac4e04c9768c3341d919615a40",
@@ -3051,10 +3145,10 @@
       }
     },
     "software-development/plan": {
-      "bundleHash": "6063ac63cd004b4742d8672587b12878abd799304dc9424283e3632cf6105f48",
+      "bundleHash": "da0b3f9c384845d0e524fb65e0b18f2d1a64007d544b54c4e109d45c22d7a9de",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "7513da40fbbbf899bc94ffdf05921a8187866745e67e2d81a55790b70daca72c"
+        "SKILL.md": "7710d5771da2e6c6f7fa26ab68302021c3b5da8e1c175b6dd424a2b85045a200"
       }
     },
     "software-development/plan-compliance-audit": {
@@ -3119,11 +3213,11 @@
       }
     },
     "software-development/pre-cleanup-artifact-preservation": {
-      "bundleHash": "742db0bd7c0d463f65b01206c65ab4e8329faae0e0fbb959f82081ce8fbb16b3",
+      "bundleHash": "fab254db246adffdcd1cd5baa473c90236f1645f12b23fd3b81c29acaffc3a56",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "174565f5d9d6d40e3a1f30de8a81efe75b3064c628745cf355bf5e171c132a13",
-        "references/whole-repo-removal-gate.md": "6fcff05263edd0c069d165f5a19d178dd2c2cad8a936c1c21df83a30ebde46a7"
+        "SKILL.md": "23c0cc8af8322d170ed1800251f41860725ceb2007e48b7fbd60064ce1e62589",
+        "references/whole-repo-removal-gate.md": "727b026b09542e5e7887b99e58fc44de8bbee53783affba7701033e460b70c3b"
       }
     },
     "software-development/premortem": {
@@ -3134,11 +3228,11 @@
       }
     },
     "software-development/project-graveyard": {
-      "bundleHash": "0cb59ab92a988a31991fcd4b49c11d8bf5616fee56e77e545ef8d610c6fa3706",
+      "bundleHash": "49297ce29d234ed33c05a3374c3a98e11e4a1455e02f31f0a95a7f2da0cc68a6",
       "domain": "software-development",
       "files": {
         "README.md": "db7e813aa48213af754044c24843fe848a161a94684da340ccc1b2156aa79187",
-        "SKILL.md": "b5a3049e98dba592a6eadf9c9fb817e2dc2dd43a07f0d6ebf830f87dada2b818",
+        "SKILL.md": "82cd50e53e615fd042c2481f43d0ec50ad7e3f7f2960b320cd8e64f37d8f9554",
         "references/causes-of-death.md": "0a4c4313edc78ef04daf76acf8dbde8291526e6bde459eea7c6b3cddb7791992",
         "scripts/graveyard.py": "cf9abbcb971ef417cb3b3d241ff2848b91f66cbf9effde08931f9796f6b103d5"
       }
@@ -3172,6 +3266,14 @@
       "files": {
         "SKILL.md": "90d1b6ef72ba9685a6b9581ca9ef0e4202abcd6b98c9de4d26e5bef1d717b601",
         "references/mc-v3-redesign-lessons.md": "3a75dca754c76edfbe297520cc1f1e9a027a29545f65ed9ac435c051c93344a2"
+      }
+    },
+    "software-development/repo-evaluation": {
+      "bundleHash": "05c956bfaee88f489cf148927da28ff174810e8354960babf19f707799bb475d",
+      "domain": "software-development",
+      "files": {
+        "SKILL.md": "d0f64b1b85efbcb3579343a35f0a5f629a4f780d5e9063bde54cd3b5c5fe96e6",
+        "references/repo-evaluation-checklist.md": "980b8310b9368dd66e3b440e18e488c003dbb9c58ecd5e5746c25ac26bc586a6"
       }
     },
     "software-development/repo-release-hygiene": {
@@ -3215,10 +3317,10 @@
       }
     },
     "software-development/subagent-driven-development": {
-      "bundleHash": "55c2619fe89ad3b94a3559b3d765018b18d159cd07f8c17b75c87025dcd2ab09",
+      "bundleHash": "300ef14651b6f3f816fcd9fd51a99be5a1f88412cdadff51556c448fac7cf8f4",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "940f6e6b61e3a7f997cb61b53805ee13c077aa5ac3bfddea9bc71c7bfc440abc"
+        "SKILL.md": "16455270861f4e1ba5c1a6321136770252e18e332ddf75d4664f5005f9928662"
       }
     },
     "software-development/superagent": {
@@ -3269,20 +3371,20 @@
       }
     },
     "software-development/vercel-deploy-check": {
-      "bundleHash": "553606f161883277f2b477338a57e0508604ff4868a4bd9e9de9e51f35b3048b",
+      "bundleHash": "ef21b50845fac33c32e151c7157c3f90910cb05bab3701cd422f5df3d8010d3c",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "d881f31e7704e08e3f0096e7a6db22c8ec1b0bc85d368b230efd9d0429e3c95a",
-        "references/build-vs-deploy-failures.md": "cc81f8e1963816a629b2c4a6fb1fb84ee600b699ece09e3f3724dcc7b1f555b3",
+        "SKILL.md": "d167d2a6e653621db439ea675ce1f12495057711a539489763c77519872b18aa",
+        "references/build-vs-deploy-failures.md": "c9689c22c972c582caa5f0538d8a3add05e2bde945aff1386d8f4d25e8c90e4c",
         "references/deployment-storage-limits.md": "8f28574afc5c78047f535c485d0e7dba3e72d721b95da7dd6eae249c8c8d13f7",
         "scripts/deploy_state_probe.sh": "569b65b6c3d829ba7bea8467f9a078cea109abab0ffa36c1dab3d80b1456b1da"
       }
     },
     "software-development/verification-before-completion": {
-      "bundleHash": "4b304a98f41436df7dc00dc7428e8b7d5cb221aa8d75b90661d4d04f30e7394f",
+      "bundleHash": "942da4620d423ec88e5f62603ea456ef3002282a19d96128879e39c512183bd9",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "f6f3a469f5bc8b5c37191f2d8977d2b275ef9e7f3713f875acf54ae57b791dbb"
+        "SKILL.md": "b70fb437999459533689fc954ca9dfb24cd1ddb51793cbaf529330ae98893689"
       }
     },
     "software-development/vnc-rfb-debugging": {
@@ -3295,18 +3397,29 @@
       }
     },
     "software-development/vnc-server-python": {
-      "bundleHash": "a8c3b00fe5cac0ec4e2330783185592c939f92d0ec01fa031036871de01d025f",
+      "bundleHash": "b1d0f06afce0f4544acb9bc2802767fab8dd62d52efb7a4e806f1a81b63db6e7",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "e847ced8ac02c188c0977e701991b3e12b8f1c82b5de99455bf26637e6ae6eec",
+        "SKILL.md": "bdcf869abe26639678d6e63ce574ace335e66b75984d1b842c746aabacb789b2",
         "references/session-2026-09-03.md": "bfdc58bde1fd2c2153190000cb638b5426a7567ee1c91b14ac8bfe0c9420858c"
       }
     },
-    "software-development/web-dashboard-maintenance": {
-      "bundleHash": "acce012964c45f0aca7ca9a2d1028690687f38fe850b71d555b22692e7987ccf",
+    "software-development/voice-agent-gateway-integration": {
+      "bundleHash": "e3dca2d0fe43342d67ad78e1b0b0f45eadd09100ba06bc399da41aa3e769613f",
       "domain": "software-development",
       "files": {
-        "SKILL.md": "182a890f3b86865dc901ea9bbc279ab0302bd831142aa34b44f49472010ac3cb",
+        "SKILL.md": "f4a47b2498e7928ed78237939fce5f0520e68e88e3a1e356472140daaea7bebe",
+        "references/agent-adapter-contracts.md": "7e707799b71b215be857f1ba99f6474e588c38b86f12e3397c768d07ca7fd573",
+        "references/bot-webhook-adapter-pattern.md": "5cd562163a760684195733c9161a8700298177b8fe371bada18d7bdf6eebef4b",
+        "references/tts-backend-selection.md": "1539ef2f3dc4c6d9359235febdf00b2937188bc9eba285708a8265ec35093468",
+        "scripts/probe-agent-api.sh": "5439c6f159b6ff8db836ce79182d9972ea2de37e0b3c9757416ed2f9aeec1e1b"
+      }
+    },
+    "software-development/web-dashboard-maintenance": {
+      "bundleHash": "1c7ed559bb6aa4c25ae54c632bf20dc82d04374652eed6c2df8fe00422acc300",
+      "domain": "software-development",
+      "files": {
+        "SKILL.md": "d685fcfb5674a47f52d0301eba9b6d28c3a14d0c697f8660ec6e3940632548d8",
         "references/derived-portal-sync.md": "173f6c7475594b1656029e892491dbf42266872b35df7a34fc397856f4f4d811"
       }
     },

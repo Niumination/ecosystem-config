@@ -65,6 +65,27 @@ before claiming the fix is committed.
 `npm run build` (must compile) + test suite + `git status` clean apart from
 known scratch files. Then push state: `git log origin/main..main`.
 
+A first `next build` may abort with `SecurityFatalError` — a one-shot advisory
+nudge, not a failure; re-run the same command before concluding anything. See
+`references/build-vs-deploy-failures.md`.
+
+## Verify a production deploy is really yours
+
+After a push, prove the live site serves YOUR commit — do not infer it from "push exited 0".
+
+```bash
+vercel ls --yes                                  # newest deployment URL + status (Ready?)
+vercel inspect https://<deployment-url>          # deployment id + aliases
+vercel api "/v13/deployments/<id>" | jq .meta  # githubCommitSha / githubCommitRef
+```
+
+`meta.githubCommitSha` must equal the commit you pushed. Then confirm the **served artifact**
+carries the change: fetch the page HTML, pull the referenced JS chunks, and grep them for a
+marker string from your change — the API can be live while serving a stale bundle.
+
+Probe the **custom domain**, not the `*.vercel.app` alias: Vercel Deployment Protection answers
+the alias with a 302 to `vercel.com/sso-api`, which reads as an outage but is not one.
+
 ## Fix pattern (needs normal file-edit approval)
 
 - Delete dead `crons` block, keep `maxDuration`.
