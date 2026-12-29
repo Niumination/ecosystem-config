@@ -27,6 +27,7 @@ import urllib.request
 
 CONFIG = os.path.expanduser("~/.hermes/config.yaml")
 CACHE = os.path.expanduser("~/.hermes/provider_models_cache.json")
+DEAD_FILE = os.path.expanduser("~/.hermes/9router-dead-models.json")
 
 # Run under `hermes cron --no-agent`, which uses Hermes's own interpreter: no PyYAML,
 # no third-party imports. The file is read, structurally rewritten and checked with
@@ -192,6 +193,14 @@ def drop_cache_entries(base_url: str) -> int:
     return len(doomed)
 
 
+def _load_dead_ids() -> set:
+    try:
+        with open(DEAD_FILE) as fh:
+            return set(json.load(fh))
+    except Exception:
+        return set()
+
+
 def main() -> int:
     if not os.path.exists(CONFIG):
         print(f"ERROR: {CONFIG} not found", file=sys.stderr)
@@ -213,6 +222,8 @@ def main() -> int:
             # The next scheduled run catches the settled value.
             continue
 
+        _dead = _load_dead_ids()
+        live = [m for m in live if m not in _dead]
         declared = _read_models(CONFIG, section)
         if live == declared:
             continue

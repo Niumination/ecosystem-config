@@ -21,6 +21,28 @@
 
 ---
 
+## Perubahan — 29 Des 2026 — Reconciliasi Vercel registry (25 proyek) + `config/` = infra tracked
+
+**Sumber kebenaran:** `vercel project ls --all` (scope `archk4lis-projects`) + `curl` per hostname, 29 Des 2026. Total **25 proyek** — bukan 20/22/24.
+
+| Kategori | Jumlah | Proyek |
+|---------|:------:|-------|
+| 🟢 Live (200/307) | 13 | niu-oss-dashboard, qurananak-privasi, asn-portal, mira-humanoid-niu, niu-humanoid, townhall-scribe-ember, tedeo-web, kelas, dao-playables, site, zbmaus-humanoid, zb-humanoid, sapa-ai (307) |
+| ⏸️ Paused (503 `DEPLOYMENT_PAUSED`) | 8 | pemdi-aceh-tengah, niu-dash-fullstack, niu-vermilion, cc-acehtengah, kune-ya-com, landing, virtual-assistance, niu-private |
+| 🔒 Auth-gated (302 SSO, bukan down) | 1 | tedo-web |
+| 🔴 404 production | 2 | truthtrail, truthtrail-mcp |
+| ⚪ Never deployed (tanpa URL) | 1 | niutui |
+| **Total** | **25** | 13 + 8 + 1 + 2 + 1 |
+
+**Temuan:**
+1. **4 "ghost" up-eco bukan ghost.** `cc-acehtengah`, `kune-ya-com`, `landing-beige-theta`, `niu-private` ada di baris 21–25 `ls --all` (status `Paused`, updated 2026-09-18). `vercel project ls` default hanya menampilkan 20 baris; halaman 2 (`--next=1791269159119`) = 5 baris: 4 ghost + `niutui`. up-eco ter-paginasi — 22 + 4 = 26 ≠ 25 karena 4 project itu sudah dihitung sebagai paused (bukan ghost) dan `niutui` (never) dihitung 0.
+2. **`qurananak-privasi` live 200** (updated 16 Des 2026) — belum ada di BACKLOG/Project Catalog. Ditambahkan ke `docs/registry/deployment-status.md`; masukan catalog lewati karena langkah terpisah, bukan bagian reconcile ini.
+3. **Tidak ada row yang dihapus** di BACKLOG maupun `deployment-status.md`. 4 project "ghost" tetap ada dengan status PAUSED + bukti probe 29 Des 2026.
+
+**`config/` = infra tracked, bukan proyek backlog.** 48 file tracked (index `ecosystem.yaml` + 25 services, 9 domains, 5 devices, 4 nodes, 1 backup, 2 schema, README). Tanpa `.env` di repo; `config/.DS_Store` hanya di-ignore lokal. Karena itu **hanya perlu dokumentasi AGENTS.md**, bukan row BACKLOG/Project Catalog — menambahkannya ke catalog akan menimpa SSOT `ecosystem-config`.
+
+---
+
 ## Perubahan — 8 Des 2026 — Sweep storage, portal ASN live, insiden 9router
 
 Ringkasan: `docs/reports/AKTIVITAS-EKOSISTEM-2026-12-08.md`. Poin eksekusi hari ini:
@@ -220,10 +242,10 @@ Desktop/Niumination/
 | Proyek | Status | Deploy | Aktivitas Terakhir | Notes |
 |--------|:------:|:------:|:------------------:|-------|
 | **abstract-studio** | 🆕 **Rumah Produksi Kreator** | Lokal (manual) | **2026-09-21** | `apps/abstract-studio/` 🔒 ZARYU ABSTRACT STUDIO — niche audit keamanan sistem AI; pilar terkancing 4→2→3; **repo PERTAMA ekosistem yang memakai Git LFS** (13 ekstensi biner); satu proyek = satu folder `project/<slug>/`; `output/` = source of truth, `~/Movies/` hanya tujuan unggah. Skill Hermes studio sengaja TIDAK masuk (milik `skills/content/`) — lihat `apps/abstract-studio/AGENTS.md` |
-| **PemdiAcehTengah** | ⏸️ **Paused** | Vercel | **2026-10-07** | Rumus resmi PermenPANRB 8/2026 + matriks kebutuhan bukti L1-L2 (NotebookLM). Patch 8–22 + CMS admin aktif (Neon `pemdi-cms`, 2 peran: koordinator + PJ OPD). 232 bukti (18 diterima/19 revisi/12 draf/183 belum). DOX audit lengkap — 10 drift diperbaiki (`ec57d1a`). **Deployment Vercel PAUSED 7 Okt 2026 — tidak dilanjutkan sementara.** Pengembangan lanjutan hanya atas instruksi pemilik. Catatan: sandi CMS produksi masih `admin123` (sementara) — ganti ke `openssl rand` saat instruksi pengembangan lanjutan |
+| **PemdiAcehTengah** | ⏸️ **Paused** | Vercel | **2026-10-07** | Rumus resmi PermenPANRB 8/2026 + matriks kebutuhan bukti L1-L2 (NotebookLM). Patch 8–22 + CMS admin aktif (Neon `pemdi-cms`, 2 peran: koordinator + PJ OPD). 232 bukti (18 diterima/19 revisi/12 draf/183 belum). DOX audit lengkap — 10 drift diperbaiki (`ec57d1a`). **Deployment Vercel PAUSED 7 Okt 2026 — tidak dilanjutkan sementara.** Probe 29 Des 2026: 503 `DEPLOYMENT_PAUSED`. Pengembangan lanjutan hanya atas instruksi pemilik. Catatan: sandi CMS produksi masih `admin123` (sementara) — ganti ke `openssl rand` saat instruksi pengembangan lanjutan |
 | **Niu-LKH** | ✅ Done | GH Pages | 2026-08-18 | v3.1.1 — clean |
-| **niu-vermilion** | 💤 Paused | Vercel | 2026-08-07 | Stable — V1-V5 fixed. ⏸️ **Deployment PAUSED** (verified 26 Sep 2026) |
-| **kune-ya.com** | 💤 Paused | Vercel | 2026-07-13 | Stable — K1-K5 fixed. ⏸️ **Deployment PAUSED** (verified 26 Sep 2026) |
+| **niu-vermilion** | 💤 Paused | Vercel | 2026-08-07 | Stable — V1-V5 fixed. ⏸️ **Deployment PAUSED** — probe 29 Des 2026 = 503 `DEPLOYMENT_PAUSED` |
+| **kune-ya.com** | 💤 Paused | Vercel | 2026-07-13 | Stable — K1-K5 fixed. ⏸️ **Deployment PAUSED** — probe 29 Des 2026 = 503 `DEPLOYMENT_PAUSED`. ⚠️ Domain kustom `kune-ya.com` DNS NXDOMAIN (8 Okt 2026) |
 | **niu-dash** | 🟢 Active | GH Pages | 2026-08-21 | v2.16.8 — clean |
 | **kopi-aceh-app-android** | ⚪ Sandbox | GitHub | — | Rancangan & source app Android Gerobak Kopi Keliling Aceh Tengah |
 | **JHermUSB-portable** | ✅ Done | GitHub | 2026-08-21 | committed 2 file skill sync |
@@ -436,7 +458,7 @@ Sebelumnya (BACKLOG Jul 28) mencatat niu-dash/Niu-LKH dirty — sudah tidak vali
 |--------|:------:|--------|
 | GH Pages (lokal) | 5/5 ✅ | Niu-LKH, niu-dash, maze-3d, AuditTI-AT, DiskominfoAT |
 | GH Pages (remote) | 5/5 ✅ | Niu-Startpage, niu-private, NiuHomePage, zaryu.startpage, SPBE-DevOps-Academy |
-| Vercel | **11/20 🟢 live** | Verified 5 Des 2026 via `vercel project ls` (20 proyek) + probe HTTP per hostname (up-eco 5 Des 00:15). **Live (11):** niu-oss-dashboard (niumination.web.id), kelas, niu-humanoid, mira-humanoid-niu, dao-playables, tedeo-web, sapa-ai (307), zbmaus-humanoid, zb-humanoid, site (edu.niumination.web.id), townhall-scribe-ember. **⏸️ PAUSED (7):** pemdi-aceh-tengah, niu-dash-fullstack, niu-vermilion, cc-acehtengah, kune-ya-com, landing, virtual-assistance. **⚪ Never deployed (1):** niutui. **🔒 AUTH-GATED (1):** tedo-web (302 → Vercel SSO, bukan down). *Perubahan vs 21 Nov: `site` DNS pulih → live, `townhall-scribe-ember` live; total live 9 → 11.* Detail di `docs/registry/deployment-status.md` |
+| Vercel | **13/25 🟢 live** | Re-probe 29 Des 2026 via `vercel project ls --all` (25 proyek) + `curl` per hostname. **Live (13):** niu-oss-dashboard (niumination.web.id), qurananak-privasi, asn-portal, mira-humanoid-niu, niu-humanoid, townhall-scribe-ember, tedeo-web, kelas, dao-playables, site (edu.niumination.web.id), zbmaus-humanoid, zb-humanoid, sapa-ai (307). **⏸️ PAUSED (8):** pemdi-aceh-tengah, niu-dash-fullstack, niu-vermilion, cc-acehtengah, kune-ya-com, landing (landing-beige-theta), virtual-assistance (virtual-assistance-pi), niu-private. **🔒 AUTH-GATED (1):** tedo-web (302 → Vercel SSO, bukan down). **🔴 404 (2):** truthtrail, truthtrail-mcp. **⚪ Never deployed (1):** niutui. *Perubahan vs 5 Des: `qurananak-privasi` live (baru dicatat, updated 16 Des); 4 "ghost" up-eco (cc-acehtengah/kune-ya-com/landing/niu-private) ternyata baris 21–25 `ls --all` — `vercel project ls` default hanya 20 baris, jadi up-eco ter-paginasi, bukan ghost. Total aktual 25, bukan 20/22/24.* Detail + kategori per proyek: `docs/registry/deployment-status.md` |
 
 ---
 

@@ -35,7 +35,7 @@
 
 ## Deployment Status
 
-### 🟢 Vercel — 12 Live, 8 Paused, 1 Never Deployed, 1 Auth-Gated, 2×404 (24 proyek)
+### 🟢 Vercel — 13 Live, 8 Paused, 1 Never Deployed, 1 Auth-Gated, 2×404 (25 proyek)
 
 > ✅ **Verifikasi ulang 8 Des 2026** — `vercel project ls` 2 halaman = **24 proyek** + probe HTTP tiap hostname: **12 LIVE** (200/307), 8 PAUSED (body `DEPLOYMENT_PAUSED`), 1 auth-gated (302 SSO), 2×404 (`truthtrail`, `truthtrail-mcp` — proyek baru, production 404), 1 never deployed (`niutui`, tanpa production URL). Perubahan vs 21 Nov: **baru `asn-portal`** (live di `asn.abstract.biz.id`, deploy CLI dari `sites/asn-portal/`), `site`/`edu.niumination.web.id` hidup kembali (21 Nov DNS mati → kini 200), `niu-private` kini terdaftar di `project ls` (21 Nov masih ghost), `townhall-scribe-ember` kini tercatat (sebelumnya lolos dari tabel).
 > **Verifikasi 21 Nov 2026** via `vercel project ls` (scope `archk4lis-projects`, 20 proyek) + probe HTTP ke tiap hostname (up-eco 21 Nov 21:33). Status **PAUSED** dikonfirmasi dari body respons `DEPLOYMENT_PAUSED`, bukan dari kode 503 saja.
@@ -45,7 +45,25 @@
 > ⚠️ **28 Okt 2026:** `niu-oss` **tidak lagi muncul** di `vercel project ls` (13 proyek, sebelumnya 14 dengan niu-oss). Dulu ✅ 200 LIVE (verifikasi 8 Okt); `niumination.web.id` + `www` kini **HTTP 404** (terprobe 28 Okt). Dihapus dari tabel live, bukan dianggap live. **`kelas`** (`kelas-hazel.vercel.app`, 200) dikonfirmasi LIVE dan **ditambahkan** ke tabel — sebelumnya terlewat dari doc ini (sudah ada di BACKLOG).
 > ✅ **28 Okt 2026 sore — DIPULIHKAN:** `niu-oss` **dibuat ulang sebagai proyek baru `niu-oss-dashboard`** (linked repo `Niumination/Niu-OSS-Dashboard`, auto-deploy `main` aktif). Domain `niumination.web.id` re-verified (attached+verified), apex+www kembali **200**. Catatan: build env-less → data GitHub **fallback snapshot**; secret produksi (GITHUB_TOKEN/Midtrans/Stripe/TRTC/CS) **belum** dikembalikan ke proyek baru.
 
-| Proyek | Hostname | Status | Last Verified | Catatan |
+> ✅ **Re-probe 29 Des 2026 — sumber kebenaran terkini.** `vercel project ls --all` (scope `archk4lis-projects`) = **25 proyek**; `curl` per hostname → **13 LIVE** (200/307), **8 PAUSED** (body `DEPLOYMENT_PAUSED`, HTTP 503), **1 auth-gated** (302 Vercel SSO), **2×404** (`truthtrail`, `truthtrail-mcp`), **1 never deployed** (`niutui`, tanpa production URL). Total 13+8+1+2+1 = **25**.
+> **Temuan reconcile vs up-eco (22 proyek + 4 ghost):** 4 "ghost" (`cc-acehtengah`, `kune-ya-com`, `landing-beige-theta`, `niu-private`) **bukan proyek hilang** — semuanya ada di baris 21–25 `--all`, status `Paused`, di-update 2026-09-18. `vercel project ls` **default hanya menampilkan 20 baris** lalu "Next page"; baris terakhir halaman 1 = `niu-vermilion`. Halaman 2 (`--next=1791269159119`) = `cc-acehtengah`, `kune-ya-com`, `landing`, `niutui`, `niu-private`. up-eco ter-paginasi. Angka up-eco: 13 live cocok; 4 paused (padanan 4 dari 8 yang dihalangi halaman 1) + 0 never (padanan `niutui` yang lolos) + 5 other. Setelah koreksi: 13 live + 8 paused + 0 never (up-eco) + 1 never (`niutui`) + 1 auth-gated (`tedo-web`) + 2×404 = 25. Tidak ada row yang dihapus.
+> **Baru:** `qurananak-privasi` (`qurananak-privasi.vercel.app`, updated 16 Des 2026) → **200 LIVE**, belum ada di BACKLOG/Project Catalog.
+> **Kolom Last Verified 8 Des 2026** di bawah = status asli saat itu; hasil re-probe 29 Des 2026: tidak ada status yang berubah kecuali penambahan `qurananak-privasi`. Semua 25 baris di bawah tetap valid 29 Des 2026.
+>
+> #### Kategori per proyek — 29 Des 2026
+>
+> | Kategori | Jumlah | Proyek |
+> |---------|:------:|-------|
+> | 🟢 Live (200/307) | 13 | `niu-oss-dashboard`, `qurananak-privasi`, `asn-portal`, `mira-humanoid-niu`, `niu-humanoid`, `townhall-scribe-ember`, `tedeo-web`, `kelas`, `dao-playables`, `site`, `zbmaus-humanoid`, `zb-humanoid`, `sapa-ai` (307) |
+> | ⏸️ Paused (503 `DEPLOYMENT_PAUSED`) | 8 | `pemdi-aceh-tengah`, `niu-dash-fullstack`, `niu-vermilion`, `cc-acehtengah`, `kune-ya-com`, `landing`, `virtual-assistance`, `niu-private` |
+> | 🔒 Auth-gated (302 SSO, bukan down) | 1 | `tedo-web` |
+> | 🔴 404 production | 2 | `truthtrail`, `truthtrail-mcp` |
+> | ⚪ Never deployed (tanpa production URL) | 1 | `niutui` |
+> | 👻 "Ghost" — label klasifikasi, bukan kategori tambahan | 4 | `cc-acehtengah`, `kune-ya-com`, `landing`, `niu-private` — semuanya sudah dihitung di 8 PAUSED; hanya tak muncul di halaman 1 `vercel project ls` |
+> | 🌐 Unreachable / 404 DNS | 0 | — |
+> | **Total** | **25** | 13 + 8 + 1 + 2 + 1 |
+>
+> | Proyek | Hostname | Status | Last Verified | Catatan |
 |--------|----------|--------|---------------|---------|
 | `asn-portal` | `asn.abstract.biz.id` | ✅ **200 LIVE** | 8 Des 2026 | **Proyek baru 8 Des 2026** — portal pekerjaan ASN (folder `sites/asn-portal/`, deploy CLI, bukan repo GitHub). Auto-sync dari `dinas/asn-admin` via post-commit hook (pekerjaan, agenda, skor PEMDI, bahan dokumen). DNS: A `76.76.21.21` DNS-only di Cloudflare |
 | `niu-oss-dashboard` | `niumination.web.id` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200. Dibuat ulang 28 Okt 2026 (linked repo `Niumination/Niu-OSS-Dashboard`, auto-deploy `main`). Secret produksi (GITHUB_TOKEN/Midtrans/Stripe/TRTC/CS) **belum** dikembalikan ke proyek baru |
@@ -59,6 +77,7 @@
 | `tedeo-web` | `tedeo-web.vercel.app` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200 |
 | `townhall-scribe-ember` | `townhall-scribe-ember.vercel.app` | ✅ **200 LIVE** | 8 Des 2026 | Probe 8 Des ✅ 200. Baru tercatat di tabel ini 8 Des (sebelumnya lolos) |
 | `site` | `edu.niumination.web.id` | ✅ **200 LIVE** | 8 Des 2026 | **Hidup kembali** — 21 Nov DNS mati/000, probe 8 Des ✅ 200 |
+| `qurananak-privasi` | `qurananak-privasi.vercel.app` | ✅ **200 LIVE** | 29 Des 2026 | **Baru dicatat 29 Des 2026** (updated 16 Des 2026) — belum ada di BACKLOG/Project Catalog. Probe 29 Des ✅ 200, halaman "QuranAnak — Kebijakan Privasi" (statis, bahasa Indonesia) |
 | `tedo-web` | `tedo-web-archk4lis-projects.vercel.app` | ⚠️ **302 (auth-gated)** | 8 Des 2026 | Probe 8 Des = 302 (Vercel SSO). Tetap live di balik auth |
 | `pemdi-aceh-tengah` | `pemdi-aceh-tengah.vercel.app` | ⏸️ **PAUSED** (503) | 8 Des 2026 | Probe 8 Des = 503 DEPLOYMENT_PAUSED. PemdiAcehTengah — 52 OPD SSG, 67 pages, CMS admin aktif · Patch 8–22 · 59 tes |
 | `kune-ya-com` | `kune-ya-com.vercel.app` | ⏸️ **PAUSED** (503) | 8 Des 2026 | Probe 8 Des = 503 DEPLOYMENT_PAUSED. ⚠️ Domain kustom `kune-ya.com` **DNS NXDOMAIN** (8 Okt 2026) |

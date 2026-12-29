@@ -119,3 +119,7 @@ wiki/
 
 # Repo sendiri (Niumination/presensi-rekon) — jangan di-track di root.
 presensi_rekon/
+
+# Snapshot data besar (0,50 GiB) dan backup skrip lokal — tetap di disk, tidak di git.
+docs/perapian-data-2026-12-29/
+scripts/sync-models-to-config.py.bak-*

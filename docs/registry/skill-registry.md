@@ -143,7 +143,6 @@
 | `ecosystem/ecosystem-hermes/hermes-misc/github/github-upstream-pr-from-fork` | ecosystem | 1 | Bank Pusat | Use when a fix must reach upstream from a diverged clone. |
 | `ecosystem/ecosystem-hermes/hermes-misc/integration-verification` | ecosystem | 4 | Bank Pusat | Verify whether external services, APIs, or toolkits are actually connected and working end-to-end. Use when checking Composio, API keys, providers, webhooks, or local gateways. |
 | `ecosystem/ecosystem-hermes/hermes-misc/mata-ops` | ecosystem | 1 | Bank Pusat | Pull repo MATA dari GitHub & jalankan dashboard lokal :8080. |
-| `ecosystem/ecosystem-hermes/hermes-misc/niu-9router-maintain` | ecosystem | 4 | Bank Pusat | Maintenance router model lokal 9router (localhost:20128) untuk ekosistem Niumination — health check, tes akses semua model, disable provider/model yang gagal, restart daemon otomatis. Gunakan saat user tambah provider/model manual ke 9router atau minta "cek/rawat 9router". |
 | `ecosystem/ecosystem-hermes/hermes-misc/non-provider-secret-detection` | ecosystem | 1 | Bank Pusat | Use when a vendor-neutral key may reach a public repo. |
 | `ecosystem/ecosystem-hermes/hermes-misc/pi-app-studio-development` | ecosystem | 1 | Bank Pusat | Build Pi Network apps via Pi App Studio or Pi SDK payments. |
 | `ecosystem/ecosystem-hermes/hermes-misc/pi-solohost-development` | ecosystem | 7 | Bank Pusat | Build and submit apps to Pi Network SoloHost. |
