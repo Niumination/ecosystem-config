@@ -48,7 +48,6 @@ inventory:
       - mac
       - zb-vela
   public_probes:
-    - "https://maus.abstract.biz.id/ -> 200"
     - "https://cuaca.abstract.biz.id/ -> 200"
 notes: >
   PRIMARY HOST 24/7 (D-2026-1214-01 / D-2026-1214-11): tidak ada VPS baru;
@@ -59,3 +58,5 @@ notes: >
   dan tunnel Cloudflare abstract.biz.id sendiri. Disk paling sehat di
   ekosistem (73%). Inventaris internal penuh sejak 2026-12-14 (sebelumnya
   PARTIAL). Bukan target legacy zb-vela.
+  maus.abstract.biz.id retired 29 Des 2026; tidak dipakai lagi. zbmaus/OMB
+  canonical tetap di zb-vela.

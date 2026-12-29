@@ -14,7 +14,7 @@
 |---|---|---|---|
 | **Lightvela** (`lightvela`) | `100.65.20.34` | Host produksi 24/7 — agroclimate, OMB, 9router, MATA, SatuData DB, dash, A2A | 🟢 active |
 | **zb-vela** | `100.77.18.39` | Hub SSOT/config/agents + DB + OpenMausBot canonical + DSH (sementara sampai 17 Jan 2027) | 🟢 active |
-| **Mac zhalls** (`zhalls-macbook-pro`) | `100.120.57.37` | Wilayah kerja repo + mitigasi/staging; target `zv-rea-uncen` dan restore point non-24/7 | 🟢 active |
+| **Mac macbook-pro-zhall** (`macbook-pro-zhall`) | `100.100.97.63` | Wilayah kerja repo + mitigasi/staging; target `zv-rea-uncen` dan restore point non-24/7 | 🟢 active |
 | **Cloudbaik** | `100.107.73.10` | Client-workstation; OpenCode pemilik + operator `zv-rea-uncen` sampai 10 Feb 2027; DSH dihapus setelah cutover | 🟢 active |
 | **DSH** | zb-vela `100.77.18.39` | Canonical di zb-vela; tujuan `dsh.niumination.id`; hapus `dsh.abstract.biz.id` setelah cutover | 🟡 pending cutover |
 
@@ -24,7 +24,6 @@
 
 | Domain | Node | Arah |
 |---|---|---|
-| `maus.abstract.biz.id` | Lightvela | OMB `:8799` |
 | `cuaca.abstract.biz.id` + `cuaca-api` | Lightvela | agroclimate `:7444`/`:7455` |
 | `www.abstract.biz.id` + root | Lightvela | lightvela-dash `:8080` |
 | `mata.abstract.biz.id` | Lightvela | mata-web `:8787` |

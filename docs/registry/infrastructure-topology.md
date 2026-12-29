@@ -9,7 +9,7 @@
 | # | Lokasi | Akses | Isi (per 29 Des 2026) |
 |---|---|---|---|
 | 1 | **Mac** (lokal) `100.100.97.63` | — | Hermes Agent (gateway), OpenCode, MIRAI :8800 (`127.0.0.1`, 200), 9router :20128 (`127.0.0.1`, 307), A2A :9900 (listening `100.100.97.63`, card 200), Camofox :9377 (200) |
-| 2 | **VPS LightVela** | tailnet `100.65.20.34` · publik `161.120.186.93` · CF Tunnel | Hermes Agent, 9Router (docker), A2A :9900 (listening `100.65.20.34`); OMB `maus.abstract.biz.id` — **TIDAK AKTIF** (8799 tidak listening, DNS NXDOMAIN) |
+| 2 | **VPS LightVela** | tailnet `100.65.20.34` · publik `161.120.186.93` · CF Tunnel | Hermes Agent, 9Router (docker), A2A :9900 (listening `100.65.20.34`); OMB `maus.abstract.biz.id` retired 29 Des 2026 (tidak dipakai); `zbmaus`/OMB canonical di zb-vela |
 | 3 | **VPS zb-vela** | tailnet `100.77.18.39` · CF Tunnel | Hermes Agent, OMB (`zbmaus` 200), DSH (`dsh` 401), docker `tedeo-backend`/`tedeo-postgres`/`openmausbot-computer`/`gateway-gateway-1` |
 | 4 | **VPS Cloudbaik** | SSH `vps-baik` → `103.30.146.23` (publik 22/80/443) · tailnet `100.107.73.10` | OpenCode (`oc.niumination.id` 200 → `localhost:49374`), cloudflared; DSH **tidak ada** di host ini |
 
@@ -100,7 +100,7 @@ Perkembangan Lightvela **tetap tidak** masuk `ecosystem-config` (punya repo send
 ### Lightvela
 | Repo | Visibilitas | Isi |
 |---|---|---|
-| `omb-lightvela` | PUBLIC | deployment OMB LightVela — Docker stack aktif di `maus.abstract.biz.id` |
+| `omb-lightvela` | PUBLIC | retired 29 Des 2026 — tidak ada publik `maus.abstract.biz.id`; `zbmaus`/OMB canonical di zb-vela |
 | `omb-lightvela-secrets` | PRIVATE | secrets & state live stack (pasangan repo publik) |
 | `lightvela-hermes-backup` | PRIVATE | backup harian terenkripsi instance Hermes LightVela + runbook restore |
 | `lightvela-dash` | PRIVATE | LightVela Dashboard — Telegram Mini App |

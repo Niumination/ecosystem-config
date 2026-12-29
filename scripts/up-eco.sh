@@ -1359,7 +1359,7 @@ check_devices() {
     printf '\n  ◆ %s — %s (%s)\n' "$id" "$address" "$role"
 
     case "$id" in
-      mac-zhalls)
+      macbook-pro-zhall|mac-zhalls)
         repo_path="$NIUMINATION"
         remote_host=""
         ;;
@@ -1381,13 +1381,13 @@ check_devices() {
         ;;
     esac
 
-    if [ -z "$remote_host" ] && [ "$id" != "mac-zhalls" ]; then
+    if [ -z "$remote_host" ] && [ "$id" != "macbook-pro-zhall" ] && [ "$id" != "mac-zhalls" ]; then
       warn "$id: belum ada alamat/akses terverifikasi — UNCHECKED"
       unchecked=$((unchecked + 1))
       continue
     fi
 
-    if [ "$id" = "mac-zhalls" ]; then
+    if [ "$id" = "macbook-pro-zhall" ] || [ "$id" = "mac-zhalls" ]; then
       ssh_ok=1
     else
       if probe_remote "$remote_host" 'true' >/dev/null 2>&1; then
@@ -1404,7 +1404,7 @@ check_devices() {
     fi
     pass "$id: SSH/tailnet terjangkau"
 
-    if [ "$id" = "mac-zhalls" ]; then
+    if [ "$id" = "macbook-pro-zhall" ] || [ "$id" = "mac-zhalls" ]; then
       disk=$(df -P / | awk 'NR==2 {printf "%.1fG %s", $4/1024/1024, $5}')
       uptime=$(uptime | awk '{print $3, $4}' | tr -d ',')
       service_status="launchd: 3 label target"
@@ -1454,9 +1454,9 @@ check_devices() {
 
     if [ "$id" = "lightvela" ]; then
       routes_ok=0
-      route_total=6
+      # maus.abstract.biz.id (LightVela OMB) retired 29 Dec 2026; intentionally excluded.
+      route_total=5
       urls=(
-        "https://maus.abstract.biz.id/"
         "https://cuaca.abstract.biz.id/"
         "https://www.abstract.biz.id/"
         "https://mata.abstract.biz.id/"

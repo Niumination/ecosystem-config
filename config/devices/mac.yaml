@@ -5,8 +5,8 @@ role: mitigation-staging
 address: 100.100.97.63
 status: active
 inventory:
-  date: "2026-12-23"
-  disk: "128G, 12G used, 16G free (43%)"
+  date: "2026-12-29"
+  disk: "298Gi, 12Gi used, 129Gi free (9%)"
   launchd:
     - com.zbvela.omb
     - com.zbvela.zb-mac
@@ -41,5 +41,5 @@ notes: >
   9router-scrub-proxy is zb-vela (D-2026-1216-01); these Mac units are legacy
   mirrors and must not be scaled as independent owners. Public DNS/tunnel still
   targets Mac zb-mac until a separate cutover is approved.
-  A2A :9900 was not listening (000) on 29 Dec 2026; restart Hermes and update
-  A2A_HOST/env are required before treating it as reachable.
+  A2A :9900 listening on 100.100.97.63 (HTTP 200) as of 29 Dec 2026; no
+  restart needed for reachability.

@@ -14,7 +14,7 @@
 | # | Device | Address (tailscale) | Role | Profile Hermes | Cron / A2A / Bots | Status |
 |---|---|---|---|---|---|---|
 | 1 | **zb-vela** | `100.77.18.39` | hub SSOT/config/agents + DB + OMB canonical + DSH | default, developer, researcher, writer | 3 aktif live (29 Des 2026; manifest 15 Des: 4 defined / 2 aktif, termasuk 2 one-off completed); A2A peer `lightvela`; bots: a2a, lightclawbot, telegram, vela_im | 🟢 active |
-| 2 | **Mac macbook-pro-zhall** (`macbook-pro-zhall`) | `100.100.97.63` | mitigasi/staging (bukan target 24/7, D-2026-1212-03); host Hermes lokal ini | default + developer/research/writer | A2A peer `cloud` (Lightvela); Telegram channel overrides; 27 job entries in `jobs.json` — 1 aktif / 26 paused (29 Des 2026); profiles developer/research/writer; Tailscale active; gateway `ai.hermes.gateway` PID 590 | 🟢 active (Hermes) — A2A `:9900` tidak listening |
+| 2 | **Mac macbook-pro-zhall** (`macbook-pro-zhall`) | `100.100.97.63` | mitigasi/staging (bukan target 24/7, D-2026-1212-03); host Hermes lokal ini | default + developer/research/writer | A2A peer `cloud` (Lightvela); Telegram channel overrides; 27 job entries in `jobs.json` — 1 aktif / 26 paused (29 Des 2026); profiles developer/research/writer; Tailscale active; gateway `ai.hermes.gateway` PID 590 | 🟢 active (Hermes) — A2A `:9900` listening (HTTP 200, 29 Des 2026) |
 | 3 | **lightvela** | `100.65.20.34` | host produksi 24/7 (D-2026-1214-01; inventaris penuh 14 Des) | default (hermes-gateway.service) | 6 aktif live (29 Des 2026; manifest 14 Des: 3/3); A2A peers `mac`, `zb-vela`; bots: a2a, lightclawbot, vela_im | 🟢 active |
 | 4 | **cloudbaik** | `100.107.73.10` | client-workstation — **tanpa Hermes** | — | NodeManifest `2026-12-14`; live: anim3d-preview, ascii-studio, opencode, postgresql16, sahabatskp-api (synthetic), cloudflared; no A2A/cron | ⚪ no-hermes |
 
@@ -22,7 +22,7 @@
 
 - A2A endpoint: `:9900` on each Hermes host, Tailscale-only. Bearer tokens stay in per-device vault; no tokens in repo.
 - Peer matrix:
-  - Lightvela → Mac (`100.120.57.37:9900`), zb-vela (`100.77.18.39:9900`).
+  - Lightvela → Mac (`100.100.97.63:9900`), zb-vela (`100.77.18.39:9900`).
   - zb-vela → Lightvela (`100.65.20.34:9900`).
   - Mac → cloud (`100.65.20.34:9900`, key `cloud`).
   - zb-vela has no Mac peer entry; Mac has no zb-vela peer entry. Verify before adding either.
@@ -47,13 +47,10 @@
 4. Device baru: tambahkan device yaml + baris di tabel + keputusan di DECISIONS.
 5. Perubahan tanpa bukti probe = status `unverified`, bukan `active`.
 
-## Catatan 29 Des 2026 (ketidaksesuaian manifest)
+## Catatan 29 Des 2026 (manifest sudah sinkron)
 
-- `config/devices/mac.yaml` masih berisi `hostname: zhalls-macbook-pro` dan
-  `address: 100.120.57.37`, padahal device sekarang `macbook-pro-zhall` /
-  `100.100.97.63` (reinstall 23 Des 2026 — lihat
-  `docs/reports/MAC-POST-REINSTALL-2026-12-23.md`). Registry ini menulis kondisi
-  nyata; manifest perlu diperbarui pemiliknya (di luar cakupan reconciliasi ini).
+- `config/devices/mac.yaml` dan `config/nodes/mac.yaml` sudah diperbarui 29 Des 2026
+  (`macbook-pro-zhall` / `100.100.97.63`, A2A listening HTTP 200).
 - `config/devices/zb-vela.yaml` (15 Des) dan `lightvela.yaml` (14 Des) masih memakai
   angka cron lama; live diukur di atas.
 
@@ -63,4 +60,4 @@
 |---|---|
 | 2026-12-14 | SSOT diresmikan (D-2026-1214-09); zb-vela ditetapkan host utama + hub; repo lokal non-SSOT dihapus (D-2026-1214-10) |
 | 2026-12-14 | D-2026-1214-11: peran final — Lightvela host produksi 24/7; zb-vela hub SSOT/config/agents |
-| 2026-12-29 | Registry disinkronkan: Mac = `macbook-pro-zhall` `100.100.97.63` (reinstall 23 Des; `zhalls-macbook-pro` `100.120.57.37` offline); A2A `:9900` Mac tidak listening; cron live: Mac 27 entri (1 aktif/26 paused), zb-vela 3 aktif, lightvela 6 aktif |
+| 2026-12-29 | Registry disinkronkan: Mac = `macbook-pro-zhall` `100.100.97.63` (reinstall 23 Des; `zhalls-macbook-pro` `100.120.57.37` offline); A2A `:9900` Mac listening (HTTP 200); cron live: Mac 27 entri (1 aktif/26 paused), zb-vela 3 aktif, lightvela 6 aktif |

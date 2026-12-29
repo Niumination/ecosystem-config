@@ -50,8 +50,6 @@ services:
     file: services/opencraft.yaml
   - id: mata-web
     file: services/mata-web.yaml
-  - id: omb-lightvela
-    file: services/omb-lightvela.yaml
   - id: 9router-lightvela
     file: services/9router-lightvela.yaml
   - id: satudata-db
