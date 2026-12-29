@@ -109,6 +109,7 @@ check_unknown_folders() {
   local known_dirs=(
     apps services sites desktop agents labs sandbox
     docs scripts skills tools vault brain dotfiles archive core logs
+    config
     inactive-2026-09
     inactive-2026-10
     dinas
@@ -299,7 +300,10 @@ check_vercel() {
   # STDERR, bukan stdout. `vercel project ls > file` menghasilkan file kosong.
   # Jadi keduanya harus ditangkap.
   local raw
-  raw=$(vercel project ls 2>&1 || true)
+  # `vercel project ls` default hanya menampilkan 20 baris (paginasi); pakai
+  # --all agar 25 proyek (termasuk 4 baris halaman 2) terbaca. Fallback ke
+  # default bila CLI versi lama tidak mendukung --all.
+  raw=$(vercel project ls --all 2>&1 || vercel project ls 2>&1 || true)
   if [ -z "$raw" ]; then
     warn "gagal membaca 'vercel project ls' (belum login? token kadaluarsa?)"
     rec "→ Cek login Vercel: vercel whoami"
