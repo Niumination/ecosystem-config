@@ -1,14 +1,14 @@
 id: voice
 device: zb-vela
 kind: voice-gateway
-runtime: archived
+runtime: docker (gateway-gateway-1)
 unit: none
-port: unknown
-bind: unknown
-health: unknown
-status: archived
+port: 8091 (container 8080, bind 127.0.0.1)
+health: ok
+status: degraded — container sehat, route ingress hilang
 public_status: "404"
-evidence: "Public voice 404 on 2026-12-11; source archived in voice-gateway tarball"
+evidence: "2026-12-29: docker gateway-gateway-1 127.0.0.1:8091->8080; curl 127.0.0.1:8091/health = {ok:true}; public voice.abstract.biz.id/health = 404 (route tidak ada di ingress tunnel 3a74a97c sejak migrasi)."
 notes: >
-  Do not restart automatically. Restore only if a watch device still needs it;
-  then reinstall and verify separately.
+  Fix = re-add ingress route voice.abstract.biz.id -> localhost:8091 pada tunnel
+  3a74a97c (replace-style, kirim seluruh daftar ingress). Jangan restart container —
+  container sehat; hanya routing publik yang hilang.

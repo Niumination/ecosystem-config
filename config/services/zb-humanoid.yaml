@@ -8,8 +8,9 @@ bind: 0.0.0.0
 health: http://127.0.0.1:3001/api/health
 status: active
 public_status: "200 /api/health and /api/humanoid/status; root 404"
-evidence: "2026-12-16 ownership canonical zb-vela; live user unit zb-humanoid active; Mac copy remains legacy/mirror. Public target still mac-zhalls until cutover."
+evidence: "2026-12-29 re-verify: unit active; publik /api/health = 200, root 404 (normal, path-aware). Cutover publik Mac→zb-vela masih pending."
 notes: >
   Canonical owner: zb-vela (D-2026-1216-01). Mac zb-humanoid launchd unit is
-  legacy/mirror. Public DNS/tunnel still points to Mac zb-mac :3001 until a
-  separate cutover is approved. API-only; static build absent in source repo.
+  legacy/mirror. Public DNS/tunnel masih menunjuk Mac zb-mac :3001 sampai
+  cutover disetujui. Root path 404 adalah perilaku normal (API-only, path-aware);
+  gunakan /api/health untuk health check.
