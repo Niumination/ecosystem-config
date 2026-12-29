@@ -18,7 +18,7 @@
 | 3 | **lightvela** | `100.65.20.34` | host produksi 24/7 (D-2026-1214-01; inventaris penuh 14 Des) | default (hermes-gateway.service) | 6 aktif live (29 Des 2026; manifest 14 Des: 3/3); A2A peers `mac`, `zb-vela`; bots: a2a, lightclawbot, vela_im | 🟢 active |
 | 4 | **cloudbaik** | `100.107.73.10` | client-workstation — **tanpa Hermes** | — | NodeManifest `2026-12-14`; live: anim3d-preview, ascii-studio, opencode, postgresql16, sahabatskp-api (synthetic), cloudflared; no A2A/cron | ⚪ no-hermes |
 
-## A2A & Orchestration Matrix (2026-12-14, live-verified)
+## A2A & Orchestration Matrix (2026-12-29, live-verified)
 
 - A2A endpoint: `:9900` on each Hermes host, Tailscale-only. Bearer tokens stay in per-device vault; no tokens in repo.
 - Peer matrix:

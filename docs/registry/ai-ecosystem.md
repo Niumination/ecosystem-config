@@ -7,7 +7,7 @@
 | 4 | **Codex CLI** | OpenAI coding agent | OpenAI — Codex CLI | ✅ **Live** — goals DB, logs |
 | 5 | **OpenCode CLI** | Standalone coding agent | OpenCode config — 146 skills | ✅ **Live** — ACP headless |
 | 6 | **GitHub Copilot** | IDE assistant | GitHub Copilot | ✅ **Live** — VS Code |
-| 7 | **Composio** | Tool-integration platform (CLI + Python SDK) | Composio | ❌ **Missing** — CLI & python tidak terdeteksi |
+| 7 | **Composio** | Tool-integration platform (CLI + Python SDK) | Composio | ⚠️ **MCP only** — MCP terpasang; CLI & Python SDK tidak terdeteksi |
 | 8 | **Arena.ai** | AI evaluation sandbox | Arena.ai | 📌 **Backlog** — `sandbox/arena.ai` ada, belum diaktifkan |
 
 ### Hermes Orkestrasi (5 Fase — 5 Okt 2026)

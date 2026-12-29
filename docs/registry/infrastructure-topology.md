@@ -69,20 +69,20 @@ Detail lengkap: `docs/ECOSYSTEM-STATUS.md`.
 
 ## 5. Node 2 — Lightvela
 
-- **OMB `maus.abstract.biz.id` — TIDAK AKTIF:** DNS `NXDOMAIN`; port 8799 tidak listening (`ss` kosong). LightVela tetap menjalankan Hermes Agent, 9Router (docker), dan A2A :9900.
+- **OMB `maus.abstract.biz.id` — RETIRED 29 Des 2026:** tidak dipakai lagi; DNS `NXDOMAIN`/port 8799 tidak listening. LightVela tetap menjalankan Hermes Agent, 9Router (docker), dan A2A :9900.
 - **IP publik sebenarnya `161.120.186.93`** (bukan `103.30.146.232`): 22/80/443/8799/9900 terbuka di TCP; HTTP ke `:8799`/`:9900` timeout. Dok lama menyebut IP publik mati — tidak tepat: host hidup, layanan OMB tidak.
 - **A2A (tailnet `100.65.20.34:9900`) TERJANGKAU** — agent card 200 (Tailscale aktif, bukan stopped).
 - Domain `maus.abstract.web.id` **tidak ada** (NXDOMAIN) — catatan lama salah zona.
 
 ## 6. Temuan
 
-1. **LightVela: OMB mati, bukan IP.** `maus.abstract.biz.id` NXDOMAIN dan 8799 tidak listening. Host hidup (publik `161.120.186.93`, 22/80/443/8799/9900 TCP terbuka); HTTP ke :8799/:9900 timeout. IP lama `103.30.146.232` bukan IP LightVela — IP publik asli `161.120.186.93`.
+1. **LightVela: OMB `maus` retired 29 Des 2026, bukan downtime.** Tidak ada publik `maus.abstract.biz.id`; `zbmaus`/OMB canonical di zb-vela. Host LightVela hidup (publik `161.120.186.93`, 22/80/443/8799/9900 TCP terbuka); IP lama `103.30.146.232` bukan IP LightVela — IP publik asli `161.120.186.93`.
 2. **Tailscale AKTIF di Mac (`100.100.97.63`).** A2A listening di 3 node (`100.100.97.63:9900`, `100.65.20.34:9900`, `100.77.18.39:9900`), semua card 200. Temuan lama "tailscale stopped / 9900 tidak listening" sudah tidak berlaku. Catatan: `100.120.57.37` (zhalls-macbook-pro) offline 7 hari.
-3. **`maus.abstract.web.id` salah zona** (NXDOMAIN). Yang benar `maus.abstract.biz.id`, tapi DNS-nya juga hilang — jadi keduanya tidak tersedia.
+3. **Riwayat:** `maus.abstract.web.id` salah zona (NXDOMAIN); yang benar `maus.abstract.biz.id`, tetapi kanal itu sudah retired 29 Des 2026.
 4. **A2A health check gagal terus — tapi BUKAN bukti downtime.** 43 run: OK terakhir 29 Okt 2026; penyebab kegagalan adalah model/provider (`HTTP 403 OpenCode free tier`, `HTTP 404 No active credentials for provider: openai`), bukan konektivitas. Jangan dijadikan indikator status peer.
 5. **`pipatung.abstract.biz.id` 502** — app belum dijalanakan (sudah terdocumentasi di `ECOSYSTEM-STATUS.md`).
 6. **`docs/registry/deployment-status.md`** masih menulis `abstract.biz.id` = "DNS REFUSED" (8 Okt 2026), tetapi barisnya sudah beri catatan **"USANG 24 Nov 2026"** — zona resolve normal lewat Cloudflare Tunnel. Klaim aktifnya tidak berlaku.
-7. **`maus.abstract.biz.id` sebelumnya tak terdaftar** di registry mana pun — sekarang tercatat di dokumen ini (status: tidak aktif).
+7. **`maus.abstract.biz.id` sebelumnya tak terdaftar** di registry mana pun; kini tercatat sebagai **retired 29 Des 2026** (tidak dipakai).
 
 ## 7. Cara Mengakses
 
