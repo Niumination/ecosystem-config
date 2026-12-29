@@ -1,7 +1,7 @@
 ---
 name: niu-9router-maintain
 description: Maintenance router model lokal 9router (localhost:20128) untuk ekosistem Niumination — health check, tes akses semua model, disable provider/model yang gagal, restart daemon otomatis. Gunakan saat user tambah provider/model manual ke 9router atau minta "cek/rawat 9router".
-version: 1.0.0
+version: 1.1.0
 author: Hermes Agent
 license: MIT
 platforms: [macos, linux]
@@ -15,9 +15,8 @@ metadata:
 
 Router model lokal **9router** jalan di `localhost:20128` (Next.js app di `/usr/local/lib/node_modules/9router/app`). Semua channel Telegram Hermes (1/802/803/804/1172) mengarah ke sini via `channel_overrides` di `~/.hermes/config.yaml`. Kalau 9router mati → Telegram lumpuh.
 
-Daemon dikelola launchctl: `com.9router.autostart` (server) + `com.niumination.9router-sync` (watcher
-katalog, non-kritis — plist `com.niumination.9router-watch` sudah **dihapus**, dua poller balapan di file
-hash yang sama). Sudah di-set **auto-restart** — kalau server mati akan hidup sendiri.
+Daemon dikelola launchctl: `com.zbvela.9router` (server, PTY wrapper) + `com.zbvela.9router-scrub-proxy` (proxy lokal) + `com.niumination.9router-sync` (watcher katalog, non-kritis — plist `com.niumination.9router-watch` sudah **dihapus**, dua poller balapan di file hash yang sama). `com.9router.autostart` adalah job lama; jangan dipakai sebagai server utama — bisa berebut port dan membuat crash-loop. Sudah di-set **auto-restart** — kalau server mati akan hidup sendiri.
+
 
 ## When to Use
 - User: "cek 9router", "rawat 9router", "tambah model ke 9router", "model di Telegram error"
@@ -27,8 +26,9 @@ hash yang sama). Sudah di-set **auto-restart** — kalau server mati akan hidup 
 ## Quick Health Check (read-only)
 ```bash
 curl -s -o /dev/null -w "%{http_code}" -m 8 http://localhost:20128/v1/models
-# 200 = hidup. Selain itu → restart:
-launchctl kickstart -k gui/$(id -u)/com.9router.autostart
+# 200 = hidup. Selain itu → cek state dulu, lalu restart:
+launchctl print gui/$(id -u)/com.zbvela.9router | grep -E 'state|pid|runs'
+launchctl kickstart -k gui/$(id -u)/com.zbvela.9router
 ```
 
 ## Full Model Accessibility Audit (pakai script — DRY-RUN default)
@@ -147,7 +147,7 @@ sehingga config yang merujuknya menjadi rusak diam-diam. Dua langkah:
 
 **Koreksi rujukan harus menyeluruh.** `grep` untuk setiap nama combo mati di config **dan**
 `jobs.json`; ganti ke model hidup yang sudah diuji (probe dulu — jangan menebak). Lalu restart 9router
-(`launchctl kickstart -k gui/$(id -u)/com.9router.autostart`) dan verifikasi `/v1/models` balas 200.
+(`launchctl kickstart -k gui/$(id -u)/com.zbvela.9router`) dan verifikasi `/v1/models` balas 200.
 Catatan: setelah kickstart, port butuh ~15–20 detik sebelum `200`; jangan menyimpulkan crash dari
 beberapa `000` pertama.
 
@@ -264,7 +264,7 @@ kegagalannya bukan soal model. Cek `enabled` sebelum menyalahkan model.
 
 ## Restart Setelah Perubahan
 ```bash
-launchctl kickstart -k gui/$(id -u)/com.9router.autostart
+launchctl kickstart -k gui/$(id -u)/com.zbvela.9router
 sleep 4
 curl -s -o /dev/null -w "%{http_code}" -m 8 http://localhost:20128/v1/models
 ```
@@ -276,42 +276,91 @@ hermes config get platforms.telegram.channel_overrides   # 5 channel → 9router
 ```
 
 ## Crash-Loop Fix (dari insiden 27-Agu-2026 — diperbarui 29-Agu)
+
+**Preflight dulu: bedakan flapping dari supervisor berebut port.** Sebelum mengubah plist, hitung semua job yang bisa memegang `20128` dan proses yang mendengarkannya:
+```bash
+launchctl list | grep -iE '9router|zbvela'
+lsof -iTCP:20128 -sTCP:LISTEN -P -n
+```
+Kalau dua label terdaftar atau dua PID mendengar port, matikan/bootout yang lama dulu, pastikan satu PID, baru muat ulang. Crash-loop yang tampak seperti bug aplikasi sering adalah dua supervisor berebut port atau job lama dengan `KeepAlive:false`. Jangan memperbaiki plist yang baru sementara job lain masih memegang port.
+
 Jika 9router mati / `curl 127.0.0.1:20128` terus `000`:
 - **Symptom A (TUI loop):** launchd restart 130+ kali, tiap instance print `Exiting...` lalu mati. Root cause: 9router CLI tampilkan **TUI menu interaktif** (web/terminal/tray/exit) saat jalan tanpa TTY → menu baca EOF → pilih "exit" → cleanup kill server child → loop.
 - **Symptom B (KeepAlive false):** process ada di `launchctl list` tapi **tidak listen** (lsof kosong). Penyebab nyata 29-Agu: plist punya `KeepAlive: false` → kalau server child exit, launchd **tidak restart**. Tray jalan tapi HTTP server mati diam-diam.
 - **Symptom C (race condition startup):** setelah launch, `curl` balikin `000` selama ~10 detik pertama meskipun nanti `200`. Ini BUKAN crash — server belum bind. Tunggu / retry.
 - **Symptom D (dyld library hilang — insiden 8-Des-2026):** launchd me-retry ratusan kali (`OS_REASON_DYLD`, exit -6), `StandardOutPath` kosong, `/tmp/9router.error.log` penuh `Library not loaded: /usr/local/opt/ada-url/lib/libada.4.dylib` dari biner node keg lama yang di-hardcode di plist. Proses lama tetap sehat selama library-nya sudah ter-load di memori — kerusakan baru meledak saat restart pertama (reboot). Akar: plist menunjuk keg Cellar versi-spesifik (`26.7.0`) yang dependencynya dibersihkan brew cleanup/upgrade, sementara keg `26.10.0_1` juga bangkai kosong. **Fix permanen:** arahkan plist ke node standalone yang stabil (`/usr/local/bin/node`, v24.21.0 — dipakai juga camofox & MCP server). Jangan pin path keg Cellar di plist mana pun.
 
-**Fix wajib (plist `com.9router.autostart`):**
+**Fix wajib (plist `com.zbvela.9router`, bukan job lama `com.9router.autostart`):**
+9router v0.5.131 masuk mode tray saat stdin bukan TTY, lalu exit/restart berulang. Jangan pakai `--tray` tanpa PTY. `/usr/bin/script` dapat menjadi PTY supervisor yang stabil bila dijalankan dengan `CI=1`, `--skip-update`, `--no-browser`, dan PATH yang memuat biner node; verifikasi `runs` tetap datar pada probe pendek berulang dan reload berulang sebelum mempercayainya. Kalau masih crash-loop, pakai wrapper tmux yang menyediakan PTY permanen dan loop restart, lalu plist memanggil wrapper itu, bukan `cli.js` langsung:
+```bash
+# ~/bin/zb-9router-run.sh (mode 700)
+#!/bin/zsh
+while true; do
+  tmux new-session -d -s 9router \
+    "/usr/local/bin/node /usr/local/lib/node_modules/9router/cli.js --skip-update --no-browser --host 127.0.0.1 --port 20128 >> /tmp/9router.log 2>&1"
+  sleep 5
+done
+```
 ```xml
 <key>ProgramArguments</key>
 <array>
+  <string>/bin/zsh</string>
+  <string>/Users/zaryu/bin/zb-9router-run.sh</string>
+</array>
+<key>KeepAlive</key>
+<dict>
+  <key>Crashed</key><true/>
+  <key>SuccessfulExit</key><false/>
+</dict>
+```
+Kenapa tmux: launchd tidak punya TTY, dan `script` hanya menambah PTY pada proses yang dijalankannya; saat proses CLI exit/restart, `script` tidak menjadi supervisor yang persistent. Tmux memberi PTY yang tetap hidup dan wrapper yang merestart CLI; `KeepAlive Crashed` menutup crash wrapper. Uji `runs` tetap stabil: kalau naik, CLI masih exit berulang dan wrapper hanya menutupi gejalanya — baca `/tmp/9router.log` sebelum mengubah key lagi. Jangan set `SuccessfulExit=true` pada loop wrapper; itu bisa menghentikan auto-restart saat wrapper keluar sukses.
+```xml
+<key>ProgramArguments</key>
+<array>
+  <string>/usr/bin/script</string>
+  <string>-q</string>
+  <string>/tmp/9router.typescript</string>
   <string>/usr/local/bin/node</string>
   <string>/usr/local/lib/node_modules/9router/cli.js</string>
-  <string>--tray</string>
   <string>--skip-update</string>
   <string>--no-browser</string>
   <string>--host</string><string>127.0.0.1</string>
   <string>--port</string><string>20128</string>
 </array>
+<key>EnvironmentVariables</key>
+<dict>
+  <key>PATH</key><string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  <key>CI</key><string>1</string>
+</dict>
 <key>RunAtLoad</key><true/>
-<key>KeepAlive</key><true/>   <!-- PENTING: false = 9router mati & tidak auto-restart -->
+<key>KeepAlive</key><true/>
 ```
 ```bash
-launchctl unload ~/Library/LaunchAgents/com.9router.autostart.plist
-pkill -f "9router/cli.js"
-launchctl load ~/Library/LaunchAgents/com.9router.autostart.plist
+launchctl bootout gui/$(id -u)/com.9router.autostart 2>/dev/null || true
+launchctl bootout gui/$(id -u)/com.zbvela.9router 2>/dev/null || true
+launchctl load -w ~/Library/LaunchAgents/com.zbvela.9router.plist
 ```
 
-**Verify (dengan retry — jangan panik kalau 000 di 3 detik pertama):**
+**Verify (retry 000 awal normal, tapi `runs` harus stabil — kalau naik, plist masih mode tray):**
 ```bash
-for i in $(seq 1 8); do
-  curl -s -o /dev/null -w "try$i: %{http_code}\n" -m 8 http://127.0.0.1:20128/v1/models
-  sleep 2
-done   # expect 200 setelah ~try3
-lsof -iTCP:20128 -sTCP:LISTEN -P -n   # harus ada baris LISTEN
+launchctl print gui/$(id -u)/com.zbvela.9router | grep -E 'state|pid|runs'
+lsof -iTCP:20128 -sTCP:LISTEN -P -n
+curl -s -o /dev/null -w '%{http_code}\n' -m 8 http://127.0.0.1:20128/v1/models
+# expect: running, runs=1 (tidak naik), LISTEN, 200
 ```
 Model catalog + resep verifikasi Gemini/Antigravity: lihat `references/9router-models-and-connectivity.md`.
+
+## Model Count Is Not Health — Measure Both
+
+`/v1/models` can be fast with a small catalog and slow with a full one: on this stack a 200 in ~2–6 s with ~95 models and a 7–12 s response with ~560 models are both healthy endpoints, just different enabled-provider sets. Treat a fast response as a symptom, not a success.
+
+Before and after any provider enable/disable, record:
+- enabled connection count and `usageHistory` for every production channel;
+- unique model count from `/v1/models` and 10 samples of latency (p50/p95), not one request;
+- one chat probe through the actual channel that uses the model.
+If a fix makes the endpoint fast by excluding models, name the tradeoff and verify the users/threads that depended on those models still have a working path. Back up `~/.9router/db/data.sqlite` before changing `isActive`; a smaller catalog is not an improvement unless the owner accepted it and the channels still route.
+
+Do not present "faster `/v1/models`" as the only verification. A 200 with 95 models is a different product from 200 with 560; the operator must see the count and the tradeoff.
 
 ## Model Change Notifications (Realtime) — `com.niumination.9router-sync`
 User suka dapat notifikasi macOS tiap ada perubahan model di 9router. Mechanism + cara (re)pasang:
@@ -393,7 +442,7 @@ Lihat skill `macos-launchd-services` → `references/launchd-env-not-shell-env.m
 - **`/v1/models` yang lebih panjang dari `/v1/models` yang baru dihapus.** Provider `isActive=0` bisa masih
   mengembalikan modelnya di katalog (mis. `muse`), jadi picker tetap menampilkan model yang tidak bisa dipakai.
   Katalog ≠ status provider.
-- Jangan matikan `com.9router.autostart` — itu server utama. `com.niumination.9router-watch` boleh mati (cuma cache).
+- Jangan matikan `com.zbvela.9router` — itu server utama. `com.9router.autostart` adalah job lama; boleh dibootout setelah job baru stabil. `com.niumination.9router-watch` boleh mati (cuma cache).
 - Model 400 di GitHub Copilot = model tidak ada di free tier, biarkan (provider masih berguna, ada yang OK).
 - `big-pickle`/`hy3-free` **tidak ada di 9router** — lewat opencode-zen langsung (cron model).
 - 9router pakai `NINE_ROUTER_API_KEY` (env passthrough di config Hermes).
@@ -429,8 +478,11 @@ Lihat skill `macos-launchd-services` → `references/launchd-env-not-shell-env.m
   berisi 85. `models:` dipakai saat cache dingin/kosong. Karena itu, setelah mengubah katalog, **invalidate
   cache** — jangan hanya mengedit `models:`.
 - **Sinkronisasi models: → config bisa diotomatisasi** dengan `scripts/sync-models-to-config.py` (cron `--no-agent`). Script ini rewrite `models:` dengan parser string murni (tanpa PyYAML), invalidate cache katalog, dan verifikasi ulang dari disk. Uji dulu pada salinan /tmp sebelum deploy — config asli jangan pernah menjadi target uji.
+- **Jangan menandai model mati lewat entry `{"id": {"disabled": true}}` di opencode.json.** Entry dengan hanya `disabled: true` menyembunyikan id dari `opencode models`; entry yang ingin aktif memakai shape standar (mirip backup `opencode.json.bak-9rsync-*`): `{"name": id, "modalities": {...}}`. Cek dengan hitungan entry disabled — harus 0 bila semua model live.
+- **Cross-check daftar dead (`~/.hermes/9router-dead-models.json`) dengan live `/v1/models` sebelum menandai model dead.** File dead boleh basi (583/658 id di sana masih live). Setelah live ter-settled (dua bacaan sama), rebuild dead = live − dead.
 - **Sumber script = repo, deployment = `~/.hermes/scripts/`.** Edit di `~/Desktop/Niumination/scripts/`
   (version-controlled), lalu `cp` ke `~/.hermes/scripts/` dan `diff -q` keduanya — cron mengeksekusi
   salinan di `~/.hermes/scripts/`, jadi mengedit yang di repo saja tidak mengubah perilaku job.
   Setelah patch, jalankan job sekali (`hermes cron run <id>`) dan baca artefaknya di
   `~/.hermes/cron/output/<id>/`.
+- **Crash-loop setelah plist diperbaiki:** `launchctl unload/load` belum tentu menghentikan loop lama. Kalau `/tmp/9router.log` masih tumbuh atau `runs` naik, `launchctl bootout gui/$(id -u)/com.zbvela.9router`, bootout job lama `com.9router.autostart` jika masih terdaftar, lalu `launchctl load -w ~/Library/LaunchAgents/com.zbvela.9router.plist`. Jangan jalankan manual dengan `--tray` tanpa PTY; itu mengembalikan crash-loop. Reload dari dalam proses lain (gateway) sering diblokir — pakai Terminal terpisah.
