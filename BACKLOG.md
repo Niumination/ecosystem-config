@@ -36,7 +36,7 @@
 
 **Temuan:**
 1. **4 "ghost" up-eco bukan ghost.** `cc-acehtengah`, `kune-ya-com`, `landing-beige-theta`, `niu-private` ada di baris 21–25 `ls --all` (status `Paused`, updated 2026-09-18). `vercel project ls` default hanya menampilkan 20 baris; halaman 2 (`--next=1791269159119`) = 5 baris: 4 ghost + `niutui`. up-eco ter-paginasi — 22 + 4 = 26 ≠ 25 karena 4 project itu sudah dihitung sebagai paused (bukan ghost) dan `niutui` (never) dihitung 0.
-2. **`qurananak-privasi` live 200** (updated 16 Des 2026) — belum ada di BACKLOG/Project Catalog. Ditambahkan ke `docs/registry/deployment-status.md`; masukan catalog lewati karena langkah terpisah, bukan bagian reconcile ini.
+2. **`qurananak-privasi` live 200** (updated 16 Des 2026) — belum ada di BACKLOG/Project Catalog. Ditambahkan ke `docs/registry/deployment-status.md` dan `docs/registry/project-catalog.md` (29 Des 2026).
 3. **Tidak ada row yang dihapus** di BACKLOG maupun `deployment-status.md`. 4 project "ghost" tetap ada dengan status PAUSED + bukti probe 29 Des 2026.
 
 **`config/` = infra tracked, bukan proyek backlog.** 48 file tracked (index `ecosystem.yaml` + 25 services, 9 domains, 5 devices, 4 nodes, 1 backup, 2 schema, README). Tanpa `.env` di repo; `config/.DS_Store` hanya di-ignore lokal. Karena itu **hanya perlu dokumentasi AGENTS.md**, bukan row BACKLOG/Project Catalog — menambahkannya ke catalog akan menimpa SSOT `ecosystem-config`.
