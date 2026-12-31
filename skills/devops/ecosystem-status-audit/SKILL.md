@@ -1,12 +1,15 @@
 ---
 name: ecosystem-status-audit
-description: Use when auditing a Hermes ecosystem against its SSOT docs, or when the user says "up-biome" / "up-eco" / "cek ekosistem".
+description: Audit Hermes ecosystem docs vs runtime; schedule up-biome.
 version: 1.2.0
 ---
 
 # Ecosystem Status Audit (documented vs. running)
 
 Class of task: "periksa status orkestrasi terbaru di ekosistem X, mac sudah off, cek dari GitHub saja" — a peer's machine is down, so the documented status is the starting point and the live host is the only source of truth for what is actually running.
+
+## When to Use
+Use when auditing documented state vs. runtime state, when a peer/owner machine is offline and docs are the starting point, when the user says `up-biome`/`up-eco`/`cek ekosistem`, or when the owner asks for periodic ecosystem/biome upkeep. For periodic work, use the opt-in schedule section below; do not assume every request is a manual sweep.
 
 ## Always-on rules for this user
 - **Conclusion first, Bahasa Indonesia, concise.** No preamble; lead with the verdict (healthy / drift / broken) then the evidence.
@@ -15,7 +18,7 @@ Class of task: "periksa status orkestrasi terbaru di ekosistem X, mac sudah off,
 - **Secrets never appear** in output: parse env files per-line, print key NAMES and HTTP codes only.
 - Prefer a local clone of the SSOT repo if one exists (faster, has history); fall back to the GitHub API when it doesn't.
 - **"Up-eco" = full-sweep ecosystem audit (§5b).** User's shorthand; run the whole battery without asking which scope.
-- **"Up-biome" = up-eco penuh + lintas-host + trend disk + arsip (§7).** Manual trigger only — no cron. It is a shorthand defined in this skill, not an executable; a missing `up-biome` binary is not evidence the feature is absent — check whether this skill is installed/synced on the host where the user invoked it.
+- **"Up-biome" = up-eco penuh + lintas-host + trend disk + arsip (§7).** Manual trigger is the default. Only when the owner explicitly asks for periodic upkeep, create monitor-gated scheduled jobs; do not leave a bare weekly job that runs full sweeps on every schedule. It is a shorthand defined in this skill, not an executable; a missing `up-biome` binary is not evidence the feature is absent — check whether this skill is installed/synced on the host where the user invoked it.
 - **Drive is text-only for backups.** The `lightvela-google-drive` MCP `upload_file` accepts `content: string` (text) only — binary archives (zip/tgz) cannot go through it, and no rclone/gdrive CLI or Drive OAuth creds exist on the host. Route large binary archives to the private repo `Niumination/lightvela-hermes-backup` (push under `archive/<date>/`; ≤100 MB/file — split larger files with `split -b 90m -d` + SHA256SUMS) or Tailscale taildrop to the Mac, and use Drive only for the text catalog/manifest (SHA256 list + restore command). Verify the split restores byte-identical (`cat part-* | sha256sum` must equal the original's SHA) BEFORE pushing, verify the files landed via the GitHub contents API (name+size per file), and only then delete the local originals and the staging copies — a backup is not saf until proven restorable, and the repo already holds a 19 GB history so these pushes fit its purpose.
 
 ## Skill distribution and promotion
@@ -172,8 +175,8 @@ Workflow discipline (from the zb-vela→Mac consolidation):
 
 Full detail: `references/ecosystem-consolidation.md`.
 
-### 7. Up-biome (up-eco + biome-wide modules; manual trigger only)
-Design approved by owner (no cron — trigger manual in chat). Battery = §5b full sweep on LightVela PLUS:
+### 7. Up-biome (up-eco + biome-wide modules; manual default, opt-in schedule in 7a)
+Design approved by owner; manual trigger by default. Opt-in scheduling uses §7a. Battery = §5b full sweep on LightVela PLUS:
 1. **Cross-host via Tailscale SSH** (`tailscale ssh agentuser@<host> '...'`, no password, creds stay on host):
    - `zb-vela` — verified working: uptime, disk, services, git sync of SSOT repo.
    - `macbook-pro-zhall` — access is direction-dependent. From the Mac, `tailscale ssh agentuser@lightvela` works; from the VPS to the Mac, port 22 is refused until the Mac runs `tailscale up --ssh --operator=agentuser`. Report the direction explicitly; a run on the Mac can use Mac→VPS probes, while a VPS-side battery needs the reverse path. A refused port is not proof the host is down — check `tailscale status` and the SSH policy first.
@@ -189,7 +192,21 @@ First-run lessons:
 - Verify remote-host disk top-down with sudo: `du -sh /var/lib/docker /home/* /var/log` misses the real consumer on a 89%-full host — run `sudo du -sh /var/* /home/* | sort -rh` + `sudo journalctl --disk-usage` before proposing any cleanup; journal vacuum alone is the safe first reclaim.
 - Cron `enabled` count can drift between runs (new jobs enable silently) — always recount from `jobs.json` in the report instead of relying on the previous audit's number.
 
+### 7a. Scheduled ecosystem/biome upkeep (opt-in)
+
+Use only when the owner explicitly asks for periodic work. Keep manual `up-biome` as the default; do not create a bare recurring job that runs a full sweep on every tick.
+
+1. Create a read-only monitor first. It must emit stable, actionable output: no timestamps/PIDs/raw free-disk bytes/volatile counts unless they are the decision signal; only `[MASALAH]`/`[PERIKSA]` plus a short status; no writes, commits, pushes, restarts, deletes, or cleanup.
+2. Run the monitor two to five times consecutively and compare SHA-256/diff. If it is not byte-stable, inspect and normalize volatile fields; do not enable silent mode on an unstable monitor.
+3. Routine job: monitor first. If byte-identical and OK, reply exactly `[SILENT]` and do not run `up-eco`/`up-biome`/lightfix. If changed, run read-only checks; run lightfix only for skill/INDEX/registry/manifest drift; include eco-guard read-only. Do not commit/push/restart/DNS/decisions.
+4. Biome job: weekly full sweep or owner cadence, read-only; cross-host by the exact direction, disk trend one JSON entry per run with the same host set, archive integrity, data-warga guard; report per-node verdicts and decisions.
+5. Deliver both to the main DM: set `deliver` and `failure-deliver`; do not use `origin`. After creating/editing, inspect `jobs.json` for total/enabled/inactive and run once; a paused job with stale next run/failures is unhealthy.
+6. Exclude owner-decision actions from every routine: Vercel non-live changes, disk cleanup, Composio install/removal, data/archive deletions, skill deletion/merge, Mac Hermes upgrade, config/DNS/ingress/restart, provider changes. Report them as decisions.
+
+Full monitor contract, prompt skeleton, and pitfalls: `references/scheduled-ecosystem-routine.md`.
+
 ## Support files
+- `references/scheduled-ecosystem-routine.md` — monitor-gated cron design, prompt skeleton, exclusions, and verification for opt-in periodic upkeep.
 - `references/github-ssot-read.md` — reading SSOT docs from GitHub when the local clone is unavailable or stale.
 - `references/live-state-probes.md` — cron/state.db/log schema gotchas and how to read each probe's output.
 - `scripts/audit-hermes-runtime.sh` — the read-only live-state battery, ready to run.

@@ -1,6 +1,6 @@
 {
-  "fileCount": 1583,
-  "generatedAt": "2026-12-29T11:48:24.600042+00:00",
+  "fileCount": 1584,
+  "generatedAt": "2026-12-31T11:32:12.628696+00:00",
   "skillCount": 339,
   "skills": {
     "asn/asn-dinas-jurnal": {
@@ -610,13 +610,14 @@
       }
     },
     "devops/ecosystem-status-audit": {
-      "bundleHash": "d2de252b9f256da542d9cb3099ea4ea4efee58bce60165c73c90a687e1c450d1",
+      "bundleHash": "1c1f7123463dc1da7dfdf0aeb4ec9e0bab92ae186c3971205000caee7a54e058",
       "domain": "devops",
       "files": {
-        "SKILL.md": "9963ddb488577f3b684ce0e85d4a0de94fcb82896d460cf506f4047ece413c86",
+        "SKILL.md": "2d9d0b30467dc16fda778d8c73e6c089913cbd5a9afc6649732e73bdec363188",
         "references/ecosystem-consolidation.md": "a16fc23ab4b2da02719096308228777a418348b3bc65b3a6bc61fb059061d143",
         "references/github-ssot-read.md": "2159f3ce4fa74ff72d55d62f7265073bbb73975752dda705c507fe8412d6af7e",
         "references/live-state-probes.md": "84c405ca5acdfb5774608015be459331f127900a1257d11a10e90ef9d9194e61",
+        "references/scheduled-ecosystem-routine.md": "2b8d02ffe8ec1281c6bb05c3b04f93cd25f70ed352caf87af9abf42d52085d38",
         "scripts/audit-hermes-runtime.sh": "bb52bd96f06dd9787b5c7035bfd515169941371c28e43162d8eb2f7f4e016fe2"
       }
     },
@@ -2006,10 +2007,10 @@
       }
     },
     "ecosystem/vps-service-exposure": {
-      "bundleHash": "03f1dae24511753c4a5b741d95646ddc61b543e65458e4df8fea2ade1c074f15",
+      "bundleHash": "51d6876556a146bdcf48de82a0033cd3b27fa74d7a2f618a2816cd7edf2bbf16",
       "domain": "ecosystem",
       "files": {
-        "SKILL.md": "51857f12c8072aa3380983293a8f974c13c01abd53362bc9f2e1c5d3bbdb90d8",
+        "SKILL.md": "783149ad56551389a14d6dda9dc891f86840286e00275cd8f335d451f450913b",
         "references/9drive-storage-gateway.md": "ab5556db55c060853148288cb1e35ab5535d81a4eac25cbccbc65606a0ea0f7f",
         "references/compose-service-deploy.md": "715c56d3466f26688faaeea46ed596460c9090a12050b942f10175637da1b481",
         "references/drive-backup-rotation.md": "683d4f6c6b2e1c8a953ecd9ea89e8e51072d896f64055c0758e8d57ed806ff4d",
@@ -2692,10 +2693,10 @@
       }
     },
     "research/tor-osint": {
-      "bundleHash": "b64133c65108c99ad100e79eafe58c9e7ccce7dbe87167f184ff5d2f8b37be41",
+      "bundleHash": "2aacb7ac4eefd2312220844fadfd3fd82b29a4811a07d9e1db46b29b654bd41a",
       "domain": "research",
       "files": {
-        "SKILL.md": "00e90eb1e1936555da4d6bba0c5446401f493a6bf5766422db7ea43e4f172be5",
+        "SKILL.md": "e0f23a87769657c62051eeac6a3fa053b2705227591ef6bf4996f2e8b1d30da9",
         "references/ransomware-live-api.md": "a4e93426ce3360238a153695660715ea160973bca8e460e935f6dd647981c285"
       }
     },

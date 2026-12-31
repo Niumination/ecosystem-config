@@ -38,11 +38,47 @@ Embed data in static dashboards; never fetch at view time. A `file://`-opened pa
 - Closed forums requiring accounts are out of scope for unauthenticated probes — record as unreachable-without-auth, not as empty.
 - Keep the daemon lifecycle per-session and manual; no persistence beyond the session.
 
-## Reporting
+## Repo/status audit
 
-- Label transport and source separately: a verified Tor circuit fetching a clearnet page is a Tor-transported clearnet finding, not a deepweb finding. Only content served from a `.onion` address counts as genuine hidden-service evidence — state which each finding is.
+When the work is a research repo rather than a single query, audit it before reporting status:
+
+1. Clone read-only to scratch; compare local and remote:
+
+```bash
+git -C <repo> status --short --branch
+git -C <repo> rev-parse HEAD
+git ls-remote origin HEAD
+```
+
+Treat dirty/uncommitted/behind as workflow state, not as a finding. If remote is unavailable, report `UNCHECKED` plus the reason; do not infer remote state from local history.
+
+2. Inspect artifacts without dumping sensitive content: count only (`incidents`, `victims_id`, groups, sources), list top-level keys, and report aggregate counts plus generation/date fields. Do not print victim IDs, `.onion` URLs, descriptions, or ransom terms into chat/logs; if provenance matters, use counts or file hashes.
+3. For a static dashboard, compare the embedded `generated`/data version with the dataset file before calling it current. A stale embedded literal is a dashboard defect even when the repo is clean; update the embedded data, not only the JSON.
+4. Report environment state separately from findings: a stopped Tor daemon, closed 9050, or no `adb devices` means access is unavailable now; it is not evidence that a hidden service is dead. Re-check before retrying.
+
+### Handoff to another host (target cannot pull the private remote)
+
+Use when continuing the repo on another machine/host and the target has no valid credential for the private remote. Check `git ls-remote` first; if it fails, do not claim clone/push is available. Hand off a snapshot plus a handoff note instead.
+
+1. Snapshot: `tar --exclude='./.git' -czf <bundle>.tar.gz -C <parent> <repo>`; include the working tree, data, docs, and scripts; exclude `.git`, caches, and secrets. Record size, SHA-256, and entry count. If the remote is unreachable, keep the snapshot as the only copy.
+2. Deliver with stdin redirection: `ssh <host> "cat > <dst>" < <bundle>`; then verify remote `sha256sum`, size, owner/mode, and `tar -tzf | wc -l` before extraction. Never use `ssh ... "cat > <dst>"` without the local `<` redirect — the remote file can be empty or mismatched.
+3. Handoff note: state repo HEAD/branch/status, data counts and generation timestamp, dashboard embedded version vs dataset, environment availability (Tor/9050, ADB devices, listeners), scope/boundaries, next steps, acceptance criteria, and owner decisions. Do not paste victim IDs, `.onion` URLs, descriptions, or ransom terms; use counts/hashes.
+4. If the target must commit/push/deploy, mark that as an owner decision plus required credential/approval; do not imply keys or rights are present. Keep private/repo access out of the bundle.
+
+## Static dashboard lifecycle
+
+- Serve from the dashboard directory with a fixed loopback port and a recorded PID:
+  `python3 -m http.server 8000 --bind 127.0.0.1 --directory <dashboard>`
+- Before calling it live, confirm both server and content: `curl -I http://127.0.0.1:8000/`, parse the `<title>` from the HTML, and compare the embedded `generated`/data version with the source dataset. A 200 only proves the file is served, not that the dashboard is current.
+- Report the URL, PID, port, and the exact stop/restart command (`kill <pid>`; restart the same command). Do not leave an undocumented background server; if the port is already used, choose a free port and verify it with `lsof -nP -iTCP:<port> -sTCP:LISTEN`.
+- A static server is not a daemon. If the session ends or the machine reboots, the dashboard is gone; say that instead of implying it will stay up.
 
 ## Pitfalls
+
+- A clean repo can still be stale: `git status` only proves no local changes, not that data or the dashboard are current. Check generation timestamps/artifact versions separately.
+- When the user names a dashboard/app, find the listener/process that serves it and match its working directory; do not open the only localhost port by default. If the named app is down, start its static server or report UNREACHABLE — do not substitute an unrelated service.
+- Do not claim a clone/push worked from an auth-failing or empty remote. Verify `git ls-remote` and use a snapshot plus checksum when it fails; an empty remote file is not delivery.
+- Do not infer Tor/ADB availability from an installed browser/app; check the daemon/port and device list before reporting access.
 
 - A phone's Tor Browser is not a proxy path: it exposes no SOCKS port over ADB and its app data dir is unreadable without root — a live browser PID proves nothing about proxy availability. Proxy access needs Orbot on the device or a host-side daemon; verify with a SOCKS curl returning 200 before claiming Tor access.
 - A 403 through Tor is usually the site's exit-node policy, not a failing circuit — confirm with check.torproject.org before diagnosing further.

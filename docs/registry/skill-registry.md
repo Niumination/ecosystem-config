@@ -47,7 +47,7 @@
 | `design/web-ui-audit-measurement` | design | 2 | Bank Pusat | Audit live web UI dengan bukti terukur. |
 | `development/pi-app-studio` | development | 5 | Bank Pusat | Use when building Pi apps via App Studio. Auth and payments. |
 | `devops/containerization-readiness-audit` | devops | 2 | Bank Pusat | Use when asked which projects need Docker. |
-| `devops/ecosystem-status-audit` | devops | 5 | Bank Pusat | Use when auditing a Hermes ecosystem against its SSOT docs, or when the user says "up-biome" / "up-eco" / "cek ekosistem". |
+| `devops/ecosystem-status-audit` | devops | 6 | Bank Pusat | Audit Hermes ecosystem docs vs runtime; schedule up-biome. |
 | `devops/env-doctor` | devops | 8 | Bank Pusat | Recover dotfiles and shell after Stow or bulk delete. |
 | `devops/gh-pages-build-fix` | devops | 1 | Bank Pusat | Fix GitHub Pages Jekyll checkout failures. |
 | `devops/github-composio-ops` | devops | 1 | Bank Pusat | Use when pushing to GitHub or sending Telegram via Bot API. |
@@ -343,6 +343,6 @@
 | `stitch/taste-design` | stitch | 2 | Bank Pusat | Semantic Design System Skill for Google Stitch. Generates agent-friendly DESIGN.md files that enforce premium, anti-generic UI standards — strict typography, calibrated color, asymmetric layouts, perpetual micro-motion, and hardware-accelerated performance. |
 | `stitch/upload-to-stitch` | stitch | 4 | Bank Pusat | >- |
 
-_Last sync: 2026-12-31 18:24:08_
+_Last sync: 2026-12-31 18:33:25_
 
 <!-- SKILL_REGISTRY_END -->

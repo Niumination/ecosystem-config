@@ -19,8 +19,14 @@ description: Use when exposing a VPS service via Tailscale or Cloudflare.
 ## Cloudflare Tunnel procedure (remote-managed, preferred)
 1. Install: `curl -fsSL .../cloudflared-linux-amd64.deb -o /tmp/c.deb && sudo dpkg -i /tmp/c.deb`.
 2. Have the user create the tunnel in **one.dash.cloudflare.com → Networks → Tunnels** and send the connector token (starts `eyJ...`). Then: `sudo cloudflared service install <eyJ-token>` — installs as enabled systemd service, survives reboot. For user-scoped tunnels (no sudo), write a `~/.config/systemd/user/<name>-tunnel.service` unit with `ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel run --token <eyJ-token>`, then `systemctl --user daemon-reload && systemctl --user enable --now <name>-tunnel` — check `Linger=yes` so it survives logout.
-3. User adds the Public Hostname themselves in the same dashboard (subdomain, domain, Type HTTP, URL `127.0.0.1:<port>`). Guide them; verify with `dig` + external curl after each change.
-4. Verify end-to-end: resolve hostname, curl the URL from the VPS (external path), confirm the served content is the expected app, and confirm `systemctl is-enabled cloudflared`.
+3. Add the Public Hostname. If a Cloudflare API token with DNS:Edit is available, create/update it via API instead of the dashboard:
+```http
+POST /zones/<zone_id>/dns_records
+{"type":"CNAME","name":"<subdomain>.<domain>","content":"<tunnel-id>.cfargotunnel.com","proxied":true}
+```
+Read the token from the existing secret store; never print it. Confirm with `GET .../dns_records?name=<fqdn>` and check `success`, `type`, `content`, `proxied`.
+3b. Otherwise guide the user to add it in the same dashboard (subdomain, domain, Type HTTP, URL `127.0.0.1:<port>`).
+4. Verify end-to-end: for a proxied CNAME, public resolvers return Cloudflare A/AAAA, not CNAME — an empty `dig +short CNAME` is normal. Resolve the hostname (A/AAAA), curl from the VPS/external path, confirm the served content/title is the expected app, and confirm `systemctl is-enabled cloudflared`. If `dig`/`host` resolve but `curl`/Python `getaddrinfo` still fails, treat it as a local resolver issue, not a missing record; prove with `dig @1.1.1.1` and `curl --resolve ...:443:<ip>`, then fix/flush the local resolver before claiming the URL works from the owner's machine.
 5. Token validation before installing anything: run `cloudflared tunnel run --token <value>` briefly and confirm `Registered tunnel connection` plus the tunnelID matches the dashboard — a dry-run beats installing a service on an untested token.
 
 ## Cloudflare Tunnel fallbacks
