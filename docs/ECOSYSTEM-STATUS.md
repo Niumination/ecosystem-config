@@ -61,7 +61,7 @@ Satu connector `cloudflared` (remote-managed, token `/etc/cloudflared/token`, **
 
 | Hostname | Origin | Status (21 Nov) |
 |---|---|---|
-| pipatung.abstract.biz.id | 127.0.0.1:3100 | ⚠️ 502 — app belum jalan (kode `~/zb/pi-patung` v0.1.0, start manual saat dipakai) |
+| ~~pipatung.abstract.biz.id~~ | — | ❌ DIHAPUS dari ekosistem 1 Jan 2027 (keputusan user; kode diarsip niudrive `backup/pi-patung-archive-20270101.tgz`) |
 | zbmaus.abstract.biz.id | 127.0.0.1:8799 | ✅ 200 (pairing device) |
 | zb-humanoid.abstract.biz.id | 0.0.0.0:3001 | ✅ 200 (publik) |
 | ombrelay.abstract.biz.id | 127.0.0.1:8801 | ✅ root 404 = normal; `/health` ok |
@@ -242,7 +242,7 @@ Disk: **72% terpakai (14 GB bebas dari 50 GB)** — dibersihkan 11 Nov (tick dat
 
 ## 9. Known Issues / Pending
 
-1. **PiPatung belum jalan** (:3100 → 502). Kode `~/zb/pi-patung` v0.1.0 — start manual saat dibutuhkan.
+1. ~~PiPatung belum jalan~~ — **DIHAPUS dari ekosistem 1 Jan 2027** (keputusan user; arsip di niudrive backup).
 2. Antigravity OMB `authenticated=false` (OAuth :53727 pending sign-in).
 3. **File password backup-agent masih di VPS** (`~/zb/niudrive-backup-agent-NEWPASS.txt`) — .env Mac & VPS sudah update; hapus setelah konfirmasi akhir user.
 4. ~~Routine YouTubeGrowth gagal berulang (14–15 Nov)~~ — **SELESAI 19 Nov**: token Composio ter-revoke; 8 routine pakai OAuth mandiri, uji nyata sukses.
@@ -321,7 +321,7 @@ composio proxy "https://api.github.com/repos/OWNER/REPO/contents/PATH" -t github
 | asn.abstract.biz.id | 200 | ✅ (Vercel) |
 | dsh.abstract.biz.id | 401 | ✅ token-gate benar |
 | zb-humanoid.abstract.biz.id | 404 | ⚠️ service jalan di :3001, root & /health 404 tapi **/api/health 200** — path-aware app; bukan outage |
-| pipatung.abstract.biz.id | 502 | ⚠️ app belum jalan (sudah lama, manual start) |
+| pipatung.abstract.biz.id | dihapus | ❌ keluar ekosistem 1 Jan 2027 |
 | voice.abstract.biz.id/health | 404 | ⚠️ container gateway-gateway-1 sehat (`127.0.0.1:8091/health` = ok) tapi route ingress tunnel **tidak ada** — hilang saat migrasi ingress 3a74a97c; perlu re-add ingress (replace-style, kirim daftar lengkap) |
 | opencraft.abstract.biz.id | 404 | ⚠️ gate tidak aktif (novnc-gate :6081 jalan; perlu cek upstream/route) |
 | arbitrage-model (Kaggle) | 000 | sesuai ekspektasi — akun arb/ryuarch banned final, GPU mati |
